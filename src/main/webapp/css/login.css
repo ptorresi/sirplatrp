@@ -1,0 +1,103 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #f9f9f9;
+}
+
+form {
+    /* display: flex;
+    flex-direction: column;
+    background: lightgray;
+    text-align: center;
+    padding: 60px 20px 20px 20px ;
+    /* width: 200px; */
+    /* height: 100px; */
+    /* box-shadow: 0 5px 10px rgba(71, 3, 6, 0.7); */ 
+
+    display: flex;
+flex-direction: column;
+background: #eaeaea;
+text-align: center;
+padding: 60px 56px 1px 56px;
+width: auto;
+height: auto;
+box-shadow: 39px 32px 107px -20px rgba(43,43,43,0.75);
+-webkit-box-shadow: 39px 32px 107px -20px rgba(43,43,43,0.75);
+-moz-box-shadow: 39px 32px 107px -20px rgba(43,43,43,0.75);
+border-radius: 20px;
+margin-top: 100px;
+margin-bottom: 100px;
+}
+.img-empresas{
+    width: 300px;
+    height: 199px;
+}
+
+
+form label {
+    margin-bottom: 35px;
+}
+
+form label .fa-solid {
+    font-size: 20px;
+    color: #cb232c;
+    margin-right: 10px;
+}
+.separacion{
+margin-bottom: 45px;
+}
+form label input {
+    /* outline: none;
+    border: none;
+    color: #252525;
+    padding: 10px;
+    font-size: 20px; */
+
+    outline: none;
+border: none;
+color: #252525;
+padding: 11px;
+font-size: 16px;
+width: 254px;
+height: 35px;
+border-radius: 6px;
+box-shadow: 1px 57px 92px -20px rgba(137,137,137,0.75);
+-webkit-box-shadow: 1px 57px 92px -20px rgba(137,137,137,0.75);
+-moz-box-shadow: 1px 57px 92px -20px rgba(137,137,137,0.75);
+}
+
+form label input::placeholder {
+    color: rgba(37, 37, 37, 0.5);
+}
+
+
+form .link {
+    color: #252525;
+    margin-bottom: 15px;
+}
+
+form button {
+    color: #fff;
+    border: none;
+    background: blue;
+    padding: 10px ;
+    cursor: pointer;
+    font-size: 17px;
+    border-radius: 6px;
+}
+.warnings{
+    width: 200px;
+    text-align: center;
+    margin: auto;
+    color: red;
+    padding-top: 20px;
+}
