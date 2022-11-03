@@ -57,6 +57,6 @@ public class Colecciones implements Serializable {
 		public static final String DOCUMENTO="Documento";
 		public static final String NOMBRE_COMERCIAL="NombreFantasia";
 		public static final String TIPO_DOCUMENTO="TipoDoc";
-		  
+		public static final String EMPRESA = "id_empresa";  
 	}		  
 }

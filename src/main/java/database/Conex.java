@@ -10,17 +10,16 @@ import javax.xml.registry.infomodel.User;
 
 import org.apache.commons.dbcp2.BasicDataSource;
 
-import entities.UsuarioAccess;
+
 
 public class Conex {
 	
 	//CONEXIONES LOCALES
-    private static final String JDBC_URL_ACCESS = "jdbc:mysql://localhost:3306/sirpla-transporte-access?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
-    private static final String JDBC_USER_ACCESS = "sirpla";
-    private static final String JDBC_PASSWORD_ACCESS = "Sirpla%7012";
-    
-    private static final String JDBC_URL1 = "jdbc:mysql://localhost:3306/";
-    private static final String JDBC_URL2 = "?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
+//    private static final String JDBC_URL_ACCESS = "jdbc:mysql://localhost:3306/sirpla-transporte-access?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
+//    private static final String JDBC_USER_ACCESS = "sirpla";
+//    private static final String JDBC_PASSWORD_ACCESS = "Sirpla%7012";
+//    
+    private static final String JDBC_URL = "jdbc:mysql://localhost:3306/bdtransp?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
     private static final String JDBC_USER = "sirpla";
     private static final String JDBC_PASSWORD = "Sirpla%7012";
     
@@ -36,7 +35,7 @@ public class Conex {
     public static DataSource getDataSource(){
         BasicDataSource ds=new BasicDataSource();
         
-        ds.setUrl(JDBC_URL_ACCESS);
+        ds.setUrl(JDBC_URL);
         ds.setUsername(JDBC_USER);
         ds.setPassword(JDBC_PASSWORD);
         ds.setInitialSize(0);
@@ -45,18 +44,18 @@ public class Conex {
                
     }
     
-    public static DataSource getDataSource(UsuarioAccess user) {
-    	BasicDataSource ds = new BasicDataSource();
-    	
-    	ds.setUrl( JDBC_URL1+user.getDatabase()+JDBC_URL2);
-    	//ds.setUsername(user.getUserDataBase());
-    	//ds.setPassword(user.getPassDataBase());
-        ds.setUsername(JDBC_USER);
-        ds.setPassword(JDBC_PASSWORD);
-        ds.setInitialSize(0);
-    
-        return ds;
-    }
+//    public static DataSource getDataSource(UsuarioAccess user) {
+//    	BasicDataSource ds = new BasicDataSource();
+//    	
+//    	ds.setUrl( JDBC_URL1+user.getDatabase()+JDBC_URL2);
+//    	//ds.setUsername(user.getUserDataBase());
+//    	//ds.setPassword(user.getPassDataBase());
+//        ds.setUsername(JDBC_USER);
+//        ds.setPassword(JDBC_PASSWORD);
+//        ds.setInitialSize(0);
+//    
+//        return ds;
+//    }
     
     //OBTENGO LA CONEXION
     public static Connection getConnection(Boolean esTransaccion) throws SQLException {
@@ -71,19 +70,7 @@ public class Conex {
         return c;
     }
     
-  //OBTENGO LA CONEXION DE ACCESO
-    public static Connection getConnection(Boolean esTransaccion, UsuarioAccess user) throws SQLException {
-        Connection c = null;
-        c = getDataSource(user).getConnection();
-        if (esTransaccion) {
-            if (c.getAutoCommit() == true) {
-                c.setAutoCommit(false);
-
-            }
-        }
-        return c;
-    }
-    
+      
     
     //Cierro el resultset
     public static void close(ResultSet rs){
