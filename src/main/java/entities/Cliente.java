@@ -27,7 +27,7 @@ public class Cliente implements Serializable {
 	private String documento;
 	private String nombreFantasia;
 	private String tipoDoc;
-	private Empresa empresa;
+	private Usuario usuario;
 
 	public Cliente() {
 
@@ -35,7 +35,7 @@ public class Cliente implements Serializable {
 
 	public Cliente(String idCliente, String nombre, String apellido, String telefono, String email, String calle,
 			String numero, String piso, String dto, String codPost, String localidad, String provincia, String pais,
-			String condicionIva, String documento, String nombreFantasia, String tipoDoc, Empresa empresa) {
+			String condicionIva, String documento, String nombreFantasia, String tipoDoc, Usuario usuario) {
 		this.idCliente = idCliente;
 		this.nombre = nombre;
 		this.apellido = apellido;
@@ -53,12 +53,12 @@ public class Cliente implements Serializable {
 		this.documento = documento;
 		this.nombreFantasia = nombreFantasia;
 		this.tipoDoc = tipoDoc;
-		this.empresa = empresa;
+		this.usuario = usuario;
 	}
 
 	public Cliente(String nombre, String apellido, String telefono, String email, String calle, String numero,
 			String piso, String dto, String codPost, String localidad, String provincia, String pais,
-			String condicionIva, String documento, String nombreFantasia, String tipoDoc, Empresa empresa) {
+			String condicionIva, String documento, String nombreFantasia, String tipoDoc, Usuario usuario) {
 		this.nombre = nombre;
 		this.apellido = apellido;
 		this.telefono = telefono;
@@ -75,7 +75,7 @@ public class Cliente implements Serializable {
 		this.documento = documento;
 		this.nombreFantasia = nombreFantasia;
 		this.tipoDoc = tipoDoc;
-		this.empresa = empresa;
+		this.usuario = usuario;
 	}
 
 	public Cliente(String idCliente) {
@@ -218,17 +218,17 @@ public class Cliente implements Serializable {
 		this.tipoDoc = tipoDoc;
 	}
 
-	public Empresa getEmpresa() {
-		return empresa;
+	public Usuario getusuario() {
+		return usuario;
 	}
 
-	public void setEmpresa(Empresa empresa) {
-		this.empresa = empresa;
+	public void setUsuario(Usuario usuario) {
+		this.usuario = usuario;
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(apellido, calle, codPost, condicionIva, documento, dto, email, empresa, idCliente,
+		return Objects.hash(apellido, calle, codPost, condicionIva, documento, dto, email, usuario, idCliente,
 				localidad, nombre, nombreFantasia, numero, pais, piso, provincia, telefono, tipoDoc);
 	}
 
@@ -244,7 +244,7 @@ public class Cliente implements Serializable {
 		return Objects.equals(apellido, other.apellido) && Objects.equals(calle, other.calle)
 				&& Objects.equals(codPost, other.codPost) && Objects.equals(condicionIva, other.condicionIva)
 				&& Objects.equals(documento, other.documento) && Objects.equals(dto, other.dto)
-				&& Objects.equals(email, other.email) && Objects.equals(empresa, other.empresa)
+				&& Objects.equals(email, other.email) && Objects.equals(usuario, other.usuario)
 				&& Objects.equals(idCliente, other.idCliente) && Objects.equals(localidad, other.localidad)
 				&& Objects.equals(nombre, other.nombre) && Objects.equals(nombreFantasia, other.nombreFantasia)
 				&& Objects.equals(numero, other.numero) && Objects.equals(pais, other.pais)
@@ -258,7 +258,7 @@ public class Cliente implements Serializable {
 				+ telefono + ", email=" + email + ", calle=" + calle + ", numero=" + numero + ", piso=" + piso
 				+ ", dto=" + dto + ", codPost=" + codPost + ", localidad=" + localidad + ", provincia=" + provincia
 				+ ", pais=" + pais + ", condicionIva=" + condicionIva + ", documento=" + documento + ", nombreFantasia="
-				+ nombreFantasia + ", tipoDoc=" + tipoDoc + ", empresa=" + empresa + "]";
+				+ nombreFantasia + ", tipoDoc=" + tipoDoc + ", usuario=" + usuario + "]";
 	}
 
 }

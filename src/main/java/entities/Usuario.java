@@ -173,7 +173,7 @@ public class Usuario implements Serializable {
 	@Override
 	public String toString() {
 		return "Usuario [idUsuario=" + idUsuario + ", apellido=" + apellido + ", email=" + email + ", empresa="
-				+ empresa + ", ubicacion=" + ubicacion + ", nombre=" + nombre + ", pass=" + pass + ", tipoPersmiso="
+				+ empresa + ", ubicacion=" + ubicacion + ", nombre=" + nombre +  ", tipoPersmiso="
 				+ tipoPermiso + ", userName=" + userName + "]";
 	}
 	

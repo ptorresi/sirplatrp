@@ -1,0 +1,61 @@
+2022-11-03 21:09:20 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 09:52:12 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 20:27:56 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 20:27:56 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-04 20:27:57 DEBUG sirplaTransporteServletLogin:56 - Si el usuario existe es un inicio correcto
+2022-11-04 20:33:37 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 20:33:37 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-04 20:33:38 DEBUG sirplaTransporteServletLogin:56 - Si el usuario existe es un inicio correcto
+2022-11-04 20:35:34 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 20:35:48 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-04 20:57:09 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 20:57:09 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-04 20:57:10 DEBUG sirplaTransporteServletLogin:60 - Si el usuario no existe es un inicio incorrecto
+2022-11-04 21:00:26 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 21:00:26 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-04 21:00:26 DEBUG sirplaTransporteServletLogin:60 - Si el usuario no existe es un inicio incorrecto
+2022-11-04 21:00:41 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 21:00:41 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-04 21:00:41 DEBUG sirplaTransporteServletLogin:60 - Si el usuario no existe es un inicio incorrecto
+2022-11-04 21:01:52 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 21:02:09 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-04 21:02:46 DEBUG sirplaTransporteServletLogin:60 - Si el usuario no existe es un inicio incorrecto
+2022-11-04 21:03:05 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 21:03:08 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-04 21:03:58 DEBUG sirplaTransporteServletLogin:60 - Si el usuario no existe es un inicio incorrecto
+2022-11-04 21:04:20 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 21:04:20 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-04 21:04:22 DEBUG sirplaTransporteServletLogin:60 - Si el usuario no existe es un inicio incorrecto
+2022-11-04 21:05:30 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 21:05:34 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-04 21:12:00 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 21:12:00 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-04 21:12:18 DEBUG sirplaTransporteServletLogin:60 - Si el usuario no existe es un inicio incorrecto
+2022-11-04 21:13:19 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 21:13:19 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-04 21:26:57 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 21:26:57 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-04 21:27:15 DEBUG sirplaTransporteServletLogin:60 - Si el usuario no existe es un inicio incorrecto
+2022-11-04 21:29:25 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 21:29:25 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-04 21:29:26 DEBUG sirplaTransporteServletLogin:60 - Si el usuario no existe es un inicio incorrecto
+2022-11-04 21:30:22 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 21:30:22 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-04 21:30:22 DEBUG sirplaTransporteServletLogin:60 - Si el usuario no existe es un inicio incorrecto
+2022-11-04 21:31:16 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 21:31:16 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-04 21:31:16 DEBUG sirplaTransporteServletLogin:60 - Si el usuario no existe es un inicio incorrecto
+2022-11-04 21:34:07 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 21:34:13 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-04 21:35:42 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-04 21:35:42 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-04 21:35:43 DEBUG sirplaTransporteServletLogin:60 - Si el usuario no existe es un inicio incorrecto
+2022-11-05 00:28:39 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-05 00:28:39 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-05 00:28:39 DEBUG sirplaTransporteServletLogin:60 - Si el usuario no existe es un inicio incorrecto
+2022-11-05 00:38:44 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-05 00:38:44 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-05 00:38:45 DEBUG sirplaTransporteServletLogin:60 - Si el usuario no existe es un inicio incorrecto
+2022-11-05 00:43:54 DEBUG sirplaTransporteServletLogin:46 - Validando Usuarios
+2022-11-05 00:43:54 DEBUG sirplaTransporteServletLogin:53 - Se carga la clase de usuario con el username, el password y la empresa
+2022-11-05 00:43:55 DEBUG sirplaTransporteServletLogin:56 - Si el usuario existe es un inicio correcto

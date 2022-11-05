@@ -7,17 +7,22 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.log4j.Logger;
+
 import colecciones.Colecciones;
 import entities.Empresa;
 import entities.Usuario;
 
 import tools.Tools;
+import web.sirplaTransporteServletLogin;
 
 
 
 
 
 public class UsuarioDAO extends FuncionesConex {
+
+	private static final Logger log = Logger.getLogger(UsuarioDAO.class);
 
 	public UsuarioDAO() {
 		
@@ -248,7 +253,8 @@ public class UsuarioDAO extends FuncionesConex {
                 CargarDatosClase(usuario, rs, true);
             }
             
-            
+        }catch(SQLException e) {
+        	log.error("Error al intentar cargar la clase de usuario" + e.getErrorCode() + " " + e.getMessage() + e.getCause());
         }finally{
             Conex.close(rs);
             Conex.close(ps);

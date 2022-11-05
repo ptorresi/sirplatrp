@@ -87,14 +87,14 @@
                   </div>
                   
                   <div class="input-group mb-3">
-                    <span class="input-group-text .mb-0" id="basic-addon1"
+                    <span class="input-group-text .mb-0" id="basic-addon2"
                       >Acceso</span>
                     <input
                       type="password"
-                      class="form-control .mb-0"
+                      class="form-control"
                       placeholder="Ingrese Contraseña"
                       aria-label="password"
-                      aria-describedby="basic-addon1"
+                      aria-describedby="basic-addon2"
                       name="password"
                       id="password"
                     />   
@@ -105,6 +105,7 @@
                   
                   <button
                     id="button"
+                    name="button"
                     class="btn btn-outline-primary"
                   >
                     Ingresar

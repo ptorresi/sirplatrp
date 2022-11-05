@@ -1,9 +1,9 @@
 /**
  * 
  */
- const username = document.getElementById('username')
-const password = document.getElementById("password")
-const form = document.getElementById("form")
+const username = document.getElementById('username')
+const contrasenia = document.getElementById("password")
+const forma = document.getElementById("form")
 const parrafoUno = document.getElementById("warnings")
 const parrafoDos = document.getElementById("warningsContrasenia")
 const noseleccionado = document.getElementById("empresas")
@@ -29,47 +29,15 @@ noseleccionado.addEventListener("change",()=>{
     }
 })
 
-// form.addEventListener("submit", e=>{
-    // e.preventDefault()
-    // let warnings = ""
-    // let warningsContrasenia = ""
-    // let warningsNoselec=""
 
-    // let entrar = false
-    // parrafoUno.innerHTML = ""
-    // parrafoDos.innerHTML = ""
-    // if(username.value.length <6){
-        // warnings += `El usuario no es valido <br>`
-        // entrar = true
-    // }
-   
-    // if(password.value.length < 6){
-        // warningsContrasenia += `La contraseña no es valida <br>`
-        // entrar = true
-    // }
-    // if(noseleccionado.value==0){
-        // warningsNoselec  += `Selecciona una empresa<br>`
-        // entrar = true
-
-    // }
-    
-    
-
-    // if(entrar){
-        // parrafoUno.innerHTML = warnings
-        // parrafoDos.innerHTML = warningsContrasenia
-        // noseleCt.innerHTML = warningsNoselec
-
-
-    // }
-// })
 
 let boton = document.getElementById('button');
-button.addEventListener('click', e=>{
+boton.addEventListener('click', e=>{
 	let seEnvia = true;
 	e.preventDefault();
 	parrafoUno.innerHTML = ""
     parrafoDos.innerHTML = ""
+	
 	
 	if(username.value == '' && (seEnvia)){
 		parrafoUno.innerHTML = '<br>El campo usuario es obligatorio</br>';
@@ -81,17 +49,17 @@ button.addEventListener('click', e=>{
 		seEnvia=false;
 	}
 	
-	if(password.value = '' && (seEnvia)){
-        parrafoDos = `<br> La contraseña es obligatoria <br>`;
+	if(contrasenia.value == '' && (seEnvia)){
+        parrafoDos.innerHTML = `<br> La contraseña es obligatoria <br>`;
         seEnvia = false
     }
 	
-	if((password.value.length < 6 && password.value.length>10) && (seEnvia) ){
-       parrafoUno.innerHTML = `<br>La cantidad de caracteres para la contraseña no es valida (6 - 10) </br>`
+	if((contrasenia.value.length < 6 && contrasenia.value.length>10) && (seEnvia) ){
+       parrafoDos.innerHTML = `<br>La cantidad de caracteres para la contraseña no es valida (6 - 10) </br>`
 		seEnvia=false;
-    // }
+    }
 	
 	if(seEnvia){
-		document.getElementById("form").submit();
+		forma.submit();
 	}
 });
