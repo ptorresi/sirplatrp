@@ -1,0 +1,145 @@
+package database;
+
+import java.io.Serializable;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.apache.log4j.Logger;
+
+import colecciones.Colecciones;
+import entities.Cliente;
+import entities.Movil;
+import entities.Usuario;
+
+public class MovilesDAO extends FuncionesConex implements Serializable {
+
+	private static final Logger log = Logger.getLogger(MovilesDAO.class);
+	
+	private static final long serialVersionUID = 1L;
+	//Conexion Transaccional
+	private Connection connTrans;
+	
+
+	public MovilesDAO() {
+		
+	}
+	
+	public MovilesDAO(Connection connTrans) {
+		this.connTrans = connTrans;
+	}
+	
+	public Connection getConnTrans() {
+		return connTrans;
+	}
+
+	public void setConnTrans(Connection connTrans) {
+		this.connTrans = connTrans;
+	}
+	
+	/**
+	 * SENTENCIAS SQL
+	 * 
+	 */
+	
+	private static final String SQL_BASE= "SELECT * FROM " + Colecciones.moviles.NOMBRE_TABLA;
+	
+	private static final String BY_EMPRESA = Colecciones.moviles.EMPRESA + " = ? ";
+	
+	private static final String BY_UBICACION = Colecciones.moviles.UBICACION + " = ? ";
+	
+	private static final String BY_USUARIO = Colecciones.moviles.USUARIO + " = ? ";
+	
+	private static final String BY_ID = Colecciones.moviles.ID + " = ? ";
+	
+	private static final String BY_NROBIEN = Colecciones.moviles.NRO_BIEN + " = ? ";
+	
+	private static final String BY_MARCA = Colecciones.moviles.MARCA + " = ? ";
+	
+	private static final String BY_PATENTE = Colecciones.moviles.PATENTE + " = ? ";
+	
+	/**
+	 * 
+	 */
+
+	@Override
+	public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public boolean ModificarDatos(Object o, Usuario usuario) throws SQLException {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public boolean BorrarDatos(Object o, Usuario usuario) throws SQLException {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public Object CargarClase(Object o, Usuario usuario) throws SQLException {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<?> Listar(Usuario usuario) throws SQLException {
+		List<Movil> listaMoviles = new ArrayList<Movil>();
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		Movil movil = null;
+		
+		try {
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			
+			ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_EMPRESA);
+			ps.setString(1, usuario.getEmpresa().getIdEmpresa());
+			rs=ps.executeQuery();
+			while(rs.next()) {
+				movil = new Movil();
+				CargarDatos(movil, rs, usuario);
+				listaMoviles.add(movil);
+			}	
+		}catch (Exception e) {
+			log.error("Error al generar la lista de Ubicaciones " + e.getMessage() + " " + e.getCause());
+			listaMoviles=null;
+		}finally {
+			Conex.close(rs);
+			Conex.close(ps);
+			if(connTrans == null) {
+				Conex.close(cnn);
+			}
+		}
+		
+		
+		log.info("Se genero la lista de moviles " + listaMoviles.toString());
+		return listaMoviles;
+	}
+
+	private void CargarDatos(Movil movil, ResultSet rs, Usuario usuario) throws SQLException {
+		movil.setIdMovil(rs.getString(Colecciones.moviles.ID));
+		movil.setMarca(rs.getString(Colecciones.moviles.MARCA));
+		movil.setModelo(rs.getString(Colecciones.moviles.MODELO));
+		movil.setDescripcion(rs.getString(Colecciones.moviles.DESCRIPCION));
+		movil.setPatente(rs.getString(Colecciones.moviles.PATENTE));
+		movil.setTara(rs.getInt(Colecciones.moviles.TARA));
+		movil.setCargaMax(rs.getInt(Colecciones.moviles.CARGA_MAX));
+		movil.setNroBien(rs.getString(Colecciones.moviles.NRO_BIEN));
+		movil.setIdUbicacion(rs.getString(Colecciones.moviles.UBICACION));
+		movil.setUserName(rs.getString(Colecciones.moviles.USUARIO));
+		movil.setIdEmpresa(rs.getString(Colecciones.moviles.EMPRESA));
+		
+		log.info("Se genero registro de un movil " + movil.toString() );
+		
+		
+	}
+
+}

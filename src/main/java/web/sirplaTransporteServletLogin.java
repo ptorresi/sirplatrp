@@ -15,6 +15,7 @@ import org.apache.log4j.Logger;
 
 import database.UsuarioDAO;
 import entities.Usuario;
+import servicios.ServicioLogin;
 
 
 @WebServlet("/sirplaTransporteServletLogin")
@@ -77,7 +78,7 @@ public class sirplaTransporteServletLogin extends HttpServlet {
 	}
 
 	private void inicioCorrecto(HttpServletRequest req, HttpServletResponse res, Usuario usuarioLogin) throws ServletException, IOException {
-		
+		ServicioLogin.iniciarPrograma(req, res, usuarioLogin);
 		
 	}
 	

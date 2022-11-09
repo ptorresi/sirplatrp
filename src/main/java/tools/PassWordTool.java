@@ -72,7 +72,7 @@ public class PassWordTool {
 	    		}
 	
 	public PassWordTool() {
-		// TODO Auto-generated constructor stub
+		
 	}
 
 	

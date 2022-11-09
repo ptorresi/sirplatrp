@@ -2,13 +2,22 @@ package database;
 
 import java.io.Serializable;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.log4j.Logger;
+
 import colecciones.Colecciones;
+import entities.Cliente;
+import entities.Usuario;
 
 public class ClienteDAO extends FuncionesConex implements Serializable {
 
+	private static final Logger log = Logger.getLogger(ClienteDAO.class);
+	
 	private static final long serialVersionUID = 1L;
 	//Conexion Transaccional
 	private Connection connTrans;
@@ -75,33 +84,90 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 	
 	
 	@Override
-	public Object AgregarDatos(Object o) throws SQLException {
-		// TODO Auto-generated method stub
+	public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
+		
 		return null;
 	}
 
 	@Override
-	public boolean ModificarDatos(Object o) throws SQLException {
+	public boolean ModificarDatos(Object o, Usuario usuario) throws SQLException {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
 	@Override
-	public boolean BorrarDatos(Object o) throws SQLException {
+	public boolean BorrarDatos(Object o, Usuario usuario) throws SQLException {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
 	@Override
-	public Object CargarClase(Object o) throws SQLException {
+	public Object CargarClase(Object o, Usuario usuario) throws SQLException {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
-	public List<?> Listar() throws SQLException {
-		// TODO Auto-generated method stub
-		return null;
+	public List<?> Listar(Usuario usuario) {
+		List<Cliente> listaClientes = new ArrayList<Cliente>();
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		Cliente cli = null;
+		
+		try {
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		
+			ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_EMPRESA);
+			ps.setString(1, usuario.getEmpresa().getIdEmpresa());
+			rs=ps.executeQuery();
+			while(rs.next()) {
+				cli = new Cliente();
+				CargarDatos(cli, rs, usuario);
+				listaClientes.add(cli);
+			}
+		} catch (SQLException e) {
+			log.error("Error al generar la lista de clientes - " + e.getMessage() + " - " 
+					+ e.getCause());
+			listaClientes=null;
+			
+		} finally {
+			Conex.close(rs);
+			Conex.close(ps);
+			if(connTrans == null) {
+				Conex.close(cnn);
+			}
+			
+		}
+		
+		log.debug("Se genero la lista de clientes " + listaClientes.toString());
+		return listaClientes;
 	}
+
+	private void CargarDatos(Cliente cli, ResultSet rs, Usuario usu) throws SQLException {
+		cli.setIdCliente(rs.getString(Colecciones.Clientes.ID));
+		cli.setNombre(rs.getString(Colecciones.Clientes.NOMBRE));
+		cli.setApellido(rs.getString(Colecciones.Clientes.APELLIDO));
+		cli.setTelefono(rs.getString(Colecciones.Clientes.TELEFONO));
+		cli.setEmail(rs.getString(Colecciones.Clientes.EMAIL));
+		cli.setCalle(rs.getString(Colecciones.Clientes.CALLE));
+		cli.setNumero(rs.getString(Colecciones.Clientes.NUMERO));
+		cli.setPiso(rs.getString(Colecciones.Clientes.PISO));
+		cli.setDto(rs.getString(Colecciones.Clientes.DEPARTAMENTO));
+		cli.setCodPost(rs.getString(Colecciones.Clientes.CODIGO_POSTAL));
+		cli.setLocalidad(rs.getString(Colecciones.Clientes.LOCALIDAD));
+		cli.setProvincia(rs.getString(Colecciones.Clientes.PROVINCIA));
+		cli.setPais(rs.getString(Colecciones.Clientes.PAIS));
+		cli.setCondicionIva(rs.getString(Colecciones.Clientes.CONDICION_IVA));
+		cli.setDocumento(rs.getString(Colecciones.Clientes.DOCUMENTO));
+		cli.setNombreFantasia(rs.getString(Colecciones.Clientes.NOMBRE_COMERCIAL));
+		cli.setTipoDoc(rs.getString(Colecciones.Clientes.TIPO_DOCUMENTO));
+		cli.setUsuario(usu);
+		
+		log.debug("Se genero registro de la lista de clientes: " + cli.toString());
+	}
+			
+	
+	
 
 }

@@ -1,0 +1,56 @@
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<fmt:setLocale value="es_AR" />
+	
+<!-- Bean de Usuario -->
+<jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>	
+
+
+<!-- Menu Principal -->
+	<nav class="navbar navbar-expand-lg navbar-light bg-light" style="background-color:#fd7e14">
+		<div class="container-fluid">
+
+			<button class="navbar-toggler" type="button"
+				data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+				aria-controls="navbarSupportedContent" aria-expanded="false"
+				aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse" id="navbarSupportedContent">
+				<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+					<li class="nav-item dropdown elqsemueve"><a
+						class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+						role="button" data-bs-toggle="dropdown" aria-expanded="false">
+							Archivos </a>
+						<ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+							<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletUbicacion?accion=LISTARUBICACIONES&usuario=<%= usuariologin.getIdUsuario()%>">Ubicacion</a></li>
+							<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletCamiones?accion=LISTARCAMIONES&usuario=<%= usuariologin.getIdUsuario()%>">Camiones</a></li>
+							<li><a class="dropdown-item" href="#">Choferes</a></li>
+							<li><a class="dropdown-item" href="#">Empresa</a></li>
+
+						</ul></li>
+					<!-- </div> -->
+					<li class="nav-item dropdown"><a
+						class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+						role="button" data-bs-toggle="dropdown" aria-expanded="false">
+							Servicios </a>
+						<ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+							<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletClientes?accion=LISTARCLIENTES&usuario=<%= usuariologin.getIdUsuario()%>">Clientes</a></li>
+							<li><a class="dropdown-item" href="#">Lista Precio</a></li>
+							<li><a class="dropdown-item" href="#">Servicios</a></li>
+							<li><a class="dropdown-item" href="#">Orden de
+									transporte</a></li>
+						</ul></li>
+					<li class="nav-item dropdown"><a
+						class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+						role="button" data-bs-toggle="dropdown" aria-expanded="false">
+							Usuario </a>
+						<ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+							<li><a class="dropdown-item" href="#">Salir</a></li>
+							<li><a class="dropdown-item" href="#">Propiedades</a></li>
+						</ul></li>
+				</ul>
+			</div>
+		</div>
+		</div>
+	</nav>

@@ -1,18 +1,20 @@
 package tools;
 
-import org.apache.logging.log4j.*;
+
+
+import org.apache.log4j.Logger;
 
 import colecciones.TipoLog;
 
 public class ToolsLog {
 
-	private static Logger log = LogManager.getLogger(ToolsLog.class);
+	private static Logger log = Logger.getLogger(ToolsLog.class);
 	
 
 	@SuppressWarnings("rawtypes")
 	public static void registrarInfo(Class clase, TipoLog tipo, String mensaje)
 	{
-	 log = LogManager.getLogger(clase);
+	 log = Logger.getLogger(clase);
 	 
 	 switch (tipo) 
 	 {
@@ -35,7 +37,7 @@ public class ToolsLog {
 	
 	
 	public ToolsLog() {
-		// TODO Auto-generated constructor stub
+		
 	}
 
 }

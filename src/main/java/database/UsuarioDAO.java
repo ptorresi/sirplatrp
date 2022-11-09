@@ -20,7 +20,7 @@ import web.sirplaTransporteServletLogin;
 
 
 
-public class UsuarioDAO extends FuncionesConex {
+public class UsuarioDAO  {
 
 	private static final Logger log = Logger.getLogger(UsuarioDAO.class);
 
@@ -63,7 +63,7 @@ public class UsuarioDAO extends FuncionesConex {
         
      public static final String SQL_DELETE = "";
 
-	@Override
+	
 	public Object AgregarDatos(Object o) throws SQLException {
 //		Usuario retorno = new Usuario();            //Defino el retorno
 //        Connection cnn = null;
@@ -106,7 +106,7 @@ public class UsuarioDAO extends FuncionesConex {
         return false;
 	}
 
-	@Override
+	
 	public boolean ModificarDatos(Object o) throws SQLException {
 		boolean retorno = false;
 //        Connection cnn = null;
@@ -147,7 +147,7 @@ public class UsuarioDAO extends FuncionesConex {
         return retorno;
 	}
 
-	@Override
+	
 	public boolean BorrarDatos(Object o) throws SQLException {
 		boolean retorno = false;
 //        Connection cnn = null;
@@ -177,8 +177,7 @@ public class UsuarioDAO extends FuncionesConex {
         return retorno;
 	}
 
-	@Override
-	public Object CargarClase(Object o) throws SQLException {
+	 public Usuario CargarClase(Usuario o) throws SQLException {
 		Connection cnn = null;
         PreparedStatement ps = null;
         java.sql.ResultSet rs = null;
@@ -203,11 +202,10 @@ public class UsuarioDAO extends FuncionesConex {
             }
         }
              
-        return (Object) retorno;
+        return retorno;
 	}
 
-	@Override
-	public List<?> Listar() throws SQLException {
+	public List<Usuario> Listar() throws SQLException {
 		List<Usuario> listaUsuarioAccesss = new ArrayList<>();
         Connection cnn = null;
         PreparedStatement ps = null;
@@ -281,7 +279,7 @@ public class UsuarioDAO extends FuncionesConex {
 	        u.setIdUsuario(r.getString(Colecciones.Usuarios.ID));
 	        u.setEmpresa(eD.cargarClase(r.getString(Colecciones.Usuarios.EMPRESA),Colecciones.Empresas.ID));
 	        //TODO agregar la carga de Ubicacion
-	        u.setTipoPersmiso(r.getInt(Colecciones.Usuarios.PERMISO));
+	        u.setTipoPermiso(r.getInt(Colecciones.Usuarios.PERMISO));
 	        u.setUserName(r.getString(Colecciones.Usuarios.USERNAME));
 	        
 	        

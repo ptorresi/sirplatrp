@@ -127,13 +127,13 @@ public class Usuario implements Serializable {
 	}
 
 
-	public Integer getTipoPersmiso() {
+	public Integer getTipoPermiso() {
 		return tipoPermiso;
 	}
 
 
-	public void setTipoPersmiso(Integer tipoPersmiso) {
-		this.tipoPermiso = tipoPersmiso;
+	public void setTipoPermiso(Integer tipoPermiso) {
+		this.tipoPermiso = tipoPermiso;
 	}
 
 

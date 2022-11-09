@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;700&family=Roboto:wght@100;300;400;500;700;900&family=Source+Sans+Pro:wght@200;300;400;600;700;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+/* form{
+  display: grid;
+grid-template-columns: 1fr 1fr 1fr 1fr;
+} */
+/* body {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0,0,0,0.1);
+} */
+.elqsemueve{
+  margin-left: 450px;
+}
+button {
+  cursor: pointer;
+}
+/* 
+.msr{
+  margin-left: 750px;
+} */
+.container {
+  height: 80%;
+  border-radius: 10px;
+  background: white;
+}
+.centrarmodal{
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+.header {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto 12px;
+}
+
+.header span {
+  font-weight: 900;
+  font-size: 20px;
+  word-break: break-all;
+}
+
+#new {
+  font-size: 16px;
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+  color: white;
+  background-color: rgb(57, 57, 226);
+}
+
+.divTable {
+  padding: 10px;
+  width: auto; 
+  height:inherit; 
+  overflow:auto;
+}
+
+.divTable::-webkit-scrollbar {
+  width: 12px;
+  background-color: whitesmoke; 
+}
+
+.divTable::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background-color: darkgray; 
+}
+
+table {
+  width: 100%;
+  border-spacing: 10px;
+  word-break: break-all;
+  border-collapse: collapse;
+}
+
+thead {
+  background-color: whitesmoke;
+  font-size: 15px;
+}
+th{
+  margin: 3px;
+}
+tr {
+  border-bottom: 1px solid rgb(238, 235, 235)!important;
+}
+
+tbody tr td {
+  vertical-align: text-top;
+  padding: 6px;
+  max-width: 50px;
+}
+
+thead tr th {
+  /* padding: 5px; */
+  text-align: start;
+  margin-bottom: 50px;
+}
+
+tbody tr {
+  margin-bottom: 50px;
+}
+
+thead tr th.acao {
+  /* width: 100px!important; */
+  padding: 8px;
+  text-align: center;
+}
+
+tbody tr td.acao {
+  text-align: center;
+}
+.centrarbutton{
+  display: flex;
+justify-content: center;
+}
+/* @media (min-width: 700px) {
+.elqsemueve{
+  margin-right: 0px;
+}} */
+@media (max-width: 700px) {
+  /* body {
+    font-size: 10px;
+  } */
+
+  .elqsemueve{
+    margin-left: 0px;
+  }
+  .header span {
+    font-size: 15px;
+  }
+  
+  #new {
+    padding: 5px;
+    font-size: 10px;
+  }
+  /* thead{
+    font-size: 12px;
+  } */
+  thead tr th.acao {
+    width: auto!important;
+  }
+  
+  td button i {
+    font-size: 20px!important;
+  }
+
+  td button i:first-child {
+    margin-right: 0;
+  }
+
+  .modall {
+    width: 90%!important;
+  }
+
+  .modall label {
+    font-size: 12px!important;
+  }
+}
+
+.modal-containerr {
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: none;
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+}
+
+.modall {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+  background-color: white;
+  border-radius: 10px;
+  width: 50%;
+}
+
+.modall label {
+  font-size: 14px;
+  width: 100%;
+}
+
+.modall input {
+  width: 100%;
+  outline: none;
+  padding: 5px 10px; 
+  width: 100%;
+  margin-bottom: 20px;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+
+.modall button {
+  width: 100%;
+  margin: 10px auto;
+  outline: none;
+  border-radius: 20px; 
+  padding: 5px 10px; 
+  width: 50%;
+  border: none;
+  background-color: rgb(57, 57, 226);
+  color: white;
+}
+
+.activee {
+  display: flex;
+}
+
+.activee .modall {
+  animation: modall .4s;
+}
+
+
+@keyframes modall {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -60px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+td button {
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+td button i {
+  font-size: 25px;
+}
+
+td button i:first-child {
+  margin-right: 10px;
+}

@@ -61,4 +61,51 @@ public class Colecciones implements Serializable {
 		public static final String UBICACION = "id_Ubicacion";
 		public static final String USUARIO = "userName";
 	}		  
+	
+	public static class moviles {
+		public static final String NOMBRE_TABLA="moviles";
+		public static final String ID ="idMovil";
+		public static final String MARCA="Marca";
+		public static final String MODELO = "Modelo";
+		public static final String DESCRIPCION ="Descripcion";
+		public static final String PATENTE ="Patente";
+		public static final String TARA = "Tara";
+		public static final String CARGA_MAX ="CargaMax";
+		public static final String NRO_BIEN	="NroBien";
+		public static final String UBICACION ="IdUbicacion";
+		public static final String USUARIO ="UserName";
+		public static final String EMPRESA ="IdEmpresa";
+				  
+
+	}
+	
+	public static class choferes {
+		public static final String NOMBRE_TABLA="choferes";
+		public static final String ID = "idChoferes";
+		public static final String NOMBRE = "Nombre";
+		public static final String APELLIDO ="Apellido";
+		public static final String NUMERO_REGISTRO  ="NroRegistro";
+		public static final String CATEGORIA_REGISTRO ="Categoria";
+		public static final String VENCIMIENTO_REGISTRO ="Vencimiento";
+		public static final String EMAIL ="Email";
+		public static final String CALLE ="Calle";
+		public static final String NUMERO ="Numero";
+		public static final String PISO ="Piso";
+		public static final String DTO ="Dto";
+		public static final String CODIGO_POSTAL ="CodPost";
+		public static final String LOCALIDAD ="Localidad";
+		public static final String PROVINCIA ="Provincia";
+		public static final String PAIS ="Pais";
+		public static final String UBICACION ="IdUbicacion";
+		public static final String USERNAME ="UserName";
+		public static final String EMPRESA ="IdEmpresa";
+				 
+	}
+	
+	
+	public static final Integer TIPOPERMISO_ADMINISTRADOR = 1;
+	public static final Integer TIPOPERMISO_SUPERUSUARIO = 2;
+	public static final Integer TIPOPERMISO_USUARIO = 3;
+	
+	
 }
