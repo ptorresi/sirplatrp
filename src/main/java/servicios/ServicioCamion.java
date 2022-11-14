@@ -49,7 +49,7 @@ public class ServicioCamion implements Serializable {
 			moviles = (List<Movil>) mD.Listar(usuarioLogin);
 		} catch (SQLException e) {
 			log.error("Error al generar la lista de Camiones " + e.getMessage() + " " + e.getCause());
-			e.printStackTrace();
+			
 		}
 		return moviles;
 	}

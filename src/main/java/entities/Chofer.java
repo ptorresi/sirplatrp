@@ -9,67 +9,67 @@ public class Chofer implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	private String idChoferes;
-	private String Nombre;
-	private String Apellido;
-	private String NroRegistro;
-	private String Categoria;
-	private Date Vencimiento;
-	private String Email;
-	private String Calle;
-	private String Numero;
-	private Integer Piso;
-	private String Dto;
-	private String CodPost;
-	private String Localidad;
-	private String Provincia;
-	private String Pais;
-	private String IdUbicacion;
-	private String UserName;
-	private String IdEmpresa;
+	private String nombre;
+	private String apellido;
+	private String nroRegistro;
+	private String categoria;
+	private Date vencimiento;
+	private String email;
+	private String calle;
+	private String numero;
+	private Integer piso;
+	private String dto;
+	private String codPost;
+	private String localidad;
+	private String provincia;
+	private String pais;
+	private String idUbicacion;
+	private String userName;
+	private String idEmpresa;
 
 	public Chofer(String idChoferes, String nombre, String apellido, String nroRegistro, String categoria,
 			Date vencimiento, String email, String calle, String numero, Integer piso, String dto, String codPost,
 			String localidad, String provincia, String pais, String idUbicacion, String userName, String idEmpresa) {
 		this.idChoferes = idChoferes;
-		Nombre = nombre;
-		Apellido = apellido;
-		NroRegistro = nroRegistro;
-		Categoria = categoria;
-		Vencimiento = vencimiento;
-		Email = email;
-		Calle = calle;
-		Numero = numero;
-		Piso = piso;
-		Dto = dto;
-		CodPost = codPost;
-		Localidad = localidad;
-		Provincia = provincia;
-		Pais = pais;
-		IdUbicacion = idUbicacion;
-		UserName = userName;
-		IdEmpresa = idEmpresa;
+		this.nombre = nombre;
+		this.apellido = apellido;
+		this.nroRegistro = nroRegistro;
+		this.categoria = categoria;
+		this.vencimiento = vencimiento;
+		this.email = email;
+		this.calle = calle;
+		this.numero = numero;
+		this.piso = piso;
+		this.dto = dto;
+		this.codPost = codPost;
+		this.localidad = localidad;
+		this.provincia = provincia;
+		this.pais = pais;
+		this.idUbicacion = idUbicacion;
+		this.userName = userName;
+		this.idEmpresa = idEmpresa;
 	}
 
 	public Chofer(String nombre, String apellido, String nroRegistro, String categoria, Date vencimiento, String email,
 			String calle, String numero, Integer piso, String dto, String codPost, String localidad, String provincia,
 			String pais, String idUbicacion, String userName, String idEmpresa) {
-		Nombre = nombre;
-		Apellido = apellido;
-		NroRegistro = nroRegistro;
-		Categoria = categoria;
-		Vencimiento = vencimiento;
-		Email = email;
-		Calle = calle;
-		Numero = numero;
-		Piso = piso;
-		Dto = dto;
-		CodPost = codPost;
-		Localidad = localidad;
-		Provincia = provincia;
-		Pais = pais;
-		IdUbicacion = idUbicacion;
-		UserName = userName;
-		IdEmpresa = idEmpresa;
+		this.nombre = nombre;
+		this.apellido = apellido;
+		this.nroRegistro = nroRegistro;
+		this.categoria = categoria;
+		this.vencimiento = vencimiento;
+		this.email = email;
+		this.calle = calle;
+		this.numero = numero;
+		this.piso = piso;
+		this.dto = dto;
+		this.codPost = codPost;
+		this.localidad = localidad;
+		this.provincia = provincia;
+		this.pais = pais;
+		this.idUbicacion = idUbicacion;
+		this.userName = userName;
+		this.idEmpresa = idEmpresa;
 	}
 
 	public Chofer(String idChoferes) {
@@ -89,145 +89,145 @@ public class Chofer implements Serializable {
 	}
 
 	public String getNombre() {
-		return Nombre;
+		return nombre;
 	}
 
 	public void setNombre(String nombre) {
-		Nombre = nombre;
+		this.nombre = nombre;
 	}
 
 	public String getApellido() {
-		return Apellido;
+		return apellido;
 	}
 
 	public void setApellido(String apellido) {
-		Apellido = apellido;
+		this.apellido = apellido;
 	}
 
 	public String getNroRegistro() {
-		return NroRegistro;
+		return nroRegistro;
 	}
 
 	public void setNroRegistro(String nroRegistro) {
-		NroRegistro = nroRegistro;
+		this.nroRegistro = nroRegistro;
 	}
 
 	public String getCategoria() {
-		return Categoria;
+		return categoria;
 	}
 
 	public void setCategoria(String categoria) {
-		Categoria = categoria;
+		this.categoria = categoria;
 	}
 
 	public Date getVencimiento() {
-		return Vencimiento;
+		return vencimiento;
 	}
 
 	public void setVencimiento(Date vencimiento) {
-		Vencimiento = vencimiento;
+		this.vencimiento = vencimiento;
 	}
 
 	public String getEmail() {
-		return Email;
+		return email;
 	}
 
 	public void setEmail(String email) {
-		Email = email;
+		this.email = email;
 	}
 
 	public String getCalle() {
-		return Calle;
+		return calle;
 	}
 
 	public void setCalle(String calle) {
-		Calle = calle;
+		this.calle = calle;
 	}
 
 	public String getNumero() {
-		return Numero;
+		return numero;
 	}
 
 	public void setNumero(String numero) {
-		Numero = numero;
+		this.numero = numero;
 	}
 
 	public Integer getPiso() {
-		return Piso;
+		return piso;
 	}
 
 	public void setPiso(Integer piso) {
-		Piso = piso;
+		this.piso = piso;
 	}
 
 	public String getDto() {
-		return Dto;
+		return dto;
 	}
 
 	public void setDto(String dto) {
-		Dto = dto;
+		this.dto = dto;
 	}
 
 	public String getCodPost() {
-		return CodPost;
+		return codPost;
 	}
 
 	public void setCodPost(String codPost) {
-		CodPost = codPost;
+		this.codPost = codPost;
 	}
 
 	public String getLocalidad() {
-		return Localidad;
+		return localidad;
 	}
 
 	public void setLocalidad(String localidad) {
-		Localidad = localidad;
+		this.localidad = localidad;
 	}
 
 	public String getProvincia() {
-		return Provincia;
+		return provincia;
 	}
 
 	public void setProvincia(String provincia) {
-		Provincia = provincia;
+		this.provincia = provincia;
 	}
 
 	public String getPais() {
-		return Pais;
+		return pais;
 	}
 
 	public void setPais(String pais) {
-		Pais = pais;
+		this.pais = pais;
 	}
 
 	public String getIdUbicacion() {
-		return IdUbicacion;
+		return idUbicacion;
 	}
 
 	public void setIdUbicacion(String idUbicacion) {
-		IdUbicacion = idUbicacion;
+		this.idUbicacion = idUbicacion;
 	}
 
 	public String getUserName() {
-		return UserName;
+		return userName;
 	}
 
 	public void setUserName(String userName) {
-		UserName = userName;
+		this.userName = userName;
 	}
 
 	public String getIdEmpresa() {
-		return IdEmpresa;
+		return idEmpresa;
 	}
 
 	public void setIdEmpresa(String idEmpresa) {
-		IdEmpresa = idEmpresa;
+		this.idEmpresa = idEmpresa;
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(Apellido, Calle, Categoria, CodPost, Dto, Email, IdEmpresa, IdUbicacion, Localidad, Nombre,
-				NroRegistro, Numero, Pais, Piso, Provincia, UserName, Vencimiento, idChoferes);
+		return Objects.hash(apellido, calle, categoria, codPost, dto, email, idChoferes, idEmpresa, idUbicacion,
+				localidad, nombre, nroRegistro, numero, pais, piso, provincia, userName, vencimiento);
 	}
 
 	@Override
@@ -239,24 +239,24 @@ public class Chofer implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		Chofer other = (Chofer) obj;
-		return Objects.equals(Apellido, other.Apellido) && Objects.equals(Calle, other.Calle)
-				&& Objects.equals(Categoria, other.Categoria) && Objects.equals(CodPost, other.CodPost)
-				&& Objects.equals(Dto, other.Dto) && Objects.equals(Email, other.Email)
-				&& Objects.equals(IdEmpresa, other.IdEmpresa) && Objects.equals(IdUbicacion, other.IdUbicacion)
-				&& Objects.equals(Localidad, other.Localidad) && Objects.equals(Nombre, other.Nombre)
-				&& Objects.equals(NroRegistro, other.NroRegistro) && Objects.equals(Numero, other.Numero)
-				&& Objects.equals(Pais, other.Pais) && Objects.equals(Piso, other.Piso)
-				&& Objects.equals(Provincia, other.Provincia) && Objects.equals(UserName, other.UserName)
-				&& Objects.equals(Vencimiento, other.Vencimiento) && Objects.equals(idChoferes, other.idChoferes);
+		return Objects.equals(apellido, other.apellido) && Objects.equals(calle, other.calle)
+				&& Objects.equals(categoria, other.categoria) && Objects.equals(codPost, other.codPost)
+				&& Objects.equals(dto, other.dto) && Objects.equals(email, other.email)
+				&& Objects.equals(idChoferes, other.idChoferes) && Objects.equals(idEmpresa, other.idEmpresa)
+				&& Objects.equals(idUbicacion, other.idUbicacion) && Objects.equals(localidad, other.localidad)
+				&& Objects.equals(nombre, other.nombre) && Objects.equals(nroRegistro, other.nroRegistro)
+				&& Objects.equals(numero, other.numero) && Objects.equals(pais, other.pais)
+				&& Objects.equals(piso, other.piso) && Objects.equals(provincia, other.provincia)
+				&& Objects.equals(userName, other.userName) && Objects.equals(vencimiento, other.vencimiento);
 	}
 
 	@Override
 	public String toString() {
-		return "Chofer [idChoferes=" + idChoferes + ", Nombre=" + Nombre + ", Apellido=" + Apellido + ", NroRegistro="
-				+ NroRegistro + ", Categoria=" + Categoria + ", Vencimiento=" + Vencimiento + ", Email=" + Email
-				+ ", Calle=" + Calle + ", Numero=" + Numero + ", Piso=" + Piso + ", Dto=" + Dto + ", CodPost=" + CodPost
-				+ ", Localidad=" + Localidad + ", Provincia=" + Provincia + ", Pais=" + Pais + ", IdUbicacion="
-				+ IdUbicacion + ", UserName=" + UserName + ", IdEmpresa=" + IdEmpresa + "]";
+		return "Chofer [idChoferes=" + idChoferes + ", nombre=" + nombre + ", apellido=" + apellido + ", nroRegistro="
+				+ nroRegistro + ", categoria=" + categoria + ", vencimiento=" + vencimiento + ", email=" + email
+				+ ", calle=" + calle + ", numero=" + numero + ", piso=" + piso + ", dto=" + dto + ", codPost=" + codPost
+				+ ", localidad=" + localidad + ", provincia=" + provincia + ", pais=" + pais + ", idUbicacion="
+				+ idUbicacion + ", userName=" + userName + ", idEmpresa=" + idEmpresa + "]";
 	}
-	
+
 }

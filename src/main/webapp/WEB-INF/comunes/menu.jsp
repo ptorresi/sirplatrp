@@ -25,7 +25,7 @@
 						<ul class="dropdown-menu" aria-labelledby="navbarDropdown">
 							<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletUbicacion?accion=LISTARUBICACIONES&usuario=<%= usuariologin.getIdUsuario()%>">Ubicacion</a></li>
 							<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletCamiones?accion=LISTARCAMIONES&usuario=<%= usuariologin.getIdUsuario()%>">Camiones</a></li>
-							<li><a class="dropdown-item" href="#">Choferes</a></li>
+							<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletChofer?accion=LISTARCHOFERES&usuario=<%= usuariologin.getIdUsuario()%>">Choferes</a></li>
 							<li><a class="dropdown-item" href="#">Empresa</a></li>
 
 						</ul></li>

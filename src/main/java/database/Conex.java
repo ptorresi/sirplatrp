@@ -15,21 +15,18 @@ import org.apache.commons.dbcp2.BasicDataSource;
 public class Conex {
 	
 	//CONEXIONES LOCALES
-//    private static final String JDBC_URL_ACCESS = "jdbc:mysql://localhost:3306/sirpla-transporte-access?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
-//    private static final String JDBC_USER_ACCESS = "sirpla";
-//    private static final String JDBC_PASSWORD_ACCESS = "Sirpla%7012";
+   
+//    private static final String JDBC_URL = "jdbc:mysql://localhost:3306/bdtransp?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
+//    private static final String JDBC_USER = "sirpla";
+//    private static final String JDBC_PASSWORD = "Sirpla%7012";
 //    
-    private static final String JDBC_URL = "jdbc:mysql://localhost:3306/bdtransp?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
-    private static final String JDBC_USER = "sirpla";
-    private static final String JDBC_PASSWORD = "Sirpla%7012";
-    
     
 	
 	//CONEXION SERVIDOR
 	
-//	private static final String JDBC_URL = "jdbc:mysql://66.97.37.2:3306/sirpla_chklst?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
-//    private static final String JDBC_USER = "usereva";
-//    private static final String JDBC_PASSWORD = "uxeq2022";
+	private static final String JDBC_URL = "jdbc:mysql://168.181.184.162:3306/sirplatransporte?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
+    private static final String JDBC_USER = "frontend";
+    private static final String JDBC_PASSWORD = "front123";
 	
   //DEFINO EL POOL DE CONEXIONES DEL MYSQL
     public static DataSource getDataSource(){
