@@ -163,8 +163,8 @@ const botonBorrar = document.querySelectorAll(".borrar")
 
 
 // function losDemas (){
-  // tr.innerHTML `
-  <td> ${item.calle}</td>
+  // tr.innerHTML 
+  //<td> ${item.calle}</td>
    // <td> ${item.salario}</td>
 
     // <td> ${item.pd}</td>
