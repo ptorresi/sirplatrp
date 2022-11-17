@@ -1,6 +1,7 @@
 package servicios;
 
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
 
 import javax.servlet.ServletException;
@@ -12,6 +13,7 @@ import org.apache.log4j.Logger;
 
 import colecciones.Colecciones;
 import database.ClienteDAO;
+import database.UsuarioDAO;
 import entities.Cliente;
 import entities.Usuario;
 import web.sirplaTransporteServletLogin;
@@ -42,5 +44,20 @@ public class ServicioLogin {
 	}
 
 	
+	
+	public static Usuario usuarioLogineado(HttpServletRequest req, HttpServletResponse res) throws SQLException {
+		
+		//String usuarioId = ;   //req.getParameter("usuario");
+		
+		Usuario usuarioLogin = (Usuario) req.getSession().getAttribute("usuariologin");
+//		UsuarioDAO uD = new UsuarioDAO();
+//		
+//		usuarioLogin.setIdUsuario(usuarioId);
+//		usuarioLogin = new Usuario();
+//		usuarioLogin = uD.CargarClase(usuarioLogin);
+		log.info("Se cargo la clase usuario: " + usuarioLogin.toString());
+		
+		return usuarioLogin;
+	}
 	
 }

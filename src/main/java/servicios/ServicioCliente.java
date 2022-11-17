@@ -1,7 +1,11 @@
 package servicios;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.Serializable;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.servlet.ServletException;
@@ -11,10 +15,14 @@ import javax.servlet.http.HttpSession;
 
 import org.apache.log4j.Logger;
 
+import com.google.gson.Gson;
+
 import colecciones.Colecciones;
 import database.ClienteDAO;
+import database.UsuarioDAO;
 import entities.Cliente;
 import entities.Usuario;
+import entities.beans.BeanCliente;
 
 
 public class ServicioCliente implements Serializable {
@@ -44,12 +52,147 @@ public class ServicioCliente implements Serializable {
 		
 	}
 	
-	
-	
 	@SuppressWarnings("unchecked")
 	private static List<Cliente> cargarListaClientes(Usuario usuarioLogin) {
 		ClienteDAO cD = new ClienteDAO();
 		return (List<Cliente>) cD.Listar(usuarioLogin);
+	}
+	
+
+	public static void agregarCliente(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+		//Defino objeto cliente
+		Cliente cliente = new Cliente();
+		//Recupero el usuario logineado
+		Usuario usuarioLogin = null;
+		try {
+			usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
+		} catch (SQLException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
+		//1 - Cargo los datos del formulario
+		cliente = AsignarDatosClientes(req, resp);
+		//2 - Valido que el cliente cargado no exista
+		
+				try {
+					if (ExisteCliente(req,resp,cliente)) {
+						CargarListaClienteConError(req,resp);
+					}else {
+						if( GuardarCliente(req,resp,cliente, usuarioLogin)){
+							mostrarListaCliente(req,resp, usuarioLogin);
+						}
+						
+					}
+				} catch (ServletException | IOException | SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+			
+		
+	}
+	
+	private static boolean GuardarCliente(HttpServletRequest req, HttpServletResponse resp, Cliente cliente, Usuario usuario) {
+		boolean retorno = false;
+		ClienteDAO cDAO = new ClienteDAO();
+		Cliente cli = null;
+        
+        try {
+        	cli=(Cliente) (cDAO.AgregarDatos((Object) cliente, usuario));
+            if(! cli.getIdCliente().equals(null)) {
+            	retorno=true;
+            }
+        } catch (SQLException ex) {
+            //throw new SQLException("Se ha producido un error al intentar grabar los datos del usuario",ex);
+        	log.error("Error al intentar guardar un cliente " + ex.getMessage() + " " + ex.getCause());
+        
+        }
+        
+		
+		return retorno;
+	}
+
+	
+	/**
+	 * Procedimiento que carga la lista de clientes cuando hay un error
+	 * @param req
+	 * @param resp
+	 */
+	@SuppressWarnings("unchecked")
+	private static void CargarListaClienteConError(HttpServletRequest req, HttpServletResponse resp) {
+		HttpSession session = req.getSession();
+		
+		
+		req.setAttribute("tieneerror", "si");
+		req.setAttribute("mensajeerror", "El Cliente ya existe. Revise los datos ingresados.");
+		Cliente cli = new Cliente();
+		ClienteDAO cDao = new ClienteDAO();
+		try {		
+			List<Cliente> clientes = new ArrayList<Cliente>();
+			clientes = (List<Cliente>) cDao.Listar(ServicioLogin.usuarioLogineado(req, resp));
+			
+			req.setAttribute("listaclientes", clientes);
+			
+			req.getRequestDispatcher("clientes.jsp").forward(req, resp);
+		} catch (ServletException | IOException | SQLException e) {
+			log.error("Error al intentar mostrar error en la lista de clientes " + e.getMessage() + " " + e.getCause());
+			
+			
+		}
+		
+	}
+
+	private static Cliente AsignarDatosClientes(HttpServletRequest request, HttpServletResponse response) {
+		Cliente cli = new Cliente();
+			
+			cli.setNombre(request.getParameter("txtNombre"));
+			cli.setApellido(request.getParameter("txtApellido"));
+			cli.setCalle(request.getParameter("txtCalle"));
+			cli.setNumero(request.getParameter("txtNum"));
+			cli.setPiso(request.getParameter("txtPiso"));
+			cli.setDto(request.getParameter("txtDepto"));
+			cli.setLocalidad(request.getParameter("txtLocalidad"));
+			cli.setCodPost(request.getParameter("txtCodigoPostal"));
+			cli.setProvincia(request.getParameter("txtProvincia"));
+			cli.setPais(request.getParameter("txtPais"));
+			cli.setTelefono(request.getParameter("txtTelefono"));
+			cli.setEmail(request.getParameter("txtMail"));
+			cli.setTipoDoc(request.getParameter("tdp"));
+			cli.setDocumento(request.getParameter("nroDocumento"));
+			cli.setCondicionIva(request.getParameter("condicionAfip"));
+			
+			if(request.getParameter("tdp").equals("CUIT")) {
+				cli.setNombreFantasia(request.getParameter("txtNombre"));
+			}
+			
+		return cli;
+	}
+	
+/**
+ * Funcion que valida la existencia del cliente
+ * @param request Requerimiento del cliente	
+ * @param response
+ * @param cliente Objeto Cliente con los datos del cliente a dar de alta.
+ * @return Retorna Verdadero si el cliente existe.
+ * @throws ServletException
+ * @throws IOException
+ * @throws SQLException
+ */
+	private static boolean ExisteCliente(HttpServletRequest request, HttpServletResponse response, Cliente cliente) throws ServletException, IOException, SQLException {
+		boolean existeCliente = false;
+		Cliente cliAux = new Cliente();
+		ClienteDAO CD = new ClienteDAO();
+		Usuario usuarioLogin = new Usuario();
+		
+		usuarioLogin = ServicioLogin.usuarioLogineado(request, response);
+		
+		cliAux = CD.CargarClase(cliente.getTipoDoc(), cliente.getDocumento(), usuarioLogin);
+		if (cliAux!=null) {
+			if(!cliAux.getIdCliente().isEmpty()) {
+				existeCliente = true;
+			}
+		}
+		
+		return existeCliente;
 	}
 
 }

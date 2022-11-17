@@ -14,6 +14,7 @@ import org.apache.log4j.Logger;
 
 import database.UsuarioDAO;
 import entities.Usuario;
+import servicios.ServicioLogin;
 import servicios.ServicioUbicacion;
 
 @WebServlet("/sirplaTransporteServletUbicacion")
@@ -57,8 +58,29 @@ public class sirplaTransporteServletUbicacion extends HttpServlet implements Ser
 
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		super.doPost(req, resp);
+		String accion = req.getParameter("accion");
+		Usuario usuarioLogin = new Usuario();
+		try {
+			 usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
+		} catch (SQLException e) {
+			log.error("Error al cargar la clase de usuarios" + e.getMessage() + " " + e.getCause());
+		}
+		
+		
+		if(accion!=null) {
+			if(accion.equals("ALTAUBI")) {
+				
+				try {
+					ServicioUbicacion.agregarUbicacion(req,resp,usuarioLogin);
+				} catch (SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+				
+			}
+		}
+		
+		
 	}
 	
 	
