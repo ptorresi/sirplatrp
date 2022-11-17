@@ -98,6 +98,33 @@ public class UbicacionDAO extends FuncionesConex implements Serializable {
 		return null;
 	}
 
+	public Ubicacion CargarClase(String idUbicacion, String idEmpresa) throws SQLException {
+		Ubicacion ubicacion = new Ubicacion();
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		
+		cnn=this.connTrans!=null? connTrans:Conex.getConnection(false);
+		
+		ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_ID + " AND " + BY_EMPRESA);
+		ps.setString(1, idUbicacion);
+		ps.setString(2, idEmpresa);
+		rs=ps.executeQuery();
+		while(rs.next()){
+			ubicacion = new Ubicacion();
+			CargarDatos(ubicacion,rs);
+			
+		}
+		
+		Conex.close(rs);
+		Conex.close(ps);
+		if(connTrans == null) {
+			Conex.close(cnn);
+		}
+		
+		return ubicacion ;
+	}
+	
 	@Override
 	public List<?> Listar(Usuario usuario) throws SQLException {
 		List<Ubicacion> listaUbicaciones = new ArrayList<Ubicacion>();
@@ -115,7 +142,7 @@ public class UbicacionDAO extends FuncionesConex implements Serializable {
 			rs=ps.executeQuery();
 			while(rs.next()){
 				ubicacion = new Ubicacion();
-				CargarDatos(ubicacion,rs,usuario);
+				CargarDatos(ubicacion,rs);
 				listaUbicaciones.add(ubicacion);
 			}
 			
@@ -139,7 +166,7 @@ public class UbicacionDAO extends FuncionesConex implements Serializable {
 
 
 
-	private void CargarDatos(Ubicacion ubicacion, ResultSet rs, Usuario usuario) throws SQLException  {
+	private void CargarDatos(Ubicacion ubicacion, ResultSet rs) throws SQLException  {
 		
 		Empresa empresa = new Empresa();
 		EmpresaDAO eD = new EmpresaDAO();

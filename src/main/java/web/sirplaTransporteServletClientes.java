@@ -15,6 +15,7 @@ import org.apache.log4j.Logger;
 import database.UsuarioDAO;
 import entities.Usuario;
 import servicios.ServicioCliente;
+import servicios.ServicioLogin;
 
 @WebServlet("/sirplaTransporteServletClientes")
 public class sirplaTransporteServletClientes extends HttpServlet implements Serializable {
@@ -65,8 +66,23 @@ public class sirplaTransporteServletClientes extends HttpServlet implements Seri
 
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		super.doPost(req, resp);
+		
+		String accion = req.getParameter("accion");
+		
+		try {
+			Usuario usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
+			
+		} catch (SQLException e) {
+			log.error("Error al cargar la clase de usuarios" + e.getMessage() + " " + e.getCause());
+			
+		}
+		
+		
+		if(accion != null) {
+			if(accion.equals("ALTACLIENTE")) {
+				ServicioCliente.agregarCliente(req,resp);
+			}
+		}
 	}
 
 	@Override

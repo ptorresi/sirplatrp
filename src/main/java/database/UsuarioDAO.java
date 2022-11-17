@@ -11,6 +11,7 @@ import org.apache.log4j.Logger;
 
 import colecciones.Colecciones;
 import entities.Empresa;
+import entities.Ubicacion;
 import entities.Usuario;
 
 import tools.Tools;
@@ -270,15 +271,18 @@ public class UsuarioDAO  {
 	        Empresa empresa = new Empresa();
 	        EmpresaDAO eD = new EmpresaDAO();
 		 
+	       Ubicacion ubicacion = new Ubicacion();
+	       UbicacionDAO uD = new UbicacionDAO();
+	        
+	        empresa = eD.cargarClase(r.getString(Colecciones.Usuarios.EMPRESA),Colecciones.Empresas.ID);
 	       
-	        
-	        
 		 	u.setNombre(r.getString(Colecciones.Usuarios.NOMBRE)); 
 	        u.setApellido(r.getString(Colecciones.Usuarios.APELLIDO));  	        	        
 	        u.setEmail(r.getString(Colecciones.Usuarios.EMAIL));
 	        u.setIdUsuario(r.getString(Colecciones.Usuarios.ID));
-	        u.setEmpresa(eD.cargarClase(r.getString(Colecciones.Usuarios.EMPRESA),Colecciones.Empresas.ID));
-	        //TODO agregar la carga de Ubicacion
+	        u.setEmpresa(empresa);
+	        
+	        u.setUbicacion(uD.CargarClase(r.getString(Colecciones.Usuarios.UBICACION),empresa.getIdEmpresa()));
 	        u.setTipoPermiso(r.getInt(Colecciones.Usuarios.PERMISO));
 	        u.setUserName(r.getString(Colecciones.Usuarios.USERNAME));
 	        

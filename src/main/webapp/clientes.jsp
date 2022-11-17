@@ -31,11 +31,24 @@
 <!-- Para que ande en vscode comentar -->
 <!-- Incluyo el menu principal -->
 	<jsp:include page="/WEB-INF/comunes/menu.jsp"></jsp:include>
-
+	
 <div class="container">
 	<div class="header">
 		<span>Listado de Clientes</span>
 		<button id="btnNuevoCliente" data-bs-toggle="modal" data-bs-target="#modalCliente">Nuevo Cliente</button> 
+	
+		<%
+			if(request.getAttribute("tieneerror") == "si") {
+     	%>
+     			
+			<div class="alert alert-danger" role="alert">
+			  <%= request.getAttribute("mensajeerror") %>
+			</div>
+ 			
+     				
+     				
+     	<%} %>
+	
 	</div>
 
 
