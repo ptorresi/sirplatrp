@@ -14,10 +14,11 @@ public class Chofer implements Serializable {
 	private String nroRegistro;
 	private String categoria;
 	private Date vencimiento;
+	private String telefono;
 	private String email;
 	private String calle;
 	private String numero;
-	private Integer piso;
+	private String piso;
 	private String dto;
 	private String codPost;
 	private String localidad;
@@ -28,7 +29,7 @@ public class Chofer implements Serializable {
 	private String idEmpresa;
 
 	public Chofer(String idChoferes, String nombre, String apellido, String nroRegistro, String categoria,
-			Date vencimiento, String email, String calle, String numero, Integer piso, String dto, String codPost,
+			Date vencimiento, String telefono, String email, String calle, String numero, String piso, String dto, String codPost,
 			String localidad, String provincia, String pais, String idUbicacion, String userName, String idEmpresa) {
 		this.idChoferes = idChoferes;
 		this.nombre = nombre;
@@ -36,6 +37,7 @@ public class Chofer implements Serializable {
 		this.nroRegistro = nroRegistro;
 		this.categoria = categoria;
 		this.vencimiento = vencimiento;
+		this.telefono=telefono;
 		this.email = email;
 		this.calle = calle;
 		this.numero = numero;
@@ -50,14 +52,15 @@ public class Chofer implements Serializable {
 		this.idEmpresa = idEmpresa;
 	}
 
-	public Chofer(String nombre, String apellido, String nroRegistro, String categoria, Date vencimiento, String email,
-			String calle, String numero, Integer piso, String dto, String codPost, String localidad, String provincia,
+	public Chofer(String nombre, String apellido, String nroRegistro, String categoria, Date vencimiento, String telefono, String email,
+			String calle, String numero, String piso, String dto, String codPost, String localidad, String provincia,
 			String pais, String idUbicacion, String userName, String idEmpresa) {
 		this.nombre = nombre;
 		this.apellido = apellido;
 		this.nroRegistro = nroRegistro;
 		this.categoria = categoria;
 		this.vencimiento = vencimiento;
+		this.telefono=telefono;
 		this.email = email;
 		this.calle = calle;
 		this.numero = numero;
@@ -152,11 +155,11 @@ public class Chofer implements Serializable {
 		this.numero = numero;
 	}
 
-	public Integer getPiso() {
+	public String getPiso() {
 		return piso;
 	}
 
-	public void setPiso(Integer piso) {
+	public void setPiso(String piso) {
 		this.piso = piso;
 	}
 
@@ -223,11 +226,21 @@ public class Chofer implements Serializable {
 	public void setIdEmpresa(String idEmpresa) {
 		this.idEmpresa = idEmpresa;
 	}
+	
+	
+
+	public String getTelefono() {
+		return telefono;
+	}
+
+	public void setTelefono(String telefono) {
+		this.telefono = telefono;
+	}
 
 	@Override
 	public int hashCode() {
 		return Objects.hash(apellido, calle, categoria, codPost, dto, email, idChoferes, idEmpresa, idUbicacion,
-				localidad, nombre, nroRegistro, numero, pais, piso, provincia, userName, vencimiento);
+				localidad, nombre, nroRegistro, numero, pais, piso, provincia, telefono, userName, vencimiento);
 	}
 
 	@Override
@@ -247,16 +260,19 @@ public class Chofer implements Serializable {
 				&& Objects.equals(nombre, other.nombre) && Objects.equals(nroRegistro, other.nroRegistro)
 				&& Objects.equals(numero, other.numero) && Objects.equals(pais, other.pais)
 				&& Objects.equals(piso, other.piso) && Objects.equals(provincia, other.provincia)
-				&& Objects.equals(userName, other.userName) && Objects.equals(vencimiento, other.vencimiento);
+				&& Objects.equals(telefono, other.telefono) && Objects.equals(userName, other.userName)
+				&& Objects.equals(vencimiento, other.vencimiento);
 	}
 
 	@Override
 	public String toString() {
 		return "Chofer [idChoferes=" + idChoferes + ", nombre=" + nombre + ", apellido=" + apellido + ", nroRegistro="
-				+ nroRegistro + ", categoria=" + categoria + ", vencimiento=" + vencimiento + ", email=" + email
-				+ ", calle=" + calle + ", numero=" + numero + ", piso=" + piso + ", dto=" + dto + ", codPost=" + codPost
-				+ ", localidad=" + localidad + ", provincia=" + provincia + ", pais=" + pais + ", idUbicacion="
-				+ idUbicacion + ", userName=" + userName + ", idEmpresa=" + idEmpresa + "]";
+				+ nroRegistro + ", categoria=" + categoria + ", vencimiento=" + vencimiento + ", telefono=" + telefono
+				+ ", email=" + email + ", calle=" + calle + ", numero=" + numero + ", piso=" + piso + ", dto=" + dto
+				+ ", codPost=" + codPost + ", localidad=" + localidad + ", provincia=" + provincia + ", pais=" + pais
+				+ ", idUbicacion=" + idUbicacion + ", userName=" + userName + ", idEmpresa=" + idEmpresa + "]";
 	}
+
+	
 
 }
