@@ -259,4 +259,9 @@ public class Chofer implements Serializable {
 				+ idUbicacion + ", userName=" + userName + ", idEmpresa=" + idEmpresa + "]";
 	}
 
+	public Object getIdChofer() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

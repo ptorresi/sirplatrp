@@ -41,6 +41,12 @@ public class ServicioLogin {
 		
 	}
 
+	public static Usuario usuarioLogineado(HttpServletRequest req, HttpServletResponse resp) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	
 	
 	
 }

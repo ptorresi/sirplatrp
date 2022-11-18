@@ -16,6 +16,9 @@ import database.UsuarioDAO;
 import entities.Usuario;
 import servicios.ServicioCamion;
 import servicios.ServicioChofer;
+import servicios.ServicioLogin;
+
+
 
 @WebServlet("/sirplaTransporteServletChofer")
 public class sirplaTransporteServletChofer extends HttpServlet implements Serializable {
@@ -63,6 +66,16 @@ public class sirplaTransporteServletChofer extends HttpServlet implements Serial
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		// TODO Auto-generated method stub
+		
+		String accion = req.getParameter("accion");
+		
+		try {
+			Usuario usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
+			
+		} catch (SQLException e) {
+			log.error("Error al cargar la clase de choferes" + e.getMessage() + " " + e.getCause());
+			
+		}
 		super.doPost(req, resp);
 	}
 

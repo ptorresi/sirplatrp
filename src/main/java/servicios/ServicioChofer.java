@@ -1,6 +1,9 @@
 package servicios;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
+
 import java.io.Serializable;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -13,8 +16,13 @@ import javax.servlet.http.HttpSession;
 
 import org.apache.log4j.Logger;
 
+import com.google.gson.Gson;
+import colecciones.Colecciones;
+import database.ClienteDAO;
+import database.UsuarioDAO;
 import database.ChoferDAO;
 import entities.Chofer;
+import entities.Cliente;
 import entities.Usuario;
 
 public class ServicioChofer implements Serializable {
@@ -23,7 +31,9 @@ public class ServicioChofer implements Serializable {
 	private static final Logger log = Logger.getLogger(ServicioChofer.class);
 
 	
-	
+public ServicioChofer() {
+		
+	}
 	
 	public static void mostrarListaChoferes(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 		HttpSession session = req.getSession();
@@ -58,5 +68,77 @@ public class ServicioChofer implements Serializable {
 	}
 	
 	
+	public static void agregarCliente(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+		//Defino objeto chofer
+		Chofer chofer = new Chofer();
+		//Recupero el chofer logineado
+		Usuario usuarioLogin = null;
+		try {
+			usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
+		} catch (SQLException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
+		//1 - Cargo los datos del formulario
+		chofer = AsignarDatosChofer(req, resp);
+		//2 - Valido que el cliente cargado no exista
+		
+				try {
+					if (ExisteChofer(req,resp,chofer)) {
+						CargarListaChoferConError(req,resp);
+					}else {
+						if( GuardarChofer(req,resp,chofer, usuarioLogin)){
+							mostrarListaChofer(req,resp, usuarioLogin);
+						}
+						
+					}
+				} catch (ServletException | IOException | SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+			
+		
+	}
+	
+	private static boolean GuardarChofer(HttpServletRequest req, HttpServletResponse resp, Chofer chofer,
+			Usuario usuarioLogin) {
+		// TODO Auto-generated method stub
+		return false;
+	}
 
+	private static void CargarListaChoferConError(HttpServletRequest req, HttpServletResponse resp) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	private static boolean ExisteChofer(HttpServletRequest req, HttpServletResponse resp, Chofer chofer) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	private static Chofer AsignarDatosChofer(HttpServletRequest req, HttpServletResponse resp) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@SuppressWarnings("unused")
+	private static boolean GuardarCliente(HttpServletRequest req, HttpServletResponse resp, Chofer chofer, Usuario usuario) {
+		boolean retorno = false;
+		ChoferDAO cDAO = new ChoferDAO();
+		Chofer chof = null;
+        
+        try {
+        	chof=(Chofer) (cDAO.AgregarDatos((Object) chof, usuario));
+            if(! chof.getIdChofer().equals(null)) {
+            	retorno=true;
+            }
+        } catch (SQLException ex) {
+            //throw new SQLException("Se ha producido un error al intentar grabar los datos del usuario",ex);
+        	log.error("Error al intentar guardar un chofer " + ex.getMessage() + " " + ex.getCause());
+        
+        }
+        
+		
+		return retorno;
+	}
 }
