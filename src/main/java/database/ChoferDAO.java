@@ -13,6 +13,7 @@ import org.apache.log4j.Logger;
 import colecciones.Colecciones;
 import entities.Chofer;
 import entities.Usuario;
+import tools.Tools;
 
 public class ChoferDAO extends FuncionesConex implements Serializable {
 
@@ -56,10 +57,86 @@ public class ChoferDAO extends FuncionesConex implements Serializable {
 		
 		private static final String BY_NROREGISTRO = Colecciones.choferes.NUMERO_REGISTRO + " = ? ";
 
+		private static final String SQL_INSERT =
+				"INSERT INTO " + Colecciones.choferes.NOMBRE_TABLA + " ( "
+				+ Colecciones.choferes.ID + ", "
+				+ Colecciones.choferes.NOMBRE + ", "
+				+ Colecciones.choferes.APELLIDO + ", "
+				+ Colecciones.choferes.NUMERO_REGISTRO + ", "
+				+ Colecciones.choferes.CATEGORIA_REGISTRO + ", "
+				+ Colecciones.choferes.VENCIMIENTO_REGISTRO + ", "
+				+ Colecciones.choferes.TELEFONO+ " , "
+				+ Colecciones.choferes.EMAIL+ " , "
+				+ Colecciones.choferes.CALLE+ " , "
+				+ Colecciones.choferes.NUMERO+ " , "
+				+ Colecciones.choferes.PISO+ " , "
+				+ Colecciones.choferes.DTO+ " , "
+				+ Colecciones.choferes.CODIGO_POSTAL+ " , "
+				+ Colecciones.choferes.LOCALIDAD+ " , "
+				+ Colecciones.choferes.PROVINCIA+ " , "
+				+ Colecciones.choferes.PAIS + " , "
+				+ Colecciones.choferes.EMPRESA + " , "
+				+ Colecciones.choferes.UBICACION + " , "
+				+ Colecciones.choferes.USERNAME +  
+				" VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+		
+		
 		@Override
 		public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
-			// TODO Auto-generated method stub
-			return null;
+			Connection cnn = null;
+			PreparedStatement ps = null;
+			Integer registrosAfectados = 0;
+			Chofer chofer = new Chofer();
+			Chofer retorno = null;
+			chofer = (Chofer) o;
+			String auxId="";
+			
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			
+			ps=cnn.prepareStatement(SQL_INSERT);
+			auxId = Tools.newId();
+			
+			ps.setString(1, auxId);
+			ps.setString(2, chofer.getNombre());
+			ps.setString(3, chofer.getApellido());
+			ps.setString(4, chofer.getNroRegistro());
+			ps.setString(5, chofer.getCategoria());
+			ps.setDate(6, chofer.getVencimiento());
+			
+			ps.setString(7, chofer.getTelefono());
+			ps.setString(8, chofer.getEmail());
+			ps.setString(9, chofer.getCalle());
+			ps.setString(10, chofer.getNumero());
+			ps.setString(11, chofer.getPiso());
+			ps.setString(12, chofer.getDto());
+			ps.setString(13, chofer.getCodPost());
+			ps.setString(14, chofer.getLocalidad());
+			ps.setString(15,chofer.getProvincia());
+			ps.setString(16, chofer.getPais());
+			ps.setString(17, usuario.getEmpresa().getIdEmpresa());
+			ps.setString(18, usuario.getUbicacion().getIdUbicacion());
+			ps.setString(19, usuario.getUserName());
+			
+			registrosAfectados = ps.executeUpdate();
+			
+			if(registrosAfectados>0) {
+				chofer.setIdChoferes(auxId);
+				chofer.setUserName(usuario.getUserName());
+				chofer.setIdEmpresa(usuario.getEmpresa().getIdEmpresa());
+				chofer.setIdUbicacion(usuario.getUbicacion().getIdUbicacion());
+				
+				retorno = chofer;
+			}
+			
+			Conex.close(ps);
+			if(connTrans==null) {
+				Conex.close(cnn);
+			}
+			
+			log.info("Retorno todo el objeto a darse de alta con los datos agregados " + retorno.toString());
+			return retorno;
+			
+			
 		}
 
 		@Override
@@ -78,6 +155,45 @@ public class ChoferDAO extends FuncionesConex implements Serializable {
 		public Object CargarClase(Object o, Usuario usuario) throws SQLException {
 			// TODO Auto-generated method stub
 			return null;
+		}
+		
+		public Chofer CargarClase (String nombre, String apellido, String nroRegistro, Usuario usuario) throws SQLException {
+			Chofer retorno = null;
+			Connection cnn = null;
+			PreparedStatement ps = null;
+			ResultSet rs = null;
+			
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			
+			ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_NOMBRE + " AND " + BY_NROREGISTRO + " AND " + BY_EMPRESA );
+			ps.setString(1, nombre);
+			ps.setString(2, apellido);
+			ps.setString(3, nroRegistro);
+			ps.setString(4, usuario.getEmpresa().getIdEmpresa());
+			rs=ps.executeQuery();
+			
+			while(rs.next()) {
+				retorno=new Chofer();
+				CargarDatos(retorno, rs, usuario);
+				
+			}
+			
+			Conex.close(rs);
+			Conex.close(ps);
+			if(connTrans==null) {
+				Conex.close(cnn);
+			}
+			
+			if (retorno!=null) {
+				log.info("Retorno el objeto de Chofer cargado: " + retorno.toString());
+			} else {
+				log.info("No se encontro el Chofer buscado");
+			}
+			
+			
+			return retorno;
+			
+			
 		}
 
 		@Override
@@ -131,7 +247,7 @@ public class ChoferDAO extends FuncionesConex implements Serializable {
 			chofer.setEmail(rs.getString(Colecciones.choferes.EMAIL));
 			chofer.setCalle(rs.getString(Colecciones.choferes.CALLE));
 			chofer.setNumero(rs.getString(Colecciones.choferes.NUMERO));
-			chofer.setPiso(rs.getInt(Colecciones.choferes.PISO));
+			chofer.setPiso(rs.getString(Colecciones.choferes.PISO));
 			chofer.setDto(rs.getString(Colecciones.choferes.DTO));
 			chofer.setCodPost(rs.getString(Colecciones.choferes.CODIGO_POSTAL));
 			chofer.setLocalidad(rs.getString(Colecciones.choferes.LOCALIDAD));

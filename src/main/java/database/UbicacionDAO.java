@@ -14,6 +14,7 @@ import colecciones.Colecciones;
 import entities.Empresa;
 import entities.Ubicacion;
 import entities.Usuario;
+import tools.Tools;
 
 public class UbicacionDAO extends FuncionesConex implements Serializable {
 
@@ -76,8 +77,37 @@ public class UbicacionDAO extends FuncionesConex implements Serializable {
 	 */
 	@Override
 	public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
-		// TODO Auto-generated method stub
-		return null;
+		Ubicacion ubiAux = new Ubicacion();
+		Ubicacion ubicacion = new Ubicacion();
+		Connection conn = null;
+		PreparedStatement ps = null;
+		String idUbicacion = Tools.newId();
+		Integer registrosAfectados = 0;
+		
+		conn = (connTrans!=null?connTrans:Conex.getConnection(false));
+				
+		ubicacion = (Ubicacion) o;
+		
+			
+		ps=conn.prepareStatement(SQL_INSERT);
+		ps.setString(1, idUbicacion);
+		ps.setString(2, ubicacion.getCodUbicacion());
+		ps.setString(3, usuario.getEmpresa().getIdEmpresa());
+		ps.setString(4, ubicacion.getNombreUbicacion());
+		
+		registrosAfectados=ps.executeUpdate();
+		
+		
+		Conex.close(ps);
+		if(connTrans == null) {
+			Conex.close(conn);
+		}
+		
+		if (registrosAfectados>0) {
+			ubiAux = CargarClase(idUbicacion, usuario.getEmpresa().getIdEmpresa());
+		}
+		
+		return ubiAux;
 	}
 
 	@Override
