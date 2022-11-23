@@ -100,6 +100,11 @@ public ServicioChofer() {
 		
 	}
 	
+	private static void mostrarListaChofer(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		// TODO Auto-generated method stub
+		
+	}
+
 	private static boolean GuardarChofer(HttpServletRequest req, HttpServletResponse resp, Chofer chofer,
 			Usuario usuarioLogin) {
 		// TODO Auto-generated method stub
@@ -141,4 +146,54 @@ public ServicioChofer() {
 		
 		return retorno;
 	}
+}
+}}
+private static Chofer AsignarDatosChoferes (HttpServletRequest request, HttpServletResponse response) {
+	Chofer chof = new Chofer ();
+		
+		chof.setNombre(request.getParameter("txtNombre")); 
+		chof.setApellido(request.getParameter("txtApellido")); 
+		chof.setCalle(request.getParameter("txtCalle")); 
+		chof.setNumero(request.getParameter("txtNum")); 
+		chof.setPiso(request.getParameter("txtPiso")); 
+		chof.setDto(request.getParameter("txtDepto"));
+		chof.setLocalidad(request.getParameter("txtLocalidad")); 
+		chof.setCodPost(request.getParameter("txtCodigoPostal")); 
+		chof.setProvincia(request.getParameter("txtProvincia")); 
+		chof.setPais(request.getParameter("txtPais")); 
+		chof.setTelefono(request.getParameter("txtTelefono")); 
+		chof.setEmail(request.getParameter("txtMail")); 
+		chof.setNroRegistro(request.getParameter("txtNroRegistro")); 
+		chof.setCategoria(request.getParameter("txtCategoria")); 
+		chof.setVencimiento(request.getParameter("txtVencimiento")); 
+		chof.setIdUbicacion(request.getParameter("txtIdUbic")); 
+		chof.setUserName(request.getParameter("txtUsername")); 
+		chof.setIdEmpresa(request.getParameter("txtIdEmpresa")); 
+		
+		
+		
+		if(request.getParameter("tdp").equals("USERNAME")) {
+			chof.setNombreFantasia(request.getParameter("txtNombre"));
+		}
+		
+	return chof;
+}
+private static boolean ExisteChofer1(HttpServletRequest request, HttpServletResponse response, Chofer chofer) throws ServletException, IOException, SQLException {
+	boolean existeChofer = false;
+	Chofer chofAux = new Chofer();
+	ChoferDAO CD = new ChoferDAO();
+	Usuario usuarioLogin = new Usuario();
+	
+	usuarioLogin = ServicioLogin.usuarioLogineado(request, response);
+	
+	chofAux = CD.CargarClase(chofer.getTipoDoc(), chofer.getDocumento(), usuarioLogin);
+	if (chofAux!=null) {
+		if(!chofAux.getIdChofer().isEmpty()) {
+			existeChofer = true;
+		}
+	}
+	
+	return existeChofer;
+}
+
 }

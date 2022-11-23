@@ -13,6 +13,7 @@ import org.apache.log4j.Logger;
 import colecciones.Colecciones;
 import entities.Cliente;
 import entities.Usuario;
+import tools.Tools;
 
 public class ClienteDAO extends FuncionesConex implements Serializable {
 
@@ -53,6 +54,8 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		
 		private static final String BY_ID = Colecciones.Clientes.ID + " = ? ";
 		
+		private static final String BY_DOCUMENTO = Colecciones.Clientes.TIPO_DOCUMENTO + " = ? AND " + Colecciones.Clientes.DOCUMENTO + " = ? ";
+		
 		private static final String SQL_INSERT = 
 				"INSERT INTO " + Colecciones.Clientes.NOMBRE_TABLA + " ( "
 			            + Colecciones.Clientes.ID + " , "
@@ -83,10 +86,67 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 	 */
 	
 	
+	
+	/**
+	 * Funcion que que Agrega los datos del cliente a la base de datos
+	 *
+	 * @param o : Es el objeto cliente con los datos a agregar. Internamente se Castea a Cliente
+	 * @param usuario : Objeto que contiene los datos de usuario logineado. 
+	 * @return objeto cargado o null si no pudo guardar los datos del cliente.
+	 * @throws SQLException es elevada al llamador.
+	 */	
 	@Override
 	public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
 		
-		return null;
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		Integer registrosAfectados = 0;
+		Cliente cliente = new Cliente();
+		cliente = (Cliente) o;
+		Cliente retorno = null;
+		String auxId ="";
+		
+		
+		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		
+		ps=cnn.prepareStatement(SQL_INSERT);
+		auxId = Tools.newId();
+		ps.setString(1, auxId);
+		ps.setString(2, cliente.getNombre());
+		ps.setString(3, cliente.getApellido());
+		ps.setString(4, cliente.getTelefono());
+		ps.setString(5, cliente.getEmail());
+		ps.setString(6, cliente.getCalle());
+		ps.setString(7, cliente.getNumero());
+		ps.setString(8, cliente.getPiso());
+		ps.setString(9, cliente.getDto());
+		ps.setString(10, cliente.getCodPost());
+		ps.setString(11, cliente.getLocalidad());
+		ps.setString(12,cliente.getProvincia());
+		ps.setString(13, cliente.getPais());
+		ps.setString(14, cliente.getCondicionIva());
+		ps.setString(15,cliente.getDocumento());
+		ps.setString(16,cliente.getNombreFantasia());
+		ps.setString(17, cliente.getTipoDoc());
+		ps.setString(18, usuario.getEmpresa().getIdEmpresa());
+		ps.setString(19, usuario.getUbicacion().getIdUbicacion());
+		ps.setString(20, usuario.getUserName());
+
+		registrosAfectados=ps.executeUpdate();
+		
+		if(registrosAfectados>0) {
+			cliente.setIdCliente(auxId);
+			cliente.setUsuario(usuario);
+			retorno = cliente;
+		}
+		
+		Conex.close(ps);
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+		
+		log.info("Retorno todo el objeto a darse de alta con los datos agregados " + retorno.toString());
+		return retorno;
 	}
 
 	@Override
@@ -106,6 +166,50 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
+	/**
+	 * Funcion que carga la clase de cliente por tipo y numero de documento por empresa
+	 *
+	 * @param tipoDocumento Tipo de documento del cliente DNI-Pasaporte-CUIT
+	 * @param nroDocumento: Nro de documento del cliente 
+	 * @param usuario: Usuario que esta conectado, para filtrar por empresa
+	 * @return objeto cargado o null si no encuentra el cliente.
+	 * @throws SQLException se escala al llamador
+	 */
+	public Cliente CargarClase(String tipoDocumento, String nroDocumento, Usuario usuario) throws SQLException {
+		Cliente retorno = null;
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		
+		
+		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		
+		ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_DOCUMENTO + " AND " + BY_EMPRESA);
+		ps.setString(1, tipoDocumento);
+		ps.setString(2, nroDocumento);
+		ps.setString(3, usuario.getEmpresa().getIdEmpresa());
+		rs=ps.executeQuery();
+		while(rs.next()) {
+			retorno=new Cliente();
+			CargarDatos(retorno,rs,usuario);
+			
+		}
+		
+		Conex.close(rs);
+		Conex.close(ps);
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+		
+		if (retorno!=null) {
+			log.info("Retorno el objeto de clientes cargado: " + retorno.toString());
+		} else {
+			log.info("No se encontro el cliente buscado");
+		}
+		return retorno;
+	}
+	
 
 	@Override
 	public List<?> Listar(Usuario usuario) {

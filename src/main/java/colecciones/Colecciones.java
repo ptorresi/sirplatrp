@@ -87,6 +87,7 @@ public class Colecciones implements Serializable {
 		public static final String NUMERO_REGISTRO  ="NroRegistro";
 		public static final String CATEGORIA_REGISTRO ="Categoria";
 		public static final String VENCIMIENTO_REGISTRO ="Vencimiento";
+		public static final String TELEFONO = "Telefono";
 		public static final String EMAIL ="Email";
 		public static final String CALLE ="Calle";
 		public static final String NUMERO ="Numero";

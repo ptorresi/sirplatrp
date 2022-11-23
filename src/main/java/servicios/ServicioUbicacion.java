@@ -16,6 +16,7 @@ import org.apache.log4j.Logger;
 import database.UbicacionDAO;
 import entities.Ubicacion;
 import entities.Usuario;
+import tools.Tools;
 
 public class ServicioUbicacion implements Serializable {
 
@@ -54,4 +55,71 @@ public class ServicioUbicacion implements Serializable {
 		return ubicaciones;
 	}
 
+	
+	public static void agregarUbicacion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws SQLException {
+		Ubicacion ubicacion = new Ubicacion();
+		
+		ubicacion = AsignarDatosUbicacion(req,resp,usuarioLogin);
+		
+		if(ExisteUbicacion(req,resp,ubicacion)) {
+			CargarListaUbicacionConError(req, resp, usuarioLogin);
+		}else {
+			if(GuardarUbicacion(req,resp,ubicacion, usuarioLogin)) {
+				CargarListaUbicacion(req, resp, usuarioLogin);
+			}
+		}
+		
+	}
+
+	private static void CargarListaUbicacion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	private static void CargarListaUbicacionConError(HttpServletRequest req, HttpServletResponse resp,
+			Usuario usuarioLogin) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	private static boolean GuardarUbicacion(HttpServletRequest req, HttpServletResponse resp, Ubicacion ubicacion, Usuario usuarioLogin) throws SQLException {
+		boolean retorno = false;
+		UbicacionDAO uD = new UbicacionDAO();
+		Ubicacion ubi = null;
+		
+		ubi = (Ubicacion) uD.AgregarDatos(ubicacion, usuarioLogin);
+		
+		if(ubi!=null) {
+			retorno = true;
+		}
+		
+		return retorno;
+	}
+
+	private static boolean ExisteUbicacion(HttpServletRequest req, HttpServletResponse resp, Ubicacion ubicacion) {
+		boolean retorno = false;
+			Ubicacion ubiAux = new Ubicacion();
+			UbicacionDAO uD = new UbicacionDAO();
+			
+			ubiAux = uD.CargarClase(ubicacion.getCodUbicacion(), ubicacion.getEmpresa());
+		
+			if(!ubiAux.getCodUbicacion().isEmpty()) {
+				retorno = true;
+			}
+		return retorno;
+	}
+
+	private static Ubicacion AsignarDatosUbicacion(HttpServletRequest req, HttpServletResponse resp,
+			Usuario usuarioLogin) {
+		Ubicacion ubi = new Ubicacion();
+		
+		ubi.setCodUbicacion(req.getParameter("txtCodUbicacion"));
+		ubi.setNombreUbicacion(req.getParameter("txtNombreUbicacion"));
+		ubi.setEmpresa(usuarioLogin.getEmpresa());
+		ubi.setIdUbicacion(Tools.newId());
+		
+		return ubi;
+	}
+
+	
 }
