@@ -1,9 +1,6 @@
 package servicios;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
-
 import java.io.Serializable;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -16,13 +13,8 @@ import javax.servlet.http.HttpSession;
 
 import org.apache.log4j.Logger;
 
-import com.google.gson.Gson;
-import colecciones.Colecciones;
-import database.ClienteDAO;
-import database.UsuarioDAO;
 import database.ChoferDAO;
 import entities.Chofer;
-import entities.Cliente;
 import entities.Usuario;
 
 public class ServicioChofer implements Serializable {
@@ -68,34 +60,28 @@ public ServicioChofer() {
 	}
 	
 	
-	public static void agregarCliente(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+	public static void agregarChofer(HttpServletRequest req, HttpServletResponse resp) throws IOException, ServletException, SQLException {
 		//Defino objeto chofer
 		Chofer chofer = new Chofer();
 		//Recupero el chofer logineado
-		Usuario usuarioLogin = null;
-		try {
-			usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
-		} catch (SQLException e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
-		}
+		Usuario usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
+		
 		//1 - Cargo los datos del formulario
-		chofer = AsignarDatosChofer(req, resp);
+		chofer = AsignarDatosChoferes(req, resp);
 		//2 - Valido que el cliente cargado no exista
 		
-				try {
-					if (ExisteChofer(req,resp,chofer)) {
-						CargarListaChoferConError(req,resp);
-					}else {
-						if( GuardarChofer(req,resp,chofer, usuarioLogin)){
-							mostrarListaChofer(req,resp, usuarioLogin);
-						}
-						
-					}
-				} catch (ServletException | IOException | SQLException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
+		if (ExisteChofer(req,resp,chofer)) { //Valida si el chofer esta repetido
+				CargarListaChoferConError(req,resp); //muestro la lista de choferes con error
+		}else {
+				if( GuardarChofer(req,resp,chofer, usuarioLogin)){ //Guarda los datos del chofer
+					mostrarListaChofer(req,resp, usuarioLogin);		//Muestra la lista con datos nuevos
 				}
+				
+		}
+				
+					
+					
+				
 			
 		
 	}
@@ -105,49 +91,37 @@ public ServicioChofer() {
 		
 	}
 
-	private static boolean GuardarChofer(HttpServletRequest req, HttpServletResponse resp, Chofer chofer,
-			Usuario usuarioLogin) {
-		// TODO Auto-generated method stub
-		return false;
-	}
+	
 
 	private static void CargarListaChoferConError(HttpServletRequest req, HttpServletResponse resp) {
 		// TODO Auto-generated method stub
 		
 	}
 
-	private static boolean ExisteChofer(HttpServletRequest req, HttpServletResponse resp, Chofer chofer) {
-		// TODO Auto-generated method stub
-		return false;
-	}
+	
+	
 
-	private static Chofer AsignarDatosChofer(HttpServletRequest req, HttpServletResponse resp) {
-		// TODO Auto-generated method stub
-		return null;
-	}
 
-	@SuppressWarnings("unused")
-	private static boolean GuardarCliente(HttpServletRequest req, HttpServletResponse resp, Chofer chofer, Usuario usuario) {
-		boolean retorno = false;
-		ChoferDAO cDAO = new ChoferDAO();
-		Chofer chof = null;
+	private static boolean GuardarChofer(HttpServletRequest req, HttpServletResponse resp, Chofer chofer, Usuario usuario) throws SQLException {
+		boolean retorno = false;							//Inicializo Valor de Retorno
+		ChoferDAO cDAO = new ChoferDAO();					//Inicializo el DAO de chofer
+		Chofer chof = null;									//Inicializo Objeto Auxiliar
         
-        try {
-        	chof=(Chofer) (cDAO.AgregarDatos((Object) chof, usuario));
-            if(! chof.getIdChofer().equals(null)) {
+       
+    	chof=(Chofer) (cDAO.AgregarDatos((Object) chofer, usuario));
+    	
+    	if(chof!=null) {
+    		if(! chof.getIdChoferes().equals("")){
             	retorno=true;
             }
-        } catch (SQLException ex) {
-            //throw new SQLException("Se ha producido un error al intentar grabar los datos del usuario",ex);
-        	log.error("Error al intentar guardar un chofer " + ex.getMessage() + " " + ex.getCause());
+    	}
         
-        }
-        
+      
 		
 		return retorno;
 	}
-}
-}}
+
+
 private static Chofer AsignarDatosChoferes (HttpServletRequest request, HttpServletResponse response) {
 	Chofer chof = new Chofer ();
 		
@@ -173,22 +147,22 @@ private static Chofer AsignarDatosChoferes (HttpServletRequest request, HttpServ
 		
 		
 		if(request.getParameter("tdp").equals("USERNAME")) {
-			chof.setNombreFantasia(request.getParameter("txtNombre"));
+			chof.setNombre(request.getParameter("txtNombre"));
 		}
 		
 	return chof;
 }
-private static boolean ExisteChofer1(HttpServletRequest request, HttpServletResponse response, Chofer chofer) throws ServletException, IOException, SQLException {
-	boolean existeChofer = false;
-	Chofer chofAux = new Chofer();
-	ChoferDAO CD = new ChoferDAO();
-	Usuario usuarioLogin = new Usuario();
+private static boolean ExisteChofer(HttpServletRequest request, HttpServletResponse response, Chofer chofer) throws ServletException, IOException, SQLException {
+	boolean existeChofer = false;				//Valor de Retorno de la funcion, devuelve verdadero si el chofer existe
+	Chofer chofAux = new Chofer();				//Objeto chofer auxiliar
+	ChoferDAO CD = new ChoferDAO();				//Objeto DAO de Chofer - maneja las conexiones a la base de datos.
+	Usuario usuarioLogin = new Usuario();		//Objeto Usuario Logineado
 	
-	usuarioLogin = ServicioLogin.usuarioLogineado(request, response);
+	usuarioLogin = ServicioLogin.usuarioLogineado(request, response);	//Cargo el usuario logineado
 	
-	chofAux = CD.CargarClase(chofer.getTipoDoc(), chofer.getDocumento(), usuarioLogin);
+	chofAux = CD.CargarClase(chofer.getNombre(), chofer.getApellido(), chofer.getNroRegistro(), usuarioLogin);
 	if (chofAux!=null) {
-		if(!chofAux.getIdChofer().isEmpty()) {
+		if(!chofAux.getIdChofer().equals("")) {
 			existeChofer = true;
 		}
 	}

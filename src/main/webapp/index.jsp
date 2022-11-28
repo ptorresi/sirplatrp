@@ -12,7 +12,7 @@
       integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
       crossorigin="anonymous"
     />
-    >
+    
     <!--Iconos de FontAwesome -->
     <script
       src="https://kit.fontawesome.com/bd12a30214.js"

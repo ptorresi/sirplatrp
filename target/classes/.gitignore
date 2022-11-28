@@ -1,5 +1,7 @@
-/entities/
 /servicios/
 /web/
+/.gitignore
 /colecciones/
 /database/
+/entities/
+/tools/

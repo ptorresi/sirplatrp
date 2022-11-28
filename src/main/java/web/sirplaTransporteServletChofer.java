@@ -14,7 +14,6 @@ import org.apache.log4j.Logger;
 
 import database.UsuarioDAO;
 import entities.Usuario;
-import servicios.ServicioCamion;
 import servicios.ServicioChofer;
 import servicios.ServicioLogin;
 
@@ -71,10 +70,9 @@ public class sirplaTransporteServletChofer extends HttpServlet implements Serial
 		
 		try {
 			Usuario usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
-			
 		} catch (SQLException e) {
-			log.error("Error al cargar la clase de choferes" + e.getMessage() + " " + e.getCause());
-			
+			// TODO Auto-generated catch block
+			e.printStackTrace();
 		}
 		super.doPost(req, resp);
 	}

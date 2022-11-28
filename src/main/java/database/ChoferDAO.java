@@ -262,10 +262,7 @@ public class ChoferDAO extends FuncionesConex implements Serializable {
 			
 		}
 
-		public Chofer CargarClase(Object tipoDoc, Chofer documento, Usuario usuarioLogin) {
-			// TODO Auto-generated method stub
-			return null;
-		}
+		
 
 		
 

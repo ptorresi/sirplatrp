@@ -177,6 +177,31 @@ public class Movil implements Serializable {
 				+ nroBien + ", idUbicacion=" + idUbicacion + ", userName=" + userName + ", idEmpresa=" + idEmpresa
 				+ "]";
 	}
+
+	public Object setPatente() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public Usuario setNroBien() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public void setNombreFantasia(String parameter) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void setTara1(Integer parameter) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void setCargaMax1(Integer parameter) {
+		// TODO Auto-generated method stub
+		
+	}
 	
 	
 

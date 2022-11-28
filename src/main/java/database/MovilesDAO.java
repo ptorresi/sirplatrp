@@ -142,4 +142,14 @@ public class MovilesDAO extends FuncionesConex implements Serializable {
 		
 	}
 
+	public Movil CargarClase1(Object setPatente, Usuario setNroBien, Usuario usuarioLogin) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	
+
+	
+
+	
 }
