@@ -78,7 +78,8 @@ public class ChoferDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.choferes.EMPRESA + " , "
 				+ Colecciones.choferes.UBICACION + " , "
 				+ Colecciones.choferes.USERNAME +  
-				" VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+				" ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+		
 		
 		
 		@Override

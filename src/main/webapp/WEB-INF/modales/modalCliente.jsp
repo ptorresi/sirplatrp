@@ -8,7 +8,8 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-      	<form id="frmFichaCliente" action="${pageContext.request.contextPath}/sirplaTransporteServletClientes?accion=ALTACLIENTE" method="post">
+      	<form id="frmFichaCliente" 
+      	action="${pageContext.request.contextPath}/sirplaTransporteServletClientes?accion=ALTACLIENTE" method="post">
       		<input type="hidden" name="tipoABM" id="tipoABM">
       		<div class="row">
 				<div class="col-md-6">

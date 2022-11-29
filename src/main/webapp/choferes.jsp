@@ -60,14 +60,12 @@
 				<th data-priority="5">Localidad</th>
                 <th data-priority="5">Provincia</th>
 				<th data-priority="5">Pais</th>
-                <th data-priority="5">IdUbicacion</th>
-				<th data-priority="5">Username</th>
-				<th data-priority="5">IdEmpresa</th>
+               
          </tr>
         </thead>
         <tbody>
         <!-- Para que ande en vscode comentar -->
-        	 <c:forEach var="choferes" items="${listachoferes}" varStatus="orderCho">
+        	 <c:forEach var="choferes" items="${listaChoferes}" varStatus="orderCho">
         		<tr>
         			<td>${orderCho.count}</td>
         			<td class="visually-hidden">${choferes.idChofer}</td>
@@ -85,9 +83,6 @@
 					<td>${choferes.localidad}</td>
 					<td>${choferes.provincia}</td>
 					<td>${choferes.pais}</td>
-					<td>${choferes.idUbicacion}</td>
-					<td>${choferes.username}</td>
-					<td>${choferes.idEmpresa}</td>
 					<td><i class='bx bx-trash'></i> 
                         <i class='bx bx-edit' ></i>
                     </td>

@@ -16,6 +16,7 @@ import org.apache.log4j.Logger;
 import database.ChoferDAO;
 import entities.Chofer;
 import entities.Usuario;
+import tools.Tools;
 
 public class ServicioChofer implements Serializable {
 
@@ -60,14 +61,12 @@ public ServicioChofer() {
 	}
 	
 	
-	public static void agregarChofer(HttpServletRequest req, HttpServletResponse resp) throws IOException, ServletException, SQLException {
+	public static void agregarChofer(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws IOException, ServletException, SQLException {
 		//Defino objeto chofer
 		Chofer chofer = new Chofer();
-		//Recupero el chofer logineado
-		Usuario usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
 		
 		//1 - Cargo los datos del formulario
-		chofer = AsignarDatosChoferes(req, resp);
+		chofer = AsignarDatosChoferes(req, resp, usuarioLogin);
 		//2 - Valido que el cliente cargado no exista
 		
 		if (ExisteChofer(req,resp,chofer)) { //Valida si el chofer esta repetido
@@ -87,9 +86,24 @@ public ServicioChofer() {
 	}
 	
 	private static void mostrarListaChofer(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
-		// TODO Auto-generated method stub
 		
-	}
+			HttpSession session = req.getSession();
+			session.setAttribute("usuariologin", usuarioLogin);
+		    req.setAttribute("listachoferes", cargarListaChoferes(usuarioLogin));
+				
+			try {
+				req.getRequestDispatcher("choferes.jsp").forward(req, resp);
+			} catch (ServletException | IOException e) {
+				
+				log.error("Error al intentar mostrar la lista de clientes "
+						+ e.getMessage() + " - " + e.getCause());
+			}
+				
+					
+			
+		}
+		
+
 
 	
 
@@ -122,33 +136,31 @@ public ServicioChofer() {
 	}
 
 
-private static Chofer AsignarDatosChoferes (HttpServletRequest request, HttpServletResponse response) {
+private static Chofer AsignarDatosChoferes (HttpServletRequest request, HttpServletResponse response, Usuario userLogin) {
 	Chofer chof = new Chofer ();
 		
 		chof.setNombre(request.getParameter("txtNombre")); 
 		chof.setApellido(request.getParameter("txtApellido")); 
 		chof.setCalle(request.getParameter("txtCalle")); 
-		chof.setNumero(request.getParameter("txtNum")); 
+		chof.setNumero(request.getParameter("txtNumero")); 
 		chof.setPiso(request.getParameter("txtPiso")); 
-		chof.setDto(request.getParameter("txtDepto"));
+		chof.setDto(request.getParameter("txtDto"));
 		chof.setLocalidad(request.getParameter("txtLocalidad")); 
-		chof.setCodPost(request.getParameter("txtCodigoPostal")); 
+		chof.setCodPost(request.getParameter("txtCodPost")); 
 		chof.setProvincia(request.getParameter("txtProvincia")); 
 		chof.setPais(request.getParameter("txtPais")); 
 		chof.setTelefono(request.getParameter("txtTelefono")); 
 		chof.setEmail(request.getParameter("txtMail")); 
 		chof.setNroRegistro(request.getParameter("txtNroRegistro")); 
 		chof.setCategoria(request.getParameter("txtCategoria")); 
-		chof.setVencimiento(request.getParameter("txtVencimiento")); 
-		chof.setIdUbicacion(request.getParameter("txtIdUbic")); 
-		chof.setUserName(request.getParameter("txtUsername")); 
-		chof.setIdEmpresa(request.getParameter("txtIdEmpresa")); 
+		chof.setVencimiento(Tools.DarFormatoFecha(request.getParameter("txtVencimiento"))); 
 		
 		
+		chof.setIdUbicacion(userLogin.getUbicacion().getIdUbicacion()); 
+		chof.setUserName(userLogin.getUserName()); 
+		chof.setIdEmpresa(userLogin.getEmpresa().getIdEmpresa()); 
 		
-		if(request.getParameter("tdp").equals("USERNAME")) {
-			chof.setNombre(request.getParameter("txtNombre"));
-		}
+		
 		
 	return chof;
 }

@@ -64,17 +64,40 @@ public class sirplaTransporteServletChofer extends HttpServlet implements Serial
 
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		// TODO Auto-generated method stub
+		
+		Usuario usuarioLogin = new Usuario();
+		
+		try {
+			usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
+			log.info("Se cargo el usuario logineado " + usuarioLogin.toString());
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			log.error("Error al intentar cargar el usuario logienado");
+			e.printStackTrace();
+		}
 		
 		String accion = req.getParameter("accion");
 		
-		try {
-			Usuario usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
-		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+		log.debug(accion);
+		
+		
+		if(accion!=null) {
+			
+			if(accion.equals("ALTACHOFER")) {
+				
+				try {
+					ServicioChofer.agregarChofer(req, resp, usuarioLogin);
+				} catch (IOException | ServletException | SQLException e) {
+					log.error("Error al intentar agregar chofer " + e.getMessage() + " " + e.getCause());
+					e.printStackTrace();
+				}
+				
+				
+			}
 		}
-		super.doPost(req, resp);
+		
+		
+		
 	}
 
 	@Override
