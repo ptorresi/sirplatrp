@@ -11,6 +11,7 @@ import java.util.List;
 import org.apache.log4j.Logger;
 
 import colecciones.Colecciones;
+import entities.Chofer;
 import entities.Cliente;
 import entities.Movil;
 import entities.Usuario;
@@ -83,11 +84,8 @@ public class MovilesDAO extends FuncionesConex implements Serializable {
 		return false;
 	}
 
-	@Override
-	public Object CargarClase(Object o, Usuario usuario) throws SQLException {
-		// TODO Auto-generated method stub
-		return null;
-	}
+	
+	
 
 	@Override
 	public List<?> Listar(Usuario usuario) throws SQLException {
@@ -142,14 +140,29 @@ public class MovilesDAO extends FuncionesConex implements Serializable {
 		
 	}
 
-	public Movil CargarClase1(Object setPatente, Usuario setNroBien, Usuario usuarioLogin) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
+	public Movil CargarClase (Object setPatente, Usuario setNroBien, Usuario usuarioLogin) throws SQLException {
+		Movil retorno = null;
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		
+		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		
+		ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_USUARIO + " AND " + BY_NROBIEN );
+		ps.setObject(1, setPatente);
+		ps.setObject(2, setNroBien);
+		ps.setString(3, usuarioLogin.getEmpresa().getIdEmpresa());
+		rs=ps.executeQuery();
+		
+		while(rs.next()) {
+			retorno=new Movil();
+			CargarDatos(retorno, rs, usuarioLogin);
+			
+		}}
 	
 
 	
 
 	
-}
+	
+
