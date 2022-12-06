@@ -15,6 +15,7 @@ import entities.Chofer;
 import entities.Cliente;
 import entities.Movil;
 import entities.Usuario;
+import tools.Tools;
 
 public class MovilesDAO extends FuncionesConex implements Serializable {
 
@@ -62,14 +63,67 @@ public class MovilesDAO extends FuncionesConex implements Serializable {
 	
 	private static final String BY_PATENTE = Colecciones.moviles.PATENTE + " = ? ";
 	
+	private static final String SQL_INSERT =
+			"INSERT INTO " + Colecciones.moviles.NOMBRE_TABLA + " ( " 
+			+ Colecciones.moviles.ID  + ", "
+			+ Colecciones.moviles.MARCA + ", "
+			+ Colecciones.moviles.MODELO  + ", "
+			+ Colecciones.moviles.DESCRIPCION  + ", "
+			+ Colecciones.moviles.PATENTE + ", "
+			+ Colecciones.moviles.TARA + ", "
+			+ Colecciones.moviles. CARGA_MAX + ", "
+			+ Colecciones.moviles.NRO_BIEN + ", "
+			+ Colecciones.moviles.UBICACION + ", "
+			+ Colecciones.moviles.USUARIO  + ", "
+			+ Colecciones.moviles.EMPRESA  + 
+			" ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+	
 	/**
 	 * 
 	 */
 
 	@Override
 	public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
-		// TODO Auto-generated method stub
-		return null;
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		Integer registrosAfectados = 0;
+		Movil movil = new Movil();
+		movil = (Movil) o;
+		Movil retorno = null;
+		String auxId ="";
+		
+		
+		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		
+		ps=cnn.prepareStatement(SQL_INSERT);
+		auxId = Tools.newId();
+		ps.setString(1, auxId);
+		ps.setString(2, movil.getMarca());
+		ps.setString(3, movil.getModelo());
+		ps.setString(4, movil.getDescripcion());
+		ps.setString(5, movil.getPatente());
+		ps.setInt(6, movil.getTara());
+		ps.setInt(7, movil.getCargaMax());
+		ps.setString(8, movil.getNroBien());
+		ps.setString(9, movil.getIdUbicacion());
+		ps.setString(10, movil.getUserName());
+		ps.setString(11, movil.getIdEmpresa());
+
+		registrosAfectados=ps.executeUpdate();
+		
+		if(registrosAfectados>0) {
+			movil.setIdMovil(auxId);
+		
+			retorno = movil;
+		}
+		
+		Conex.close(ps);
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+		
+		log.info("Retorno todo el objeto a darse de alta con los datos agregados " + retorno.toString());
+		return retorno;
 	}
 
 	@Override
@@ -158,7 +212,16 @@ public class MovilesDAO extends FuncionesConex implements Serializable {
 			retorno=new Movil();
 			CargarDatos(retorno, rs, usuarioLogin);
 			
-		}}
+		}
+		return retorno;
+	}
+
+	@Override
+	public Object CargarClase(Object o, Usuario usuario) throws SQLException {
+		// TODO Auto-generated method stub
+		return null;
+	}
+}
 	
 
 	

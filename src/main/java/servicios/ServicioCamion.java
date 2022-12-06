@@ -71,7 +71,7 @@ public static void agregarCamion(HttpServletRequest req, HttpServletResponse res
 	camion = AsignarDatosCamion(req, resp);
 	//2 - Valido que el cliente cargado no exista
 	
-			try {
+			
 				if (ExisteMovil(req,resp,camion)) {
 					CargarListaCamionConError(req,resp);
 				}else {
@@ -80,10 +80,7 @@ public static void agregarCamion(HttpServletRequest req, HttpServletResponse res
 					}
 					
 				}
-			} catch (ServletException | IOException | SQLException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
+			
 		
 	
 }
