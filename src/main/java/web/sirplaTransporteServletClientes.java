@@ -57,9 +57,16 @@ public class sirplaTransporteServletClientes extends HttpServlet implements Seri
 		
 		
 		if (accion != null) {
-			if(accion.equals("LISTARCLIENTES")) {
+			switch(accion) {
+			case "LISTARCLIENTES":
 				ServicioCliente.mostrarListaCliente(req, resp, usuarioLogin);
+				break;
+			case "MOSTRARCLIENTE":
+				String idCliente = req.getParameter("id");
+				ServicioCliente.mostrarDatoCliente(req,resp,usuarioLogin, idCliente);
+				break;
 			}
+			
 		}
 		
 	}
