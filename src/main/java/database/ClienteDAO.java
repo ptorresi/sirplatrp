@@ -79,6 +79,39 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 						+ Colecciones.Clientes.UBICACION+ " , "
 						+ Colecciones.Clientes.USUARIO +
 			            " ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ";
+		
+		/**
+		UPDATE ubicaciones
+		SET cod_ubicacion = 'TRW'
+		WHERE id_ubicacion = '0008';*/
+		
+		private static final String SQL_UPDATE = 
+				"UPDATE " + Colecciones.Clientes.NOMBRE_TABLA +
+				" SET " + Colecciones.Clientes.NOMBRE + " = ? , "
+				+ Colecciones.Clientes.APELLIDO + " = ? , "
+				+ Colecciones.Clientes.TELEFONO+ " = ?, "
+				+ Colecciones.Clientes.EMAIL+ " = ?, "
+				+ Colecciones.Clientes.CALLE+ " = ?, "
+				+ Colecciones.Clientes.NUMERO+ " = ?, "
+				+ Colecciones.Clientes.PISO+ " = ?, "
+				+ Colecciones.Clientes.DEPARTAMENTO+ " = ?, "
+				+ Colecciones.Clientes.CODIGO_POSTAL+ " = ?, "
+				+ Colecciones.Clientes.LOCALIDAD+ " = ?, "
+				+ Colecciones.Clientes.PROVINCIA+ " = ?, "
+				+ Colecciones.Clientes.PAIS+ " = ?, "
+				+ Colecciones.Clientes.CONDICION_IVA+ " = ?, "
+				+ Colecciones.Clientes.DOCUMENTO+ " = ?, "
+				+ Colecciones.Clientes.NOMBRE_COMERCIAL+ " = ?, "
+				+ Colecciones.Clientes.TIPO_DOCUMENTO+ " = ?, "
+				+ Colecciones.Clientes.EMPRESA+ " = ?, "
+				+ Colecciones.Clientes.UBICACION+ " = ?, "
+				+ Colecciones.Clientes.USUARIO + "= ? "
+				+ " WHERE " + Colecciones.Clientes.ID + " = ?";
+		
+		
+		private static final String SQL_DELETE = 
+				"DELETE FROM " + Colecciones.Clientes.NOMBRE_TABLA
+				+ " WHERE " + Colecciones.Clientes.ID + " = ?" ;
 	
 	
 	/**
@@ -109,6 +142,7 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		
 		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 		
+				
 		ps=cnn.prepareStatement(SQL_INSERT);
 		auxId = Tools.newId();
 		ps.setString(1, auxId);
@@ -151,20 +185,119 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 
 	@Override
 	public boolean ModificarDatos(Object o, Usuario usuario) throws SQLException {
-		// TODO Auto-generated method stub
-		return false;
+		//Defino Conexion
+		Connection cnn = null;
+		PreparedStatement ps = null;		
+		Integer registrosAfectados = 0;
+		
+		//Defino un objeto cliente 
+		Cliente cliente = new Cliente();
+		//le casteo el objeto o de los parametros
+		cliente = (Cliente) o;
+		Boolean retorno = false;
+		
+		//si existe una conexxion transaccional 
+		cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);
+		
+		ps = cnn.prepareStatement(SQL_UPDATE);
+		ps.setString(1, cliente.getNombre());
+		ps.setString(2, cliente.getApellido());
+		ps.setString(3, cliente.getTelefono());
+		ps.setString(4, cliente.getEmail());
+		ps.setString(5, cliente.getCalle());
+		ps.setString(6, cliente.getNumero());
+		ps.setString(7, cliente.getPiso());
+		ps.setString(8, cliente.getDto());
+		ps.setString(9, cliente.getCodPost());
+		ps.setString(10, cliente.getLocalidad());
+		ps.setString(11,cliente.getProvincia());
+		ps.setString(12, cliente.getPais());
+		ps.setString(13, cliente.getCondicionIva());
+		ps.setString(14,cliente.getDocumento());
+		ps.setString(15,cliente.getNombreFantasia());
+		ps.setString(16, cliente.getTipoDoc());
+		ps.setString(17, usuario.getEmpresa().getIdEmpresa());
+		ps.setString(18, usuario.getUbicacion().getIdUbicacion());
+		ps.setString(19, usuario.getUserName());
+		ps.setString(20, cliente.getIdCliente());
+		
+		registrosAfectados = ps.executeUpdate();
+		
+		retorno=registrosAfectados>0?true:false;
+		
+		Conex.close(ps);
+		
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+		
+		log.info("Se realizo la modificacion del cliente " + cliente.toString());
+		
+		return retorno;
 	}
 
 	@Override
 	public boolean BorrarDatos(Object o, Usuario usuario) throws SQLException {
-		// TODO Auto-generated method stub
-		return false;
+		Connection cnn = null;
+		PreparedStatement ps = null;		
+		Integer registrosAfectados = 0;
+		
+		//Defino un objeto cliente 
+		Cliente cliente = new Cliente();
+		//le casteo el objeto o de los parametros
+		cliente = (Cliente) o;
+		Boolean retorno = false;
+		
+		//si existe una conexxion transaccional 
+		cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);	
+		
+		ps = cnn.prepareStatement(SQL_DELETE);
+		ps.setString(1, cliente.getIdCliente());
+		
+		registrosAfectados = ps.executeUpdate();
+		
+		retorno=registrosAfectados>0?true:false;
+		
+		Conex.close(ps);
+		
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+		
+		log.info("Se realizo la baja del cliente " + cliente.toString());
+		
+		
+		
+		
+		return retorno;
 	}
 
 	@Override
 	public Object CargarClase(Object o, Usuario usuario) throws SQLException {
-		// TODO Auto-generated method stub
-		return null;
+		Cliente cliente = null;
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		
+		cliente=(Cliente)o;
+		
+		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		
+		ps=cnn.prepareStatement(SQL_BASE + " WHERE "  + BY_ID );
+		ps.setString(1, cliente.getIdCliente());
+		rs=ps.executeQuery();
+		
+		while(rs.next()) {
+			CargarDatos(cliente, rs, usuario);
+		}
+		
+		Conex.close(rs);
+		Conex.close(ps);
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+		
+		return (Object) cliente;
 	}
 	
 	/**
