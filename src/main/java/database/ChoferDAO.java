@@ -12,6 +12,7 @@ import org.apache.log4j.Logger;
 
 import colecciones.Colecciones;
 import entities.Chofer;
+import entities.Cliente;
 import entities.Usuario;
 import tools.Tools;
 
@@ -80,7 +81,33 @@ public class ChoferDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.choferes.USERNAME +  
 				" ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 		
+
+		private static final String SQL_UPDATE = 
+				"UPDATE " + Colecciones.choferes.NOMBRE_TABLA +
+				" SET " + Colecciones.choferes.NOMBRE + " = ? , "
+				+ Colecciones.choferes.APELLIDO + " = ? , "
+				+ Colecciones.choferes.NUMERO_REGISTRO + " = ? , "
+				+ Colecciones.choferes.CATEGORIA_REGISTRO + " = ? , "
+				+ Colecciones.choferes.VENCIMIENTO_REGISTRO + " = ? , "
+				+ Colecciones.choferes.TELEFONO+ " = ? , "
+				+ Colecciones.choferes.EMAIL+ " = ? , "
+				+ Colecciones.choferes.CALLE+" = ? , "
+				+ Colecciones.choferes.NUMERO+ " = ? , "
+				+ Colecciones.choferes.PISO+ " = ? , "
+				+ Colecciones.choferes.DTO+ " = ? , "
+				+ Colecciones.choferes.CODIGO_POSTAL+" = ? , "
+				+ Colecciones.choferes.LOCALIDAD+ " = ? , "
+				+ Colecciones.choferes.PROVINCIA+ " = ? , "
+				+ Colecciones.choferes.PAIS + " = ? , "
+				+ Colecciones.choferes.EMPRESA +" = ? , "
+				+ Colecciones.choferes.UBICACION +" = ? , "
+				+ Colecciones.choferes.USERNAME + " = ? , "
+				+ " WHERE " + Colecciones.choferes.ID + " = ?";
 		
+		private static final String SQL_DELETE = 
+				"DELETE FROM " + Colecciones.choferes.NOMBRE_TABLA
+				+ " WHERE " + Colecciones.choferes.ID + " = ?" ;
+
 		
 		@Override
 		public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
@@ -142,20 +169,118 @@ public class ChoferDAO extends FuncionesConex implements Serializable {
 
 		@Override
 		public boolean ModificarDatos(Object o, Usuario usuario) throws SQLException {
-			// TODO Auto-generated method stub
-			return false;
+			Connection cnn = null;
+			PreparedStatement ps = null;		
+			Integer registrosAfectados = 0;
+			
+			//Defino un objeto cliente 
+			Chofer chofer = new Chofer();
+			//le casteo el objeto o de los parametros
+			chofer = (Chofer) o;
+			Boolean retorno = false;
+			
+			//si existe una conexxion transaccional 
+			cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);
+			
+			ps = cnn.prepareStatement(SQL_UPDATE);
+//			ps.setString(1, auxId);
+			ps.setString(1, chofer.getNombre());
+			ps.setString(2, chofer.getApellido());
+			ps.setString(3, chofer.getNroRegistro());
+			ps.setString(4, chofer.getCategoria());
+			ps.setDate(5, chofer.getVencimiento());
+			
+			ps.setString(6, chofer.getTelefono());
+			ps.setString(7, chofer.getEmail());
+			ps.setString(8, chofer.getCalle());
+			ps.setString(9, chofer.getNumero());
+			ps.setString(10, chofer.getPiso());
+			ps.setString(11, chofer.getDto());
+			ps.setString(12, chofer.getCodPost());
+			ps.setString(13, chofer.getLocalidad());
+			ps.setString(14,chofer.getProvincia());
+			ps.setString(15, chofer.getPais());
+			ps.setString(16, usuario.getEmpresa().getIdEmpresa());
+			ps.setString(17, usuario.getUbicacion().getIdUbicacion());
+			ps.setString(18, usuario.getUserName());
+			
+			registrosAfectados = ps.executeUpdate();
+			
+			retorno=registrosAfectados>0?true:false;
+			
+			Conex.close(ps);
+			
+			if(connTrans==null) {
+				Conex.close(cnn);
+			}
+			
+			log.info("Se realizo la modificacion del chofer " + chofer.toString());
+			
+			return retorno;
 		}
 
 		@Override
 		public boolean BorrarDatos(Object o, Usuario usuario) throws SQLException {
-			// TODO Auto-generated method stub
-			return false;
+			Connection cnn = null;
+			PreparedStatement ps = null;		
+			Integer registrosAfectados = 0;
+			
+			//Defino un objeto cliente 
+			Chofer chofer = new Chofer();
+			//le casteo el objeto o de los parametros
+			chofer = (Chofer) o;
+			Boolean retorno = false;
+			
+			//si existe una conexxion transaccional 
+			cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);	
+			
+			ps = cnn.prepareStatement(SQL_DELETE);
+			ps.setString(1, chofer.getIdChoferes());
+//			revisarlineacodigoarriba
+			registrosAfectados = ps.executeUpdate();
+			
+			retorno=registrosAfectados>0?true:false;
+			
+			Conex.close(ps);
+			
+			if(connTrans==null) {
+				Conex.close(cnn);
+			}
+			
+			log.info("Se realizo la baja del cliente " + chofer.toString());
+			
+			
+			
+			
+			return retorno;
 		}
 
 		@Override
 		public Object CargarClase(Object o, Usuario usuario) throws SQLException {
-			// TODO Auto-generated method stub
-			return null;
+			Chofer chofer = null;
+			Connection cnn = null;
+			PreparedStatement ps = null;
+			ResultSet rs = null;
+			
+			chofer=(Chofer)o;
+			
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			
+			ps=cnn.prepareStatement(SQL_BASE + " WHERE "  + BY_ID );
+			ps.setString(1, chofer.getIdChoferes());
+			rs=ps.executeQuery();
+			
+			while(rs.next()) {
+				CargarDatos(chofer, rs, usuario);
+			}
+			
+			Conex.close(rs);
+			Conex.close(ps);
+			if(connTrans==null) {
+				Conex.close(cnn);
+			}
+			
+			return (Object) chofer;
 		}
 		
 		public Chofer CargarClase (String nombre, String apellido, String nroRegistro, Usuario usuario) throws SQLException {

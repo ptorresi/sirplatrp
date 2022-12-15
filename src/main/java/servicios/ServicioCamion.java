@@ -90,19 +90,14 @@ private static boolean ExisteMovil(HttpServletRequest req, HttpServletResponse r
 	return false;
 }
 
-private static boolean GuardarMovil(HttpServletRequest req, HttpServletResponse resp, Movil camion,
-		Usuario usuarioLogin) {
-	// TODO Auto-generated method stub
-	return false;
-}
+
 
 private static void mostrarListaCamion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 	// TODO Auto-generated method stub
 	
 }
 
-private static boolean GuardarCamion1(HttpServletRequest req, HttpServletResponse resp, Movil movil,
-		Usuario usuarioLogin) {
+private static boolean GuardarCamion(HttpServletRequest req, HttpServletResponse resp, Movil movil, Usuario usuarioLogin) {
 	// TODO Auto-generated method stub
 	return false;
 }
@@ -123,7 +118,7 @@ private static Movil AsignarDatosCamion(HttpServletRequest req, HttpServletRespo
 }
 
 @SuppressWarnings("unused")
-private static boolean GuardarCamion(HttpServletRequest req, HttpServletResponse resp, Movil movil, Usuario usuario) {
+private static boolean GuardarMovil(HttpServletRequest req, HttpServletResponse resp, Movil movil, Usuario usuario) {
 	boolean retorno = false;
 	MovilesDAO cDAO = new MovilesDAO();
 	Movil cam = null;
@@ -176,7 +171,7 @@ Usuario usuarioLogin = new Usuario();
 
 usuarioLogin = ServicioLogin.usuarioLogineado(request, response);
 
-camAux = CD.CargarClase1(movil.setPatente(), movil.setNroBien(), usuarioLogin);  
+camAux = CD.CargarClase(movil.setPatente(), movil.setNroBien(), usuarioLogin);  
 if (camAux!=null) {
 	if(!camAux.setNroBien().equals("")) {
 		existeCamion = true;
@@ -184,6 +179,11 @@ if (camAux!=null) {
 }
 
 return existeCamion;
+}
+
+public static void agregarCamion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+	// TODO Auto-generated method stub
+	
 }
 
 }

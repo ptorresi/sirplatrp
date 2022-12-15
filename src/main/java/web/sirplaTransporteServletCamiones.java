@@ -15,6 +15,8 @@ import org.apache.log4j.Logger;
 import database.UsuarioDAO;
 import entities.Usuario;
 import servicios.ServicioCamion;
+import servicios.ServicioChofer;
+import servicios.ServicioLogin;
 
 
 @WebServlet("/sirplaTransporteServletCamiones")
@@ -62,10 +64,44 @@ public class sirplaTransporteServletCamiones extends HttpServlet implements Seri
 	}
 
 	@Override
-	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		super.doPost(req, resp);
+protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		
+		Usuario usuarioLogin = new Usuario();
+		
+		try {
+			usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
+			log.info("Se cargo el usuario logineado " + usuarioLogin.toString());
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			log.error("Error al intentar cargar el usuario logienado");
+			e.printStackTrace();
+		}
+		
+		String accion = req.getParameter("accion");
+		
+		log.debug(accion);
+		
+		
+		if(accion!=null) {
+			
+			if(accion.equals("ALTACAMION")) {
+				
+				
+				ServicioCamion.agregarCamion(req, resp, usuarioLogin);
+				
+					log.error("Error al intentar agregar chofer");
+				
+				
+				
+			}
+		}
+		
+		
+		
 	}
+
+
+	
 
 	@Override
 	protected void doPut(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {

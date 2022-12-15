@@ -6,7 +6,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-            <form id="frmFichaCamiones" action="${pageContext.request.contextPath}/ServletClientes" method="post">
+            <form id="frmFichaCamiones" action="${pageContext.request.contextPath}/sirplaTransporteServletCamiones" method="post">
                 <input type="hidden" name="tipoABM" id="tipoABM">
                 <div class="row">
                   <div class="col-md-4">
@@ -58,7 +58,7 @@
                   
           <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-          <button type="button" class="btn btn-primary">Guardar</button>
+          <input type="submit" class="btn btn-primary">Guardar/>
         </div>            
                               
             </form>

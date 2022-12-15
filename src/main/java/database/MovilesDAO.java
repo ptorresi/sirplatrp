@@ -79,8 +79,31 @@ public class MovilesDAO extends FuncionesConex implements Serializable {
 			" ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 	
 	/**
-	 * 
-	 */
+//	 * UPDATE ubicaciones
+//		SET cod_ubicacion = 'TRW'
+//		WHERE id_ubicacion = '0008';*/
+//		
+		private static final String SQL_UPDATE = 
+				"UPDATE " + Colecciones.moviles.NOMBRE_TABLA +
+				" SET " + Colecciones.moviles.MARCA + " = ? , "
+				+ Colecciones.moviles.MODELO + " = ? , "
+				+ Colecciones.moviles.DESCRIPCION+ " = ?, "
+				+  Colecciones.moviles.PATENTE+ " = ?, "
+				+ Colecciones.moviles.TARA+ " = ?, "
+				+ Colecciones.moviles. CARGA_MAX+ " = ?, "
+				+ Colecciones.moviles.NRO_BIEN+ " = ?, "
+				+ Colecciones.moviles.UBICACION + " = ?, "
+				+ Colecciones.moviles.USUARIO+ " = ?, "
+				+ Colecciones.moviles.EMPRESA+ " = ?, "
+
+				+ " WHERE " + Colecciones.moviles.ID + " = ?";
+//		
+//		
+		private static final String SQL_DELETE = 
+				"DELETE FROM " + Colecciones.moviles.NOMBRE_TABLA
+				+ " WHERE " +  Colecciones.moviles.ID + " = ?" ;
+
+	 
 
 	@Override
 	public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
@@ -106,7 +129,7 @@ public class MovilesDAO extends FuncionesConex implements Serializable {
 		ps.setInt(7, movil.getCargaMax());
 		ps.setString(8, movil.getNroBien());
 		ps.setString(9, movil.getIdUbicacion());
-		ps.setString(10, movil.getUserName());
+		ps.setString(10, usuario.getUserName());
 		ps.setString(11, movil.getIdEmpresa());
 
 		registrosAfectados=ps.executeUpdate();
@@ -128,14 +151,76 @@ public class MovilesDAO extends FuncionesConex implements Serializable {
 
 	@Override
 	public boolean ModificarDatos(Object o, Usuario usuario) throws SQLException {
-		// TODO Auto-generated method stub
-		return false;
+		Connection cnn = null;
+		PreparedStatement ps = null;		
+		Integer registrosAfectados = 0;
+		Movil movil = new Movil();
+		movil = (Movil) o;
+        Boolean retorno = false;
+		
+		//si existe una conexxion transaccional 
+		cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);
+		
+		ps = cnn.prepareStatement(SQL_UPDATE);
+		ps.setString(1, movil.getMarca());
+		ps.setString(2, movil.getModelo());
+		ps.setString(3, movil.getDescripcion());
+		ps.setString(4, movil.getPatente());
+		ps.setInt(5, movil.getTara());
+		ps.setInt(6, movil.getCargaMax());
+		ps.setString(7, movil.getNroBien());
+		ps.setString(8, movil.getIdUbicacion());
+		ps.setString(9, usuario.getUserName());
+		ps.setString(10, movil.getIdEmpresa());
+		
+registrosAfectados = ps.executeUpdate();
+		
+		retorno=registrosAfectados>0?true:false;
+		
+		Conex.close(ps);
+		
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+		
+		log.info("Se realizo la modificacion del camion " + movil.toString());
+		
+		return retorno;
 	}
 
 	@Override
 	public boolean BorrarDatos(Object o, Usuario usuario) throws SQLException {
-		// TODO Auto-generated method stub
-		return false;
+		Connection cnn = null;
+		PreparedStatement ps = null;		
+		Integer registrosAfectados = 0;
+		
+		//Defino un objeto cliente 
+		Movil movil = new Movil();
+		movil = (Movil) o;
+		Boolean retorno = false;
+		
+		//si existe una conexxion transaccional 
+		cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);	
+		
+		ps = cnn.prepareStatement(SQL_DELETE);
+		ps.setString(1, movil.getIdEmpresa());
+		
+		registrosAfectados = ps.executeUpdate();
+		
+		retorno=registrosAfectados>0?true:false;
+		
+		Conex.close(ps);
+		
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+		
+		log.info("Se realizo la baja del movil " + movil.toString());
+		
+		
+		
+		
+		return retorno;
 	}
 
 	
@@ -218,8 +303,30 @@ public class MovilesDAO extends FuncionesConex implements Serializable {
 
 	@Override
 	public Object CargarClase(Object o, Usuario usuario) throws SQLException {
-		// TODO Auto-generated method stub
-		return null;
+		Movil movil = null;
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		
+		movil=(Movil)o;
+		
+		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		
+		ps=cnn.prepareStatement(SQL_BASE + " WHERE "  + BY_ID );
+		ps.setString(1, movil.getIdEmpresa());
+		rs=ps.executeQuery();
+		
+		while(rs.next()) {
+			CargarDatos(movil, rs, usuario);
+		}
+		
+		Conex.close(rs);
+		Conex.close(ps);
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+		
+		return (Object) movil;
 	}
 }
 	

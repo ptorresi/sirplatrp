@@ -193,12 +193,13 @@ public class Movil implements Serializable {
 		
 	}
 
-	public void setTara1(Integer parameter) {
+
+	public void setTara(String parameter) {
 		// TODO Auto-generated method stub
 		
 	}
 
-	public void setCargaMax1(Integer parameter) {
+	public void setCargaMax(String parameter) {
 		// TODO Auto-generated method stub
 		
 	}
