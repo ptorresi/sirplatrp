@@ -23,7 +23,11 @@
 	<jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>	
 	<!-- BootsTrap -->
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-	
+	<!--Iconos de FontAwesome -->
+    <script
+      src="https://kit.fontawesome.com/bd12a30214.js"
+      crossorigin="anonymous"
+    ></script>
 <title>Lista de Clientes</title>
 </head>
 <body>
@@ -37,6 +41,7 @@
 		<span>Listado de Clientes</span>
 		<button id="btnNuevoCliente" data-bs-toggle="modal" data-bs-target="#modalCliente">Nuevo Cliente</button> 
 	
+		<!-- Mensaje de Error que se muestra en la lista de Clientes -->
 		<%
 			if(request.getAttribute("tieneerror") == "si") {
      	%>
@@ -79,7 +84,15 @@
 					<td>${cliente.calle} ${cliente.numero} ${'-'} ${cliente.localidad}></td>
         			<td>${cliente.tipoDoc}</td>
         			<td>${cliente.documento}</td>
-        			<td>aqui van los botones</td>
+        			<td>
+        			
+        				<button type="button" class="btn btn-light" data-bs-toggle="tooltip" data-bs-placement="top" title="Editar"><i class="fa-solid fa-pen-to-square"></i></button>
+        				<button type="button" class="btn btn-light" data-bs-toggle="tooltip" data-bs-placement="top" title="Borrar"><i class="fa-solid fa-trash-can"></i></button>
+        				
+        					
+        				
+        			
+        			</td>
         			
         		</tr>
         	

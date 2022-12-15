@@ -195,4 +195,47 @@ public class ServicioCliente implements Serializable {
 		return existeCliente;
 	}
 
+	public static void mostrarDatoCliente(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
+		String idCliente) throws SQLException {
+		Cliente cliente = new Cliente();
+		ClienteDAO cD = new ClienteDAO();
+		
+		cliente.setIdCliente(idCliente);
+		
+		cliente = (Cliente) cD.CargarClase((Object)cliente, usuarioLogin);
+		BeanCliente bCliente = new BeanCliente();
+		asignarDatosBeanCliente(bCliente,cliente);
+		log.info("Se cargo el objeto cliente a modificar " + cliente.toString());
+		
+		if (cliente!=null) {
+			Gson gson = new Gson();
+			String clienteJson = gson.toJson(null);
+			//TODO terminar de transformar el cliente en json
+		}
+		
+	}
+
+	private static void asignarDatosBeanCliente(BeanCliente bC, Cliente c) {
+		bC.setIdCliente(c.getIdCliente());
+		 bC.setNombre(c.getNombre());;
+		 bC.setApellido(c.getApellido());
+		 bC.setTelefono(c.getTelefono());
+		 bC.setEmail(c.getEmail());
+		 bC.setCalle(c.getCalle());
+		 bC.setNumero(c.getNumero());
+		 bC.setPiso(c.getPiso());
+		 bC.setDto(c.getDto());
+		 bC.setCodPost(c.getCodPost());
+		 bC.setLocalidad(c.getLocalidad());
+		 bC.setProvincia(c.getProvincia());
+		 bC.setPais(c.getPais());
+		 bC.setCondicionIva(c.getCondicionIva());
+		 bC.setDocumento(c.getDocumento());
+		 bC.setNombreFantasia(c.getNombreFantasia());
+		 bC.setTipoDoc(c.getTipoDoc());
+		 bC.setIdUbicacion(c.getusuario().getUbicacion().getIdUbicacion());
+		 bC.setIdEmpresa(c.getusuario().getEmpresa().getIdEmpresa());
+		 bC.setUserName(c.getusuario().getUserName());
+	}
+
 }
