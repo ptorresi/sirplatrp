@@ -23,7 +23,7 @@ public class TestClientes {
 			System.out.println("Error al cargar usuario");
 		}
 		
-		cliente.setIdCliente("134546de-58d1-43ef-98f6-7e2133599d4d");
+		cliente.setIdCliente("001");
 		try {
 			cliente = (Cliente) cD.CargarClase(cliente,usu);
 			

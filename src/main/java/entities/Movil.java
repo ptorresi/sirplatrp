@@ -178,31 +178,13 @@ public class Movil implements Serializable {
 				+ "]";
 	}
 
-	public Object setPatente() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+	
 
-	public Usuario setNroBien() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public void setNombreFantasia(String parameter) {
-		// TODO Auto-generated method stub
+	
 		
-	}
+	
 
-
-	public void setTara(String parameter) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	public void setCargaMax(String parameter) {
-		// TODO Auto-generated method stub
-		
-	}
+	
 	
 	
 

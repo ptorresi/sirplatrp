@@ -13,9 +13,14 @@ import javax.servlet.http.HttpSession;
 
 import org.apache.log4j.Logger;
 
+import com.google.gson.Gson;
+
+import database.ClienteDAO;
 import database.MovilesDAO;
+import entities.Cliente;
 import entities.Movil;
 import entities.Usuario;
+import entities.beans.BeanCamion;
 
 public class ServicioCamion implements Serializable {
 
@@ -35,7 +40,7 @@ public class ServicioCamion implements Serializable {
 		try {
 			req.getRequestDispatcher("camiones.jsp").forward(req, resp);
 		} catch (ServletException | IOException e) {
-			log.error("Error al intentar mostrar l a lista de camiones " 
+			log.error("Error al intentar mostrar la lista de camiones " 
 					+ e.getMessage() + " " + e.getCause());
 		}
 	}
@@ -56,76 +61,98 @@ public class ServicioCamion implements Serializable {
 
 
 
-public static void agregarCamion(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+public static void agregarCamion(HttpServletRequest req, HttpServletResponse resp, Usuario user) throws IOException {
 	//Defino objeto chofer
 	Movil camion = new Movil();
 	//Recupero el chofer logineado
-	Usuario usuarioLogin = null;
-	try {
-		usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
-	} catch (SQLException e1) {
-		// TODO Auto-generated catch block
-		e1.printStackTrace();
-	}
+	Usuario usuarioLogin = user;
+	
 	//1 - Cargo los datos del formulario
-	camion = AsignarDatosCamion(req, resp);
+	camion = AsignarDatosCamiones(req, resp, usuarioLogin);
 	//2 - Valido que el cliente cargado no exista
 	
-			
+	try {
 				if (ExisteMovil(req,resp,camion)) {
 					CargarListaCamionConError(req,resp);
 				}else {
 					if( GuardarMovil(req,resp,camion, usuarioLogin)){
-						mostrarListaCamion(req,resp, usuarioLogin);
+						mostrarListaCamiones(req,resp, usuarioLogin);
 					}
-					
 				}
+		} catch (SQLException e) {
+//					// TODO Auto-generated catch block
+					e.printStackTrace();
+					log.error(e);
+		}
 			
-		
+			
+}
 	
-}
-
-private static boolean ExisteMovil(HttpServletRequest req, HttpServletResponse resp, Movil camion) {
-	// TODO Auto-generated method stub
-	return false;
-}
 
 
-
-private static void mostrarListaCamion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
-	// TODO Auto-generated method stub
+private static boolean ExisteMovil(HttpServletRequest req, HttpServletResponse resp, Movil camion) throws SQLException {
+	boolean existeMovil = false;
+	Movil movilAux = new Movil();
+	MovilesDAO CD = new MovilesDAO();
+	Usuario usuarioLogin = new Usuario();
 	
+	usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
+	
+	movilAux = (Movil) CD.CargarClase(camion.getNroBien(), usuarioLogin);
+	
+	
+		if (movilAux!=null) {
+		if(!movilAux.getIdMovil().isEmpty()) {
+			existeMovil = true;
+		}
+	}
+	
+	return existeMovil;
 }
 
-private static boolean GuardarCamion(HttpServletRequest req, HttpServletResponse resp, Movil movil, Usuario usuarioLogin) {
-	// TODO Auto-generated method stub
-	return false;
+
+
+
+
+private static void CargarListaCamionConError(HttpServletRequest req, HttpServletResponse resp, String msgError) {
+	//TODO hacer funcion de cargar lista camion con Error
 }
 
 private static void CargarListaCamionConError(HttpServletRequest req, HttpServletResponse resp) {
-	// TODO Auto-generated method stub
+	HttpSession session = req.getSession();
 	
+	
+	req.setAttribute("tieneerror", "si");
+	req.setAttribute("mensajeerror", "El camion ya existe. Revise los datos ingresados.");
+	Movil camion = new Movil();
+	MovilesDAO cDao = new MovilesDAO();
+	try {		
+		List<Movil> moviles = new ArrayList<Movil>();
+		moviles = (List<Movil>) cDao.Listar(ServicioLogin.usuarioLogineado(req, resp));
+		
+		req.setAttribute("listacamiones", moviles);
+		
+		req.getRequestDispatcher("camiones.jsp").forward(req, resp);
+	} catch (ServletException | IOException | SQLException e) {
+		log.error("Error al intentar mostrar error en la lista de camiones " + e.getMessage() + " " + e.getCause());
+		
+		
+	}	
 }
 
-private static boolean ExisteCamion(HttpServletRequest req, HttpServletResponse resp, Movil movil) {
-	// TODO Auto-generated method stub
-	return false;
-}
 
-private static Movil AsignarDatosCamion(HttpServletRequest req, HttpServletResponse resp) {
-	// TODO Auto-generated method stub
-	return null;
-}
+
+
 
 @SuppressWarnings("unused")
 private static boolean GuardarMovil(HttpServletRequest req, HttpServletResponse resp, Movil movil, Usuario usuario) {
 	boolean retorno = false;
 	MovilesDAO cDAO = new MovilesDAO();
-	Movil cam = null;
+	Movil cam = new Movil();
     
     try {
-    	cam=(Movil) (cDAO.AgregarDatos((Object) cam, usuario));
-        if(! cam.setPatente().equals(null)) {
+    	cam=(Movil) (cDAO.AgregarDatos((Object) movil, usuario));
+        if(! cam.getNroBien().equals(null)) {
         	retorno=true;
         }
     } catch (SQLException ex) {
@@ -138,32 +165,28 @@ private static boolean GuardarMovil(HttpServletRequest req, HttpServletResponse 
 	return retorno;
 }
 
-private static Movil AsignarDatosCamiones (HttpServletRequest request, HttpServletResponse response) {
+private static Movil AsignarDatosCamiones (HttpServletRequest request, HttpServletResponse response,Usuario login) {
 Movil cam = new Movil ();
 	
 	
-	cam.setIdUbicacion(request.getParameter("txtIdUbic")); 
-	cam.setUserName(request.getParameter("txtUsername")); 
-	cam.setIdEmpresa(request.getParameter("txtIdEmpresa")); 
+	cam.setIdUbicacion (login.getUbicacion().getIdUbicacion()); 
+	cam.setUserName(login.getUserName()); 
+	cam.setIdEmpresa (login.getEmpresa().getIdEmpresa()); 
 	cam.setMarca(request.getParameter("txtMarca"));
 	cam.setModelo(request.getParameter("txtModelo"));
 	cam.setDescripcion(request.getParameter("txtDescripcion"));
 	cam.setPatente(request.getParameter("txtPatente"));
-	cam.setTara(request.getParameter("txtTara"));
-	cam.setCargaMax(request.getParameter("txtCargaMax"));
+	cam.setTara(Integer.parseInt( request.getParameter("txtTara")));
+	cam.setCargaMax(Integer.parseInt( request.getParameter("txtCargaMax")));
 	cam.setNroBien(request.getParameter("txtNroBien"));
 	
 	
 	
-	
-	
-	if(request.getParameter("tdp").equals("USERNAME")) {
-		cam.setNombreFantasia(request.getParameter("txtPatente"));
-	}
+
 	
 return cam;
 }
-private static boolean ExisteCamion1(HttpServletRequest request, HttpServletResponse response, Movil movil) throws ServletException, IOException, SQLException {
+private static boolean ExisteCamion(HttpServletRequest request, HttpServletResponse response, Movil movil) throws ServletException, IOException, SQLException {
 boolean existeCamion = false;
 Movil camAux = new Movil();
 MovilesDAO CD = new MovilesDAO();
@@ -171,19 +194,50 @@ Usuario usuarioLogin = new Usuario();
 
 usuarioLogin = ServicioLogin.usuarioLogineado(request, response);
 
-camAux = CD.CargarClase(movil.setPatente(), movil.setNroBien(), usuarioLogin);  
+camAux = (Movil) CD.CargarClase( movil , usuarioLogin);  
 if (camAux!=null) {
-	if(!camAux.setNroBien().equals("")) {
+	if(!camAux.getNroBien().equals("")) {
 		existeCamion = true;
 	}
 }
 
+
+
 return existeCamion;
 }
 
-public static void agregarCamion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
-	// TODO Auto-generated method stub
-	
-}
+public static void mostrarDatoCamion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
+		String idMovil) throws SQLException {
+	Movil camion = new Movil();
+		MovilesDAO cD = new MovilesDAO();
 
+		camion.setIdMovil(idMovil);
+
+		camion = (Movil) cD.CargarClase((Object)camion, usuarioLogin);
+		BeanCamion bCamion = new BeanCamion();
+		asignarDatosBeanCamion(bCamion,camion);
+		log.info("Se cargo el objeto camin a modificar " + camion.toString());
+
+		if (camion!=null) {
+			Gson gson = new Gson();
+			String caminJson = gson.toJson(null);
+			//TODO terminar de transformar el cliente en json
+		}
+
+	}
+
+private static void asignarDatosBeanCamion(BeanCamion bC, Movil c) {
+	bC.setIdMovil(c.getIdMovil()); 
+	 bC.setuserName(c.getUserName());  
+	 bC.setidEmpresa(c.getIdEmpresa()); 
+	 bC.setMarca(c.getMarca()); 
+	 bC.setModelo(c.getModelo()); 
+	 bC.setDescripcion(c.getDescripcion());
+	 bC.setPatente(c.getPatente()); 
+	 bC.setTara(c.getTara()); 
+	 bC.setCargaMax(c.getCargaMax());
+	 bC.setidUbicacion(c.getIdUbicacion()); 
+	 bC.setNroBien(c.getNroBien()); 
+	 
+}
 }

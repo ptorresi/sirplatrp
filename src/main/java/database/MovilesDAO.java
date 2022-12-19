@@ -94,8 +94,7 @@ public class MovilesDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.moviles.NRO_BIEN+ " = ?, "
 				+ Colecciones.moviles.UBICACION + " = ?, "
 				+ Colecciones.moviles.USUARIO+ " = ?, "
-				+ Colecciones.moviles.EMPRESA+ " = ?, "
-
+				+ Colecciones.moviles.EMPRESA+ " = ? "
 				+ " WHERE " + Colecciones.moviles.ID + " = ?";
 //		
 //		
@@ -279,18 +278,20 @@ registrosAfectados = ps.executeUpdate();
 		
 	}
 
-	public Movil CargarClase (Object setPatente, Usuario setNroBien, Usuario usuarioLogin) throws SQLException {
+	public Movil CargarClase (String nroBien, Usuario usuarioLogin) throws SQLException {
 		Movil retorno = null;
 		Connection cnn = null;
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		
+		String idEmpresa = usuarioLogin.getEmpresa().getIdEmpresa();
+		
 		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 		
-		ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_USUARIO + " AND " + BY_NROBIEN );
-		ps.setObject(1, setPatente);
-		ps.setObject(2, setNroBien);
-		ps.setString(3, usuarioLogin.getEmpresa().getIdEmpresa());
+		ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_EMPRESA + " AND " + BY_NROBIEN );
+		ps.setObject(1, idEmpresa);
+		ps.setObject(2, nroBien);
+		
 		rs=ps.executeQuery();
 		
 		while(rs.next()) {

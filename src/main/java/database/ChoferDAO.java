@@ -101,7 +101,7 @@ public class ChoferDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.choferes.PAIS + " = ? , "
 				+ Colecciones.choferes.EMPRESA +" = ? , "
 				+ Colecciones.choferes.UBICACION +" = ? , "
-				+ Colecciones.choferes.USERNAME + " = ? , "
+				+ Colecciones.choferes.USERNAME + " = ?  "
 				+ " WHERE " + Colecciones.choferes.ID + " = ?";
 		
 		private static final String SQL_DELETE = 
