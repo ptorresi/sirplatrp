@@ -11,6 +11,7 @@ import org.apache.log4j.Logger;
 
 
 import colecciones.Colecciones;
+import entities.Cliente;
 import entities.Empresa;
 import entities.Ubicacion;
 import entities.Usuario;
@@ -72,9 +73,13 @@ public class UbicacionDAO extends FuncionesConex implements Serializable {
 			+ Colecciones.Ubicaciones.NOMBRE + " = ? ,"
 			+ Colecciones.Ubicaciones.EMPRESA + " = ? ) "
 			+ "WHERE " + Colecciones.Ubicaciones.ID + " = ? ";
-	/**
-	 * 
-	 */
+	
+		
+		private static final String SQL_DELETE = 
+				"DELETE FROM " +  Colecciones.Ubicaciones.NOMBRE_TABLA
+			+ " WHERE " + Colecciones.Ubicaciones.ID + " = ?" ;
+
+	 
 	@Override
 	public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
 		Ubicacion ubiAux = new Ubicacion();
@@ -112,20 +117,103 @@ public class UbicacionDAO extends FuncionesConex implements Serializable {
 
 	@Override
 	public boolean ModificarDatos(Object o, Usuario usuario) throws SQLException {
-		// TODO Auto-generated method stub
-		return false;
+		//Defino Conexion
+				Connection cnn = null;
+				PreparedStatement ps = null;		
+				Integer registrosAfectados = 0;
+				
+				//Defino un objeto cliente 
+				Ubicacion ubicacion = new Ubicacion();
+				//le casteo el objeto o de los parametros
+				ubicacion = (Ubicacion) o;
+				Boolean retorno = false;
+				
+				//si existe una conexxion transaccional 
+				cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);
+				
+				ps = cnn.prepareStatement(SQL_UPDATE);
+//				ps.setString(1, idUbicacion);
+				ps.setString(1, ubicacion.getCodUbicacion());
+				ps.setString(2, usuario.getEmpresa().getIdEmpresa());
+				ps.setString(3, ubicacion.getNombreUbicacion());
+				
+				registrosAfectados = ps.executeUpdate();
+				
+				retorno=registrosAfectados>0?true:false;
+				
+				Conex.close(ps);
+				
+				if(connTrans==null) {
+					Conex.close(cnn);
+				}
+				
+				log.info("Se realizo la modificacion de la ubicacion " + ubicacion.toString());
+				
+				return retorno;
+				
 	}
 
 	@Override
 	public boolean BorrarDatos(Object o, Usuario usuario) throws SQLException {
-		// TODO Auto-generated method stub
-		return false;
+		Connection cnn = null;
+		PreparedStatement ps = null;		
+		Integer registrosAfectados = 0;
+		
+		Ubicacion ubicacion = new Ubicacion();
+		//le casteo el objeto o de los parametros
+		ubicacion = (Ubicacion) o;
+		Boolean retorno = false;
+		
+		//si existe una conexxion transaccional 
+		cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);	
+		
+		ps = cnn.prepareStatement(SQL_DELETE);
+		ps.setString(1, ubicacion.getIdUbicacion());
+//		revisarlineacodigoarriba
+		registrosAfectados = ps.executeUpdate();
+		
+		retorno=registrosAfectados>0?true:false;
+		
+		Conex.close(ps);
+		
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+		
+		log.info("Se realizo la baja de la ubicacion " + ubicacion.toString());
+		
+		
+		
+		
+		return retorno;
 	}
 
 	@Override
 	public Object CargarClase(Object o, Usuario usuario) throws SQLException {
-		// TODO Auto-generated method stub
-		return null;
+		Ubicacion ubicacion = null;
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		
+		ubicacion=(Ubicacion)o;
+		
+		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		
+		ps=cnn.prepareStatement(SQL_BASE + " WHERE "  + BY_ID );
+		ps.setString(1, ubicacion.getIdUbicacion());
+		rs=ps.executeQuery();
+		
+		while(rs.next()) {
+			CargarDatos(ubicacion, rs);
+		}
+		
+		Conex.close(rs);
+		Conex.close(ps);
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+		
+		return (Object) ubicacion;
 	}
 
 	public Ubicacion CargarClase(String idUbicacion, String idEmpresa) throws SQLException {

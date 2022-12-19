@@ -46,10 +46,11 @@
 			if(request.getAttribute("tieneerror") == "si") {
      	%>
      			
-			<div class="alert alert-danger" role="alert">
-			  <%= request.getAttribute("mensajeerror") %>
+			
+ 			<div class="alert alert-danger alert-dismissible fade show" role="alert">
+			  <strong><%= request.getAttribute("mensajeerror") %></strong> 
+			  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 			</div>
- 			
      				
      				
      	<%} %>
@@ -77,7 +78,7 @@
         	<c:forEach var="cliente" items="${listaclientes}" varStatus="orderCli">
         		<tr>
         			<td>${orderCli.count}</td>
-        			<td class="visually-hidden">${cliente.idCliente}</td>
+        			<td class="visually-hidden" id="idCliente_${orderCli.count}" >${cliente.idCliente}</td>
         			<td>${cliente.nombre} ${cliente.apellido}</td>
 					<td>${cliente.telefono}</td>
 					<td>${cliente.email}</td>
@@ -85,11 +86,12 @@
         			<td>${cliente.tipoDoc}</td>
         			<td>${cliente.documento}</td>
         			<td>
-        			
-        				<button type="button" class="btn btn-light" data-bs-toggle="tooltip" data-bs-placement="top" title="Editar"><i class="fa-solid fa-pen-to-square"></i></button>
-        				<button type="button" class="btn btn-light" data-bs-toggle="tooltip" data-bs-placement="top" title="Borrar"><i class="fa-solid fa-trash-can"></i></button>
         				
-        					
+        				<button type="button" class="btn btn-light" data-bs-toggle="modal" 
+        					data-bs-placement="top" data-bs-target="#modalCliente"  title="Editar"
+        					id="btnEditarCliente_${orderCli.count}" name="btnEditarCliente"
+        					onclick="mostrarCliente(this,<%= usuariologin.getIdUsuario()%>)"><i class="fa-solid fa-pen-to-square"></i></button>
+        				<button type="button" class="btn btn-light" data-bs-toggle="tooltip" data-bs-placement="top" title="Borrar"><i class="fa-solid fa-trash-can"></i></button>
         				
         			
         			</td>
@@ -130,5 +132,10 @@
 		    } )
 		});
 		</script>
+		
+		<script
+	      type="application/javascript"
+	      src="./js/funcionesclientes.js">
+	    </script>
 </body>
 </html>

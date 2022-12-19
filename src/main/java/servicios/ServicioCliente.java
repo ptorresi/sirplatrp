@@ -3,6 +3,7 @@ package servicios;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.PrintWriter;
 import java.io.Serializable;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -196,24 +197,42 @@ public class ServicioCliente implements Serializable {
 	}
 
 	public static void mostrarDatoCliente(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
-		String idCliente) throws SQLException {
-		Cliente cliente = new Cliente();
-		ClienteDAO cD = new ClienteDAO();
+			String idCliente) throws SQLException{
 		
-		cliente.setIdCliente(idCliente);
+		Cliente cliente=new Cliente();	//Defino objeto Cliente
+		ClienteDAO cD = new ClienteDAO(); //Defino objeto ClienteDAO
+		BeanCliente bCliente = new BeanCliente(); //Defino objeto del tipo BeanCliente
 		
-		cliente = (Cliente) cD.CargarClase((Object)cliente, usuarioLogin);
-		BeanCliente bCliente = new BeanCliente();
-		asignarDatosBeanCliente(bCliente,cliente);
+		
+		cliente.setIdCliente(idCliente);  //Seteo el id del cliente;
+		
+		cliente = (Cliente) cD.CargarClase(cliente, usuarioLogin); //Cargo los datos del objeto cliente
+		
 		log.info("Se cargo el objeto cliente a modificar " + cliente.toString());
-		
-		if (cliente!=null) {
-			Gson gson = new Gson();
-			String clienteJson = gson.toJson(null);
-			//TODO terminar de transformar el cliente en json
+		try {
+			if(cliente!=null) {
+				asignarDatosBeanCliente(bCliente, cliente); //Le paso los datos del objeto cliente al bean.
+				
+				Gson gson = new Gson(); //Defino un objeto Gson
+				String clienteJson = gson.toJson(bCliente); //transformo en Json el Bean
+				PrintWriter printWriter;
+				printWriter = resp.getWriter();  //Inicializo un objeto Writer
+				resp.setContentType("application/json");
+				resp.setCharacterEncoding("UTF-8");
+				printWriter.write(clienteJson);
+				printWriter.close();
+			}
+			
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+			log.info("La consulta de cliente no devolvio respuesta valida - idCliente: " + idCliente);
 		}
-		
+			
 	}
+	
+	
+
 
 	private static void asignarDatosBeanCliente(BeanCliente bC, Cliente c) {
 		bC.setIdCliente(c.getIdCliente());

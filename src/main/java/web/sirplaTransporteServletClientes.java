@@ -63,7 +63,12 @@ public class sirplaTransporteServletClientes extends HttpServlet implements Seri
 				break;
 			case "MOSTRARCLIENTE":
 				String idCliente = req.getParameter("id");
-				ServicioCliente.mostrarDatoCliente(req,resp,usuarioLogin, idCliente);
+				try {
+					ServicioCliente.mostrarDatoCliente(req,resp,usuarioLogin, idCliente);
+				} catch (SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
 				break;
 			}
 			
