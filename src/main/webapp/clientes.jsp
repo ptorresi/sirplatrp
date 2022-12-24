@@ -105,6 +105,9 @@
     <!-- Para que ande en vscode comentar -->
     <!-- Estructura del Modal de Clientes -->
     <jsp:include page="/WEB-INF/modales/modalCliente.jsp"></jsp:include>
+    <!-- Estructura del Modal de Clientes -->
+    <jsp:include page="/WEB-INF/modales/modalConfirmacionBorrar.jsp"></jsp:include>
+    
 
 </div>
 

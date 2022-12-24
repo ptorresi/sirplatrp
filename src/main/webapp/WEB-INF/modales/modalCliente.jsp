@@ -1,5 +1,7 @@
-
 <!-- Modal -->
+
+
+
 <div class="modal" id="modalCliente" tabindex="-1"
 	aria-labelledby="modalFichaClienteTitle" aria-hidden="true">
 	<div class="modal-dialog modal-dialog-centered modal-lg">
@@ -11,10 +13,10 @@
 					aria-label="Close"></button>
 			</div>
 			<div class="modal-body">
-				<form id="frmFichaCliente"
-					action="${pageContext.request.contextPath}/sirplaTransporteServletClientes?accion=ALTACLIENTE"
-					method="post">
+				<form id="frmFichaCliente">
+					
 					<input type="hidden" name="tipoABM" id="tipoABM">
+					<input type="hidden" name="idCliente" id="idCliente">
 					<div class="row">
 						<div class="col-md-6">
 							<label for="txtNombre" class="form-label">Nombre</label> <input
@@ -128,7 +130,14 @@
 			<div class="modal-footer">
 				<button type="button" class="btn btn-secondary"
 					data-bs-dismiss="modal">Cerrar</button>
-				<input type="Submit" class="btn btn-primary">
+				<input type="Submit" class="btn btn-primary" id="submitAltaNuevoCliente">
+					
+				<input type="Submit" class="btn btn-primary" id="modalClienteModificarCliente" 
+				value="Modificar">
+					
+					
+				
+				
 			</div>
 			</form>
 

@@ -77,7 +77,7 @@ public class ServicioCliente implements Serializable {
 		
 				try {
 					if (ExisteCliente(req,resp,cliente)) {
-						CargarListaClienteConError(req,resp);
+						CargarListaClienteConError(req,resp, "El Cliente ya existe. Verifique los datos..");
 					}else {
 						if( GuardarCliente(req,resp,cliente, usuarioLogin)){
 							mostrarListaCliente(req,resp, usuarioLogin);
@@ -119,12 +119,12 @@ public class ServicioCliente implements Serializable {
 	 * @param resp
 	 */
 	@SuppressWarnings("unchecked")
-	private static void CargarListaClienteConError(HttpServletRequest req, HttpServletResponse resp) {
+	private static void CargarListaClienteConError(HttpServletRequest req, HttpServletResponse resp, String msg) {
 		HttpSession session = req.getSession();
 		
 		
 		req.setAttribute("tieneerror", "si");
-		req.setAttribute("mensajeerror", "El Cliente ya existe. Revise los datos ingresados.");
+		req.setAttribute("mensajeerror", msg);
 		Cliente cli = new Cliente();
 		ClienteDAO cDao = new ClienteDAO();
 		try {		
@@ -144,6 +144,7 @@ public class ServicioCliente implements Serializable {
 
 	private static Cliente AsignarDatosClientes(HttpServletRequest request, HttpServletResponse response) {
 		Cliente cli = new Cliente();
+			
 			
 			cli.setNombre(request.getParameter("txtNombre"));
 			cli.setApellido(request.getParameter("txtApellido"));
@@ -255,6 +256,38 @@ public class ServicioCliente implements Serializable {
 		 bC.setIdUbicacion(c.getusuario().getUbicacion().getIdUbicacion());
 		 bC.setIdEmpresa(c.getusuario().getEmpresa().getIdEmpresa());
 		 bC.setUserName(c.getusuario().getUserName());
+	}
+
+	public static void modificarDatosCliente(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws SQLException  {
+		Cliente clienteOld = new Cliente();
+		Cliente clienteNew = new Cliente();
+		ClienteDAO cD = new ClienteDAO();
+		
+		clienteNew = AsignarDatosClientes(req, resp);
+		clienteNew.setIdCliente(req.getParameter("idCliente"));
+		
+		log.info("Se cargo el cliente a modificar -" + clienteNew.toString());
+		
+		clienteOld.setIdCliente(req.getParameter("idCliente"));
+		clienteOld = (Cliente) cD.CargarClase(clienteOld, usuarioLogin);
+		log.info("Se cargo el cliente original - " + clienteOld.toString());
+		clienteNew.setUsuario(clienteOld.getusuario());
+		
+		if(clienteNew.getusuario()==null) {
+			clienteNew.setUsuario(usuarioLogin);
+		}
+		
+		
+		if(!clienteOld.equals(clienteNew)) {
+			if(cD.ModificarDatos(clienteNew, usuarioLogin)) {
+				log.info("Se grabo la actualizacion del cliente");
+				
+				mostrarListaCliente(req,resp, usuarioLogin);
+			}else{
+				CargarListaClienteConError(req,resp, "Fallo en la actualización del cliente. No se afectaros registros");
+			}
+		}
+		
 	}
 
 }

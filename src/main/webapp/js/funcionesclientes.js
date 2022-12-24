@@ -1,4 +1,30 @@
 
+
+	
+	
+	function OcultarModificacion(){
+		
+		document.getElementById('modalClienteModificarCliente').style.display="none";
+		document.getElementById('submitAltaNuevoCliente').style.display="block";
+	}
+	
+	function OcultarSubmit(){
+		document.getElementById('modalClienteModificarCliente').style.display="block";
+		document.getElementById('submitAltaNuevoCliente').style.display="none";
+	}
+	
+	function formularioAgregar(){
+		let formCliente = document.getElementById('frmFichaCliente');
+		formCliente.setAttribute('action', '/sirpla-transporte/sirplaTransporteServletClientes?accion=ALTACLIENTE');
+		formCliente.setAttribute('method','POST');
+	}
+	
+	function formularioModificar(){
+		let formCliente = document.getElementById('frmFichaCliente');
+		formCliente.setAttribute('action', '/sirpla-transporte/sirplaTransporteServletClientes?accion=EDITARCLIENTE');
+		formCliente.setAttribute('method', 'POST');
+	}
+
 	/**
 		Funcion que carga los datos del cliente mediante la llamada de ajax y un json, pasando el idUser logineado y el idCliente 
 		que quiere cargar el usuario
@@ -7,6 +33,8 @@
 		let indice = btn.id.split("_");
 		let idCliente = document.getElementById('idCliente_'+indice[1]).innerText;
 		
+		OcultarSubmit();
+		formularioModificar();
 		blanquearFormularioModal();
 		
 		let cliente = new Object();
@@ -61,6 +89,7 @@
 	*/
 	function asignarDatosAModal(cliente){
 		document.getElementById('tipoABM').value="M";
+		document.getElementById('idCliente').value=cliente.id;
 		document.getElementById('txtNombre').value=cliente.nombre;
 		document.getElementById('txtApellido').value=cliente.apellido;
 		document.getElementById('txtCalle').value=cliente.calle;
@@ -78,6 +107,7 @@
 		document.getElementById('nroDocumento').value=cliente.documento;
 		
 		
+		
 	}
 	
 	
@@ -87,6 +117,8 @@
 	let btnNuevoCliente = document.getElementById('btnNuevoCliente');
 	if(btnNuevoCliente){
 		btnNuevoCliente.addEventListener('click', (e)=>{
+			OcultarModificacion();
+			formularioAgregar();
 			document.getElementById('tipoABM').value="A";
 			blanquearFormularioModal();
 		})
@@ -111,6 +143,8 @@
 			document.getElementById('tdp').value="";
 			document.getElementById('condicionAfip').value="";
 			document.getElementById('nroDocumento').value="";
+			
+			
 	}
 	
 	

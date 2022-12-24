@@ -217,9 +217,9 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		ps.setString(14,cliente.getDocumento());
 		ps.setString(15,cliente.getNombreFantasia());
 		ps.setString(16, cliente.getTipoDoc());
-		ps.setString(17, usuario.getEmpresa().getIdEmpresa());
-		ps.setString(18, usuario.getUbicacion().getIdUbicacion());
-		ps.setString(19, usuario.getUserName());
+		ps.setString(17, cliente.getusuario().getEmpresa().getIdEmpresa());
+		ps.setString(18, cliente.getusuario().getUbicacion().getIdUbicacion());
+		ps.setString(19, cliente.getusuario().getUserName());
 		ps.setString(20, cliente.getIdCliente());
 		
 		registrosAfectados = ps.executeUpdate();
