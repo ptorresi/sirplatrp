@@ -108,7 +108,6 @@ public ServicioChofer() {
 	
 
 	private static void CargarListaChoferConError(HttpServletRequest req, HttpServletResponse resp) {
-		// TODO Auto-generated method stub
 		
 	}
 

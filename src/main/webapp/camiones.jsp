@@ -36,7 +36,19 @@
 <div class="container">
 	<div class="header">
 		<span>Listado de Camiones</span>
-		<button id="btnNuevoCamion" data-bs-toggle="modal" data-bs-target="#modalCamion">Camion nuevo</button> 
+		<button id="btnNuevoCamion" data-bs-toggle="modal" data-bs-target="#modalCamion" onclick="mostrarNuevo()">Camion nuevo</button> 
+	<%
+			if(request.getAttribute("tieneerror") == "si") {
+     	%>
+     			
+			<div class="alert alert-danger" role="alert">
+			  <%= request.getAttribute("mensajeerror") %>
+			</div>
+ 			
+     				
+     				
+     	<%} %>
+	
 	</div>
 
 
@@ -64,20 +76,27 @@
         	 <c:forEach var="camiones" items="${listaCamiones}" varStatus="orderCli">
         		<tr>
         			<td>${orderCli.count}</td>
-        			<td class="visually-hidden">${camiones.idMovil}</td>
-        			<td>${camiones.nroBien}</td>
-        			<td>${camiones.marca} </td>
-					<td>${camiones.modelo}</td>
-					<td>${camiones.descripcion}</td>
-					<td>${camiones.patente}</td>
-        			<td>${camiones.tara}</td>
-        			<td>${camiones.cargaMax}</td>
-        			<td class="visually-hidden">${camiones.idUbicacion}</td>
-                    <td class="visually-hidden">${camiones.userName}</td>
-                    <td class="visually-hidden">${camiones.idEmpresa}</td>
-        			<td><i class='bx bx-trash'></i> 
-                        <i class='bx bx-edit' ></i>
+        			<td class="visually-hidden" id="idMovil_${orderCli.count}">${camiones.idMovil}</td>
+        			<td id="nroBien_${orderCli.count}">${camiones.nroBien}</td>
+        			<td id="marca_${orderCli.count}">${camiones.marca} </td>
+					<td id="modelo_${orderCli.count}">${camiones.modelo}</td>
+					<td id="descripcion_${orderCli.count}">${camiones.descripcion}</td>
+					<td id="patente_${orderCli.count}">${camiones.patente}</td>
+        			<td id="tara_${orderCli.count}">${camiones.tara}</td>
+        			<td id="cargaMax_${orderCli.count}">${camiones.cargaMax}</td>
+        			<td id="idUbicacion_${orderCli.count}" class="visually-hidden">${camiones.idUbicacion}</td>
+                    <td id="userName_${orderCli.count}" class="visually-hidden">${camiones.userName}</td>
+                    <td id="idEmpresa_${orderCli.count}" class="visually-hidden">${camiones.idEmpresa}</td>
+        			<td>
+        			<button class="btn" data-bs-toggle="modal" data-bs-target="#modalCamion">
+                        <i id="btneditar_${orderCli.count}" class='bx bx-edit' onclick="detectarCamion(this)" ></i>
+                    </button>
+        			<button class="btn" onclick="borrarCamion(this)">
+        			<i class='bx bx-trash'></i> 
+        			</button>
                     </td>
+        			
+        			
         			
         		</tr>
         	
@@ -115,5 +134,8 @@
 		    } )
 		});
 		</script>
+		
+		<script src="./js/funcioncamion.js"></script>
+		
 </body>
 </html>

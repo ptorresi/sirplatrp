@@ -57,7 +57,8 @@ public class sirplaTransporteServletCamiones extends HttpServlet implements Seri
 		if(accion!=null) {
 			if(accion.equals("LISTARCAMIONES")) {
 				ServicioCamion.mostrarListaCamiones(req,resp,usuarioLogin);
-			}
+			} 
+			
 		}
 		
 		
@@ -89,11 +90,16 @@ protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws S
 				
 				ServicioCamion.agregarCamion(req, resp, usuarioLogin);
 				
-					log.error("Error al intentar agregar chofer");
+					log.error("Error al intentar agregar camion");
 				
 				
 				
 			}
+			if(accion.equals("EDITARCAMION")) {
+				ServicioCamion.modificarCamion(req,resp,usuarioLogin);
+				
+
+			} 
 		}
 		
 		

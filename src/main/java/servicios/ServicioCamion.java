@@ -11,6 +11,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+import org.apache.bcel.generic.IF_ACMPEQ;
 import org.apache.log4j.Logger;
 
 import com.google.gson.Gson;
@@ -114,31 +115,29 @@ private static boolean ExisteMovil(HttpServletRequest req, HttpServletResponse r
 
 
 
-private static void CargarListaCamionConError(HttpServletRequest req, HttpServletResponse resp, String msgError) {
-	//TODO hacer funcion de cargar lista camion con Error
-}
-
 private static void CargarListaCamionConError(HttpServletRequest req, HttpServletResponse resp) {
 	HttpSession session = req.getSession();
 	
 	
 	req.setAttribute("tieneerror", "si");
-	req.setAttribute("mensajeerror", "El camion ya existe. Revise los datos ingresados.");
-	Movil camion = new Movil();
+	req.setAttribute("mensajeerror", "El Camion ya existe. Revise los datos ingresados.");
+	Movil cli = new Movil();
 	MovilesDAO cDao = new MovilesDAO();
 	try {		
 		List<Movil> moviles = new ArrayList<Movil>();
 		moviles = (List<Movil>) cDao.Listar(ServicioLogin.usuarioLogineado(req, resp));
 		
-		req.setAttribute("listacamiones", moviles);
+		req.setAttribute("listaCamiones", moviles);
 		
 		req.getRequestDispatcher("camiones.jsp").forward(req, resp);
 	} catch (ServletException | IOException | SQLException e) {
 		log.error("Error al intentar mostrar error en la lista de camiones " + e.getMessage() + " " + e.getCause());
 		
 		
-	}	
+	}
 }
+
+
 
 
 
@@ -206,38 +205,101 @@ if (camAux!=null) {
 return existeCamion;
 }
 
-public static void mostrarDatoCamion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
-		String idMovil) throws SQLException {
-	Movil camion = new Movil();
-		MovilesDAO cD = new MovilesDAO();
+//public static void mostrarDatoCamion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
+//		String idMovil) throws SQLException {
+//	Movil camion = new Movil();
+//		MovilesDAO cD = new MovilesDAO();
+//
+//		camion.setIdMovil(idMovil);
+//
+//		camion = (Movil) cD.CargarClase((Object)camion, usuarioLogin);
+//		BeanCamion bCamion = new BeanCamion();
+//		asignarDatosBeanCamion(bCamion,camion);
+//		log.info("Se cargo el objeto camin a modificar " + camion.toString());
+//
+//		if (camion!=null) {
+//			Gson gson = new Gson();
+//			String caminJson = gson.toJson(null);
+//			//TODO terminar de transformar el cliente en json
+//		}
+//
+//	}
+//
+//private static void asignarDatosBeanCamion(BeanCamion bC, Movil c) {
+//	bC.setIdMovil(c.getIdMovil()); 
+//	 bC.setuserName(c.getUserName());  
+//	 bC.setidEmpresa(c.getIdEmpresa()); 
+//	 bC.setMarca(c.getMarca()); 
+//	 bC.setModelo(c.getModelo()); 
+//	 bC.setDescripcion(c.getDescripcion());
+//	 bC.setPatente(c.getPatente()); 
+//	 bC.setTara(c.getTara()); 
+//	 bC.setCargaMax(c.getCargaMax());
+//	 bC.setidUbicacion(c.getIdUbicacion()); 
+//	 bC.setNroBien(c.getNroBien()); 
+//	 
+//
 
-		camion.setIdMovil(idMovil);
 
-		camion = (Movil) cD.CargarClase((Object)camion, usuarioLogin);
-		BeanCamion bCamion = new BeanCamion();
-		asignarDatosBeanCamion(bCamion,camion);
-		log.info("Se cargo el objeto camin a modificar " + camion.toString());
+private static Movil AsignarDatosCamionesModificados (HttpServletRequest request, HttpServletResponse response,Usuario login) {
+Movil cam = new Movil ();
+	
+	
+	cam.setUserName(login.getUserName()); 
+	cam.setMarca(request.getParameter("txtMarca"));
+	cam.setModelo(request.getParameter("txtModelo"));
+	cam.setDescripcion(request.getParameter("txtDescripcion"));
+	cam.setPatente(request.getParameter("txtPatente"));
+	cam.setTara(Integer.parseInt( request.getParameter("txtTara")));
+	cam.setCargaMax(Integer.parseInt( request.getParameter("txtCargaMax")));
+	cam.setNroBien(request.getParameter("txtNroBien"));
+	cam.setIdMovil(request.getParameter("idCamion"));
+	
+	
 
-		if (camion!=null) {
-			Gson gson = new Gson();
-			String caminJson = gson.toJson(null);
-			//TODO terminar de transformar el cliente en json
-		}
-
-	}
-
-private static void asignarDatosBeanCamion(BeanCamion bC, Movil c) {
-	bC.setIdMovil(c.getIdMovil()); 
-	 bC.setuserName(c.getUserName());  
-	 bC.setidEmpresa(c.getIdEmpresa()); 
-	 bC.setMarca(c.getMarca()); 
-	 bC.setModelo(c.getModelo()); 
-	 bC.setDescripcion(c.getDescripcion());
-	 bC.setPatente(c.getPatente()); 
-	 bC.setTara(c.getTara()); 
-	 bC.setCargaMax(c.getCargaMax());
-	 bC.setidUbicacion(c.getIdUbicacion()); 
-	 bC.setNroBien(c.getNroBien()); 
-	 
+	
+return cam;
 }
+
+public static void modificarCamion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+	Movil camionold = new Movil();
+	Movil camionNew = new Movil();
+	MovilesDAO movilDaoCamion = new MovilesDAO();
+	try {
+		//1 - Cargo los datos del formulario
+		camionNew = AsignarDatosCamionesModificados(req, resp, usuarioLogin);
+		//2 - Valido que el cliente cargado no exista
+		camionold.setIdMovil(camionNew.getIdMovil());
+		
+		camionold = (Movil) movilDaoCamion.CargarClase(camionold, usuarioLogin);
+	    
+		camionNew.setIdEmpresa(camionold.getIdEmpresa());
+		camionNew.setUserName(camionold.getUserName());
+		camionNew.setIdUbicacion(camionold.getIdUbicacion());
+		
+		
+		if (!camionold.equals(camionNew)) {
+	    	if (movilDaoCamion.ModificarDatos(camionNew, usuarioLogin)){
+	    		mostrarListaCamiones(req,resp, usuarioLogin);	
+	    	}else {
+	    		CargarListaCamionConError(req,resp);
+	    	}
+	    }
+////				if (ExisteMovil(req,resp,camionold)) {
+//					CargarListaCamionConError(req,resp);
+//				}else {
+//					if( GuardarMovil(req,resp,camionNew, usuarioLogin)){
+//						mostrarListaCamiones(req,resp, usuarioLogin);
+//					}
+//				}
+		} catch (SQLException e) {
+//					// TODO Auto-generated catch block
+					e.printStackTrace();
+					log.error(e);
+		}
+			
+			
+}
+	
+
 }

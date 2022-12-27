@@ -171,6 +171,7 @@ public class MovilesDAO extends FuncionesConex implements Serializable {
 		ps.setString(8, movil.getIdUbicacion());
 		ps.setString(9, usuario.getUserName());
 		ps.setString(10, movil.getIdEmpresa());
+		ps.setString(11, movil.getIdMovil());
 		
 registrosAfectados = ps.executeUpdate();
 		
@@ -314,7 +315,7 @@ registrosAfectados = ps.executeUpdate();
 		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 		
 		ps=cnn.prepareStatement(SQL_BASE + " WHERE "  + BY_ID );
-		ps.setString(1, movil.getIdEmpresa());
+		ps.setString(1, movil.getIdMovil());
 		rs=ps.executeQuery();
 		
 		while(rs.next()) {

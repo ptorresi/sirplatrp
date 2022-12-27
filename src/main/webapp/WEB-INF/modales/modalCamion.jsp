@@ -8,6 +8,7 @@
         <div class="modal-body">
             <form id="frmFichaCamiones" action="${pageContext.request.contextPath}/sirplaTransporteServletCamiones?accion=ALTACAMION" method="post">
                 <input type="hidden" name="tipoABM" id="tipoABM">
+                <input type="hidden" name="idCamion" id="idCamion">
                 <div class="row">
                   <div class="col-md-4">
                       <label for="txtMarca" class="form-label">Marca</label> 
@@ -58,7 +59,13 @@
                   
           <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-          <input type="submit" class="btn btn-primary">Guardar>
+          
+          <input type="submit" class="btn btn-primary" value="Guardar" id="submitCamionAlta">
+          
+        	<input type="submit" value="Modificar" class="btn btn-primary" id="modalCamionModificar">
+        	
+        	
+        
         </div>            
                               
             </form>
