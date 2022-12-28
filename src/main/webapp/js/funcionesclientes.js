@@ -1,6 +1,6 @@
 
 
-	
+	var idClienteABorrar;
 	
 	function OcultarModificacion(){
 		
@@ -236,3 +236,27 @@
 		})
 	}
 	
+	
+	/**
+	codigo que controla el formulario modal de borrado
+	*/
+	function borrarCliente(btn, idUsuario){
+		let indice = btn.id.split("_");
+		idClienteABorrar = document.getElementById('idCliente_'+indice[1]).innerText;
+		
+		let idClienteModal = document.getElementById('id').value;
+		idClienteModal=idClienteABorrar;
+		
+		let parrafo1 = document.getElementById('parrafo1').innerText;
+		parrafo1=document.getElementById('nombreCliente_' + indice[1]).innerText;
+	}
+	
+	
+	btnBorrarModal = document.getElementById('submitBorrar');
+	btnBorrarModal.addEventListener('click', (e)=>{
+		e.preventDefault;
+		let frmBaja = document.getElementById('frmConfirmDelete');
+		frmBaja.setAttribute('action', '/sirpla-transporte/sirplaTransporteServletClientes?accion=BAJACLIENTE');
+		frmBaja.setAttribute('method','POST');
+		frmBaja.submit();
+	})

@@ -290,4 +290,21 @@ public class ServicioCliente implements Serializable {
 		
 	}
 
+	public static void borrarDatoCliente(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String idCliente) {
+		
+		ClienteDAO cd = new ClienteDAO();
+		Cliente cliente = new Cliente();
+		cliente.setIdCliente(idCliente);
+		try {
+			if(cd.BorrarDatos(cliente, usuarioLogin)) {
+				mostrarListaCliente(req,resp, usuarioLogin);
+			}
+			log.info("Se borro el siguiente dato: " + cliente.toString());
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+	}
+
 }

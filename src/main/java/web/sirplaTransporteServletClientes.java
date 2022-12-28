@@ -70,16 +70,9 @@ public class sirplaTransporteServletClientes extends HttpServlet implements Seri
 					e.printStackTrace();
 				}
 				break;
-			case "ELIMINAR":
-//				try {
-//					String id = req.getParameter("idCliente");
-//				
-//					ServicioCliente.modificarDatosCliente(req, resp, usuarioLogin);
-//					
-//				} catch (SQLException e) {
-//					// TODO Auto-generated catch block
-//					e.printStackTrace();
-//				}
+			case "BAJACLIENTE":
+				String idClienteBaja = req.getParameter("id");
+				ServicioCliente.borrarDatoCliente(req, resp, usuarioLogin, idClienteBaja);
 				
 				break;
 			}
@@ -116,6 +109,7 @@ public class sirplaTransporteServletClientes extends HttpServlet implements Seri
 					e.printStackTrace();
 				}
 				break;
+			
 			}
 			
 			

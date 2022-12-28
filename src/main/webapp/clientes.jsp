@@ -79,7 +79,7 @@
         		<tr>
         			<td>${orderCli.count}</td>
         			<td class="visually-hidden" id="idCliente_${orderCli.count}" >${cliente.idCliente}</td>
-        			<td>${cliente.nombre} ${cliente.apellido}</td>
+        			<td id="nombreCliente_${orderCli.count}">${cliente.nombre} ${cliente.apellido}</td>
 					<td>${cliente.telefono}</td>
 					<td>${cliente.email}</td>
 					<td>${cliente.calle} ${cliente.numero} ${'-'} ${cliente.localidad}></td>
@@ -91,7 +91,10 @@
         					data-bs-placement="top" data-bs-target="#modalCliente"  title="Editar"
         					id="btnEditarCliente_${orderCli.count}" name="btnEditarCliente"
         					onclick="mostrarCliente(this,<%= usuariologin.getIdUsuario()%>)"><i class="fa-solid fa-pen-to-square"></i></button>
-        				<button type="button" class="btn btn-light" data-bs-toggle="tooltip" data-bs-placement="top" title="Borrar"><i class="fa-solid fa-trash-can"></i></button>
+        				<a type="button" class="btn btn-light" 
+        					href="${pageContext.request.contextPath}/sirplaTransporteServletClientes?accion=BAJACLIENTE&&usuario=<%= usuariologin.getIdUsuario()%>&id=${cliente.idCliente}"
+        					id="btnBorrarCliente_${orderCli.count}" 
+        					data-bs-placement="top" title="Borrar"><i class="fa-solid fa-trash-can"></i></a>
         				
         			
         			</td>

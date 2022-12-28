@@ -1,7 +1,5 @@
 <!-- Modal -->
 
-
-
 <div class="modal" id="modalCliente" tabindex="-1"
 	aria-labelledby="modalFichaClienteTitle" aria-hidden="true">
 	<div class="modal-dialog modal-dialog-centered modal-lg">
