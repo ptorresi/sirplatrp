@@ -25,6 +25,11 @@
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 	<!-- iconos de borrar y edit -->
     <link href='https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css' rel='stylesheet'>
+    <!--Iconos de FontAwesome -->
+    <script
+      src="https://kit.fontawesome.com/bd12a30214.js"
+      crossorigin="anonymous">
+    </script>
 <title>Lista de Camiones</title>
 </head>
 <body>
@@ -88,11 +93,13 @@
                     <td id="userName_${orderCli.count}" class="visually-hidden">${camiones.userName}</td>
                     <td id="idEmpresa_${orderCli.count}" class="visually-hidden">${camiones.idEmpresa}</td>
         			<td>
+        			
         			<button class="btn" data-bs-toggle="modal" data-bs-target="#modalCamion">
-                        <i id="btneditar_${orderCli.count}" class='bx bx-edit' onclick="detectarCamion(this)" ></i>
+                        <i id="btneditar_${orderCli.count}" class='fa-solid fa-pen-to-square' onclick="detectarCamion(this)" ></i>
                     </button>
-        			<button class="btn" onclick="borrarCamion(this)">
-        			<i class='bx bx-trash'></i> 
+                    
+                    <button class="btn" onclick="borrarCamion(this)">
+        			<i class='fa-solid fa-trash-can'></i> 
         			</button>
                     </td>
         			

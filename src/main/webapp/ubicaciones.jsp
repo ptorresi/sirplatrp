@@ -20,10 +20,15 @@
 	<!-- Link para el DataTable Responsive -->
 	<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css">
 	<!-- Bean de Usuario -->
-	<jsp:useBean id="usuario" class="entities.Usuario" scope="session"></jsp:useBean>	
+	<jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>	
 	<!-- BootsTrap -->
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-	
+	<!--Iconos de FontAwesome -->
+    <script
+      src="https://kit.fontawesome.com/bd12a30214.js"
+      crossorigin="anonymous"
+    ></script>
+    
 <title>Lista de Ubicaciones</title>
 </head>
 <body>
@@ -54,11 +59,21 @@
         	<c:forEach var="ubicacion" items="${listaUbicaciones}" varStatus="orderUbicacion">
         		<tr>
         			<td>${orderUbicacion.count}</td>
-        			<td class="visually-hidden">${ubicacion.idUbicacion}</td>
+        			<td class="visually-hidden" id="idUbicacion_${orderUbicacion.count}">${ubicacion.idUbicacion}</td>
         			<td>${ubicacion.codUbicacion}</td>
 					<td>${ubicacion.nombreUbicacion}</td>
 					<td class="visually-hidden">${ubicacion.empresa.idEmpresa}</td>
-        			<td>aqui van los botones</td>
+        			<td>
+        				<button type="button" class="btn btn-light" data-bs-toggle="modal" 
+        					data-bs-placement="top" data-bs-target="#modalUbicacion"  title="Editar Ubicacion"
+        					id="btnEditarUbicacion_${orderUbicacion.count}" name="btnEditarUbicacion"
+        					onclick="mostrarUbicacion(this,<%= usuariologin.getIdUsuario()%>)"><i class="fa-solid fa-pen-to-square"></i></button>
+        				<a type="button" class="btn btn-light" 
+        					href="${pageContext.request.contextPath}/sirplaTransporteServletUbicaciones?accion=BAJACLIENTE&&usuario=<%= usuariologin.getIdUsuario()%>&id=${ubicacion.idUbicacion}"
+        					id="btnBorrarUbicacion_${orderUbicacion.count}" 
+        					data-bs-placement="top" title="Borrar Ubicacion"><i class="fa-solid fa-trash-can"></i></a>
+        			
+        			</td>
         			
         		</tr>
         	

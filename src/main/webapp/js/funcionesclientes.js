@@ -1,188 +1,262 @@
-const modal = document.querySelector('.modal-containerr')
-const tbody = document.querySelector('tbody')
-const sNome = document.querySelector('#m-nombre')
-const sFuncao = document.querySelector('#m-funcao')
-const sSalario = document.querySelector('#m-salario')
-const user = document.querySelector('#m-user')
-const calle = document.querySelector("#m-calle")
-const pd = document.querySelector("#m-pd")
-const cp = document.querySelector("#m-cp")
-const loc = document.querySelector("#m-loc")
-const prov = document.querySelector("#m-prov")
-const ti = document.querySelector("#m-ti")
-const dni= document.querySelector("#m-dni")
-const usuario = document.querySelector("#m-usuario")
-const dto = document.querySelector("#m-dto")
-const apellido = document.querySelector("#m-apellido")
-const tdp = document.querySelector("#tdp")
-const btnSalvar = document.querySelector('#btnSalvar')
-const botonBorrar = document.querySelectorAll(".borrar")
-
-// let itens = [] 
-// let id 
-
-// function openModal(edit = false, index =0 ) {
-  // modal.classList.add('activee')
-
-  // modal.onclick = e => {
-    // if (e.target.className.indexOf('modal-containerr') !== -1) {
-      // modal.classList.remove('activee')
-    // }
-  // }
-
-  // if (edit) {
-    // sNome.value = itens[index].nome
-    // sFuncao.value = itens[index].funcao
-    // user.value = itens[index].user
-    // sSalario.value = itens[index].salario
-    // calle.value=itens[index].calle
-    // pd.value=itens[index].pd
-    // cp.value=itens[index].cp
-    // loc.value=itens[index].loc
-    // prov.value=itens[index].prov
-    // ti.value=itens[index].ti
-    // dni.value=itens[index].dni
-    usuario.value=itens[index].usuario
-    // dto.value=itens[index].dto
-    // apellido.value=itens[index].apellido
-    // tdp.value=itens[index].tdp
 
 
+	var idClienteABorrar;
+	
+	function OcultarModificacion(){
+		
+		document.getElementById('modalClienteModificarCliente').style.display="none";
+		document.getElementById('submitAltaNuevoCliente').style.display="block";
+	}
+	
+	function OcultarSubmit(){
+		document.getElementById('modalClienteModificarCliente').style.display="block";
+		document.getElementById('submitAltaNuevoCliente').style.display="none";
+	}
+	
+	function formularioAgregar(){
+		let formCliente = document.getElementById('frmFichaCliente');
+		formCliente.setAttribute('action', '/sirpla-transporte/sirplaTransporteServletClientes?accion=ALTACLIENTE');
+		formCliente.setAttribute('method','POST');
+	}
+	
+	function formularioModificar(){
+		let formCliente = document.getElementById('frmFichaCliente');
+		formCliente.setAttribute('action', '/sirpla-transporte/sirplaTransporteServletClientes?accion=EDITARCLIENTE');
+		formCliente.setAttribute('method', 'POST');
+	}
 
-    // id = index
-  // } else {
-    // sNome.value = ''
-    // sFuncao.value = ''
-    // user.value = ''
-    // sSalario.value = ''
-    // calle.value = ''
-    // pd.value=""
-    // cp.value=""
-    // loc.value=""
-    // prov.value=""
-    // ti.value=""
-    // dni.value=""
-    usuario.value=""
-    // dto.value=""
-    // apellido.value=""
-    // tdp.value=""
-  // }
-  
-// }
-
-// function editItem(index) {
-
-  // openModal(true, index)
-// }
-
-
-// function deleteItem(index) {
-  // itens.splice(index, 1)
-
-  // loadItens()
-// }
-
-// function insertItem(item, index) {
-  // let tr = document.createElement('tr')
-  // tr.classList.add("odd")
-  // tr.innerHTML = `
-  
-    // <td class="dtr-control sorting_1" tabindex="0">${item.nome}</td>
-    // <td>${item.funcao}</td>
-    // <td>${item.user}</td>
-    // <td> ${item.calle}</td>
-
-
-
-
-
-
-    // <td class="acao">
-      // <button onclick="editItem(${index})"><i class='bx bx-edit' ></i></button>
-    // </td>
-    // <td class="acao">
-      // <button id="borrar" class="borrar" onclick="deleteItem(${index})"><i class='bx bx-trash'></i></button>
-    // </td>
-   
- 
-  // `
-  // tbody.appendChild(tr)
-// }
-
-// btnSalvar.onclick = e => {
-  
-  // if (sNome.value == '' || sFuncao.value == '' || user.value== '' || sSalario.value == '' || calle.value == '' || pd.value == '' || cp.value == '' || loc.value == '' ||prov.value == ''||ti.value == '' ||dni.value == '' ||dto.value == '' ||apellido.value == '' ||tdp.value == '' ) {
-    // return
-  // }
-
-  // e.preventDefault();
-
-  // if (id !== undefined) {
-    // itens[id].nome = sNome.value
-    // itens[id].funcao = sFuncao.value
-    // itens[id].user= user.value
-    // itens[id].salario = sSalario.value
-    // itens[id].calle = calle.value
-    // itens[id].pd = pd.value
-    // itens[id].cp = cp.value
-    // itens[id].loc = loc.value
-    // itens[id].prov = prov.value
-    // itens[id].ti = ti.value
-    // itens[id].dni = dni.value
-    itens[id].usuario = usuario.value
-    // itens[id].dto = dto.value
-    // itens[id].apellido = apellido.value
-    // itens[id].tdp = tdp.value
-
-
-
-
-
-  // } else {
-    // itens.push({'nome': sNome.value, 'funcao': sFuncao.value, "user":user.value, 'salario': sSalario.value, "calle" :calle.value, "pd":pd.value, "cp":cp.value, "loc":loc.value, "prov":prov.value, "ti":ti.value,"dni":dni.value,"dto":dto.value,"apellido":apellido.value,"tdp":tdp.value})
-  // }
-
-
-  // modal.classList.remove('activee')
-  // loadItens()
-  // id = undefined
-
-  // }
-
-// function loadItens() {
-  
-    // tbody.innerHTML = ''
-  // itens.forEach((item, index) => {
-    // insertItem(item, index)
-  // })
-
-// }
-// loadItens()
-
-
-
-
-// function losDemas (){
-  // tr.innerHTML `
-  <td> ${item.calle}</td>
-   // <td> ${item.salario}</td>
-
-    // <td> ${item.pd}</td>
-    // <td> ${item.cp}</td>
-    // <td> ${item.loc}</td>
-    // <td> ${item.prov}</td>
-    // <td> ${item.ti}</td>
-    // <td> ${item.dni}</td>
-    // <td> ${item.usuario}</td>
-    // <td>${item.dto}</td>
-    // <td>${item.apellido}</td>
-    // <td> ${item.tdp}</td>
-
-
-    // `}
-
-// function hacerleUnJson (){
-//   let JsonAItems = itens.toString()
-//   console.log(JsonAItems)
-// }
-// hacerleUnJson()
+	/**
+		Funcion que carga los datos del cliente mediante la llamada de ajax y un json, pasando el idUser logineado y el idCliente 
+		que quiere cargar el usuario
+	*/
+	function mostrarCliente(btn, idUser){
+		let indice = btn.id.split("_");
+		let idCliente = document.getElementById('idCliente_'+indice[1]).innerText;
+		
+		OcultarSubmit();
+		formularioModificar();
+		blanquearFormularioModal();
+		
+		let cliente = new Object();
+		let cadena = "/sirpla-transporte/sirplaTransporteServletClientes?accion=MOSTRARCLIENTE&usuario=" + idUser + "&id=" + idCliente;
+		
+		clienteRequest = new XMLHttpRequest();
+		clienteRequest.open('GET',cadena);
+		
+		clienteRequest.setRequestHeader('Content-type','application/json; charset=UTF-8');
+		
+		clienteRequest.addEventListener('load', e=>{
+			if(clienteRequest.status>=200 && clienteRequest.status <= 299){
+				let dato=JSON.parse(clienteRequest.responseText);
+				
+				cliente.id=dato.idCliente;
+				cliente.nombre=dato.nombre;
+				cliente.apellido=dato.apellido;
+				cliente.telefono=dato.telefono;
+				cliente.email=dato.email;
+				cliente.calle=dato.calle;
+				cliente.numero=dato.numero;
+				cliente.piso=dato.piso;
+				cliente.dto=dato.dto;
+				cliente.codPost=dato.codPost;
+				cliente.localidad=dato.localidad;
+				cliente.provincia=dato.provincia;
+				cliente.pais=dato.pais;
+				cliente.condicionIva=dato.condicionIva;
+				cliente.documento=dato.documento;
+				cliente.tipoDoc = dato.tipoDoc;
+				cliente.idUbicacion = dato.idUbicacion;
+				cliente.idEmpresa=dato.idEmpresa;
+				cliente.userName = dato.userName;
+      
+				asignarDatosAModal(cliente);
+			}
+		});
+		clienteRequest.addEventListener('error', e=>{
+			
+		});
+		clienteRequest.addEventListener('timeout', e=>{
+			
+		});
+		
+		clienteRequest.send();
+		
+	}
+	
+	/**
+		Funcion que recibe los datos que se cargaron del json y los asigna a los campos respectivos
+		del formulario modal del ABM del cliente
+	*/
+	function asignarDatosAModal(cliente){
+		document.getElementById('tipoABM').value="M";
+		document.getElementById('idCliente').value=cliente.id;
+		document.getElementById('txtNombre').value=cliente.nombre;
+		document.getElementById('txtApellido').value=cliente.apellido;
+		document.getElementById('txtCalle').value=cliente.calle;
+		document.getElementById('txtNum').value=cliente.numero;
+		document.getElementById('txtPiso').value=cliente.piso;
+		document.getElementById('txtDepto').value=cliente.dto;
+		document.getElementById('txtLocalidad').value=cliente.localidad;
+		document.getElementById('txtCodigoPostal').value=cliente.codPost;
+		document.getElementById('txtProvincia').value=cliente.provincia;
+		document.getElementById('txtPais').value=cliente.pais;
+		document.getElementById('txtTelefono').value=cliente.telefono;
+		document.getElementById('txtMail').value=cliente.email;
+		document.getElementById('tdp').value=cliente.tipoDoc;
+		document.getElementById('condicionAfip').value=cliente.condicionIva;
+		document.getElementById('nroDocumento').value=cliente.documento;
+		
+		
+		
+	}
+	
+	
+	/**
+		Escuchador de evento del boton Nuevo Cliente
+	*/
+	let btnNuevoCliente = document.getElementById('btnNuevoCliente');
+	if(btnNuevoCliente){
+		btnNuevoCliente.addEventListener('click', (e)=>{
+			OcultarModificacion();
+			formularioAgregar();
+			document.getElementById('tipoABM').value="A";
+			blanquearFormularioModal();
+		})
+	}
+	
+	/**
+		Funcion que blanquea el formulario Modal de Cliente
+	*/
+	function blanquearFormularioModal(){
+			document.getElementById('txtNombre').value="";
+			document.getElementById('txtApellido').value="";
+			document.getElementById('txtCalle').value="";
+			document.getElementById('txtNum').value="";
+			document.getElementById('txtPiso').value="";
+			document.getElementById('txtDepto').value="";
+			document.getElementById('txtLocalidad').value="";
+			document.getElementById('txtCodigoPostal').value="";
+			document.getElementById('txtProvincia').value="";
+			document.getElementById('txtPais').value="";
+			document.getElementById('txtTelefono').value="";
+			document.getElementById('txtMail').value="";
+			document.getElementById('tdp').value="";
+			document.getElementById('condicionAfip').value="";
+			document.getElementById('nroDocumento').value="";
+			
+			
+	}
+	
+	
+	btnGrabarCliente = document.getElementById('btnGrabarCliente');
+	if(btnGrabarCliente){
+		btnGrabarCliente.addEventListener('click', (e)=>{
+			let abm = document.getElementById('tipoABM').value;
+			let formulario = document.getElementById('modalCliente');
+			switch(abm){
+				case "A":
+					if(validarDatos()){
+						formulario.submit();
+						
+					}
+				break;
+				case "M":
+					if(validarDatos()){
+						//modificarDatos
+					}
+				break;
+			}
+		})
+	}
+	
+	/**
+		Funcion que valida los datos obligatorios
+	*/
+	function validarDatos(){
+		let seGraba = true;
+		let nombre = document.getElementById('txtNombre').value;
+		let hNombre = document.getElementById('helperNombre');
+		let documento = document.getElementById('nroDocumento').value;
+		let hDocumento = document.getElementById('helperNroDocumento');
+		let email = document.getElementById('txtMail').value;
+		let hEmail = document.getElementById('helperMail');
+		
+		if(nombre==""){
+			helper(hNombre,"El nombre no puede estar vacio");			
+			seGraba=false;
+		}
+		
+		if(documento==""){
+			helper(hDocumento,"El documento no puede estar vacio");
+			seGraba=false;
+		}
+		
+		let eregEmail = /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+		
+		if(!eregEmail.test(email)){
+			helper(hEmail, "La direccion de email debe ser una direccion valida");	
+			seGraba=false;
+		}
+		
+		return seGraba;
+	}
+	
+	
+	/**
+		Funcion que activa el texto de la ayuda en los campos obligatorios.
+	*/
+	function helper(control, mensaje){
+		control.innerText = mensaje;
+		control.style.color = "red";
+		control.style.fontSize = "10px";
+		
+	}
+	
+	let txtNombre = document.getElementById('txtNombre');
+	if(txtNombre){
+		txtNombre.addEventListener('change', e=>{
+			let hNombre = document.getElementById('helperNombre');
+			hNombre.innerText = "";
+		})
+	}
+	
+	let txtMail = document.getElementById('txtMail');
+	if(txtMail){
+		txtMail.addEventListener('change', e=>{
+			let hMail = document.getElementById('helperMail');
+			hMail.innerText="";
+		})
+	}
+	
+	let txtNroDocumento = document.getElementById('nroDocumento');
+	if(txtNroDocumento){
+		txtNroDocumento.addEventListener('change', e=>{
+			let hNroDocumento = document.getElementById('helperNroDocumento');
+			hNroDocumento.innerText="";
+		})
+	}
+	
+	
+	/**
+	codigo que controla el formulario modal de borrado
+	*/
+	function borrarCliente(btn, idUsuario){
+		let indice = btn.id.split("_");
+		idClienteABorrar = document.getElementById('idCliente_'+indice[1]).innerText;
+		
+		let idClienteModal = document.getElementById('id').value;
+		idClienteModal=idClienteABorrar;
+		
+		let parrafo1 = document.getElementById('parrafo1').innerText;
+		parrafo1=document.getElementById('nombreCliente_' + indice[1]).innerText;
+	}
+	
+	
+	btnBorrarModal = document.getElementById('submitBorrar');
+	btnBorrarModal.addEventListener('click', (e)=>{
+		e.preventDefault;
+		let frmBaja = document.getElementById('frmConfirmDelete');
+		frmBaja.setAttribute('action', '/sirpla-transporte/sirplaTransporteServletClientes?accion=BAJACLIENTE');
+		frmBaja.setAttribute('method','POST');
+		frmBaja.submit();
+	})

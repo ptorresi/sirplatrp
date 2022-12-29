@@ -12,6 +12,7 @@ import org.apache.log4j.Logger;
 
 import colecciones.Colecciones;
 import entities.Cliente;
+import entities.Empresa;
 import entities.Usuario;
 import tools.Tools;
 
@@ -216,9 +217,9 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		ps.setString(14,cliente.getDocumento());
 		ps.setString(15,cliente.getNombreFantasia());
 		ps.setString(16, cliente.getTipoDoc());
-		ps.setString(17, usuario.getEmpresa().getIdEmpresa());
-		ps.setString(18, usuario.getUbicacion().getIdUbicacion());
-		ps.setString(19, usuario.getUserName());
+		ps.setString(17, cliente.getusuario().getEmpresa().getIdEmpresa());
+		ps.setString(18, cliente.getusuario().getUbicacion().getIdUbicacion());
+		ps.setString(19, cliente.getusuario().getUserName());
 		ps.setString(20, cliente.getIdCliente());
 		
 		registrosAfectados = ps.executeUpdate();
@@ -382,6 +383,18 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 	}
 
 	private void CargarDatos(Cliente cli, ResultSet rs, Usuario usu) throws SQLException {
+		Usuario userOwner = new Usuario();
+		UsuarioDAO uD = new UsuarioDAO();
+		Empresa empresa = new Empresa();
+		EmpresaDAO eD = new EmpresaDAO();
+		
+		empresa.setIdEmpresa(rs.getString(Colecciones.Clientes.EMPRESA));
+		empresa=eD.cargarClase(empresa.getIdEmpresa(), Colecciones.Empresas.ID);
+		
+		userOwner = uD.CargarClase(rs.getString(Colecciones.Clientes.USUARIO), empresa.getIdEmpresa());
+		
+		//TODO CARGAR LA CLASE DE USUARIO PROPIETARIO DEL REGISTRO
+		
 		cli.setIdCliente(rs.getString(Colecciones.Clientes.ID));
 		cli.setNombre(rs.getString(Colecciones.Clientes.NOMBRE));
 		cli.setApellido(rs.getString(Colecciones.Clientes.APELLIDO));
@@ -399,7 +412,7 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		cli.setDocumento(rs.getString(Colecciones.Clientes.DOCUMENTO));
 		cli.setNombreFantasia(rs.getString(Colecciones.Clientes.NOMBRE_COMERCIAL));
 		cli.setTipoDoc(rs.getString(Colecciones.Clientes.TIPO_DOCUMENTO));
-		cli.setUsuario(usu);
+		cli.setUsuario(userOwner);
 		
 		log.debug("Se genero registro de la lista de clientes: " + cli.toString());
 	}

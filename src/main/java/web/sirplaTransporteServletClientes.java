@@ -70,6 +70,11 @@ public class sirplaTransporteServletClientes extends HttpServlet implements Seri
 					e.printStackTrace();
 				}
 				break;
+			case "BAJACLIENTE":
+				String idClienteBaja = req.getParameter("id");
+				ServicioCliente.borrarDatoCliente(req, resp, usuarioLogin, idClienteBaja);
+				
+				break;
 			}
 			
 		}
@@ -80,9 +85,10 @@ public class sirplaTransporteServletClientes extends HttpServlet implements Seri
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		
 		String accion = req.getParameter("accion");
+		Usuario usuarioLogin = new Usuario();
 		
 		try {
-			Usuario usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
+			 usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
 			
 		} catch (SQLException e) {
 			log.error("Error al cargar la clase de usuarios" + e.getMessage() + " " + e.getCause());
@@ -91,9 +97,22 @@ public class sirplaTransporteServletClientes extends HttpServlet implements Seri
 		
 		
 		if(accion != null) {
-			if(accion.equals("ALTACLIENTE")) {
+			switch(accion) {
+			case "ALTACLIENTE":
 				ServicioCliente.agregarCliente(req,resp);
+				break;
+			case "EDITARCLIENTE":
+				try {
+					ServicioCliente.modificarDatosCliente(req, resp, usuarioLogin);
+				} catch (SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+				break;
+			
 			}
+			
+			
 		}
 	}
 

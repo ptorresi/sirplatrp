@@ -178,6 +178,35 @@ public class UsuarioDAO  {
         return retorno;
 	}
 
+	public Usuario CargarClase(String userName, String idEmpresa) throws SQLException {
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		Usuario usuario = new Usuario();
+		try {
+			cnn=this.connTrans!=null? connTrans:Conex.getConnection(false);
+			ps=cnn.prepareStatement(SQL_BY_UsuarioAccess_DB);
+			ps.setString(1, userName);
+			ps.setString(2, idEmpresa);
+			rs=ps.executeQuery();
+			while(rs.next()) {
+				CargarDatosClase(usuario, rs,false);
+			}
+		}finally {
+		
+			Conex.close(rs);
+            Conex.close(ps);
+            if(connTrans == null){
+                Conex.close(cnn);
+            }
+		}
+		
+		
+		return usuario;
+	}
+	
+	
+	
 	 public Usuario CargarClase(Usuario o) throws SQLException {
 		Connection cnn = null;
         PreparedStatement ps = null;

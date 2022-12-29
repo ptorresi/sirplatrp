@@ -3,6 +3,7 @@ package servicios;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.PrintWriter;
 import java.io.Serializable;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -76,7 +77,7 @@ public class ServicioCliente implements Serializable {
 		
 				try {
 					if (ExisteCliente(req,resp,cliente)) {
-						CargarListaClienteConError(req,resp);
+						CargarListaClienteConError(req,resp, "El Cliente ya existe. Verifique los datos..");
 					}else {
 						if( GuardarCliente(req,resp,cliente, usuarioLogin)){
 							mostrarListaCliente(req,resp, usuarioLogin);
@@ -118,12 +119,12 @@ public class ServicioCliente implements Serializable {
 	 * @param resp
 	 */
 	@SuppressWarnings("unchecked")
-	private static void CargarListaClienteConError(HttpServletRequest req, HttpServletResponse resp) {
+	private static void CargarListaClienteConError(HttpServletRequest req, HttpServletResponse resp, String msg) {
 		HttpSession session = req.getSession();
 		
 		
 		req.setAttribute("tieneerror", "si");
-		req.setAttribute("mensajeerror", "El Cliente ya existe. Revise los datos ingresados.");
+		req.setAttribute("mensajeerror", msg);
 		Cliente cli = new Cliente();
 		ClienteDAO cDao = new ClienteDAO();
 		try {		
@@ -143,6 +144,7 @@ public class ServicioCliente implements Serializable {
 
 	private static Cliente AsignarDatosClientes(HttpServletRequest request, HttpServletResponse response) {
 		Cliente cli = new Cliente();
+			
 			
 			cli.setNombre(request.getParameter("txtNombre"));
 			cli.setApellido(request.getParameter("txtApellido"));
@@ -194,25 +196,40 @@ public class ServicioCliente implements Serializable {
 		
 		return existeCliente;
 	}
+
 	public static void mostrarDatoCliente(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
-			String idCliente) throws SQLException {
-			Cliente cliente = new Cliente();
-			ClienteDAO cD = new ClienteDAO();
-
-			cliente.setIdCliente(idCliente);
-
-			cliente = (Cliente) cD.CargarClase((Object)cliente, usuarioLogin);
-			BeanCliente bCliente = new BeanCliente();
-			asignarDatosBeanCliente(bCliente,cliente);
-			log.info("Se cargo el objeto cliente a modificar " + cliente.toString());
-
-			if (cliente!=null) {
-				Gson gson = new Gson();
-				String clienteJson = gson.toJson(null);
-				//TODO terminar de transformar el cliente en json
+			String idCliente) throws SQLException{
+		
+		Cliente cliente=new Cliente();	//Defino objeto Cliente
+		ClienteDAO cD = new ClienteDAO(); //Defino objeto ClienteDAO
+		BeanCliente bCliente = new BeanCliente(); //Defino objeto del tipo BeanCliente
+		
+		
+		cliente.setIdCliente(idCliente);  //Seteo el id del cliente;
+		
+		cliente = (Cliente) cD.CargarClase(cliente, usuarioLogin); //Cargo los datos del objeto cliente
+		
+		log.info("Se cargo el objeto cliente a modificar " + cliente.toString());
+		try {
+			if(cliente!=null) {
+				asignarDatosBeanCliente(bCliente, cliente); //Le paso los datos del objeto cliente al bean.
+				
+				Gson gson = new Gson(); //Defino un objeto Gson
+				String clienteJson = gson.toJson(bCliente); //transformo en Json el Bean
+				PrintWriter printWriter;
+				printWriter = resp.getWriter();  //Inicializo un objeto Writer
+				resp.setContentType("application/json");
+				resp.setCharacterEncoding("UTF-8");
+				printWriter.write(clienteJson);
+				printWriter.close();
 			}
-
+			
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+			log.info("La consulta de cliente no devolvio respuesta valida - idCliente: " + idCliente);
 		}
+	}
 
 		private static void asignarDatosBeanCliente(BeanCliente bC, Cliente c) {
 			bC.setIdCliente(c.getIdCliente());
@@ -236,5 +253,61 @@ public class ServicioCliente implements Serializable {
 			 bC.setIdEmpresa(c.getusuario().getEmpresa().getIdEmpresa());
 			 bC.setUserName(c.getusuario().getUserName());
 		}
+
+	
+	
+	
+
+
+	
+
+	public static void modificarDatosCliente(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws SQLException  {
+		Cliente clienteOld = new Cliente();
+		Cliente clienteNew = new Cliente();
+		ClienteDAO cD = new ClienteDAO();
+		
+		clienteNew = AsignarDatosClientes(req, resp);
+		clienteNew.setIdCliente(req.getParameter("idCliente"));
+		
+		log.info("Se cargo el cliente a modificar -" + clienteNew.toString());
+		
+		clienteOld.setIdCliente(req.getParameter("idCliente"));
+		clienteOld = (Cliente) cD.CargarClase(clienteOld, usuarioLogin);
+		log.info("Se cargo el cliente original - " + clienteOld.toString());
+		clienteNew.setUsuario(clienteOld.getusuario());
+		
+		if(clienteNew.getusuario()==null) {
+			clienteNew.setUsuario(usuarioLogin);
+		}
+		
+		
+		if(!clienteOld.equals(clienteNew)) {
+			if(cD.ModificarDatos(clienteNew, usuarioLogin)) {
+				log.info("Se grabo la actualizacion del cliente");
+				
+				mostrarListaCliente(req,resp, usuarioLogin);
+			}else{
+				CargarListaClienteConError(req,resp, "Fallo en la actualización del cliente. No se afectaros registros");
+			}
+		}
+		
+	}
+
+	public static void borrarDatoCliente(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String idCliente) {
+		
+		ClienteDAO cd = new ClienteDAO();
+		Cliente cliente = new Cliente();
+		cliente.setIdCliente(idCliente);
+		try {
+			if(cd.BorrarDatos(cliente, usuarioLogin)) {
+				mostrarListaCliente(req,resp, usuarioLogin);
+			}
+			log.info("Se borro el siguiente dato: " + cliente.toString());
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+	}
 
 }

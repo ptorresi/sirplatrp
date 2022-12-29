@@ -23,7 +23,11 @@
 	<jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>	
 	<!-- BootsTrap -->
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-	
+	<!--Iconos de FontAwesome -->
+    <script
+      src="https://kit.fontawesome.com/bd12a30214.js"
+      crossorigin="anonymous"
+    ></script>
 <title>Lista de Clientes</title>
 </head>
 <body>
@@ -37,14 +41,16 @@
 		<span>Listado de Clientes</span>
 		<button id="btnNuevoCliente" data-bs-toggle="modal" data-bs-target="#modalCliente">Nuevo Cliente</button> 
 	
+		<!-- Mensaje de Error que se muestra en la lista de Clientes -->
 		<%
 			if(request.getAttribute("tieneerror") == "si") {
      	%>
      			
-			<div class="alert alert-danger" role="alert">
-			  <%= request.getAttribute("mensajeerror") %>
+			
+ 			<div class="alert alert-danger alert-dismissible fade show" role="alert">
+			  <strong><%= request.getAttribute("mensajeerror") %></strong> 
+			  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 			</div>
- 			
      				
      				
      	<%} %>
@@ -72,14 +78,26 @@
         	<c:forEach var="cliente" items="${listaclientes}" varStatus="orderCli">
         		<tr>
         			<td>${orderCli.count}</td>
-        			<td class="visually-hidden">${cliente.idCliente}</td>
-        			<td>${cliente.nombre} ${cliente.apellido}</td>
+        			<td class="visually-hidden" id="idCliente_${orderCli.count}" >${cliente.idCliente}</td>
+        			<td id="nombreCliente_${orderCli.count}">${cliente.nombre} ${cliente.apellido}</td>
 					<td>${cliente.telefono}</td>
 					<td>${cliente.email}</td>
 					<td>${cliente.calle} ${cliente.numero} ${'-'} ${cliente.localidad}></td>
         			<td>${cliente.tipoDoc}</td>
         			<td>${cliente.documento}</td>
-        			<td>aqui van los botones</td>
+        			<td>
+        				
+        				<button type="button" class="btn btn-light" data-bs-toggle="modal" 
+        					data-bs-placement="top" data-bs-target="#modalCliente"  title="Editar"
+        					id="btnEditarCliente_${orderCli.count}" name="btnEditarCliente"
+        					onclick="mostrarCliente(this,<%= usuariologin.getIdUsuario()%>)"><i class="fa-solid fa-pen-to-square"></i></button>
+        				<a type="button" class="btn btn-light" 
+        					href="${pageContext.request.contextPath}/sirplaTransporteServletClientes?accion=BAJACLIENTE&&usuario=<%= usuariologin.getIdUsuario()%>&id=${cliente.idCliente}"
+        					id="btnBorrarCliente_${orderCli.count}" 
+        					data-bs-placement="top" title="Borrar"><i class="fa-solid fa-trash-can"></i></a>
+        				
+        			
+        			</td>
         			
         		</tr>
         	
@@ -90,6 +108,8 @@
     <!-- Para que ande en vscode comentar -->
     <!-- Estructura del Modal de Clientes -->
     <jsp:include page="/WEB-INF/modales/modalCliente.jsp"></jsp:include>
+    
+    
 
 </div>
 
@@ -117,5 +137,10 @@
 		    } )
 		});
 		</script>
+		
+		<script
+	      type="application/javascript"
+	      src="./js/funcionesclientes.js">
+	    </script>
 </body>
 </html>

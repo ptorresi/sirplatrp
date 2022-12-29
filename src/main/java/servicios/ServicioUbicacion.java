@@ -101,7 +101,13 @@ public class ServicioUbicacion implements Serializable {
 			Ubicacion ubiAux = new Ubicacion();
 			UbicacionDAO uD = new UbicacionDAO();
 			
-			ubiAux = uD.CargarClase(ubicacion.getCodUbicacion(), ubicacion.getEmpresa());
+			try {
+				ubiAux = uD.CargarClase(ubicacion.getIdUbicacion(), ubicacion.getEmpresa().getIdEmpresa());
+			} catch (SQLException e) {
+				// TODO Auto-generated catch block
+				log.error("Error al intentar saber si existe una ubicacion");
+				ubiAux.setCodUbicacion("-");
+			}
 		
 			if(!ubiAux.getCodUbicacion().isEmpty()) {
 				retorno = true;
