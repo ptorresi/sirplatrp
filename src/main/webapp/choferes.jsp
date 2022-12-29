@@ -19,12 +19,16 @@
 	<!-- Link para el DataTable Responsive -->
 	<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css">
 	<!-- Bean de Usuario -->
-	<jsp:useBean id="usuario" class="entities.Usuario" scope="session"></jsp:useBean>	
+	<jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>	
 	<!-- BootsTrap -->
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 	<!-- iconos de borrar y edit -->
     <link href='https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css' rel='stylesheet'>
-
+<!--Iconos de FontAwesome -->
+    <script
+      src="https://kit.fontawesome.com/bd12a30214.js"
+      crossorigin="anonymous"
+    ></script>
 <title>Lista de Choferes</title>
 </head>
 <body>
@@ -52,14 +56,7 @@
                 <th data-priority="2">Vencimiento</th>
                 <th data-priority="2">Telefono</th>
                 <th data-priority="5">Email</th>
-				<th data-priority="5">Calle</th>
-				<th data-priority="5">Numero</th>
-				<th data-priority="5">Piso</th>
-				<th data-priority="5">Dto</th>
-				<th data-priority="5">CodPost</th>
-				<th data-priority="5">Localidad</th>
-                <th data-priority="5">Provincia</th>
-				<th data-priority="5">Pais</th>
+				<th data-priority="5">Acciones</th>
                
          </tr>
         </thead>
@@ -75,16 +72,16 @@
 					<td>${choferes.vencimiento}</td>
         			<td>${choferes.telefono}</td>
         			<td>${choferes.email}</td>
-					<td>${choferes.calle}</td>
-					<td>${choferes.numero}</td>
-					<td>${choferes.piso}</td>
-					<td>${choferes.dto}</td>
-					<td>${choferes.codPost}</td>
-					<td>${choferes.localidad}</td>
-					<td>${choferes.provincia}</td>
-					<td>${choferes.pais}</td>
-					<td><i class='bx bx-trash'></i> 
-                        <i class='bx bx-edit' ></i>
+					<td>
+						<button type="button" class="btn btn-light" data-bs-toggle="modal" 
+        					data-bs-placement="top" data-bs-target="#modalChofer"  title="Editar Chofer"
+        					id="btnEditarChofer_${orderCho.count}" name="btnEditarChofer"
+        					onclick="mostrarChofer(this,<%= usuariologin.getIdUsuario()%>)"><i class="fa-solid fa-pen-to-square"></i></button>
+        				<a type="button" class="btn btn-light" 
+        					href="${pageContext.request.contextPath}/sirplaTransporteServletChofer?accion=BAJACHOFER&&usuario=<%= usuariologin.getIdUsuario()%>&id=${choferes.idChofer}"
+        					id="btnBorrarCliente_${orderCho.count}" 
+        					data-bs-placement="top" title="Borrar"><i class="fa-solid fa-trash-can"></i></a>
+        				
                     </td>
         			
         		</tr>
