@@ -68,10 +68,10 @@ public class UbicacionDAO extends FuncionesConex implements Serializable {
 			" ) VALUES (?, ?, ?, ?)";
 	
 	private static final String SQL_UPDATE = 
-			"UPDATE " + Colecciones.Ubicaciones.NOMBRE_TABLA + " SET ( "
+			"UPDATE " + Colecciones.Ubicaciones.NOMBRE_TABLA + " SET  "
 			+ Colecciones.Ubicaciones.CODIGO + " = ? ,"
 			+ Colecciones.Ubicaciones.NOMBRE + " = ? ,"
-			+ Colecciones.Ubicaciones.EMPRESA + " = ? ) "
+			+ Colecciones.Ubicaciones.EMPRESA + " = ?  "
 			+ "WHERE " + Colecciones.Ubicaciones.ID + " = ? ";
 	
 		
@@ -134,9 +134,9 @@ public class UbicacionDAO extends FuncionesConex implements Serializable {
 				ps = cnn.prepareStatement(SQL_UPDATE);
 //				ps.setString(1, idUbicacion);
 				ps.setString(1, ubicacion.getCodUbicacion());
-				ps.setString(2, usuario.getEmpresa().getIdEmpresa());
-				ps.setString(3, ubicacion.getNombreUbicacion());
-				
+				ps.setString(2, ubicacion.getNombreUbicacion());
+				ps.setString(3, usuario.getEmpresa().getIdEmpresa());
+				ps.setString(4, ubicacion.getIdUbicacion());
 				registrosAfectados = ps.executeUpdate();
 				
 				retorno=registrosAfectados>0?true:false;

@@ -13,7 +13,9 @@ import javax.servlet.http.HttpSession;
 
 import org.apache.log4j.Logger;
 
+import database.MovilesDAO;
 import database.UbicacionDAO;
+import entities.Movil;
 import entities.Ubicacion;
 import entities.Usuario;
 import tools.Tools;
@@ -35,7 +37,7 @@ public class ServicioUbicacion implements Serializable {
 		try {
 			req.getRequestDispatcher("ubicaciones.jsp").forward(req, resp);
 		} catch (ServletException | IOException e) {
-			log.error("Error al intentar mostrar l a lista de ubicaciones " 
+			log.error("Error al intentar mostrar la lista de ubicaciones " 
 					+ e.getMessage() + " " + e.getCause());
 		}
 		
@@ -65,17 +67,42 @@ public class ServicioUbicacion implements Serializable {
 			CargarListaUbicacionConError(req, resp, usuarioLogin);
 		}else {
 			if(GuardarUbicacion(req,resp,ubicacion, usuarioLogin)) {
-				CargarListaUbicacion(req, resp, usuarioLogin);
+				mostrarListaUbicaciones(req, resp, usuarioLogin);
 			}
 		}
 		
 	}
-
-	private static void CargarListaUbicacion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
-		// TODO Auto-generated method stub
+	
+	public static void editarUbicacion(HttpServletRequest req, HttpServletResponse resp, Usuario usuariologin) throws SQLException {
+		Ubicacion ubicacion = new Ubicacion();
+		Ubicacion ubicacionNew = new Ubicacion();
+		UbicacionDAO ud= new UbicacionDAO();
 		
+		ubicacionNew = AsignarDatosUbicacion(req, resp, usuariologin);
+		ubicacion = ud.CargarClase(ubicacionNew.getIdUbicacion(),usuariologin.getEmpresa().getIdEmpresa());
+		
+		if (!ubicacion.equals(ubicacionNew)) {
+			ud.ModificarDatos(ubicacionNew, usuariologin);
+			mostrarListaUbicaciones(req, resp, usuariologin);
+		}
 	}
 
+	private static void CargarListaUbicacion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		
+		HttpSession session = req.getSession();
+		session.setAttribute("usuarioLogin", usuarioLogin);
+		req.setAttribute("listaUbicaciones", cargarListaUbicaciones(usuarioLogin)) ;
+		
+		try {
+			req.getRequestDispatcher("ubicaciones.jsp").forward(req, resp);
+		} catch (ServletException | IOException e) {
+			log.error("Error al intentar mostrar la lista de ubicaciones " 
+					+ e.getMessage() + " " + e.getCause());
+		}
+	}
+
+	
+	
 	private static void CargarListaUbicacionConError(HttpServletRequest req, HttpServletResponse resp,
 			Usuario usuarioLogin) {
 		// TODO Auto-generated method stub
@@ -108,10 +135,11 @@ public class ServicioUbicacion implements Serializable {
 				log.error("Error al intentar saber si existe una ubicacion");
 				ubiAux.setCodUbicacion("-");
 			}
-		
-			if(!ubiAux.getCodUbicacion().isEmpty()) {
-				retorno = true;
-			}
+		    if(!(ubiAux.getCodUbicacion()==null)) {
+		    	if(!ubiAux.getCodUbicacion().isEmpty()) {
+		    		retorno = true;
+		    	}
+		    }
 		return retorno;
 	}
 
@@ -122,7 +150,16 @@ public class ServicioUbicacion implements Serializable {
 		ubi.setCodUbicacion(req.getParameter("txtCodUbicacion"));
 		ubi.setNombreUbicacion(req.getParameter("txtNombreUbicacion"));
 		ubi.setEmpresa(usuarioLogin.getEmpresa());
-		ubi.setIdUbicacion(Tools.newId());
+		
+		String tipoAbm=req.getParameter("tipoABM");
+		
+		if (tipoAbm=="A"){
+			ubi.setIdUbicacion(Tools.newId());
+		} else {
+			ubi.setIdUbicacion(req.getParameter("idUbicacion"));
+		}
+		
+		
 		
 		return ubi;
 	}

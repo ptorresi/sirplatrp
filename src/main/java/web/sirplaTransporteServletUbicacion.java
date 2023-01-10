@@ -69,18 +69,34 @@ public class sirplaTransporteServletUbicacion extends HttpServlet implements Ser
 		
 		if(accion!=null) {
 			if(accion.equals("ALTAUBI")) {
-				
+
 				try {
 					ServicioUbicacion.agregarUbicacion(req,resp,usuarioLogin);
 				} catch (SQLException e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
+					log.error("error al intentar agregar ubicacion");
 				}
-				
+			}
+
+
+			if(accion.equals("EDITARUBI")) {
+				try {
+					ServicioUbicacion.editarUbicacion(req, resp, usuarioLogin);
+				} catch (SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
 			}
 		}
+
+
+		}
 		
-		
+		@Override
+		protected void doPut(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+			// TODO Auto-generated method stub
+			super.doPut(req, resp);
 	}
 	
 	

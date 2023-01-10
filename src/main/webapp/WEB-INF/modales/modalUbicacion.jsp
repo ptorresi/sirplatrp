@@ -9,6 +9,7 @@
 		<div class="modal-body">
 			<form id="frmFichaUbicacion" action="${pageContext.request.contextPath}/sirplaTransporteServletUbicacion?accion=ALTAUBI" method="post">
 				<input type="hidden" name="tipoABM" id="tipoABM">
+				<input type="hidden" name="idUbicacion" id="idUbicacion">
 				<div class="row">
 				  <div class="col-md-6">
 					  <label for="txtCodUbicacion" class="form-label">Codigo Ubicacion</label> 
@@ -21,13 +22,18 @@
 				  
 			  </div>
 			  	  
-			</form>
+			
 		  
 		</div>
 		<div class="modal-footer">
 		  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-		  <button type="button" class="btn btn-primary">Guardar</button>
+		 <input type="submit" class="btn btn-primary" value="Guardar" id="submitUbicacionAlta">
+		 <input type="submit" class="btn btn-primary" value="Modificar" id="submitUbicacionModificar">
+
 		</div>
+		
+		</form>
+		
 	  </div>
 	</div>
   </div>

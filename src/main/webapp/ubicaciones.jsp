@@ -60,8 +60,8 @@
         		<tr>
         			<td>${orderUbicacion.count}</td>
         			<td class="visually-hidden" id="idUbicacion_${orderUbicacion.count}">${ubicacion.idUbicacion}</td>
-        			<td>${ubicacion.codUbicacion}</td>
-					<td>${ubicacion.nombreUbicacion}</td>
+        			<td id= "codUbicacion_${orderUbicacion.count}">${ubicacion.codUbicacion}</td>
+					<td id= "nombreUbicacion_${orderUbicacion.count}">${ubicacion.nombreUbicacion}</td>
 					<td class="visually-hidden">${ubicacion.empresa.idEmpresa}</td>
         			<td>
         				<button type="button" class="btn btn-light" data-bs-toggle="modal" 
@@ -111,5 +111,6 @@
 		    } )
 		});
 		</script>
+		<script src="./js/funcionesubicacion.js"></script>
 </body>
 </html>
