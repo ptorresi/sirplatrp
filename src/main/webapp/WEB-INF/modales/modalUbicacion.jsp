@@ -12,7 +12,7 @@
 				<input type="hidden" name="idUbicacion" id="idUbicacion">
 				<div class="row">
 				  <div class="col-md-6">
-					  <label for="txtCodUbicacion" class="form-label">Codigo Ubicacion</label> 
+					  <label for="txtCodUbicacon" class="form-label">Codigo Ubicacion</label> 
 					  <input id="txtCodUbicacon" name="txtCodUbicacion" type="text" class="form-control"  required />
 				  </div>
 				  <div class="col-md-6">
@@ -29,7 +29,6 @@
 		  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
 		 <input type="submit" class="btn btn-primary" value="Guardar" id="submitUbicacionAlta">
 		 <input type="submit" class="btn btn-primary" value="Modificar" id="submitUbicacionModificar">
-
 		</div>
 		
 		</form>

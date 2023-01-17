@@ -1,5 +1,9 @@
 
 var ubicacionTipoABM = document.getElementById('tipoABM').value;
+var btnEliminar = document.getElementById('submitBorrar')
+var campoConfirmacion = document.getElementById('campoConfirmacion').value;
+
+
 
 function ocultarBtnEnviar (){
 	let btnSubmit = document.getElementById("submitUbicacionAlta");
@@ -30,21 +34,27 @@ function formularioModificar(){
 	
 	formUbicacion.setAttribute("method","POST");
 }
-
+ function formularioEliminar(){
+	let formUbicacion =
+	document.getElementById("frmConfirmDelete")
+	formUbicacion.setAttribute("action","/sirpla-transporte/sirplaTransporteServletUbicacion?accion=BORRARUBI");
+	
+	formUbicacion.setAttribute("method","POST");
+}
 function blanquearFormulario(){
 	let txtCodigo = document.getElementById('txtCodUbicacon')
 	let nombre = document.getElementById('txtNombreUbicacion')
     let idUbicacionform = document.getElementById('idUbicacion')
 	txtCodigo.value = ""
 	nombre.value = ""
-	idUbicacionform = ""
+	idUbicacionform.value = ""
 }
  
- function mostrarUbicacion(btn,idUsuario){
-	blanquearFormulario
+ function mostrarUbicacion(btn){
+	
 	let indice = btn.id.split("_");
-	let idUbicacion = document.getElementById('idUbicacion_'+indice[1]).innerText;
 	let codigoUbic = document.getElementById('codUbicacion_'+indice[1]).innerText;
+	let idUbicacion = document.getElementById('idUbicacion_'+indice[1]).innerText;
 	let nameUbic = document.getElementById('nombreUbicacion_'+indice[1]).innerText;
 	
 	let tipoABM = document.getElementById('tipoABM')
@@ -60,12 +70,40 @@ function blanquearFormulario(){
 	ocultarBtnEnviar();
 	}
 	
+	function mostrarFuncionAEliminar(btnEliminar,idUsuario){
+		
+		let indice= btnEliminar.id.split("_");
+		let idUbicacion = document.getElementById('idUbicacion_'+indice[1]).innerText;
+		let codigoUbic = document.getElementById('codUbicacion_'+indice[1]).innerText;
+		let nameUbic = document.getElementById('nombreUbicacion_'+indice[1]).innerText;
+		
+		let campo1 = document.getElementById("campo1")
+		campo1.value=codigoUbic;
+		console.log(codigoUbic);
+		console.log(campo1.value)
+		
+		let campo2 = document.getElementById("campo2")
+     	campo2.value=nameUbic;
+     	console.log(nameUbic)
+		console.log(campo2.value)
+		
+		//if(campoConfirmacion==borrar){
+		formularioEliminar()	
+//		}
+//		else{
+//		  mostrarFuncionAEliminar(btnEliminar,idUsuario)
+//		}
+	}
+	
 	var btnNuevaUbicacion= document.getElementById('btnNuevaUbicacion');
 	btnNuevaUbicacion.addEventListener('click', e=>{
 		ocultarBtnModificar()
 		formularioAgregar()
 		blanquearFormulario()
 	})
+	
+	
+
 	
 //function EditarUbicacion (btn,idUsuario){
 //	let indice = btn.id.split("_");

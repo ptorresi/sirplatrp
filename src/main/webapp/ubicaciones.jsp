@@ -68,11 +68,12 @@
         					data-bs-placement="top" data-bs-target="#modalUbicacion"  title="Editar Ubicacion"
         					id="btnEditarUbicacion_${orderUbicacion.count}" name="btnEditarUbicacion"
         					onclick="mostrarUbicacion(this,<%= usuariologin.getIdUsuario()%>)"><i class="fa-solid fa-pen-to-square"></i></button>
-        				<a type="button" class="btn btn-light" 
-        					href="${pageContext.request.contextPath}/sirplaTransporteServletUbicaciones?accion=BAJACLIENTE&&usuario=<%= usuariologin.getIdUsuario()%>&id=${ubicacion.idUbicacion}"
-        					id="btnBorrarUbicacion_${orderUbicacion.count}" 
-        					data-bs-placement="top" title="Borrar Ubicacion"><i class="fa-solid fa-trash-can"></i></a>
-        			
+        				<a type="button" class="btn btn-light" data-bs-toggle="modal" 
+        				    data-bs-placement="top" data-bs-target="#modalBorrar"  title="Borrar Ubicacion"
+        					id="btnBorrarUbicacion_${orderUbicacion.count}" name="btnBorrarUbicacion"
+        					onclick="mostrarFuncionAEliminar(this,<%= usuariologin.getIdUsuario()%>)"
+        					><i class="fa-solid fa-trash-can"></i></a>
+        					
         			</td>
         			
         		</tr>
@@ -85,6 +86,8 @@
     <!-- Para que ande en vscode comentar -->
     <!-- Estructura del Modal de Ubicaciones-->
     <jsp:include page="/WEB-INF/modales/modalUbicacion.jsp"></jsp:include>
+    
+    <jsp:include page="/WEB-INF/modales/modalConfirmacionBorrar.jsp"></jsp:include>
 
 
 	<!-- BootsTrap -->

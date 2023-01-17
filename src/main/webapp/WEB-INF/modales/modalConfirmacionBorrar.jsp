@@ -9,7 +9,15 @@
 			</div>
 			<div class="modal-body bg-danger">
 				<form id="frmConfirmDelete">
-					<input type="hidden" name="id" id="id">
+					<input type="hidden" name="idABorrar" id="idABorrar">
+					<div class = "row">
+						<div class="col-xs-6">
+							<input type="text" class="align-middle text-red" id="campo1" name="campo1" value = "Hola"></input>
+						</div>
+						<div class="col-xs-6">
+							<input type="text" class="align-middle text-red" id="campo2" name="campo2" value = "Mundo"></input>
+						</div>
+						</div>
 					<div class="row">
 						<p id="parrafo1" class="text-white"></p>
 					</div>
