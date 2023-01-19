@@ -13,8 +13,10 @@ import javax.servlet.http.HttpSession;
 
 import org.apache.log4j.Logger;
 
+import database.ClienteDAO;
 import database.MovilesDAO;
 import database.UbicacionDAO;
+import entities.Cliente;
 import entities.Movil;
 import entities.Ubicacion;
 import entities.Usuario;
@@ -164,5 +166,21 @@ public class ServicioUbicacion implements Serializable {
 		return ubi;
 	}
 
-	
+	public static void borrarDatoUbicacion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String idUbicacion) {
+		
+		UbicacionDAO cd = new UbicacionDAO();
+		Ubicacion ubicacion = new Ubicacion();
+		ubicacion.setIdUbicacion(idUbicacion);
+		try {
+			if(cd.BorrarDatos(ubicacion, usuarioLogin)) {
+				mostrarListaUbicaciones(req,resp, usuarioLogin);
+			}
+			log.info("Se borro el siguiente dato: " + ubicacion.toString());
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+	}
+
 }

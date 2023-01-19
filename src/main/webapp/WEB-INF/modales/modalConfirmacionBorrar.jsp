@@ -11,10 +11,12 @@
 				<form id="frmConfirmDelete">
 					<input type="hidden" name="idABorrar" id="idABorrar">
 					<div class = "row">
-						<div class="col-xs-6">
+						<div class="col-md-7">
+						<p id="etiqueta1" style="color: white;"> </p>
 							<input type="text" class="align-middle text-red" id="campo1" name="campo1" value = "Hola"></input>
 						</div>
-						<div class="col-xs-6">
+						<div class="col-md-5">
+						<p id="etiqueta2" style="color: white;">  </p>
 							<input type="text" class="align-middle text-red" id="campo2" name="campo2" value = "Mundo"></input>
 						</div>
 						</div>
@@ -32,7 +34,7 @@
 					</div>
 					<div class="modal-footer bg-light">
 						<button type="button" class="btn btn-outline-secondary" id="cerrarModalConfirmBorrar">Cerrar</button>
-						<button type="button" class="btn btn-outline-danger" id="submitBorrar">Borrar</button>
+						<button type="submit" class="disabled btn btn-outline-danger" id="submitBorrar">Borrar</button>
 					</div>
 				</form>
 			</div>

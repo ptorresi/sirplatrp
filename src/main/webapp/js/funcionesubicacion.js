@@ -1,9 +1,7 @@
 
 var ubicacionTipoABM = document.getElementById('tipoABM').value;
-var btnEliminar = document.getElementById('submitBorrar')
-var campoConfirmacion = document.getElementById('campoConfirmacion').value;
-
-
+var campoConfirmacion = document.getElementById('campoConfirmacion')
+var submitBorrar = document.getElementById("submitBorrar")
 
 function ocultarBtnEnviar (){
 	let btnSubmit = document.getElementById("submitUbicacionAlta");
@@ -87,14 +85,29 @@ function blanquearFormulario(){
      	console.log(nameUbic)
 		console.log(campo2.value)
 		
-		//if(campoConfirmacion==borrar){
-		formularioEliminar()	
-//		}
-//		else{
+		let etiqueta1 = document.getElementById("etiqueta1")
+		etiqueta1.innerText="Codigo Ubicacion"
+		let etiqueta2 = document.getElementById("etiqueta2")
+		etiqueta2.innerText="Nombre Ubicacion"
+		
+		//		else{
 //		  mostrarFuncionAEliminar(btnEliminar,idUsuario)
 //		}
 	}
 	
+	
+	
+	let onchhange= campoConfirmacion.addEventListener("change",()=>{
+		if(campoConfirmacion.value==="BoRRar"){
+			submitBorrar.classList.remove("disabled")
+			submitBorrar.addEventListener("click",()=>{
+				let idUbicacionParaBorrar = document.getElementById('idUbicacion').value
+				
+				formularioEliminar()
+				
+						})
+		}
+	})
 	var btnNuevaUbicacion= document.getElementById('btnNuevaUbicacion');
 	btnNuevaUbicacion.addEventListener('click', e=>{
 		ocultarBtnModificar()
@@ -103,7 +116,6 @@ function blanquearFormulario(){
 	})
 	
 	
-
 	
 //function EditarUbicacion (btn,idUsuario){
 //	let indice = btn.id.split("_");

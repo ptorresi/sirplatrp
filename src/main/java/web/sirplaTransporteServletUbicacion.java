@@ -88,6 +88,11 @@ public class sirplaTransporteServletUbicacion extends HttpServlet implements Ser
 					e.printStackTrace();
 				}
 			}
+			
+			if(accion.equals("BORRARUBI")) {
+				String idUbi = req.getParameter("idABorrar");
+				ServicioUbicacion.borrarDatoUbicacion(req, resp, usuarioLogin,idUbi );
+			}
 		}
 
 
@@ -99,6 +104,9 @@ public class sirplaTransporteServletUbicacion extends HttpServlet implements Ser
 			super.doPut(req, resp);
 	}
 	
-	
-
+		protected void doDelete(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+			// TODO Auto-generated method stub
+			super.doDelete(req, resp);
+		
+		}
 }
