@@ -224,7 +224,40 @@ registrosAfectados = ps.executeUpdate();
 	}
 
 	
-	
+	public List<Movil> ListarPorUbicacion(String idUbicacion, Usuario usuario) throws SQLException{
+		List<Movil> moviles = new ArrayList<Movil>();
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		Movil movil = null;
+		
+		try {
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_UBICACION);
+			ps.setString(1, idUbicacion);
+			rs=ps.executeQuery();
+			while(rs.next()) {
+				movil = new Movil();
+				CargarDatos(movil, rs, usuario);
+				moviles.add(movil);
+			}	
+			
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			log.error("Error al generar la lista de Equipos por Ubicacion " + e.getMessage() + " " + e.getCause());
+			moviles = null;
+		} finally {
+			Conex.close(rs);
+			Conex.close(ps);
+			if(connTrans == null) {
+				Conex.close(cnn);
+			}
+		}
+		
+		log.info("Se genero la lista de moviles por ubicacion " + moviles.toString());
+		return moviles;
+		
+	}
 
 	@Override
 	public List<?> Listar(Usuario usuario) throws SQLException {
@@ -246,7 +279,7 @@ registrosAfectados = ps.executeUpdate();
 				listaMoviles.add(movil);
 			}	
 		}catch (Exception e) {
-			log.error("Error al generar la lista de Ubicaciones " + e.getMessage() + " " + e.getCause());
+			log.error("Error al generar la lista de Equipos " + e.getMessage() + " " + e.getCause());
 			listaMoviles=null;
 		}finally {
 			Conex.close(rs);

@@ -49,8 +49,15 @@ public class sirplaTransporteServletUbicacion extends HttpServlet implements Ser
 		}
 		
 		if(accion!=null) {
-			if(accion.equals("LISTARUBICACIONES")) {
+			switch(accion) {
+			case"LISTARUBICACIONES":
 				ServicioUbicacion.mostrarListaUbicaciones(req, resp, usuarioLogin);
+				break;
+			
+			case"BORRARUBI":
+					String idClienteBaja = req.getParameter("id");
+			ServicioUbicacion.borrarDatoUbicacion(req, resp, usuarioLogin, idClienteBaja);
+			break;
 			}
 		}
 	}

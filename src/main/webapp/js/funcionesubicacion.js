@@ -90,6 +90,9 @@ function blanquearFormulario(){
 		let etiqueta2 = document.getElementById("etiqueta2")
 		etiqueta2.innerText="Nombre Ubicacion"
 		
+		let idABorrar = document.getElementById('idABorrar');
+		idABorrar.value = idUbicacion;
+		
 		//		else{
 //		  mostrarFuncionAEliminar(btnEliminar,idUsuario)
 //		}

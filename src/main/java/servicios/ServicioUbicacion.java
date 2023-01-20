@@ -172,6 +172,8 @@ public class ServicioUbicacion implements Serializable {
 		Ubicacion ubicacion = new Ubicacion();
 		ubicacion.setIdUbicacion(idUbicacion);
 		try {
+			
+			
 			if(cd.BorrarDatos(ubicacion, usuarioLogin)) {
 				mostrarListaUbicaciones(req,resp, usuarioLogin);
 			}
