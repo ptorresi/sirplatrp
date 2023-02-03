@@ -115,7 +115,7 @@ private static boolean ExisteMovil(HttpServletRequest req, HttpServletResponse r
 
 
 
-private static void CargarListaCamionConError(HttpServletRequest req, HttpServletResponse resp) {
+public static void CargarListaCamionConError(HttpServletRequest req, HttpServletResponse resp) {
 	HttpSession session = req.getSession();
 	
 	

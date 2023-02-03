@@ -14,7 +14,11 @@ import javax.servlet.http.HttpSession;
 import org.apache.log4j.Logger;
 
 import database.ChoferDAO;
+import database.MovilesDAO;
+import database.UbicacionDAO;
 import entities.Chofer;
+import entities.Movil;
+import entities.Ubicacion;
 import entities.Usuario;
 import tools.Tools;
 
@@ -45,7 +49,7 @@ public ServicioChofer() {
 
 
 	@SuppressWarnings("unchecked")
-	private static Object cargarListaChoferes(Usuario usuarioLogin) {
+	private static List<Chofer> cargarListaChoferes(Usuario usuarioLogin) {
 		ChoferDAO chD = new ChoferDAO();
 		List<Chofer> choferes = new ArrayList<Chofer>();
 		
@@ -53,7 +57,8 @@ public ServicioChofer() {
 			choferes = (List<Chofer>) chD.Listar(usuarioLogin);
 		} catch (SQLException e) {
 			log.error("Error al generar la lista de Choferes " + e.getMessage() + " " + e.getCause());
-			
+			choferes = null;
+
 		}
 		
 		
@@ -65,22 +70,26 @@ public ServicioChofer() {
 		//Defino objeto chofer
 		Chofer chofer = new Chofer();
 		
+		
 		//1 - Cargo los datos del formulario
 		chofer = AsignarDatosChoferes(req, resp, usuarioLogin);
 		//2 - Valido que el cliente cargado no exista
-		
+		try {	
 		if (ExisteChofer(req,resp,chofer)) { //Valida si el chofer esta repetido
-				CargarListaChoferConError(req,resp); //muestro la lista de choferes con error
+				CargarListaChoferConError(req,resp,usuarioLogin); //muestro la lista de choferes con error
 		}else {
 				if( GuardarChofer(req,resp,chofer, usuarioLogin)){ //Guarda los datos del chofer
 					mostrarListaChofer(req,resp, usuarioLogin);		//Muestra la lista con datos nuevos
 				}
 				
 		}
-				
+	} catch (ServletException | IOException | SQLException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	
 					
 					
-				
+	}
 			
 		
 	}
@@ -107,8 +116,26 @@ public ServicioChofer() {
 
 	
 
-	private static void CargarListaChoferConError(HttpServletRequest req, HttpServletResponse resp) {
+	public static void CargarListaChoferConError(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		HttpSession session = req.getSession();
 		
+		
+		req.setAttribute("tieneerror", "si");
+		req.setAttribute("mensajeerror", "El Camion ya existe. Revise los datos ingresados.");
+		Chofer chofer = new Chofer();
+		ChoferDAO cDAO = new ChoferDAO();					//Inicializo el DAO de chofer
+		try {		
+			List<Chofer> choferes = new ArrayList<Chofer>();
+			choferes = (List<Chofer>) cDAO.Listar(ServicioLogin.usuarioLogineado(req, resp));
+			
+			req.setAttribute("listachoferes", choferes);
+			
+			req.getRequestDispatcher("choferes.jsp").forward(req, resp);
+		} catch (ServletException | IOException | SQLException e) {
+			log.error("Error al intentar mostrar error en la lista de camiones " + e.getMessage() + " " + e.getCause());
+			
+			
+		}
 	}
 
 	
@@ -120,14 +147,18 @@ public ServicioChofer() {
 		ChoferDAO cDAO = new ChoferDAO();					//Inicializo el DAO de chofer
 		Chofer chof = null;									//Inicializo Objeto Auxiliar
         
-       
-    	chof=(Chofer) (cDAO.AgregarDatos((Object) chofer, usuario));
+       try {
+    	chof=(Chofer) (cDAO.AgregarDatos( chofer, usuario));
     	
     	if(chof!=null) {
-    		if(! chof.getIdChoferes().equals("")){
             	retorno=true;
-            }
-    	}
+            }}
+       catch (SQLException ex) {
+           //throw new SQLException("Se ha producido un error al intentar grabar los datos del usuario",ex);
+       	log.error("Error al intentar guardar un camion " + ex.getMessage() + " " + ex.getCause());
+       
+       }
+       
         
       
 		
@@ -159,9 +190,18 @@ private static Chofer AsignarDatosChoferes (HttpServletRequest request, HttpServ
 		chof.setUserName(userLogin.getUserName()); 
 		chof.setIdEmpresa(userLogin.getEmpresa().getIdEmpresa()); 
 		
+        String tipoAbm=request.getParameter("tipoABM");
+		
+		if (tipoAbm=="A"){
+			chof.setIdChoferes(Tools.newId());
+		} else {
+			chof.setIdChoferes(request.getParameter("idChofer"));
+		}
 		
 		
-	return chof;
+		
+		return chof;
+		
 }
 private static boolean ExisteChofer(HttpServletRequest request, HttpServletResponse response, Chofer chofer) throws ServletException, IOException, SQLException {
 	boolean existeChofer = false;				//Valor de Retorno de la funcion, devuelve verdadero si el chofer existe
@@ -180,5 +220,36 @@ private static boolean ExisteChofer(HttpServletRequest request, HttpServletRespo
 	
 	return existeChofer;
 }
+public static void borrarDatoChofer(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String idChofer) {
+	
+	ChoferDAO cDAO = new ChoferDAO();					//Inicializo el DAO de chofer
+	Chofer chofer = new Chofer();
+	chofer.setIdChoferes(idChofer);
+	try {
+		
+		
+		if(cDAO.BorrarDatos(chofer, usuarioLogin)) {
+			mostrarListaChoferes(req,resp, usuarioLogin);
+		}
+		log.info("Se borro el siguiente chofer: " + chofer.toString());
+	} catch (SQLException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	}
+}
 
+public static void editarChofer(HttpServletRequest req, HttpServletResponse resp, Usuario usuariologin,String apellido) throws SQLException {
+	Chofer chofer = new Chofer();
+	Chofer choferNew = new Chofer();
+	ChoferDAO cDAO = new ChoferDAO();					//Inicializo el DAO de chofer
+	
+	choferNew = AsignarDatosChoferes(req, resp, usuariologin);
+	chofer = (Chofer) cDAO.CargarClase(choferNew, usuariologin);
+	
+	
+	if (!chofer.equals(choferNew)) {
+		cDAO.ModificarDatos(choferNew, usuariologin);
+		mostrarListaChoferes(req, resp, usuariologin);
+	}
+}
 }

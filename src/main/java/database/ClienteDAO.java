@@ -13,6 +13,7 @@ import org.apache.log4j.Logger;
 import colecciones.Colecciones;
 import entities.Cliente;
 import entities.Empresa;
+import entities.Movil;
 import entities.Usuario;
 import tools.Tools;
 
@@ -271,6 +272,40 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		
 		
 		return retorno;
+	}
+	public List<Cliente> ListarPorUbicacion(String idUbicacion, Usuario usuario) throws SQLException{
+		List<Cliente> clientes = new ArrayList<Cliente>();
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		Cliente cliente = null;
+		
+		try {
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_UBICACION);
+			ps.setString(1, idUbicacion);
+			rs=ps.executeQuery();
+			while(rs.next()) {
+				cliente = new Cliente();
+				CargarDatos(cliente, rs, usuario);
+				clientes.add(cliente);
+			}	
+			
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			log.error("Error al generar la lista de Equipos por Ubicacion " + e.getMessage() + " " + e.getCause());
+			clientes = null;
+		} finally {
+			Conex.close(rs);
+			Conex.close(ps);
+			if(connTrans == null) {
+				Conex.close(cnn);
+			}
+		}
+		
+		log.info("Se genero la lista de moviles por ubicacion " + clientes.toString());
+		return clientes;
+		
 	}
 
 	@Override

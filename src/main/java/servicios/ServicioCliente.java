@@ -119,7 +119,7 @@ public class ServicioCliente implements Serializable {
 	 * @param resp
 	 */
 	@SuppressWarnings("unchecked")
-	private static void CargarListaClienteConError(HttpServletRequest req, HttpServletResponse resp, String msg) {
+	public static void CargarListaClienteConError(HttpServletRequest req, HttpServletResponse resp, String msg) {
 		HttpSession session = req.getSession();
 		
 		

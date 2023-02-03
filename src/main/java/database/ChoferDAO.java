@@ -13,6 +13,7 @@ import org.apache.log4j.Logger;
 import colecciones.Colecciones;
 import entities.Chofer;
 import entities.Cliente;
+import entities.Movil;
 import entities.Usuario;
 import tools.Tools;
 
@@ -254,6 +255,41 @@ public class ChoferDAO extends FuncionesConex implements Serializable {
 			
 			return retorno;
 		}
+		public List<Chofer> ListarPorUbicacion(String idUbicacion, Usuario usuario) throws SQLException{
+			List<Chofer> choferes = new ArrayList<Chofer>();
+			Connection cnn = null;
+			PreparedStatement ps = null;
+			ResultSet rs = null;
+			Chofer chofer = null;
+			
+			try {
+				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+				ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_UBICACION);
+				ps.setString(1, idUbicacion);
+				rs=ps.executeQuery();
+				while(rs.next()) {
+					chofer = new Chofer();
+					CargarDatos(chofer, rs, usuario);
+					choferes.add(chofer);
+				}	
+				
+			} catch (SQLException e) {
+				// TODO Auto-generated catch block
+				log.error("Error al generar la lista de Equipos por Ubicacion " + e.getMessage() + " " + e.getCause());
+				choferes = null;
+			} finally {
+				Conex.close(rs);
+				Conex.close(ps);
+				if(connTrans == null) {
+					Conex.close(cnn);
+				}
+			}
+			
+			log.info("Se genero la lista de moviles por ubicacion " + choferes.toString());
+			return choferes;
+			
+		}
+
 
 		@Override
 		public Object CargarClase(Object o, Usuario usuario) throws SQLException {
@@ -283,7 +319,7 @@ public class ChoferDAO extends FuncionesConex implements Serializable {
 			return (Object) chofer;
 		}
 		
-		public Chofer CargarClase (String nombre, String apellido, String nroRegistro, Usuario usuario) throws SQLException {
+		public Chofer CargarClase(String nombre, String apellido, String nroRegistro, Usuario usuario) throws SQLException {
 			Chofer retorno = null;
 			Connection cnn = null;
 			PreparedStatement ps = null;

@@ -41,6 +41,19 @@
 	<div class="header">
 		<span>Listado de ubicaciones</span>
 		<button id="btnNuevaUbicacion" data-bs-toggle="modal" data-bs-target="#modalUbicacion">Nueva ubicacion</button> 
+	
+	<%
+			if(request.getAttribute("tieneerror") == "si") {
+     	%>
+     		
+			
+ 			<div class="alert alert-danger alert-dismissible fade show" role="alert">
+			  <strong><%= request.getAttribute("mensajeerror") %></strong> 
+			  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+			</div>
+     				
+     				
+     	<%} %>
 	</div>
 
 	<table id="example" class="display" style="width:100%">

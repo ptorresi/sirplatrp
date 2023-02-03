@@ -6,17 +6,22 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
 import org.apache.log4j.Logger;
 
 
-
+import database.ClienteDAO;
+import database.MovilesDAO;
+import database.ChoferDAO;
 import colecciones.Colecciones;
 import entities.Cliente;
 import entities.Empresa;
 import entities.Ubicacion;
 import entities.Usuario;
 import tools.Tools;
-
+import servicios.ServicioUbicacion;
 public class UbicacionDAO extends FuncionesConex implements Serializable {
 
 	private static final Logger log = Logger.getLogger(UbicacionDAO.class);
@@ -185,6 +190,33 @@ public class UbicacionDAO extends FuncionesConex implements Serializable {
 		
 		
 		
+		return retorno;
+	}
+	
+	public boolean verificarUbicacion(HttpServletRequest req, HttpServletResponse resp, Object o,String idUbicacion,Usuario usuario) throws SQLException {
+		Boolean retorno = false;
+		//le casteo el objeto o de los parametros
+		ClienteDAO clienteDao = new ClienteDAO();
+		MovilesDAO movilesDao = new MovilesDAO();
+		ChoferDAO choferDao = new ChoferDAO();
+		
+		if(clienteDao.ListarPorUbicacion(idUbicacion,usuario)!=null) {
+			retorno=true;
+			return retorno;
+		}
+		else if(movilesDao.ListarPorUbicacion(idUbicacion,usuario)!=null) {
+			retorno=true;
+			return retorno;
+		}
+		else if(choferDao.ListarPorUbicacion(idUbicacion,usuario)!=null) {
+			retorno=true;
+			return retorno;
+		}
+		if(retorno==true) {
+			ServicioUbicacion.CargarListaUbicacionConError(req,resp,usuario);
+		}
+		
+
 		return retorno;
 	}
 

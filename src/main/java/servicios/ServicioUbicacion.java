@@ -66,7 +66,7 @@ public class ServicioUbicacion implements Serializable {
 		ubicacion = AsignarDatosUbicacion(req,resp,usuarioLogin);
 		
 		if(ExisteUbicacion(req,resp,ubicacion)) {
-			CargarListaUbicacionConError(req, resp, usuarioLogin);
+			CargarListaUbicacionConError(req, resp,("la ubicacion ya existe, verifique los datos"));
 		}else {
 			if(GuardarUbicacion(req,resp,ubicacion, usuarioLogin)) {
 				mostrarListaUbicaciones(req, resp, usuarioLogin);
@@ -105,9 +105,27 @@ public class ServicioUbicacion implements Serializable {
 
 	
 	
-	private static void CargarListaUbicacionConError(HttpServletRequest req, HttpServletResponse resp,
-			Usuario usuarioLogin) {
-		// TODO Auto-generated method stub
+	public static void CargarListaUbicacionConError(HttpServletRequest req, HttpServletResponse resp, String msg) {
+		HttpSession session = req.getSession();
+		
+		
+		req.setAttribute("tieneerror", "si");
+		req.setAttribute("mensajeerror", msg);
+		Ubicacion ubicacion = new Ubicacion();
+		UbicacionDAO ud= new UbicacionDAO();
+		try {		
+			List<Ubicacion> ubicaciones = new ArrayList<Ubicacion>();
+			ubicaciones = (List<Ubicacion>) ud.Listar(ServicioLogin.usuarioLogineado(req, resp));
+			
+			req.setAttribute("listaubicaciones", ubicaciones);
+			
+			req.getRequestDispatcher("ubicaciones.jsp").forward(req, resp);
+		} catch (ServletException | IOException | SQLException e) {
+			log.error("Error al intentar mostrar error en la lista de ubicaciones " + e.getMessage() + " " + e.getCause());
+			
+			
+		}
+		
 		
 	}
 
@@ -125,6 +143,13 @@ public class ServicioUbicacion implements Serializable {
 		return retorno;
 	}
 
+	/**
+	 * Funcion que se utiliza para saber si la ubicacion existe al dar de alta una nueva
+	 * @param req Request
+	 * @param resp Response
+	 * @param ubicacion Objeto Ubicacion a dar de alta
+	 * @return True si la ubicacion ya existe
+	 */
 	private static boolean ExisteUbicacion(HttpServletRequest req, HttpServletResponse resp, Ubicacion ubicacion) {
 		boolean retorno = false;
 			Ubicacion ubiAux = new Ubicacion();
@@ -173,8 +198,14 @@ public class ServicioUbicacion implements Serializable {
 		ubicacion.setIdUbicacion(idUbicacion);
 		try {
 			
+			if(!SeUsa(idUbicacion, usuarioLogin)) {
+				
+				if(cd.BorrarDatos(ubicacion, usuarioLogin)) {
+					mostrarListaUbicaciones(req,resp, usuarioLogin);
+				}
 			
-			if(cd.BorrarDatos(ubicacion, usuarioLogin)) {
+			} else {
+				//TODO Mostrar lista con mensaje de no poder borrar
 				mostrarListaUbicaciones(req,resp, usuarioLogin);
 			}
 			log.info("Se borro el siguiente dato: " + ubicacion.toString());
@@ -183,6 +214,23 @@ public class ServicioUbicacion implements Serializable {
 			e.printStackTrace();
 		}
 		
+	}
+
+	private static boolean SeUsa(String idUbicacion, Usuario usuarioLogin) throws SQLException {
+		ClienteDAO cD = new ClienteDAO();
+		boolean retorno = false;
+		
+		List<Cliente> clientes = new ArrayList<Cliente>();
+		
+		clientes= cD.ListarPorUbicacion(idUbicacion,usuarioLogin);
+		
+		if(!clientes.isEmpty()) {
+			retorno=true;
+		}
+		
+		
+		
+		return retorno;
 	}
 
 }

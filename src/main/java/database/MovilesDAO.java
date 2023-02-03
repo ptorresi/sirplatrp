@@ -311,6 +311,8 @@ registrosAfectados = ps.executeUpdate();
 		
 		
 	}
+	
+	
 
 	public Movil CargarClase (String nroBien, Usuario usuarioLogin) throws SQLException {
 		Movil retorno = null;
