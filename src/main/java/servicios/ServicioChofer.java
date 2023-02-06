@@ -98,7 +98,7 @@ public ServicioChofer() {
 		
 			HttpSession session = req.getSession();
 			session.setAttribute("usuariologin", usuarioLogin);
-		    req.setAttribute("listachoferes", cargarListaChoferes(usuarioLogin));
+		    req.setAttribute("listaChoferes", cargarListaChoferes(usuarioLogin));
 				
 			try {
 				req.getRequestDispatcher("choferes.jsp").forward(req, resp);

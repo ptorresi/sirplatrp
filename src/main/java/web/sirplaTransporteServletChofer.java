@@ -15,6 +15,7 @@ import org.apache.log4j.Logger;
 import database.UsuarioDAO;
 import entities.Usuario;
 import servicios.ServicioChofer;
+import servicios.ServicioCliente;
 import servicios.ServicioLogin;
 
 
@@ -91,13 +92,30 @@ public class sirplaTransporteServletChofer extends HttpServlet implements Serial
 					log.error("Error al intentar agregar chofer " + e.getMessage() + " " + e.getCause());
 					e.printStackTrace();
 				}
-				
+			
 				
 			}
 		}
 		
-		
-		
+//		if(accion != null) {
+//			switch(accion) {
+//			case "ALTACHOFER":
+//				ServicioChofer.agregarChofer(req, resp, usuarioLogin);
+//				break;
+//			case "EDITARCLIENTE":
+//				try {
+//					ServicioChofer.editarChofer(req, resp, usuarioLogin);
+//				} catch (SQLException e) {
+//					// TODO Auto-generated catch block
+//					e.printStackTrace();
+//				}
+//				break;
+//			
+//			}
+//			
+//			
+//		}
+//		
 	}
 
 	@Override
