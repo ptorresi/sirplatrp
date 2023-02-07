@@ -17,6 +17,7 @@ import entities.Usuario;
 import servicios.ServicioChofer;
 import servicios.ServicioCliente;
 import servicios.ServicioLogin;
+import servicios.ServicioUbicacion;
 
 
 
@@ -56,8 +57,16 @@ public class sirplaTransporteServletChofer extends HttpServlet implements Serial
 		}
 		
 		if(accion!=null) {
-			if(accion.equals("LISTARCHOFERES")) {
+			switch(accion) {
+
+			case"LISTARCHOFERES":
 				ServicioChofer.mostrarListaChoferes(req,resp,usuarioLogin);
+				break;
+				
+			case"BAJACHOFER":
+				String idClienteBaja = req.getParameter("id");
+				ServicioChofer.borrarDatoChofer(req, resp, usuarioLogin, idClienteBaja);
+
 			}
 		}
 		
@@ -95,27 +104,13 @@ public class sirplaTransporteServletChofer extends HttpServlet implements Serial
 			
 				
 			}
+			if(accion.equals("BORRARCHOFER")) {
+				String idChofer = req.getParameter("idABorrar");
+				ServicioChofer.borrarDatoChofer(req, resp, usuarioLogin, idChofer);
+			}
 		}
 		
-//		if(accion != null) {
-//			switch(accion) {
-//			case "ALTACHOFER":
-//				ServicioChofer.agregarChofer(req, resp, usuarioLogin);
-//				break;
-//			case "EDITARCLIENTE":
-//				try {
-//					ServicioChofer.editarChofer(req, resp, usuarioLogin);
-//				} catch (SQLException e) {
-//					// TODO Auto-generated catch block
-//					e.printStackTrace();
-//				}
-//				break;
-//			
-//			}
-//			
-//			
-//		}
-//		
+		
 	}
 
 	@Override

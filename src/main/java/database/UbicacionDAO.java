@@ -193,7 +193,7 @@ public class UbicacionDAO extends FuncionesConex implements Serializable {
 		return retorno;
 	}
 	
-	public boolean verificarUbicacion(HttpServletRequest req, HttpServletResponse resp, Object o,String idUbicacion,Usuario usuario) throws SQLException {
+	public boolean verificarUbicacion(HttpServletRequest req, HttpServletResponse resp, Object o,String idUbicacion,Usuario usuario,String msg) throws SQLException {
 		Boolean retorno = false;
 		//le casteo el objeto o de los parametros
 		ClienteDAO clienteDao = new ClienteDAO();
@@ -213,7 +213,7 @@ public class UbicacionDAO extends FuncionesConex implements Serializable {
 			return retorno;
 		}
 		if(retorno==true) {
-			ServicioUbicacion.CargarListaUbicacionConError(req,resp,usuario);
+			ServicioUbicacion.CargarListaUbicacionConError(req,resp,msg);
 		}
 		
 

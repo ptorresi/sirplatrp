@@ -17,6 +17,7 @@ import entities.Usuario;
 import servicios.ServicioCamion;
 import servicios.ServicioChofer;
 import servicios.ServicioLogin;
+import servicios.ServicioUbicacion;
 
 
 @WebServlet("/sirplaTransporteServletCamiones")
@@ -58,7 +59,9 @@ public class sirplaTransporteServletCamiones extends HttpServlet implements Seri
 			if(accion.equals("LISTARCAMIONES")) {
 				ServicioCamion.mostrarListaCamiones(req,resp,usuarioLogin);
 			} 
-			
+			if(accion.equals("BORRARCAMION")) {
+				String idCamion = req.getParameter("id");
+				ServicioCamion.borrarDatoCamion(req, resp, usuarioLogin,idCamion );			} 
 		}
 		
 		
@@ -100,7 +103,11 @@ protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws S
 				ServicioCamion.modificarCamion(req,resp,usuarioLogin);
 				
 
-			} 
+			}
+			if(accion.equals("BORRARCAMION")) {
+				String idCamion = req.getParameter("idABorrar");
+				ServicioCamion.borrarDatoCamion(req, resp, usuarioLogin,idCamion );
+			}
 		}
 		
 		

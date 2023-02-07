@@ -98,9 +98,10 @@
                         <i id="btneditar_${orderCli.count}" class='fa-solid fa-pen-to-square' onclick="detectarCamion(this)" ></i>
                     </button>
                     
-                    <button class="btn" onclick="borrarCamion(this)">
-        			<i class='fa-solid fa-trash-can'></i> 
-        			</button>
+                    <a type="button" class="btn btn-light" 
+        					href="${pageContext.request.contextPath}/sirplaTransporteServletCamiones?accion=BORRARCAMION&usuario=<%=usuario.getIdUsuario()%>&id=${camiones.idMovil}"
+        					id="btnBorrarCliente_${orderCho.count}" 
+        					data-bs-placement="top" title="Borrar"><i class="fa-solid fa-trash-can"></i></a>
                     </td>
         			
         			

@@ -61,7 +61,7 @@
         <thead>
             <tr>
                 <th data-priority="1">#</th>
-                <th class="visually-hidden">idChofer</th>
+                <th class="">idChofer</th>
                 <th data-priority="1">Nombre</th>
                 <th data-priority="1">NroRegistro</th>
                 <th data-priority="3">Categoria</th>
@@ -77,7 +77,7 @@
         	 <c:forEach var="choferes" items="${listaChoferes}" varStatus="orderCho">
         		<tr>
         			<td>${orderCho.count}</td>
-        			<td class="visually-hidden">${choferes.idChofer}</td>
+        			<td class="">${choferes.idChoferes}</td>
         			<td>${choferes.nombre} ${choferes.apellido}</td>
 					<td>${choferes.nroRegistro}</td>
 					<td>${choferes.categoria}</td>
@@ -90,7 +90,7 @@
         					id="btnEditarChofer_${orderCho.count}" name="btnEditarChofer"
         					onclick="mostrarChofer(this,<%= usuariologin.getIdUsuario()%>)"><i class="fa-solid fa-pen-to-square"></i></button>
         				<a type="button" class="btn btn-light" 
-        					href="${pageContext.request.contextPath}/sirplaTransporteServletChofer?accion=BAJACHOFER&&usuario=<%= usuariologin.getIdUsuario()%>&id=${choferes.idChofer}"
+        					href="${pageContext.request.contextPath}/sirplaTransporteServletChofer?accion=BAJACHOFER&&usuario=<%= usuariologin.getIdUsuario()%>&id=${choferes.idChoferes}"
         					id="btnBorrarCliente_${orderCho.count}" 
         					data-bs-placement="top" title="Borrar"><i class="fa-solid fa-trash-can"></i></a>
         				

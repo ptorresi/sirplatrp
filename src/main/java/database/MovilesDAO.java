@@ -203,7 +203,7 @@ registrosAfectados = ps.executeUpdate();
 		cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);	
 		
 		ps = cnn.prepareStatement(SQL_DELETE);
-		ps.setString(1, movil.getIdEmpresa());
+		ps.setString(1, movil.getIdMovil());
 		
 		registrosAfectados = ps.executeUpdate();
 		

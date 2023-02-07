@@ -226,9 +226,13 @@ public static void borrarDatoChofer(HttpServletRequest req, HttpServletResponse 
 	Chofer chofer = new Chofer();
 	chofer.setIdChoferes(idChofer);
 	try {
-		
+
 		
 		if(cDAO.BorrarDatos(chofer, usuarioLogin)) {
+			mostrarListaChoferes(req,resp, usuarioLogin);
+		}
+		else {
+			//TODO Mostrar lista con mensaje de no poder borrar
 			mostrarListaChoferes(req,resp, usuarioLogin);
 		}
 		log.info("Se borro el siguiente chofer: " + chofer.toString());

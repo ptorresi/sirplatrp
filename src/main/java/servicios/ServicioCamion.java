@@ -18,8 +18,10 @@ import com.google.gson.Gson;
 
 import database.ClienteDAO;
 import database.MovilesDAO;
+import database.UbicacionDAO;
 import entities.Cliente;
 import entities.Movil;
+import entities.Ubicacion;
 import entities.Usuario;
 import entities.beans.BeanCamion;
 
@@ -35,7 +37,7 @@ public class ServicioCamion implements Serializable {
 
 	public static void mostrarListaCamiones(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 		HttpSession session = req.getSession();
-		session.setAttribute("usuarioLogin", usuarioLogin);
+		session.setAttribute("usuario", usuarioLogin);
 		req.setAttribute("listaCamiones", cargarListaCamiones(usuarioLogin)) ;
 		
 		try {
@@ -203,6 +205,30 @@ if (camAux!=null) {
 
 
 return existeCamion;
+}
+
+public static void borrarDatoCamion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String idCamion) {
+	
+	MovilesDAO CD = new MovilesDAO();
+	Movil cam = new Movil();
+	cam.setIdMovil(idCamion);
+	try {
+		
+		
+			
+			if(CD.BorrarDatos(cam, usuarioLogin)) {
+				mostrarListaCamiones(req,resp, usuarioLogin);
+			}
+		
+		 else {
+			//TODO Mostrar lista con mensaje de no poder borrar
+			mostrarListaCamiones(req,resp, usuarioLogin);
+		}
+		log.info("Se borro el siguiente dato: " + cam.toString());
+	} catch (SQLException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	}
 }
 
 //public static void mostrarDatoCamion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
