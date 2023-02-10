@@ -13,11 +13,11 @@
 					<div class = "row">
 						<div class="col-md-7">
 						<p id="etiqueta1" style="color: white;"> </p>
-							<input type="text" class="align-middle text-red" id="campo1" name="campo1" value = "Hola"></input>
+							<input type="text" class="align-middle text-red" id="campo1" name="campo1" ></input>
 						</div>
 						<div class="col-md-5">
 						<p id="etiqueta2" style="color: white;">  </p>
-							<input type="text" class="align-middle text-red" id="campo2" name="campo2" value = "Mundo"></input>
+							<input type="text" class="align-middle text-red" id="campo2" name="campo2" ></input>
 						</div>
 						</div>
 					<div class="row">

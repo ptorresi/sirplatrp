@@ -204,6 +204,7 @@ public class ChoferDAO extends FuncionesConex implements Serializable {
 			ps.setString(16, usuario.getEmpresa().getIdEmpresa());
 			ps.setString(17, usuario.getUbicacion().getIdUbicacion());
 			ps.setString(18, usuario.getUserName());
+			ps.setString(19,chofer.getIdChoferes());
 			
 			registrosAfectados = ps.executeUpdate();
 			
@@ -418,6 +419,7 @@ public class ChoferDAO extends FuncionesConex implements Serializable {
 			chofer.setIdUbicacion(rs.getString(Colecciones.choferes.UBICACION));
 			chofer.setUserName(rs.getString(Colecciones.choferes.USERNAME));
 			chofer.setIdEmpresa(rs.getString(Colecciones.choferes.EMPRESA));
+			chofer.setTelefono(rs.getString(Colecciones.choferes.TELEFONO));
 			
 			
 			log.debug("Se genero registro de la lista de choferes: " + chofer.toString());

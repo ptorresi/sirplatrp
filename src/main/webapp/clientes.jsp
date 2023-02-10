@@ -97,6 +97,7 @@
         					data-bs-placement="top" title="Borrar"><i class="fa-solid fa-trash-can"></i></a>
         				
         			
+        			
         			</td>
         			
         		</tr>
@@ -108,6 +109,7 @@
     <!-- Para que ande en vscode comentar -->
     <!-- Estructura del Modal de Clientes -->
     <jsp:include page="/WEB-INF/modales/modalCliente.jsp"></jsp:include>
+      <jsp:include page="/WEB-INF/modales/modalConfirmacionBorrar.jsp"></jsp:include>
     
     
 

@@ -14,9 +14,11 @@ import javax.servlet.http.HttpSession;
 import org.apache.log4j.Logger;
 
 import database.ChoferDAO;
+import database.ClienteDAO;
 import database.MovilesDAO;
 import database.UbicacionDAO;
 import entities.Chofer;
+import entities.Cliente;
 import entities.Movil;
 import entities.Ubicacion;
 import entities.Usuario;
@@ -242,13 +244,43 @@ public static void borrarDatoChofer(HttpServletRequest req, HttpServletResponse 
 	}
 }
 
-public static void editarChofer(HttpServletRequest req, HttpServletResponse resp, Usuario usuariologin,String apellido) throws SQLException {
+public static void editarChofer(HttpServletRequest req, HttpServletResponse resp, Usuario usuariologin,String idChofer) throws SQLException {
+	
+//	Cliente clienteOld = new Cliente();
+//	Cliente clienteNew = new Cliente();
+//	ClienteDAO cD = new ClienteDAO();
+//	
+//	clienteNew = AsignarDatosClientes(req, resp);
+//	clienteNew.setIdCliente(req.getParameter("idCliente"));
+//	
+//	log.info("Se cargo el cliente a modificar -" + clienteNew.toString());
+//	
+//	clienteOld.setIdCliente(req.getParameter("idCliente"));
+//	clienteOld = (Cliente) cD.CargarClase(clienteOld, usuarioLogin);
+//	log.info("Se cargo el cliente original - " + clienteOld.toString());
+//	clienteNew.setUsuario(clienteOld.getusuario());
+//	
+//	if(clienteNew.getusuario()==null) {
+//		clienteNew.setUsuario(usuarioLogin);
+//	}
+	
+	
+	
+	
 	Chofer chofer = new Chofer();
 	Chofer choferNew = new Chofer();
 	ChoferDAO cDAO = new ChoferDAO();					//Inicializo el DAO de chofer
 	
 	choferNew = AsignarDatosChoferes(req, resp, usuariologin);
-	chofer = (Chofer) cDAO.CargarClase(choferNew, usuariologin);
+	choferNew.setIdChoferes(idChofer);
+	
+	chofer.setIdChoferes(idChofer);
+	chofer = (Chofer) cDAO.CargarClase(chofer,usuariologin);
+	
+	choferNew.setUserName(chofer.getUserName());
+	choferNew.setIdEmpresa(chofer.getIdEmpresa());
+	
+	
 	
 	
 	if (!chofer.equals(choferNew)) {

@@ -14,6 +14,7 @@
 					action="${pageContext.request.contextPath}/sirplaTransporteServletChofer?accion=ALTACHOFER" 
 					method="post">
 					<input type="hidden" name="tipoABM" id="tipoABM">
+					<input type="hidden" name="idChofer" id="idChofer">
 					<div class="row">
 						<div class="col-md-6">
 							<label for="txtNombre" class="form-label">Nombre</label> <input
@@ -96,7 +97,8 @@
 					<div class="modal-footer">
 						<button type="button" class="btn btn-secondary"
 							data-bs-dismiss="modal">Cerrar</button>
-						<button type="submit" class="btn btn-primary">Guardar</button>
+						<button type="submit" id="submitChoferAlta" class="btn btn-primary">Guardar</button>
+					      <input type="submit" value="Modificar" class="btn btn-primary" id="modalChoferModificar">
 					
 					</div>
 

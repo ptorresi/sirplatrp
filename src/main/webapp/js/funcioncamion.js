@@ -13,6 +13,8 @@
 
 
 var camionTipoABM = document.getElementById('tipoABM').value;
+var campoConfirmacion = document.getElementById('campoConfirmacion')
+var submitBorrar = document.getElementById("submitBorrar")
 
 function ocultarBtnEnviar (){
 	let btnSubmit = document.getElementById("submitCamionAlta");
@@ -41,6 +43,14 @@ function formularioModificar(){
 	document.getElementById("frmFichaCamiones");
 	formCamion.setAttribute("action","/sirpla-transporte/sirplaTransporteServletCamiones?accion=EDITARCAMION");
 	
+	formCamion.setAttribute("method","POST");
+}
+
+function formularioEliminar(){
+	let formCamion =
+	document.getElementById("frmFichaCamiones");
+	formCamion.setAttribute("action","/sirpla-transporte/sirplaTransporteServletCamiones?accion=BORRARCAMION");
+							
 	formCamion.setAttribute("method","POST");
 }
 
@@ -116,4 +126,46 @@ function mostrarNuevo(){
 	// agregar 
 }
 
-
+	function mostrarFuncionAEliminar(btnEliminar){
+		
+		let indice= btnEliminar.id.split("_");
+		let idUbicacion = document.getElementById('idMovil_'+indice[1]).innerText;
+		let codigoUbic = document.getElementById('marca_'+indice[1]).innerText;
+		let nameUbic = document.getElementById('modelo_'+indice[1]).innerText;
+		
+		let campo1 = document.getElementById("campo1")
+		campo1.value=codigoUbic;
+		console.log(codigoUbic);
+		console.log(campo1.value)
+		
+		let campo2 = document.getElementById("campo2")
+     	campo2.value=nameUbic;
+     	console.log(nameUbic)
+		console.log(campo2.value)
+		
+		let etiqueta1 = document.getElementById("etiqueta1")
+		etiqueta1.innerText="Codigo Ubicacion"
+		let etiqueta2 = document.getElementById("etiqueta2")
+		etiqueta2.innerText="Nombre Ubicacion"
+		
+		let idABorrar = document.getElementById('idABorrar');
+		idABorrar.value = idUbicacion;
+		
+		//		else{
+//		  mostrarFuncionAEliminar(btnEliminar,idUsuario)
+//		}
+	}
+	
+	let onchhange= campoConfirmacion.addEventListener("change",()=>{
+		if(campoConfirmacion.value==="BoRRar"){
+			submitBorrar.classList.remove("disabled")
+			submitBorrar.addEventListener("click",()=>{
+				let idUbicacionParaBorrar = document.getElementById('idABorrar').value
+			
+				formularioEliminar()
+				
+				
+						})
+		}
+	})
+	

@@ -98,13 +98,14 @@
                         <i id="btneditar_${orderCli.count}" class='fa-solid fa-pen-to-square' onclick="detectarCamion(this)" ></i>
                     </button>
                     
-                    <a type="button" class="btn btn-light" 
-        					href="${pageContext.request.contextPath}/sirplaTransporteServletCamiones?accion=BORRARCAMION&usuario=<%=usuario.getIdUsuario()%>&id=${camiones.idMovil}"
-        					id="btnBorrarCliente_${orderCho.count}" 
+                        <a type="button" class="btn btn-light"  data-bs-toggle="modal" 
+        				    data-bs-placement="top" data-bs-target="#modalBorrar"
+        					id="btnBorrarChofer_${orderCli.count}" 
+        					onclick="mostrarFuncionAEliminar(this)"
         					data-bs-placement="top" title="Borrar"><i class="fa-solid fa-trash-can"></i></a>
                     </td>
         			
-        			
+<!--         									sirpla-transporte/sirplaTransporteServletCamiones?idABorrar=0005&campo1=HELVETICA&campo2=HEL-32&campoConfirmacion=BoRRar -->
         			
         		</tr>
         	
@@ -115,7 +116,8 @@
     <!-- Para que ande en vscode comentar -->
     <!-- Estructura del Modal de Clientes -->
     <jsp:include page="/WEB-INF/modales/modalCamion.jsp"></jsp:include> 
-
+        <jsp:include page="/WEB-INF/modales/modalConfirmacionBorrar.jsp"></jsp:include>
+    
 </div>
 
 	<!-- BootsTrap -->

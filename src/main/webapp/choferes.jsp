@@ -40,7 +40,7 @@
 <div class="container">
 	<div class="header">
 		<span>Listado de Choferes</span>
-		<button id="btnNuevoChofer" data-bs-toggle="modal" data-bs-target="#modalChofer">Nuevo Chofer</button> 
+		<button id="btnNuevoChofer" data-bs-toggle="modal" data-bs-target="#modalChofer" onclick="mostrarNuevo()">Nuevo Chofer</button> 
 	<%
 			if(request.getAttribute("tieneerror") == "si") {
      	%>
@@ -61,8 +61,9 @@
         <thead>
             <tr>
                 <th data-priority="1">#</th>
-                <th class="">idChofer</th>
+                <th class="visually-hidden">idChofer</th>
                 <th data-priority="1">Nombre</th>
+                <th data-priority="1">Apellido</th>
                 <th data-priority="1">NroRegistro</th>
                 <th data-priority="3">Categoria</th>
                 <th data-priority="2">Vencimiento</th>
@@ -77,18 +78,27 @@
         	 <c:forEach var="choferes" items="${listaChoferes}" varStatus="orderCho">
         		<tr>
         			<td>${orderCho.count}</td>
-        			<td class="">${choferes.idChoferes}</td>
-        			<td>${choferes.nombre} ${choferes.apellido}</td>
-					<td>${choferes.nroRegistro}</td>
-					<td>${choferes.categoria}</td>
-					<td>${choferes.vencimiento}</td>
-        			<td>${choferes.telefono}</td>
-        			<td>${choferes.email}</td>
+        			<td class="visually-hidden" id="idChofer_${orderCho.count}">${choferes.idChoferes}</td>
+        			 <td id="calle_${orderCho.count}" class="visually-hidden">${choferes.calle}</td>
+        			 <td id="numero_${orderCho.count}" class="visually-hidden">${choferes.numero}</td>
+        			 <td id="piso_${orderCho.count}" class="visually-hidden">${choferes.piso}</td>
+        			 <td id="dto_${orderCho.count}" class="visually-hidden">${choferes.dto}</td>
+        			 <td id="codPost_${orderCho.count}" class="visually-hidden">${choferes.codPost}</td>
+        			 <td id="provincia_${orderCho.count}" class="visually-hidden">${choferes.provincia}</td>
+        			 <td id="localidad_${orderCho.count}" class="visually-hidden">${choferes.localidad}</td>
+        			 <td id="pais_${orderCho.count}" class="visually-hidden">${choferes.pais}</td>
+        			<td id="nombre_${orderCho.count}">${choferes.nombre}</td>
+				     <td id="apellido_${orderCho.count}">${choferes.apellido}</td>
+					<td id="nroRegistro_${orderCho.count}">${choferes.nroRegistro}</td>
+					<td id="categoria_${orderCho.count}">${choferes.categoria}</td>
+					<td id="vencimiento_${orderCho.count}">${choferes.vencimiento}</td>
+        			<td id="telefono_${orderCho.count}">${choferes.telefono}</td>
+        			<td id="mail_${orderCho.count}">${choferes.email}</td>
 					<td>
 						<button type="button" class="btn btn-light" data-bs-toggle="modal" 
         					data-bs-placement="top" data-bs-target="#modalChofer"  title="Editar Chofer"
         					id="btnEditarChofer_${orderCho.count}" name="btnEditarChofer"
-        					onclick="mostrarChofer(this,<%= usuariologin.getIdUsuario()%>)"><i class="fa-solid fa-pen-to-square"></i></button>
+        					onclick="detectarChofer(this)"><i class="fa-solid fa-pen-to-square"></i></button>
         				<a type="button" class="btn btn-light" 
         					href="${pageContext.request.contextPath}/sirplaTransporteServletChofer?accion=BAJACHOFER&&usuario=<%= usuariologin.getIdUsuario()%>&id=${choferes.idChoferes}"
         					id="btnBorrarCliente_${orderCho.count}" 
@@ -121,6 +131,7 @@
 		<script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
 		
 		<!-- Inicializacion DataTable -->
+				<script src="./js/funcionchofer.js"></script>
 		
 		<script >
 		$(document).ready(function() {

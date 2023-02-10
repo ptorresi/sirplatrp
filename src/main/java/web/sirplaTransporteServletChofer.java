@@ -66,6 +66,9 @@ public class sirplaTransporteServletChofer extends HttpServlet implements Serial
 			case"BAJACHOFER":
 				String idClienteBaja = req.getParameter("id");
 				ServicioChofer.borrarDatoChofer(req, resp, usuarioLogin, idClienteBaja);
+				
+			
+				
 
 			}
 		}
@@ -108,6 +111,17 @@ public class sirplaTransporteServletChofer extends HttpServlet implements Serial
 				String idChofer = req.getParameter("idABorrar");
 				ServicioChofer.borrarDatoChofer(req, resp, usuarioLogin, idChofer);
 			}
+			
+			if(accion.equals("EDITARCHOFER")){
+				String idChofer = req.getParameter("idChofer");
+				try {
+					ServicioChofer.editarChofer(req, resp, usuarioLogin, idChofer);
+				} catch (SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+		}	
+			
 		}
 		
 		
