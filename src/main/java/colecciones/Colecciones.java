@@ -31,6 +31,31 @@ public class Colecciones implements Serializable {
 		public static final String NOMBRE="nombre_ubicacion";
 	}
 	
+	public static class listaPrecios{
+		public static final String NOMBRE_TABLA ="listaprecio";
+		public static final String ID ="idlistaprecio";
+		public static final String NOMBRE_LISTA ="nombre";
+		public static final String FECHA_DE_CREACION= "fechaCreacion";
+		public static final String ESTA_ACTIVA ="estado";
+		public static final String ID_USUARIO ="idUsuario";
+		public static final String ID_EMPRESA ="idEmpresa";
+		public static final String ID_UBICACION ="idUbicacion";
+
+	}
+	public static class listaPreciosDetalle{
+		public static final String NOMBRE_TABLA ="listapreciodet";
+		public static final String ID ="idlistapreciodet";
+		public static final String ID_LISTA_PRECIO ="idlistaprecio";
+		public static final String LIMITEMIN= "limitemin";
+		public static final String LIMITEMAX ="limiteMax";
+		public static final String TIPOMAGNITUD ="tipomagnitud";
+		public static final String PRECIO ="precio";
+		public static final String ESFRAGIL ="esfragil";
+
+	}
+	
+	//TODO Hacer Coleccion para listaPreciosDetalle
+
 	public static class Empresas{
 		public static final String NOMBRE_TABLA="empresas";
 		public static final String ID="id_empresa";

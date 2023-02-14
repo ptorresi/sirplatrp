@@ -144,9 +144,9 @@ function mostrarNuevo(){
 		console.log(campo2.value)
 		
 		let etiqueta1 = document.getElementById("etiqueta1")
-		etiqueta1.innerText="Codigo Ubicacion"
+		etiqueta1.innerText="Marca"
 		let etiqueta2 = document.getElementById("etiqueta2")
-		etiqueta2.innerText="Nombre Ubicacion"
+		etiqueta2.innerText="Modelo"
 		
 		let idABorrar = document.getElementById('idABorrar');
 		idABorrar.value = idUbicacion;
