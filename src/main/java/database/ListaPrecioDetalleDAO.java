@@ -13,9 +13,12 @@ import org.apache.log4j.Logger;
 import colecciones.Colecciones;
 import entities.Chofer;
 import entities.Cliente;
+import entities.Empresa;
 import entities.Movil;
+import entities.Ubicacion;
 import entities.Usuario;
 import tools.Tools;
+import entities.ListaPrecioDetalle;
 
 public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializable {
 
@@ -93,9 +96,9 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			Connection cnn = null;
 			PreparedStatement ps = null;
 			Integer registrosAfectados = 0;
-			ListaPreciodet listaPrecio = new ListaPreciodet();
-			ListaPreciodet retorno = null;
-			listaPrecio = (ListaPreciodet) o;
+			ListaPrecioDetalle listaPrecio = new ListaPrecioDetalle();
+			ListaPrecioDetalle retorno = null;
+			listaPrecio = (ListaPrecioDetalle) o;
 			String auxId="";
 			
 			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
@@ -104,20 +107,18 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			auxId = Tools.newId();
 			
 			ps.setString(1, auxId);
-			ps.setString(2, listaPrecio.getNombreLista());
-			ps.setString(3, listaPrecio.getFechaCreacion());
-			ps.setString(4, listaPrecio.getEstaActiva());
-			ps.setString(5, listaPrecio.getCategoria());
-			
+			ps.setString(2, listaPrecio.getPrecio());
+			ps.setString(3, listaPrecio.getIdListaPrecioDet());
+			ps.setString(4, listaPrecio.getIdListaPrecio());
+			ps.setString(5, usuario.getEmpresa().getIdEmpresa());
+			ps.setString(6, usuario.getUbicacion().getIdUbicacion());
 			registrosAfectados = ps.executeUpdate();
 			
 			if(registrosAfectados>0) {
-				listaPrecio.setIdChoferes(auxId);
-				listaPrecio.setUserName(usuario.getUserName());
-				listaPrecio.setIdEmpresa(usuario.getEmpresa().getIdEmpresa());
-				listaPrecio.setIdUbicacion(usuario.getUbicacion().getIdUbicacion());
 				
-				retorno = listaPrecio;
+				
+				retorno = (ListaPrecioDetalle) o;
+				retorno.setIdListaPrecioDet(auxId);
 			}
 			
 			Conex.close(ps);
@@ -138,9 +139,9 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			Integer registrosAfectados = 0;
 			
 			//Defino un objeto cliente 
-			ListaPreciodet listaPrecio = new ListaPreciodet();
+			ListaPrecioDetalle listaPrecio = new ListaPrecioDetalle();
 			//le casteo el objeto o de los parametros
-			listaPrecio = (ListaPreciodet) o;
+			listaPrecio = (ListaPrecioDetalle) o;
 			Boolean retorno = false;
 			
 			//si existe una conexxion transaccional 
@@ -148,11 +149,10 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			
 			ps = cnn.prepareStatement(SQL_UPDATE);
 //			ps.setString(1, auxId);
-			ps.setString(1, listaPrecio.getNombreLista());
-			ps.setString(2, listaPrecio.getFechaCreacion());
-			ps.setString(3, listaPrecio.getEstaActiva());
-			ps.setString(4, listaPrecio.getCategoria());
-			
+			ps.setString(1, listaPrecio.getPrecio());
+			ps.setString(2, listaPrecio.getIdListaPrecioDet());
+			ps.setString(3, usuario.getEmpresa().getIdEmpresa());
+			ps.setString(4, usuario.getUbicacion().getIdUbicacion());
 			
 			registrosAfectados = ps.executeUpdate();
 			
@@ -176,9 +176,9 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			Integer registrosAfectados = 0;
 			
 			//Defino un objeto cliente 
-			ListaPreciodet listaPrecio = new ListaPreciodet();
+			ListaPrecioDetalle listaPrecio = new ListaPrecioDetalle();
 			//le casteo el objeto o de los parametros
-			listaPrecio = (ListaPreciodet) o;
+			listaPrecio = (ListaPrecioDetalle) o;
 			Boolean retorno = false;
 			
 			//si existe una conexxion transaccional 
@@ -204,20 +204,23 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			
 			return retorno;
 		}
-		public List<ListaPreciodet> ListarPorUbicacion(String idUbicacion, Usuario usuario) throws SQLException{
-			List<ListaPreciodet> listaPrecios = new ArrayList<ListaPreciodet>();
+		
+		
+		//esta funcion no estoy seguro de q vaya, ni de que el idlistaprecio este bien
+		public List<ListaPrecioDetalle> ListarPorUbicacion(String idUbicacion, Usuario usuario) throws SQLException{
+			List<ListaPrecioDetalle> listaPrecios = new ArrayList<ListaPrecioDetalle>();
 			Connection cnn = null;
 			PreparedStatement ps = null;
 			ResultSet rs = null;
-			ListaPreciodet listaPrecio = null;
+			ListaPrecioDetalle listaPrecio = null;
 			
 			try {
 				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
-				ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_UBICACION);
+				ps=cnn.prepareStatement(SQL_BASE + " WHERE " + ID_LISTA_PRECIO);
 				ps.setString(1, idUbicacion);
 				rs=ps.executeQuery();
 				while(rs.next()) {
-					listaPrecio = new ListaPreciodet();
+					listaPrecio = new ListaPrecioDetalle();
 					CargarDatos(listaPrecio, rs, usuario);
 					listaPrecios.add(listaPrecio);
 				}	
@@ -242,12 +245,12 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 
 		@Override
 		public Object CargarClase(Object o, Usuario usuario) throws SQLException {
-			ListaPreciodet listaPrecio = null;
+			ListaPrecioDetalle listaPrecio = null;
 			Connection cnn = null;
 			PreparedStatement ps = null;
 			ResultSet rs = null;
 			
-			listaPrecio=(ListaPreciodet)o;
+			listaPrecio=(ListaPrecioDetalle)o;
 			
 			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 			
@@ -268,8 +271,8 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			return (Object) listaPrecio;
 		}
 		
-		public ListaPrecio CargarClase(String nombre, String fechaCreacion, Usuario usuario) throws SQLException {
-			ListaPreciodet retorno = null;
+		public ListaPrecioDetalle CargarClase(String nombre, String fechaCreacion, Usuario usuario) throws SQLException {
+			ListaPrecioDetalle retorno = null;
 			Connection cnn = null;
 			PreparedStatement ps = null;
 			ResultSet rs = null;
@@ -283,7 +286,7 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			rs=ps.executeQuery();
 			
 			while(rs.next()) {
-				retorno=new ListaPreciodet();
+				retorno=new ListaPrecioDetalle();
 				CargarDatos(retorno, rs, usuario);
 				
 			}
@@ -308,11 +311,11 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 
 		@Override
 		public List<?> Listar(Usuario usuario) throws SQLException {
-			List<ListaPreciodet> listaChoferes = new ArrayList<ListaPreciodet>();
+			List<ListaPrecioDetalle> listaChoferes = new ArrayList<ListaPrecioDetalle>();
 			Connection cnn = null;
 			PreparedStatement ps = null;
 			ResultSet rs = null;
-			ListaPreciodet listaPrecio = null;
+			ListaPrecioDetalle listaPrecio = null;
 			
 			try {
 				
@@ -322,7 +325,7 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 				ps.setString(1, usuario.getEmpresa().getIdEmpresa());
 				rs=ps.executeQuery();
 				while(rs.next()) {
-					listaPrecio=new ListaPreciodet();
+					listaPrecio=new ListaPrecioDetalle();
 					CargarDatos(listaPrecio,rs,usuario);
 					listaChoferes.add(listaPrecio);
 				}
@@ -347,11 +350,34 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			
 		}
 
-		private void CargarDatos(ListaPreciodet listaPrecio, ResultSet rs, Usuario usuario) throws SQLException {
-			listaPrecio.setIdListaPrecio(rs.getString(Colecciones.listaPreciosDetalle.ID));
-			listaPrecio.setNombreLista(rs.getString(Colecciones.listaPreciosDetalle.NOMBRE_TABLA));
-			listaPrecio.setTipoMagintud(rs.getString(Colecciones.listaPreciosDetalle.TIPOMAGNITUD));		
+		private void CargarDatos(ListaPrecioDetalle listaPrecio, ResultSet rs, Usuario usuario) throws SQLException {
+			Usuario usu = new Usuario();
+			UsuarioDAO uD = new UsuarioDAO();
 			
+			Ubicacion ubi = new Ubicacion();
+			UbicacionDAO ubiD = new UbicacionDAO();
+			
+			Empresa empresa = new Empresa();
+			EmpresaDAO eD = new EmpresaDAO();
+			
+			usu.setIdUsuario(rs.getString(Colecciones.listaPrecios.ID_USUARIO));
+			usu = uD.CargarClase(usu);
+			
+			ubi.setIdUbicacion(rs.getString(Colecciones.listaPrecios.ID_UBICACION));
+			ubi=(Ubicacion) ubiD.CargarClase(ubiD, usuario);
+			
+			empresa.setIdEmpresa(rs.getString(Colecciones.listaPrecios.ID_EMPRESA));			
+			empresa=eD.cargarClase(rs.getString(Colecciones.listaPrecios.ID_EMPRESA), Colecciones.listaPrecios.ID_EMPRESA);
+			
+			listaPrecio.setIdListaPrecio(rs.getString(Colecciones.listaPreciosDetalle.ID));
+			//listaPrecio.setNombreLista(rs.getString(Colecciones.listaPreciosDetalle.NOMBRE_TABLA));
+			//listaPrecio.setTipoMagintud(rs.getString(Colecciones.listaPreciosDetalle.TIPOMAGNITUD));		
+			
+			
+			//listaPrecio.setUsuario(usu);
+			//listaPrecio.setUbicacion(ubi);
+			//listaPrecio.setEmpresa(empresa);
+			//todo lo comentado tira error. no se xq se puede reemplazar
 			log.debug("Se genero registro de la lista de choferes: " + listaPrecio.toString());
 			
 		}
