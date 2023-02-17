@@ -1,4 +1,4 @@
-package entities;
+package entities.beans;
 
 import java.io.Serializable;
 import java.util.Objects;

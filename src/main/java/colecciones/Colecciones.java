@@ -51,6 +51,9 @@ public class Colecciones implements Serializable {
 		public static final String TIPOMAGNITUD ="tipomagnitud";
 		public static final String PRECIO ="precio";
 		public static final String ESFRAGIL ="esfragil";
+		public static final String IMPUESTO1="impuesto1";
+		public static final String IMPUESTO2="impuesto2";
+		public static final String PRECIO_FINAL = "precioTotal";
 
 	}
 	

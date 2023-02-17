@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 
 
-public class BeanCamion implements Serializable {
+public class BeanChofer implements Serializable {
 	/**
 	 * 
 	 */
@@ -91,7 +91,7 @@ public class BeanCamion implements Serializable {
 		this.idEmpresa = idEmpresa;
 	}
 	
-	public BeanCamion(String idMovil, String marca, String modelo, String descripcion, String patente, Integer tara,
+	public BeanChofer(String idMovil, String marca, String modelo, String descripcion, String patente, Integer tara,
 			Integer cargaMax, String nroBien, String idUbicacion, String userName, String idEmpresa) {
 		this.idMovil = idMovil;
 		this.marca = marca;
@@ -105,9 +105,9 @@ public class BeanCamion implements Serializable {
 		this.idEmpresa = idEmpresa;
 		this.userName = userName;
 	}
-	public BeanCamion() {
+	public BeanChofer() {
 	}
-	public BeanCamion(String marca, String modelo, String descripcion, String patente, Integer tara,
+	public BeanChofer(String marca, String modelo, String descripcion, String patente, Integer tara,
 			Integer cargaMax, String nroBien, String idUbicacion, String userName, String idEmpresa) {
 		this.marca = marca;
 		this.modelo = modelo;
@@ -120,7 +120,7 @@ public class BeanCamion implements Serializable {
 		this.idEmpresa = idEmpresa;
 		this.userName = userName;
 	}
-	public BeanCamion(String idMovil) {
+	public BeanChofer(String idMovil) {
 		this.idMovil = idMovil;
 	}
 	
