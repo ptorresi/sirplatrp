@@ -3,6 +3,7 @@ package web;
 
 import java.io.IOException;
 import java.io.Serializable;
+import java.sql.SQLException;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -11,6 +12,12 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import org.apache.log4j.Logger;
+
+import database.UsuarioDAO;
+import entities.Usuario;
+import servicios.ServicioCamion;
+import servicios.ServicioListaPrecio;
+import servicios.ServicioLogin;
 
 @WebServlet("/sirplaTransporteServletListaPrecio")
 public class sirplaTransporteServletListaPrecio extends HttpServlet implements Serializable{
@@ -21,16 +28,85 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		super.doGet(req, resp);
+		String accion = req.getParameter("accion");
+		String usuarioId = req.getParameter("usuario");
+		
+		Usuario usuarioLogin = new Usuario();
+		UsuarioDAO uD = new UsuarioDAO();
+		
+		usuarioLogin.setIdUsuario(usuarioId);
+		
+		try {
+			usuarioLogin = uD.CargarClase(usuarioLogin);
+			log.info("Se cargo la clase usuario: " + usuarioLogin.toString());
+			
+		} catch (SQLException e) {
+			log.error("Error al cargar la clase de usuarios" + e.getMessage() + " " + e.getCause());
+		}
+		
+		
+		if (accion != null) {
+			switch(accion) {
+			case "LISTARLISTAPRECIO":
+				ServicioListaPrecio.mostrarListaPrecio(req, resp, usuarioLogin);
+				break;
+//			case "MOSTRARCLIENTE":
+//				String idCliente = req.getParameter("id");
+//				try {
+//					ServicioCliente.mostrarDatoCliente(req,resp,usuarioLogin, idCliente);
+//				} catch (SQLException e) {
+//					// TODO Auto-generated catch block
+//					e.printStackTrace();
+//				}
+//				break;
+//			case "BAJACLIENTE":
+//				String idClienteBaja = req.getParameter("id");
+//				ServicioCliente.borrarDatoCliente(req, resp, usuarioLogin, idClienteBaja);
+//				
+//				break;
+//			}
+			
+		}}
+		
 	}
+
 
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		super.doPost(req, resp);
+Usuario usuarioLogin = new Usuario();
+		
+		try {
+			usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
+			log.info("Se cargo el usuario logineado " + usuarioLogin.toString());
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			log.error("Error al intentar cargar el usuario logienado");
+			e.printStackTrace();
+		}
+		
+		String accion = req.getParameter("accion");
+		
+		log.debug(accion);
+		
+		
+		if(accion!=null) {
+			
+			if(accion.equals("ALTALISTAPRECIO")) {
+				
+				
+				ServicioListaPrecio.agregarListaPrecio(req, resp, usuarioLogin);
+				
+
+					log.error("Error al intentar agregar camion");
+				
+				
+				
+			
+			}
+		}
 	}
+}
 
 	
 
-}
+

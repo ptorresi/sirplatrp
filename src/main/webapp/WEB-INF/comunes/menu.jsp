@@ -36,7 +36,7 @@
 							Servicios </a>
 						<ul class="dropdown-menu" aria-labelledby="navbarDropdown">
 							<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletClientes?accion=LISTARCLIENTES&usuario=<%= usuariologin.getIdUsuario()%>">Clientes</a></li>
-							<li><a class="dropdown-item" href="#">Lista Precio</a></li>
+							<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=LISTARLISTAPRECIO&usuario=<%= usuariologin.getIdUsuario()%>">Lista Precio</a></li>
 							<li><a class="dropdown-item" href="#">Servicios</a></li>
 							<li><a class="dropdown-item" href="#">Orden de
 									transporte</a></li>
