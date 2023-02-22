@@ -41,7 +41,7 @@
 <div class="container">
 	<div class="header">
 		<span>Listas de Precio</span>
-		<button id="btnListaPrecioNueva" data-bs-toggle="modal" data-bs-target="#modalListaPrecio" onclick="mostrarNuevo()">ListaPrecio nueva</button> 
+		<button id="btnListaPrecioNueva" data-bs-toggle="modal" data-bs-target="#modalListaPrecio">ListaPrecio nueva</button> 
 	<%
 			if(request.getAttribute("tieneerror") == "si") {
      	%>
@@ -83,7 +83,7 @@
 							<td id="ubicacion_${orderLista.count}"class="visual-hidden">{listaPrecio.ubicacion}</td>
 							<td>
 								<button type="button" class="btn btn-ligt" data-bs-toggle="modal"
-									data-bs-placement="top" data-bs-target="#modalListaPrecio"  tittle="Editar Lista de Precio"
+									data-bs-placement="top" data-bs-target="#modalListaPrecio"  title="Editar Lista de Precio"
 									id="btnEditarListaPrecio_${orderLista.count}" name="btnEditarListaPrecio"	
 									onclick="mostrarListaPrecio(this.<%= usuario.getIdUsuario()%>)"><i class="fa-solid fa-pen-to-square"></i></button>	
 								<a type="button" class="btn btn-light" data-bs-toggle="modal" 
@@ -102,6 +102,7 @@
 		</div>
 		<div class="col-md-6 col-sm-12 border border-primary">
 			<p>Lista de Precio Detalle</p>
+					<button id="btnListaPrecioNueva" data-bs-toggle="modal" data-bs-target="#modalListaPrecioDetalle" >ListaPrecio nueva</button> 
 			
 			<table id="listaPrecioDetalle" class="display" style="width:100%">
 				<thead>
@@ -159,7 +160,7 @@
     <!-- Para que ande en vscode comentar -->
     <!-- Estructura del Modal de Clientes -->
     <jsp:include page="/WEB-INF/modales/modalListaPrecio.jsp"></jsp:include> 
-     <jsp:include page="/WEB-INF/modales/modalConfirmacionBorrar.jsp"></jsp:include>
+        <jsp:include page="/WEB-INF/modales/modalListaPrecioDetalle.jsp"></jsp:include> 
     
 </div>
 
@@ -188,7 +189,6 @@
 		});
 		</script>
 		
-		<script src="./js/funcioncamion.js"></script>
 		
 </body>
 </html>

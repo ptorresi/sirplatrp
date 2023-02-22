@@ -27,6 +27,7 @@ import entities.Movil;
 import entities.Ubicacion;
 import entities.Usuario;
 import entities.beans.BeanCamion;
+import tools.Tools;
 
 public class ServicioListaPrecio implements Serializable {
 
@@ -173,11 +174,11 @@ private static ListaPrecio AsignarDatosListaPrecio (HttpServletRequest request, 
 	ListaPrecio cam = new ListaPrecio();
 	
 	cam.setIdListaPrecio (login.getUbicacion().getIdUbicacion()); 
-	cam.setUsuario(login.getUsuario()); 
+	cam.setUsuario(login); 
 	cam.setEmpresa (login.getEmpresa()); 
 	cam.setNombreLista(request.getParameter("txtNombreLista"));
-	cam.setFechaCreacion(request.getParameter("txtFechaCreacion"));
-	cam.setEstado(request.getParameter("txtEstado"));
+	cam.setFechaCreacion(Tools.DarFormatoFecha(request.getParameter("txtFechaCreacion")));
+	//cam.setEstado(request.getParameter("txtEstado").checked);
 	
 	
 
