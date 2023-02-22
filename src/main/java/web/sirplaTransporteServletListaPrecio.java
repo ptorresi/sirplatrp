@@ -50,6 +50,7 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 			case "LISTARLISTAPRECIO":
 				ServicioListaPrecio.mostrarListaPrecio(req, resp, usuarioLogin);
 				break;
+			
 //			case "MOSTRARCLIENTE":
 //				String idCliente = req.getParameter("id");
 //				try {

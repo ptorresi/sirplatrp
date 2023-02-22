@@ -42,7 +42,7 @@ public class ServicioListaPrecio implements Serializable {
 	public static void mostrarListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 		HttpSession session = req.getSession();
 		session.setAttribute("usuario", usuarioLogin);
-		req.setAttribute("listaPrecio", cargarListaPrecio(usuarioLogin)) ;
+		req.setAttribute("listaPrecios", cargarListaPrecio(usuarioLogin)) ;
 		
 		try {
 			req.getRequestDispatcher("listaPrecio.jsp").forward(req, resp);
@@ -55,15 +55,15 @@ public class ServicioListaPrecio implements Serializable {
 	@SuppressWarnings("unchecked")
 	private static Object cargarListaPrecio(Usuario usuarioLogin) {
 		ListaPrecioDAO listaprecio = new ListaPrecioDAO();
-		List<ListaPrecio> moviles = new ArrayList<ListaPrecio>();
+		List<ListaPrecio> precios = new ArrayList<ListaPrecio>();
 		
 		try {
-			moviles = (List<ListaPrecio>) listaprecio.Listar(usuarioLogin);
+			precios = (List<ListaPrecio>) listaprecio.Listar(usuarioLogin);
 		} catch (SQLException e) {
 			log.error("Error al generar la lista de Camiones " + e.getMessage() + " " + e.getCause());
 			
 		}
-		return moviles;
+		return precios;
 	}
 
 
@@ -75,7 +75,7 @@ public static void agregarListaPrecio(HttpServletRequest req, HttpServletRespons
 	Usuario usuarioLogin = user;
 	
 	//1 - Cargo los datos del formulario
-	listaPrecio = AsignarDatosListaPrecio(req, resp, usuarioLogin);
+	AsignarDatosListaPrecio(req, resp, usuarioLogin, listaPrecio);
 	//2 - Valido que el cliente cargado no exista
 	
 	try {
@@ -83,7 +83,7 @@ public static void agregarListaPrecio(HttpServletRequest req, HttpServletRespons
 					CargarListaPrecioConError(req,resp);
 				}else {
 					if( GuardarMovil(req,resp,listaPrecio, usuarioLogin)){
-						cargarListaPrecio(usuarioLogin);
+						mostrarListaPrecio(req, resp, usuarioLogin);
 					}
 				}
 		} catch (SQLException e) {
@@ -105,12 +105,14 @@ private static boolean ExisteListaPrecio(HttpServletRequest req, HttpServletResp
 	
 	usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
 	
-	listaPrecio = (ListaPrecio) listaprecio.CargarClase(lp.getNombreLista(), usuarioLogin);
+	listaPrecio = (ListaPrecio) listaprecio.CargarClase(lp, usuarioLogin);
 	
 	
-		if (listaPrecio!=null) {
-		if(!listaPrecio.getIdListaPrecio().isEmpty()) {
-			existeMovil = true;
+	if (listaPrecio!=null) {
+		if (listaPrecio.getIdListaPrecio()!=null) {	
+			if(!listaPrecio.getIdListaPrecio().isEmpty()) {
+				existeMovil = true;
+			}
 		}
 	}
 	
@@ -170,20 +172,20 @@ private static boolean GuardarMovil(HttpServletRequest req, HttpServletResponse 
 	return retorno;
 }
 
-private static ListaPrecio AsignarDatosListaPrecio (HttpServletRequest request, HttpServletResponse response,Usuario login) {
-	ListaPrecio cam = new ListaPrecio();
+private static void AsignarDatosListaPrecio (HttpServletRequest request, HttpServletResponse response,Usuario login, ListaPrecio li) {
 	
-	cam.setIdListaPrecio (login.getUbicacion().getIdUbicacion()); 
-	cam.setUsuario(login); 
-	cam.setEmpresa (login.getEmpresa()); 
-	cam.setNombreLista(request.getParameter("txtNombreLista"));
-	cam.setFechaCreacion(Tools.DarFormatoFecha(request.getParameter("txtFechaCreacion")));
-	//cam.setEstado(request.getParameter("txtEstado").checked);
 	
+	//cam.setIdListaPrecio (login.getUbicacion().getIdUbicacion()); 
+	li.setUsuario(login); 
+	li.setEmpresa (login.getEmpresa()); 
+	li.setNombreLista(request.getParameter("txtNombreLista"));
+	li.setFechaCreacion(Tools.DarFormatoFecha(request.getParameter("txtFechaCreacion")));
+	//cam.setEstado(request.getParameter("txtEstado"));
+	log.debug(request.getParameter("txtEstado"));
 	
 
 	
-return cam;
+
 }
 private static boolean ExisteCamion(HttpServletRequest request, HttpServletResponse response, ListaPrecio movil) throws ServletException, IOException, SQLException {
 boolean existeCamion = false;

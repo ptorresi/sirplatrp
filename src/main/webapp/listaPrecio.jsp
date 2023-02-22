@@ -76,21 +76,24 @@
 							<td>${orderLista.count}</td>
 							<td id="idListaPrecio_${orderLista.count}"class="visually-hidden">${listaPrecio.idListaPrecio}</td>
 							<td id="nombrelista_${orderLista.count}"data-priority="1">${listaPrecio.nombreLista}</td>
-							<td id="fechaCreacion_${orderLista.count}"data-priority="2">{listaPrecio.fechaCreacion}</td>
-							<td id="estado_${orderLista.count}"data-priority="1">{listaPrecio.estado}</td>
-							<td id="usuario_${orderLista.count}"class="visually-hidden">{listaPrecio.usuario}</td>
-							<td id="empresa_${orderLista.count}"class="visually-hidden">{listaPrecio.empresa}</td>
-							<td id="ubicacion_${orderLista.count}"class="visual-hidden">{listaPrecio.ubicacion}</td>
+							<td id="fechaCreacion_${orderLista.count}"data-priority="2">${listaPrecio.fechaCreacion}</td>
+							<td id="estado_${orderLista.count}"data-priority="1">${listaPrecio.estado}</td>
+							<td id="usuario_${orderLista.count}"class="visually-hidden">${listaPrecio.usuario}</td>
+							<td id="empresa_${orderLista.count}"class="visually-hidden">${listaPrecio.empresa}</td>
+							<td id="ubicacion_${orderLista.count}"class="visually-hidden">${listaPrecio.ubicacion}</td>
 							<td>
-								<button type="button" class="btn btn-ligt" data-bs-toggle="modal"
+								<button type="button" class="btn btn-light" data-bs-toggle="modal"
 									data-bs-placement="top" data-bs-target="#modalListaPrecio"  title="Editar Lista de Precio"
 									id="btnEditarListaPrecio_${orderLista.count}" name="btnEditarListaPrecio"	
 									onclick="mostrarListaPrecio(this.<%= usuario.getIdUsuario()%>)"><i class="fa-solid fa-pen-to-square"></i></button>	
 								<a type="button" class="btn btn-light" data-bs-toggle="modal" 
         				    		data-bs-placement="top" data-bs-target="#modalBorrar"  title="Borrar Lista de Precio"
         							id="btnBorrarListaPrecio_${orderLista.count}" name="btnBorrarListaPrecio"
-        					onclick="mostrarFuncionAEliminar(this,<%= usuario.getIdUsuario()%>)"
-        					><i class="fa-solid fa-trash-can"></i></a>				
+        							onclick="mostrarFuncionAEliminar(this,<%= usuario.getIdUsuario()%>)"
+        							><i class="fa-solid fa-trash-can"></i></a>
+        						<button type="button" class="btn btn-light" data-bs-placement="top" title="Mostrar Detalle"
+        						id="btnMostrarDetalle_${orderLista.count}" name="btnMostrarDetalle"
+        						onclick="mostrarDetalleLista(this)"><i class="fa-solid fa-list-ol"></i>	</button>				
 						</tr>
 					</c:forEach>
 				
@@ -122,19 +125,19 @@
 					</tr>
 				</thead>
 				<tbody> 
-					<c:forEach var="listaPrecio" items="${listaPrecios}" varStatus="orderLista">
+					<c:forEach var="listaPrecioDet" items="${listaPreciosDet}" varStatus="orderListaDet">
 						<tr>
 							<td>${orderLista.count}</td>
-							<td id="idListaPrecioDet_${orderLista.count}"class="visually-hidden">${listaPrecio.idListaPrecioDet}</td>
-							<td id="idListaPrecio_${orderLista.count}"class="visually-hidden">${listaPrecio.idListaPrecio}</td>
-							<td id="Min_${orderLista.count}"data-priority="1">{listaPrecio.Min}</td>
-							<td id="Max_${orderLista.count}"data-priority="2">{listaPrecio.Max}</td>
-							<td id="Tipo_${orderLista.count}"data-priority="1">{listaPrecio.Tipo}</td>
-							<td id="precio_${orderLista.count}"class="visually-hidden">{listaPrecio.precio}</td>
-							<td id="esfragil_${orderLista.count}"data-priority="1">{listaPrecio.esfragil}</td>
-							<td id="impuesto1_${orderLista.count}"class="visually-hidden">{listaPrecio.impuesto1}</td>
-							<td id="impuesto2_${orderLista.count}"class="visually-hidden">{listaPrecio.impuesto2}</td>
-							<td id="precioTotal_${orderLista.count}"class="visually-hidden">{listaPrecio.preciototal}</td>
+							<td id="idListaPrecioDet_${orderListaDet.count}"class="visually-hidden">${listaPrecioDet.idListaPrecioDet}</td>
+							<td id="idListaPrecio_${orderListaDet.count}"class="visually-hidden">${listaPrecioDet.idListaPrecio}</td>
+							<td id="Min_${orderListaDet.count}"data-priority="1">{listaPrecioDet.Min}</td>
+							<td id="Max_${orderListaDet.count}"data-priority="2">{listaPrecioDet.Max}</td>
+							<td id="Tipo_${orderListaDet.count}"data-priority="1">{listaPrecioDet.Tipo}</td>
+							<td id="precio_${orderListaDet.count}"class="visually-hidden">{listaPrecioDet.precio}</td>
+							<td id="esfragil_${orderListaDet.count}"data-priority="1">{listaPrecioDet.esfragil}</td>
+							<td id="impuesto1_${orderListaDet.count}"class="visually-hidden">{listaPrecioDet.impuesto1}</td>
+							<td id="impuesto2_${orderListaDet.count}"class="visually-hidden">{listaPrecioDet.impuesto2}</td>
+							<td id="precioTotal_${orderListaDet.count}"class="visually-hidden">{listaPrecioDet.preciototal}</td>
 							<td>
 								<button type="button" class="btn btn-ligt" data-bs-toggle="modal"
 									data-bs-placement="top" data-bs-target="#modalListaPrecioDetalle"  tittle="Editar Lista de Precio Detalle"
@@ -143,7 +146,7 @@
 								<a type="button" class="btn btn-light" data-bs-toggle="modal" 
         				    		data-bs-placement="top" data-bs-target="#modalBorrar"  title="Borrar Lista de Precio Detalle"
         							id="btnBorrarListaPrecioDetalle_${orderLista.count}" name="btnBorrarListaPrecioDetalle"
-        					onclick="mostrarFuncionAEliminar(this,<%= usuario.getIdUsuario()%>)"
+        							onclick="mostrarFuncionAEliminar(this,<%= usuario.getIdUsuario()%>)"
         					><i class="fa-solid fa-trash-can"></i></a>
         				</tr>			
 					</c:forEach>

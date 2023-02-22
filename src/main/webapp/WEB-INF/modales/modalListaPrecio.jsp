@@ -25,8 +25,17 @@
                     </div>
                   </div>
                   <div class="col-md-4">
+                  <!-- 
                       <label for="txtEstado" class="form-label"> estado</label> 
                       <input id="txtEstado" type="checkbox" name="txtEstado" class="form-control" required />
+                   -->	
+	                  	<div class="form-check">
+		  					<input class="form-check-input" type="checkbox" value="" id="txtEstado">
+		  					<label class="form-check-label" for="txtEstado">
+							    Lista Activa
+							</label>
+						</div>
+                  
                   </div>
               </div>
               

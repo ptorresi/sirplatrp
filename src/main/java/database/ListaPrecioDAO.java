@@ -249,7 +249,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 
 		@Override
 		public Object CargarClase(Object o, Usuario usuario) throws SQLException {
-			ListaPrecio listaPrecio = null;
+			ListaPrecio listaPrecio = new ListaPrecio();
 			Connection cnn = null;
 			PreparedStatement ps = null;
 			ResultSet rs = null;
@@ -369,7 +369,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			usu = uD.CargarClase(usu);
 			
 			ubi.setIdUbicacion(rs.getString(Colecciones.listaPrecios.ID_UBICACION));
-			ubi=(Ubicacion) ubiD.CargarClase(ubiD, usuario);
+			ubi=(Ubicacion) ubiD.CargarClase(ubi, usuario);
 			
 			empresa.setIdEmpresa(rs.getString(Colecciones.listaPrecios.ID_EMPRESA));			
 			empresa=eD.cargarClase(rs.getString(Colecciones.listaPrecios.ID_EMPRESA), Colecciones.listaPrecios.ID_EMPRESA);
@@ -386,7 +386,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			listaPrecio.setEmpresa(empresa);
 			
 			
-			log.debug("Se genero registro de la lista de choferes: " + listaPrecio.toString());
+			log.debug("Se genero registro de la lista de Precios: " + listaPrecio.toString());
 			
 		}
 
