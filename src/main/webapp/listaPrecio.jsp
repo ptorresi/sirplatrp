@@ -77,7 +77,7 @@
 							<td id="idListaPrecio_${orderLista.count}"class="visually-hidden">${listaPrecio.idListaPrecio}</td>
 							<td id="nombrelista_${orderLista.count}"data-priority="1">${listaPrecio.nombreLista}</td>
 							<td id="fechaCreacion_${orderLista.count}"data-priority="2">${listaPrecio.fechaCreacion}</td>
-							<td id="estado_${orderLista.count}"data-priority="1">${listaPrecio.estado}==true?Si:No</td>
+							<td id="estado_${orderLista.count}"data-priority="1">${listaPrecio.estado}</td>
 							<td id="usuario_${orderLista.count}"class="visually-hidden">${listaPrecio.usuario}</td>
 							<td id="empresa_${orderLista.count}"class="visually-hidden">${listaPrecio.empresa}</td>
 							<td id="ubicacion_${orderLista.count}"class="visually-hidden">${listaPrecio.ubicacion}</td>
@@ -85,7 +85,7 @@
 								<button type="button" class="btn btn-light" data-bs-toggle="modal"
 									data-bs-placement="top" data-bs-target="#modalListaPrecio"  title="Editar Lista de Precio"
 									id="btnEditarListaPrecio_${orderLista.count}" name="btnEditarListaPrecio"	
-									onclick="mostrarListaPrecio(this.<%= usuario.getIdUsuario()%>)"><i class="fa-solid fa-pen-to-square"></i></button>	
+									onclick="mostrarListaPrecioCabecera(this)"><i class="fa-solid fa-pen-to-square"></i></button>	
 								<a type="button" class="btn btn-light" data-bs-toggle="modal" 
         				    		data-bs-placement="top" data-bs-target="#modalBorrar"  title="Borrar Lista de Precio"
         							id="btnBorrarListaPrecio_${orderLista.count}" name="btnBorrarListaPrecio"

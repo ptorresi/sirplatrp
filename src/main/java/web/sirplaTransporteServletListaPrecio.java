@@ -92,6 +92,8 @@ Usuario usuarioLogin = new Usuario();
 					log.error("Error al generar la lista de Detalle." + e.getMessage() + e.getCause());
 				}
 			break;
+			case("BORRARLISTA"):
+				break;
 			default:
 			}
 			

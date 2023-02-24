@@ -171,7 +171,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 				Conex.close(cnn);
 			}
 			
-			log.info("Se realizo la modificacion del chofer " + listaPrecio.toString());
+			log.info("Se realizo la modificacion de la lista de precio " + listaPrecio.toString());
 			
 			return retorno;
 		}

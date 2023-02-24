@@ -1,9 +1,80 @@
 	var auxIdListaPrecio = document.getElementById('idListaPrecioListaPrincipal');
 
-	var listaPrecioTipoABM01 = document.getElementById('tipoABM').value;
+	var listaPrecioTipoABM01 = document.getElementById('tipoABMFichaCabecera').value;
 	var campoConfirmacion = document.getElementById('campoConfirmacion')
 
-	var prueba= document.getElementById("prueba")
+	function ocultarBtnEnviar(){
+		let btnSubmitLista = document.getElementById('submitListaPrecioAlta');
+		let btnSubmitModificarLista = document.getElementById('submitListaPrecioEditar');
+		btnSubmitLista.style.display="none";
+		btnSubmitModificarLista.style.display="block";
+	}
+	
+	function ocultarBtnModificar(){
+		let btnSubmitLista = document.getElementById('submitListaPrecioAlta');
+		let btnSubmitModificarLista = document.getElementById('submitListaPrecioEditar');
+		btnSubmitLista.style.display="block";
+		btnSubmitModificarLista.style.display="none";
+	}
+	
+	function formularioAgregar(){
+		let formListaPrecio = document.getElementById('frmFichaListaPrecio');
+		formListaPrecio.setAttribute("action","/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIO");
+		formListaPrecio.setAttribute("method", "POST");
+		
+	}
+	
+	function formularioModificar(){
+		let formListaPrecio = document.getElementById('frmFichaListaPrecio');
+		formListaPrecio.setAttribute("action", "/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=EDITARLISTAPRECIO");
+		formListaPrecio.setAttribute("method", "POST");
+	}
+	
+	function formularioEliminar(){
+		let formUbicacion =
+		document.getElementById("frmConfirmDelete")
+		formUbicacion.setAttribute("action","/sirpla-transporte/sirplaTransporteServletUbicacion?accion=BORRARLISTA");
+		
+		formUbicacion.setAttribute("method","POST");
+	}
+	
+	function blanquearFormularioDeLista(){
+		let txtNombreLista = document.getElementById('txtNombreLista');
+		let txtFechaCreacion = document.getElementById('txtFechaCreacion');
+		let txtEstado = document.getElementById('txtEstado');
+		
+		txtNombreLista.value='';
+		txtFechaCreacion.value = '';
+		txtEstado.check=false;
+	}
+	
+	function mostrarListaPrecioCabecera(btn)	{
+		let indice = btn.id.split("_");
+		let i = indice[1];
+		
+		let idListaPrecioCab = document.getElementById('idListaPrecio_'+i).innerText; 
+		let nombreLista= document.getElementById('nombrelista_'+i).innerText;
+		let fechaCreacionLista= document.getElementById('fechaCreacion_'+i).innerText;
+		let estadoLista= document.getElementById('estado_'+i).innerText;
+		let usuarioLista= document.getElementById('usuario_'+i).innerText;
+		let empresaLista= document.getElementById('empresa_'+i).innerText;
+		let ubicacionLista= document.getElementById('ubicacion_'+i).innerText;
+		
+		listaPrecioTipoABM01 = "M";
+		
+		let txtIdListaPrecio = document.getElementById('idListaPrecio');
+		let txtNombreLista = document.getElementById('txtNombreLista');
+		let txtFechaCreacion = document.getElementById('txtFechaCreacion');
+		let txtEstado = document.getElementById('txtEstado');
+		
+		txtIdListaPrecio.value=idListaPrecioCab;
+		txtNombreLista.value = nombreLista;
+		txtFechaCreacion.value = fechaCreacionLista;
+		txtEstado.checked=(estadoLista==true?true:false);
+		formularioModificar();
+		ocultarBtnEnviar();
+		
+	}
 	
 	
 

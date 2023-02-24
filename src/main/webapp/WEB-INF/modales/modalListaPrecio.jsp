@@ -7,11 +7,11 @@
         </div>
         <div class="modal-body">
             <form id="frmFichaListaPrecio" action="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIO" method="post">
-                <input type="hidden" name="tipoABM" id="tipoABM">
+                <input type="hidden" name="tipoABMFichaCabecera" id="tipoABMFichaCabecera">
                 <input type="hidden" name="idListaPrecio" id="idListaPrecio">
                 <div class="row">
                   <div class="col-md-4">
-                      <label for="txtMarca" class="form-label">NombreLista</label> 
+                      <label for="txtNombreLista" class="form-label">NombreLista</label> 
                       <input id="txtNombreLista" name="txtNombreLista" type="text" class="form-control" required />
                       <div class="invalid-feedback">
                           El nombre es requerido
@@ -44,6 +44,8 @@
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
           
           <input type="submit" class="btn btn-primary" value="Guardar" id="submitListaPrecioAlta">
+          
+          <input type="submit" class="btn btn-primary" value="Modificar" id="submitListaPrecioEditar">
           
         	
         	

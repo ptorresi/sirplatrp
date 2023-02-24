@@ -64,7 +64,7 @@ public class ServicioListaPrecio implements Serializable {
 		try {
 			precios = (List<ListaPrecio>) listaprecio.Listar(usuarioLogin);
 		} catch (SQLException e) {
-			log.error("Error al generar la lista de Camiones " + e.getMessage() + " " + e.getCause());
+			log.error("Error al generar la lista de Precio " + e.getMessage() + " " + e.getCause());
 			
 		}
 		return precios;
@@ -176,18 +176,20 @@ private static boolean GuardarMovil(HttpServletRequest req, HttpServletResponse 
 	return retorno;
 }
 
-private static void AsignarDatosListaPrecio (HttpServletRequest request, HttpServletResponse response,Usuario login, ListaPrecio li) {
+private static ListaPrecio AsignarDatosListaPrecio (HttpServletRequest request, HttpServletResponse response,Usuario login, ListaPrecio li) {
 	
 	
-	//cam.setIdListaPrecio (login.getUbicacion().getIdUbicacion()); 
+	//cam.setIdListaPrecio (login.getUbicacion().getIdUbicacion());
+	li.setIdListaPrecio(request.getParameter("idListaPrecio"));
 	li.setUsuario(login); 
 	li.setEmpresa (login.getEmpresa()); 
 	li.setNombreLista(request.getParameter("txtNombreLista"));
 	li.setFechaCreacion(Tools.DarFormatoFecha(request.getParameter("txtFechaCreacion")));
+	li.setEstado(Boolean.parseBoolean(request.getParameter("txtEstado")));
 	//cam.setEstado(request.getParameter("txtEstado"));
 	log.debug(request.getParameter("txtEstado"));
 	
-
+	return li;
 	
 
 }
@@ -423,7 +425,38 @@ private static void generarJsonListaDetalle(HttpServletRequest req, HttpServletR
 }
 
 public static void editarListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
-	// TODO Auto-generated method stub
+	ListaPrecio lista = new ListaPrecio();
+	ListaPrecio listaNew = new ListaPrecio();
+	ListaPrecioDAO lD = new ListaPrecioDAO();
+	try {
+		//1 - Cargo los datos del formulario
+		listaNew = AsignarDatosListaPrecio(req, resp, usuarioLogin, listaNew);
+		//2 - Valido que  no exista
+		lista.setIdListaPrecio(listaNew.getIdListaPrecio());
+		
+		lista = (ListaPrecio) lD.CargarClase(lista, usuarioLogin);
+	    
+		listaNew.setEmpresa(lista.getEmpresa());
+		listaNew.setUsuario(lista.getUsuario());
+		listaNew.setUbicacion(lista.getUbicacion());
+		
+		
+		if (!lista.equals(listaNew)) {
+	    	if (lD.ModificarDatos(listaNew, usuarioLogin)){
+	    		cargarListaPrecio(usuarioLogin);	
+	    	}else {
+	    		CargarListaPrecioConError(req,resp);
+	    	}
+	    }
+
+		} catch (SQLException e) {
+//					// TODO Auto-generated catch block
+					e.printStackTrace();
+					log.error(e);
+		}
+			
+			
+}
 	
 }
 
@@ -452,24 +485,18 @@ public static void editarListaPrecio(HttpServletRequest req, HttpServletResponse
 //}
 
 
-//private static Movil AsignarDatosCamionesModificados (HttpServletRequest request, HttpServletResponse response,Usuario login) {
-//Movil cam = new Movil ();
+//private static ListaPrecio AsignarDatosListaPrecioModificados (HttpServletRequest req, HttpServletResponse resp,Usuario login) {
+//	ListaPrecio l = new ListaPrecio ();
 //	
-//	
-//	cam.setUserName(login.getUserName()); 
-//	cam.setMarca(request.getParameter("txtMarca"));
-//	cam.setModelo(request.getParameter("txtModelo"));
-//	cam.setDescripcion(request.getParameter("txtDescripcion"));
-//	cam.setPatente(request.getParameter("txtPatente"));
-//	cam.setTara(Integer.parseInt( request.getParameter("txtTara")));
-//	cam.setCargaMax(Integer.parseInt( request.getParameter("txtCargaMax")));
-//	cam.setNroBien(request.getParameter("txtNroBien"));
-//	cam.setIdMovil(request.getParameter("idCamion"));
-//	
-//	
-//
-//	
-//return cam;
+//	l.setEmpresa(login.getEmpresa());
+//	l.setEstado(Boolean.parseBoolean(req.getParameter("txtEstado")));
+//	l.setFechaCreacion(Tools.DarFormatoFecha(req.getParameter("txtFechaCreacion")));
+//	l.setIdListaPrecio(req.getParameter("IdListaPrecio"));
+//	l.setNombreLista(req.getParameter("txtNombreLista"));
+//	l.setUbicacion(login.getUbicacion());
+//	l.setUsuario(login);
+//		
+//	return l;
 //}
 //
 //public static void modificarCamion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
@@ -507,4 +534,3 @@ public static void editarListaPrecio(HttpServletRequest req, HttpServletResponse
 //}
 	
 
-}
