@@ -1,5 +1,7 @@
 	var auxIdListaPrecio = document.getElementById('idListaPrecioListaPrincipal');
 	var prueba= document.getElementById("prueba")
+	var btnSubmitListaPrecioDetalle = document.getElementById('var btnSubmitListaPrecioDetalle');
+	
 	
 	function mostrarDetalleLista(btn, idUser){
 		let indice = btn.id.split('_');
@@ -28,11 +30,27 @@
 		idListaPrecioModalDet.value = auxIdListaPrecio.value;
 	})
 	
+	
+	//Funcion para el alta de lista de Precio Detalle.
+	//Creada por ptorresi
+	btnSubmitListaPrecioDetalle.addEventListener('click', e =>{
+		let tipoABM = document.getElementById('tipoABM');
+		let idListaPrecioModalDet = document.getElementById('idListaPrecioModalDet');
+		let idListaPrecioDet = document.getElementById('idListaPrecioDet');
+		let txtLimiteMinimo = document.getElementById('txtLimiteMinimo');
+	})
+	
+	
+	
 	function armarListaDetalle(detalle){
-		let tabla=document.getElementById('listaPrecioDetalle');
+		let tabla=document.getElementById('DetallePrecios');
 		let tbody = document.getElementById('tbodyDetalle');
 		let filas = tabla.getElementsByTagName('tr');
-		let iX = filas.length - 1;
+		
+		tbody.innerHTML="";
+		let iX = filas.length ;
+		
+		
 		
 		detalle.forEach(element=>{
 			let nuevaFila = document.createElement('tr');
@@ -68,7 +86,21 @@
 		//olumna tipo
 		
 		    let nuevoTipo = document.createElement("td")
-			let textoTipo= document.createTextNode(element.tipomagnitud)
+			let auxTexto
+			switch(element.tipoMagnitud){
+				case '1': //volumen
+					auxTexto="Volumen"
+				break;
+				case '2': //peso
+					auxTexto="Peso"
+				break;
+				case '3': //tamaño
+					auxTexto="Tamaño"
+				break;
+				default:
+					auxTexto="Peso"
+			}
+			let textoTipo = document.createTextNode(auxTexto);
 			nuevoTipo.appendChild(textoTipo)
 			nuevoTipo.setAttribute("data-priority","1")
 			nuevaFila.appendChild(nuevoTipo)
@@ -83,7 +115,7 @@
 			
 			//columna fragil(quedo asi ya q tuve un error al escribir, pero igualmente anda perfecto)
 			let tipoMagnitud = document.createElement("td")
-			let textoMagnitud = document.createTextNode(element.esfragil)
+			let textoMagnitud = document.createTextNode(element.esfragil==true?'Si':'No');
 			tipoMagnitud.appendChild(textoMagnitud)
 			tipoMagnitud.setAttribute("data-priority","1")
 			nuevaFila.appendChild(tipoMagnitud)
@@ -108,8 +140,7 @@
 			
 			let precio = document.createElement("td")
 			let textoPrecioTotal = document.createTextNode(element.precioTotal)
-			precio.appendChild(textoPrecioTotal)
-			precio.className += "visually-hidden"
+			precio.appendChild(textoPrecioTotal)			
 			nuevaFila.appendChild(precio)
 			
 			//botones
@@ -127,10 +158,8 @@
 			botonEdit.setAttribute("onclick", "mostrarEdicionDetalle(this)");
 			
 			let nuevoIconoBotonEdit = document.createElement('i');
-			nuevoIconoBotonEdit.setAttribute("class", "material-icons")
-			let nuevoIconoBotonEditTexto = document.createTextNode("fa-solid fa-pen-to-square");
+			nuevoIconoBotonEdit.setAttribute("class", "fa-solid fa-pen-to-square")
 			
-			nuevoIconoBotonEdit.appendChild(nuevoIconoBotonEditTexto);
 			botonEdit.appendChild(nuevoIconoBotonEdit);
 			botones.appendChild(botonEdit);
 			
@@ -145,10 +174,8 @@
 			botonDelete.setAttribute("onclick", "mostrarBorrarDetalle(this)");
 			
 			let nuevoIconoBotonDelete = document.createElement('i');
-			nuevoIconoBotonDelete.setAttribute("class", "material-icons")
-			let nuevoIconoBotonDeleteTexto = document.createTextNode("fa-solid fa-trash-can");
+			nuevoIconoBotonDelete.setAttribute("class", "fa-solid fa-trash-can")
 			
-			nuevoIconoBotonDelete.appendChild(nuevoIconoBotonDeleteTexto);
 			botonDelete.appendChild(nuevoIconoBotonDelete);
 			botones.appendChild(botonDelete);
 		
