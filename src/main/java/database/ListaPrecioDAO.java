@@ -334,7 +334,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 					listaChoferes.add(listaPrecio);
 				}
 			} catch(Exception e) {
-				log.error("Error al generar la lista de choferes - " + e.getMessage() 
+				log.error("Error al generar la lista de Precio - " + e.getMessage() 
 				+ e.getCause());
 				listaChoferes = null ;
 				
@@ -347,7 +347,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			}
 		
 			
-			log.debug("Se genero la lista de choferes " + listaChoferes);
+			log.debug("Se genero la lista de Precio " + listaChoferes);
 			
 			return listaChoferes;
 			

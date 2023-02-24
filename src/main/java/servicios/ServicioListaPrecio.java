@@ -1,6 +1,7 @@
 package servicios;
 
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.io.Serializable;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -23,6 +24,7 @@ import database.ListaPrecioDetalleDAO;
 import database.UbicacionDAO;
 import entities.Cliente;
 import entities.ListaPrecio;
+import entities.ListaPrecioDetalle;
 import entities.Movil;
 import entities.Ubicacion;
 import entities.Usuario;
@@ -47,7 +49,7 @@ public class ServicioListaPrecio implements Serializable {
 		try {
 			req.getRequestDispatcher("listaPrecio.jsp").forward(req, resp);
 		} catch (ServletException | IOException e) {
-			log.error("Error al intentar mostrar la lista de camiones " 
+			log.error("Error al intentar mostrar la lista de Lista de Precios"
 					+ e.getMessage() + " " + e.getCause());
 		}
 	}
@@ -205,6 +207,184 @@ if (cam!=null) {
 
 
 return existeCamion;
+}
+
+public static void agregarListaPrecioDetalle(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws Exception, Exception {
+	
+		ListaPrecioDetalle Detalle = new ListaPrecioDetalle();
+		
+		Usuario usuarioInto = new Usuario();
+		usuarioInto=usuarioLogin;
+		
+		
+		AsignarDatosListaPrecioDetalle(req, resp, usuarioLogin, Detalle);
+		
+		
+		try {
+					if (ExisteListaPrecioDet(req,resp,Detalle)) {
+						CargarListaPrecioConError(req,resp);
+					}else {
+						if( GuardarListaPrecioDet(req,resp,Detalle, usuarioLogin)){
+							mostrarListaPrecioDet(req, resp, usuarioLogin, Detalle.getIdListaPrecio());
+						}
+					}
+			} catch (SQLException e) {
+//						// TODO Auto-generated catch block
+						e.printStackTrace();
+						log.error(e);
+			}
+				
+				
+	
+}
+
+private static void mostrarListaPrecioDet(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String idListaPrecio) throws Exception, IOException {
+	HttpSession session = req.getSession();
+	
+	session.setAttribute("usuario", usuarioLogin);
+	//req.setAttribute("listaPrecios", cargarListaPrecio(usuarioLogin)) ;
+	req.setAttribute("pablo", cargarListaPrecioDet(usuarioLogin, idListaPrecio));
+	
+	
+	req.getRequestDispatcher("listaPrecio.jsp").forward(req, resp);
+	
+//		log.error("Error al intentar mostrar la lista de camiones " 
+//				+ e.getMessage() + " " + e.getCause());
+//	
+	
+}
+
+private static Object cargarListaPrecioDet(Usuario usuarioLogin, String idListaPrecio) throws SQLException {
+	List<ListaPrecioDetalle> retorno = new ArrayList<ListaPrecioDetalle>();
+	ListaPrecioDetalleDAO lpD = new ListaPrecioDetalleDAO();
+	ListaPrecioDetalle detalle = new ListaPrecioDetalle();
+	
+	retorno = lpD.ListarPorCabecera(idListaPrecio);	
+	
+	return retorno;
+}
+
+private static boolean GuardarListaPrecioDet(HttpServletRequest req, HttpServletResponse resp,
+		ListaPrecioDetalle listaPrecioDet, Usuario usuarioLogin) {
+		boolean retorno = false;
+		ListaPrecioDetalleDAO detD = new ListaPrecioDetalleDAO();
+		ListaPrecioDetalle detalle = new ListaPrecioDetalle();
+		
+		try {
+			detalle = (ListaPrecioDetalle) detD.AgregarDatos(listaPrecioDet, usuarioLogin);
+			if(!detalle.getIdListaPrecioDet().equals(null)) {
+				retorno = true;
+			}
+		
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+			log.error("Error al intentar grabar un detalle de la lista de precios." + e.getMessage() + e.getCause());
+		}
+			
+		
+		return retorno;
+		
+		
+		
+		
+//		ListaPrecioDAO listaprecio = new ListaPrecioDAO();
+//		ListaPrecio listaPrecio = new ListaPrecio();
+//	    
+//	    try {
+//	    	listaPrecio=(ListaPrecio) (listaprecio.AgregarDatos((Object) movil, usuario));
+//	        if(! listaPrecio.getIdListaPrecio().equals(null)) {
+//	        	retorno=true;
+//	        }
+//	    } catch (SQLException ex) {
+//	        //throw new SQLException("Se ha producido un error al intentar grabar los datos del usuario",ex);
+//	    	log.error("Error al intentar guardar un camion " + ex.getMessage() + " " + ex.getCause());
+//	    
+//	    }
+//	    
+//		
+//		return retorno;
+}
+
+private static boolean ExisteListaPrecioDet(HttpServletRequest req, HttpServletResponse resp,
+		ListaPrecioDetalle listaPrecioDet) throws SQLException {
+	boolean existeListaPrecioDet = false;
+	ListaPrecioDetalle detalle=new ListaPrecioDetalle();
+	ListaPrecioDetalleDAO lpdD = new ListaPrecioDetalleDAO();
+	Usuario usuarioLogin = new Usuario();
+	
+	usuarioLogin=ServicioLogin.usuarioLogineado(req, resp);
+	detalle = (ListaPrecioDetalle) lpdD.CargarClase(listaPrecioDet, usuarioLogin);
+			
+	if(detalle!=null) {
+		if(detalle.getIdListaPrecioDet()!=null) {
+			if(!detalle.getIdListaPrecioDet().isEmpty()) {
+				existeListaPrecioDet = true;
+			}
+		}
+	}
+	
+	
+	return existeListaPrecioDet;
+	
+}
+
+private static void AsignarDatosListaPrecioDetalle(HttpServletRequest req, HttpServletResponse resp,
+		Usuario usuarioLogin, ListaPrecioDetalle listaPrecioDet) {
+	
+	listaPrecioDet.setIdListaPrecio(req.getParameter("idListaPrecioModalDet"));
+	listaPrecioDet.setLimitemin(Double.parseDouble(req.getParameter("txtLimiteMinimo")));
+	listaPrecioDet.setLimitemax(Double.parseDouble(req.getParameter("txtLimiteMax")));
+	listaPrecioDet.setTipomagnitud(req.getParameter("magnitud"));
+	listaPrecioDet.setPrecio(Double.parseDouble(req.getParameter("txtPrecio")));
+	listaPrecioDet.setEsfragil(Boolean.parseBoolean(req.getParameter("chkEsFragil")));
+	listaPrecioDet.setImpuesto1(Double.parseDouble(req.getParameter("txtImpuesto1")));
+	listaPrecioDet.setImpuesto2(Double.parseDouble(req.getParameter("txtImpuesto2")));
+	listaPrecioDet.setPrecioTotal(0D);
+	
+	log.info("Se genero el registro de lista de precio detalle" + listaPrecioDet.toString());
+}
+
+public static void mostrarListaDetalle(HttpServletRequest req, HttpServletResponse resp, String idListaPrecio,
+		Usuario usuarioLogin) {
+	try {
+		//mostrarListaPrecioDet(req,resp,usuarioLogin, idListaPrecio);
+		generarJsonListaDetalle(req, resp, usuarioLogin, idListaPrecio);
+	} catch (Exception e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	}
+	
+}
+
+private static void generarJsonListaDetalle(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
+		String idListaPrecio) {
+	
+	List<ListaPrecioDetalle> Detalles = new ArrayList<ListaPrecioDetalle>();
+	ListaPrecioDetalleDAO lpdD = new ListaPrecioDetalleDAO();
+	
+	try {
+		Detalles = lpdD.ListarPorCabecera(idListaPrecio);
+		
+		Gson gson = new Gson();
+		String detalleJson = gson.toJson(Detalles);
+		PrintWriter printWriter;
+		printWriter = resp.getWriter();  //Inicializo un objeto Writer
+		resp.setContentType("application/json");
+		resp.setCharacterEncoding("UTF-8");
+		printWriter.write(detalleJson);
+		printWriter.close();
+	
+	} catch (SQLException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	} catch (IOException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	}
+	
+	
+	
 }
 
 //public static void borrarDatoCamion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String idCamion) {

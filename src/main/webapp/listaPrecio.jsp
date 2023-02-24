@@ -30,7 +30,7 @@
       src="https://kit.fontawesome.com/bd12a30214.js"
       crossorigin="anonymous">
     </script>
-<title>Lista de Camiones</title>
+<title>Lista de Precios</title>
 </head>
 <body>
 
@@ -93,7 +93,7 @@
         							><i class="fa-solid fa-trash-can"></i></a>
         						<button type="button" class="btn btn-light" data-bs-placement="top" title="Mostrar Detalle"
         						id="btnMostrarDetalle_${orderLista.count}" name="btnMostrarDetalle"
-        						onclick="mostrarDetalleLista(this)"><i class="fa-solid fa-list-ol"></i>	</button>				
+        						onclick="mostrarDetalleLista(this,<%=usuario.getIdUsuario()%>)"><i class="fa-solid fa-list-ol"></i>	</button>				
 						</tr>
 					</c:forEach>
 				
@@ -105,7 +105,8 @@
 		</div>
 		<div class="col-md-6 col-sm-12 border border-primary">
 			<p>Lista de Precio Detalle</p>
-					<button id="btnListaPrecioNueva" data-bs-toggle="modal" data-bs-target="#modalListaPrecioDetalle" >ListaPrecio nueva</button> 
+			<input type="hidden" name="idListaPrecioListaPrincipal" id="idListaPrecioListaPrincipal">
+			<button id="btnListaPrecioDetNueva" data-bs-toggle="modal" data-bs-target="#modalListaPrecioDetalle" >ListaPrecio nueva</button> 
 			
 			<table id="listaPrecioDetalle" class="display" style="width:100%">
 				<thead>
@@ -124,36 +125,44 @@
 						<th data-priority="1">opciones</th>
 					</tr>
 				</thead>
-				<tbody> 
-					<c:forEach var="listaPrecioDet" items="${listaPreciosDet}" varStatus="orderListaDet">
-						<tr>
-							<td>${orderLista.count}</td>
-							<td id="idListaPrecioDet_${orderListaDet.count}"class="visually-hidden">${listaPrecioDet.idListaPrecioDet}</td>
-							<td id="idListaPrecio_${orderListaDet.count}"class="visually-hidden">${listaPrecioDet.idListaPrecio}</td>
-							<td id="Min_${orderListaDet.count}"data-priority="1">{listaPrecioDet.Min}</td>
-							<td id="Max_${orderListaDet.count}"data-priority="2">{listaPrecioDet.Max}</td>
-							<td id="Tipo_${orderListaDet.count}"data-priority="1">{listaPrecioDet.Tipo}</td>
-							<td id="precio_${orderListaDet.count}"class="visually-hidden">{listaPrecioDet.precio}</td>
-							<td id="esfragil_${orderListaDet.count}"data-priority="1">{listaPrecioDet.esfragil}</td>
-							<td id="impuesto1_${orderListaDet.count}"class="visually-hidden">{listaPrecioDet.impuesto1}</td>
-							<td id="impuesto2_${orderListaDet.count}"class="visually-hidden">{listaPrecioDet.impuesto2}</td>
-							<td id="precioTotal_${orderListaDet.count}"class="visually-hidden">{listaPrecioDet.preciototal}</td>
-							<td>
-								<button type="button" class="btn btn-ligt" data-bs-toggle="modal"
-									data-bs-placement="top" data-bs-target="#modalListaPrecioDetalle"  tittle="Editar Lista de Precio Detalle"
-									id="btnEditarListaPrecioDetalle_${orderLista.count}" name="btnEditarListaPrecioDetalle"	
-									onclick="mostrarListaPrecioDetalle(this.<%= usuario.getIdUsuario()%>)"><i class="fa-solid fa-pen-to-square"></i></button>	
-								<a type="button" class="btn btn-light" data-bs-toggle="modal" 
-        				    		data-bs-placement="top" data-bs-target="#modalBorrar"  title="Borrar Lista de Precio Detalle"
-        							id="btnBorrarListaPrecioDetalle_${orderLista.count}" name="btnBorrarListaPrecioDetalle"
-        							onclick="mostrarFuncionAEliminar(this,<%= usuario.getIdUsuario()%>)"
-        					><i class="fa-solid fa-trash-can"></i></a>
-        				</tr>			
-					</c:forEach>
+				<tbody id="tbodyDetalle"> 
+					<tr>
+					</tr>
+											
+<%-- 					<c:forEach var="listaPrecioDet" items="${pablo}" varStatus="orderListaDet">	  --%>
+<!-- 						<tr> -->
+<%-- 							<td>${orderLista.count}</td> --%>
+<%-- 							<td id="idListaPrecioDet_${orderListaDet.count}"class="visually-hidden">${listaPrecioDet.idListaPrecioDet}</td> --%>
+<%-- 							<td id="idListaPrecio_${orderListaDet.count}"class="visually-hidden">${listaPrecioDet.idListaPrecio}</td> --%>
+<%-- 							<td id="Min_${orderListaDet.count}"data-priority="1">${listaPrecioDet.limitemin}</td> --%>
+<%-- 							<td id="Max_${orderListaDet.count}"data-priority="2">${listaPrecioDet.limitemax}</td> --%>
+<%-- 							<td id="Tipo_${orderListaDet.count}"data-priority="1">${listaPrecioDet.tipomagnitud}</td> --%>
+<%-- 							<td id="precio_${orderListaDet.count}"class="visually-hidden">${listaPrecioDet.precio}</td> --%>
+<%-- 							<td id="esfragil_${orderListaDet.count}"data-priority="1">${listaPrecioDet.esfragil}</td> --%>
+<%-- 							<td id="impuesto1_${orderListaDet.count}"class="visually-hidden">${listaPrecioDet.impuesto1}</td> --%>
+<%-- 							<td id="impuesto2_${orderListaDet.count}"class="visually-hidden">${listaPrecioDet.impuesto2}</td> --%>
+<%-- 							<td id="precioTotal_${orderListaDet.count}"class="visually-hidden">${listaPrecioDet.precioTotal}</td> --%>
+<!-- 							<td> -->
+<!-- 								<button type="button" class="btn btn-ligt" data-bs-toggle="modal" -->
+<!-- 									data-bs-placement="top" data-bs-target="#modalListaPrecioDetalle"  tittle="Editar Lista de Precio Detalle" -->
+<%-- 									id="btnEditarListaPrecioDetalle_${orderLista.count}" name="btnEditarListaPrecioDetalle"	 --%>
+<%-- 									onclick="mostrarListaPrecioDetalle(this.<%= usuario.getIdUsuario()%>)"><i class="fa-solid fa-pen-to-square"></i></button>	 --%>
+<!-- 								<a type="button" class="btn btn-light" data-bs-toggle="modal"  -->
+<!--         				    		data-bs-placement="top" data-bs-target="#modalBorrar"  title="Borrar Lista de Precio Detalle" -->
+<%--         							id="btnBorrarListaPrecioDetalle_${orderLista.count}" name="btnBorrarListaPrecioDetalle" --%>
+<%--         							onclick="mostrarFuncionAEliminar(this,<%= usuario.getIdUsuario()%>)"> --%>
+<!--         							<i class="fa-solid fa-trash-can"></i> -->
+<!--         						</a> -->
+<!--         					</td> -->
+<!--         				</tr> -->
+        						
+<%-- 					</c:forEach> --%>
 				
 				
 				</tbody>
 			</table>
+			<p id="prueba">
+			</p>
 		</div>
 	</div>
 
@@ -183,7 +192,13 @@
 		
 		<script >
 		$(document).ready(function() {
-		    var table = $('#example').DataTable( {
+		    var table = $('#listaPrecio').DataTable( {
+		        responsive: true,
+		        language: {
+		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
+		        }
+		    } )
+		    var table = $('#listaPrecioDetalle').DataTable( {
 		        responsive: true,
 		        language: {
 		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
@@ -191,7 +206,8 @@
 		    } )
 		});
 		</script>
-		
+		<script type="application/javascript"
+	      src="./js/funcioneslistaprecio.js">></script>
 		
 </body>
 </html>

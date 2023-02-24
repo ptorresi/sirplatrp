@@ -6,27 +6,33 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-            <form id="frmFichaListaPrecio" action="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIO" method="post">
+            <form id="frmFichaListaPrecio" action="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIODETALLE" method="post">
                 <input type="hidden" name="tipoABM" id="tipoABM">
-                <input type="hidden" name="idListaPrecio" id="idListaPrecio">
+                <input type="hidden" name="idListaPrecioModalDet" id="idListaPrecioModalDet">
+                <input type="hidden" name="idListaPrecioDet" id="idListaPrecioDet">
                 <div class="row">
                   <div class="col-md-4">
-                      <label for="txtMarca" class="form-label">LimiteMinimo</label> 
-                      <input id="txtLimiteMinimo" name="txtLimiteMinimo" type="text" class="form-control" required />
+                      <label for="txtLimiteMinimo" class="form-label">LimiteMinimo</label> 
+                      <input id="txtLimiteMinimo" name="txtLimiteMinimo" type="number" class="form-control" required />
                       <div class="invalid-feedback">
                           El nombre es requerido
                       </div>
                   </div>
                   <div class="col-md-4">
                       <label for="txtLimiteMax" class="form-label">LimiteMax</label> 
-                      <input id="txtLimiteMax" type="text" name="txtLimiteMax" class="form-control" required />
+                      <input id="txtLimiteMax" type="number" name="txtLimiteMax" class="form-control" required />
                       <div class="invalid-feedback">
                         El modelo es requerido
                     </div>
                   </div>
                   <div class="col-md-4">
                       <label for="txtMagnitud" class="form-label"> Magnitud</label> 
-                      <input id="txtMagnitud" type="text" name="txtMagnitud" class="form-control" required />
+                      <select id="magnitud" name="magnitud"class="form-select" aria-label="Tipo Maginitud">
+						  <option selected>Seleccione la Magnitud</option>
+						  <option value="1">Volumen</option>
+						  <option value="2">Peso</option>
+						  <option value="3">Tamaño</option>
+						</select>
                   </div>
               </div>
               <div class="row">
@@ -38,42 +44,38 @@
                       </div>
                </div>
                 <div class="col-md-4">
-                      <label for="txtEsFragil" class="form-label">EsFragil</label> 
-                      <input id="txtEsFragil" name="txtEsFragil" type="checkbox" class="form-control" required />
-                      <div class="invalid-feedback">
-                          El nombre es requerido
-                      </div>
+                      <div class="form-check">
+		  					<input class="form-check-input" type="checkbox" value="" id="chkEsFragil" name="chkEsFragil">
+		  					<label class="form-check-label" for="chkEsFragil">
+							    Es Fragil?
+							</label>
+						</div>
                </div>
                <div class="col-md-4">
-                      <label for="txtImpuesto1" class="form-label">Impuesto1</label> 
-                      <input id="txtImpuesto1" name="txtImpuesto1" type="text" class="form-control" required />
-                      <div class="invalid-feedback">
-                          El nombre es requerido
-                      </div>
+                      <label for="txtImpuesto1" class="form-label">IVA %</label> 
+                      <input id="txtImpuesto1" name="txtImpuesto1" type="number" class="form-control"  />
+                      
                </div>
                      </div>
                 <div class="row">
                <div class="col-md-4">
-                      <label for="txtImpuesto2" class="form-label">Impuesto2</label> 
-                      <input id="txtImpuesto2" name="txtImpuesto1" type="text" class="form-control" required />
-                      <div class="invalid-feedback">
-                          El nombre es requerido
-                      </div>
+                      <label for="txtImpuesto2" class="form-label">Seguro %</label> 
+                      <input id="txtImpuesto2" name="txtImpuesto2" type="number" class="form-control" />
+                      
                </div>
                <div class="col-md-4">
                       <label for="txtPrecioFinal" class="form-label">PrecioTotal</label> 
-                      <input id="txtPrecioFinal" name="txtPrecioFinal" type="text" class="form-control" required />
-                      <div class="invalid-feedback">
-                          El nombre es requerido
-                      </div>
+                      <input id="txtPrecioFinal" name="txtPrecioFinal" value="0" type="text" class="form-control" disabled  />
+                      
                </div>
                </div>
+
 
                   
           <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
           
-          <input type="submit" class="btn btn-primary" value="Guardar" id="submitListaPrecioAlta">
+          <input type="submit" class="btn btn-primary" value="Guardar" id="submitListaPrecioDetalle">
           
         	
         	

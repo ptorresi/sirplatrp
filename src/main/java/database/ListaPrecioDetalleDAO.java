@@ -227,7 +227,7 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 		
 		//esta funcion no estoy seguro de q vaya, ni de que el idlistaprecio este bien
 		
-		public List<ListaPrecioDetalle> ListarPorUbicacion(String IdListaPrecioCabecera) throws SQLException{
+		public List<ListaPrecioDetalle> ListarPorCabecera(String IdListaPrecioCabecera) throws SQLException{
 			List<ListaPrecioDetalle> listaPrecios = new ArrayList<ListaPrecioDetalle>();
 			Connection cnn = null;
 			PreparedStatement ps = null;

@@ -1,0 +1,260 @@
+	var auxIdListaPrecio = document.getElementById('idListaPrecioListaPrincipal');
+	var prueba= document.getElementById("prueba")
+	
+	function mostrarDetalleLista(btn, idUser){
+		let indice = btn.id.split('_');
+		let i=indice[1];
+		
+		let idLista = document.getElementById('idListaPrecio_'+i);
+		
+		
+		
+		auxIdListaPrecio.value=idLista.innerText;
+		let aux = idLista.innerText;
+		
+		fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=LISTARDETALLES&idListaPrecio=' + aux + '&usuario=' + idUser )
+		.then(response => response.json())
+		.then(dato => {
+			console.log(dato);
+			armarListaDetalle(dato);
+		})
+
+	}
+	
+	btnNuevoDetalleLista = document.getElementById('btnListaPrecioDetNueva');
+	btnNuevoDetalleLista.addEventListener('click', e => {	
+		
+		idListaPrecioModalDet = document.getElementById('idListaPrecioModalDet');
+		idListaPrecioModalDet.value = auxIdListaPrecio.value;
+	})
+	
+	function armarListaDetalle(detalle){
+		let tabla=document.getElementById('listaPrecioDetalle');
+		let tbody = document.getElementById('tbodyDetalle');
+		let filas = tabla.getElementsByTagName('tr');
+		let iX = filas.length - 1;
+		
+		detalle.forEach(element=>{
+			let nuevaFila = document.createElement('tr');
+			
+			//columna orden
+			let nuevoOrden = document.createElement('td');
+			let textoOrden = document.createTextNode(iX);
+			nuevoOrden.appendChild(textoOrden);
+			nuevaFila.appendChild(nuevoOrden);
+			
+			//columna idListaPrecioDet 
+			let nuevoIdDet = document.createElement('td');
+			let textIdDet = document.createTextNode(element.idListaPrecioDet);
+			nuevoIdDet.appendChild(textIdDet);
+			nuevoIdDet.className += " visually-hidden";
+			nuevoIdDet.setAttribute("id","IdListaPrecioDet_"+iX);
+			nuevaFila.appendChild(nuevoIdDet);
+			
+			//columna minimo
+			let nuevoMinimo = document.createElement('td');
+			let textoMinimo = document.createTextNode(element.limitemin);
+			nuevoMinimo.appendChild(textoMinimo);
+			nuevoMinimo.setAttribute("data-priority","1");
+			nuevaFila.appendChild(nuevoMinimo);
+			
+			//columna maximo
+			let nuevoMax=document.createElement('td');
+			let textoMax=document.createTextNode(element.limitemax)
+			nuevoMax.appendChild(textoMax)
+			nuevoMax.setAttribute("data-priority","1");
+			nuevaFila.appendChild(nuevoMax);
+						
+		//olumna tipo
+		
+		    let nuevoTipo = document.createElement("td")
+			let textoTipo= document.createTextNode(element.tipomagnitud)
+			nuevoTipo.appendChild(textoTipo)
+			nuevoTipo.setAttribute("data-priority","1")
+			nuevaFila.appendChild(nuevoTipo)
+			
+			//columna precio
+			let nuevoPrecio = document.createElement("td")
+			let textoPrecio = document.createTextNode(element.precio)
+			nuevoPrecio.appendChild(textoPrecio)
+			nuevoPrecio.className += "visually-hidden"
+			nuevaFila.appendChild(nuevoPrecio)
+		
+			
+			//columna fragil(quedo asi ya q tuve un error al escribir, pero igualmente anda perfecto)
+			let tipoMagnitud = document.createElement("td")
+			let textoMagnitud = document.createTextNode(element.esfragil)
+			tipoMagnitud.appendChild(textoMagnitud)
+			tipoMagnitud.setAttribute("data-priority","1")
+			nuevaFila.appendChild(tipoMagnitud)
+			
+			//columna immpuesto uno
+			
+			let impuestoUno = document.createElement("td")
+			let textoImpuestoUno = document.createTextNode(element.impuesto1)
+			impuestoUno.appendChild(textoImpuestoUno)
+			impuestoUno.className += "visually-hidden"
+			nuevaFila.appendChild(impuestoUno)
+			
+			//impuesto 2
+			
+			let impuestoDos = document.createElement("td")
+			let xtoImpuestoDos = document.createTextNode(element.impuesto2)
+			impuestoDos.appendChild(xtoImpuestoDos)
+			impuestoDos.className += "visually-hidden"
+			nuevaFila.appendChild(impuestoDos)
+			
+			//precio 
+			
+			let precio = document.createElement("td")
+			let textoPrecioTotal = document.createTextNode(element.precioTotal)
+			precio.appendChild(textoPrecioTotal)
+			precio.className += "visually-hidden"
+			nuevaFila.appendChild(precio)
+			
+			//botones
+			
+			let botones = document.createElement("td");
+			
+			let botonEdit = document.createElement("i");
+			botonEdit.setAttribute("class", "btn btn-light");
+			botonEdit.setAttribute("id", "btnEditDetalle_" + iX);
+			botonEdit.setAttribute("name", "btnEditDetalle");
+			botonEdit.setAttribute("data-bs-toggle", "modal");
+			botonEdit.setAttribute("data-bs-placement","top");			
+			botonEdit.setAttribute("data-bs-target", "#modalListaPrecioDetalle");
+			botonEdit.setAttribute("title","Modificar Detalle");
+			botonEdit.setAttribute("onclick", "mostrarEdicionDetalle(this)");
+			
+			let nuevoIconoBotonEdit = document.createElement('i');
+			nuevoIconoBotonEdit.setAttribute("class", "material-icons")
+			let nuevoIconoBotonEditTexto = document.createTextNode("fa-solid fa-pen-to-square");
+			
+			nuevoIconoBotonEdit.appendChild(nuevoIconoBotonEditTexto);
+			botonEdit.appendChild(nuevoIconoBotonEdit);
+			botones.appendChild(botonEdit);
+			
+			let botonDelete = document.createElement("i");
+			botonDelete.setAttribute("class", "btn btn-light");
+			botonDelete.setAttribute("id", "btnDeleteDetalle_" + iX);
+			botonDelete.setAttribute("name", "btnDeleteDetalle");
+			botonDelete.setAttribute("data-bs-toggle", "modal");
+			botonDelete.setAttribute("data-bs-placement","top");			
+			botonDelete.setAttribute("data-bs-target", "#modalConfirmacionBorrar");
+			botonDelete.setAttribute("title","Borrar Detalle");
+			botonDelete.setAttribute("onclick", "mostrarBorrarDetalle(this)");
+			
+			let nuevoIconoBotonDelete = document.createElement('i');
+			nuevoIconoBotonDelete.setAttribute("class", "material-icons")
+			let nuevoIconoBotonDeleteTexto = document.createTextNode("fa-solid fa-trash-can");
+			
+			nuevoIconoBotonDelete.appendChild(nuevoIconoBotonDeleteTexto);
+			botonDelete.appendChild(nuevoIconoBotonDelete);
+			botones.appendChild(botonDelete);
+		
+			let botonBorrar = document.createElement("i")
+			
+			nuevaFila.appendChild(botones)
+			
+			tbody.appendChild(nuevaFila);
+			tabla.appendChild(tbody);
+			
+			iX++;
+		})
+	}
+	
+	
+/* 	function agregarDatoALista(dato){
+		let tabla = document.getElementById('novedadesParte');
+		let tBody = document.getElementById('tbody'); 
+		let filas = tabla.getElementsByTagName('tr');
+		let iX = filas.length;
+		
+		let nuevaFila = document.createElement('tr');
+		
+		//orden en la lista			
+		let nuevoDato = document.createElement('td');
+		let nuevoTexto = document.createTextNode(iX);
+		nuevoDato.appendChild(nuevoTexto);
+		nuevaFila.appendChild(nuevoDato);
+					
+		let nuevoIdParteDetCondicion = document.createElement('td');
+		nuevoIdParteDetCondicion.setAttribute("id", "idParteDetCondicion_" + iX);
+		nuevoIdParteDetCondicion.setAttribute("name", "idNovedad");
+		nuevoIdParteDetCondicion.setAttribute("class" , "hide");
+		let nuevoIdParteDetCondicionTexto=document.createTextNode(dato.idParteDetCondiciones);
+		nuevoIdParteDetCondicion.appendChild(nuevoIdParteDetCondicionTexto);
+		nuevaFila.appendChild(nuevoIdParteDetCondicion);
+					
+		let nuevoPdcIdSistema = document.createElement('td');
+		nuevoPdcIdSistema.setAttribute("id", "pdcIdSistema_" + iX);
+		nuevoPdcIdSistema.setAttribute("class", "hide");
+		let nuevoPdcIdSistemaTexto = document.createTextNode(dato.idSistema);
+		nuevoPdcIdSistema.appendChild(nuevoPdcIdSistemaTexto);
+		nuevaFila.appendChild(nuevoPdcIdSistema);
+					
+		let nuevoPdcSistema = document.createElement('td');
+		nuevoPdcSistema.setAttribute("id", "pdcSistema_" + filas.length);
+		let nuevoPdcSistemaTexto = document.createTextNode(dato.descripcionSistema);
+		nuevoPdcSistema.appendChild(nuevoPdcSistemaTexto);
+		nuevaFila.appendChild(nuevoPdcSistema);
+					
+		let nuevoPdcReferencia = document.createElement('td');
+		nuevoPdcReferencia.setAttribute("id", "pdcReferencia_" + iX);
+		let nuevoPdcReferenciaTexto = document.createTextNode(dato.referencia);
+		nuevoPdcReferencia.appendChild(nuevoPdcReferenciaTexto);
+		nuevaFila.appendChild(nuevoPdcReferencia);
+					
+		let nuevoPdcIdNotaGral = document.createElement('td');
+		nuevoPdcIdNotaGral.setAttribute("id", "pdcIdNotaGral_" + iX);
+		nuevoPdcIdNotaGral.setAttribute("class", "hide");
+		let nuevoPdcIdNotaGralTexto = document.createTextNode(dato.detalleCondicion);
+		nuevoPdcIdNotaGral.appendChild(nuevoPdcIdNotaGralTexto);
+		nuevaFila.appendChild(nuevoPdcIdNotaGral);
+					
+		let nuevoPdcAbreSim = document.createElement('td');
+		nuevoPdcAbreSim.setAttribute("id", "pdcAbreSim_" + iX);
+		let abreSim = dato.requiereIntervencion == 1? 'Si': 'No';
+		let nuevoPdcAbreSimNota = document.createTextNode(abreSim);
+		nuevoPdcAbreSim.appendChild(nuevoPdcAbreSimNota);
+		nuevaFila.appendChild(nuevoPdcAbreSim);
+					
+		let nuevoOPC = document.createElement('td');
+		var nuevoBotonEdit = document.createElement('a');
+		nuevoBotonEdit.setAttribute("class", "btn-floating btn-small waves-effect waves-light green modal-trigger")
+		nuevoBotonEdit.setAttribute("id", "pdcBotonAccion_" + iX);
+		nuevoBotonEdit.setAttribute("name", "btnModalNovedades");
+		nuevoBotonEdit.setAttribute("href", "#modal1");
+		
+				
+		var nuevoIconoBoton = document.createElement('i');
+		nuevoIconoBoton.setAttribute("class", "material-icons")
+		var nuevoIconoBotonTexto = document.createTextNode("note");
+					
+		nuevoIconoBoton.appendChild(nuevoIconoBotonTexto);
+		nuevoBotonEdit.appendChild(nuevoIconoBoton);
+		nuevoOPC.appendChild(nuevoBotonEdit);
+		//Boton de borrar
+		var nuevoBotonEdit = document.createElement('a');
+		nuevoBotonEdit.setAttribute("class", "btn-floating btn-small waves-effect waves-light green modal-trigger")
+		nuevoBotonEdit.setAttribute("id", "pdcBotonBorrar_" + iX);
+		nuevoBotonEdit.setAttribute("name", "btnBorrarNovedades");
+		nuevoBotonEdit.setAttribute("href", "#modalconfirmacion");
+		
+				
+		var nuevoIconoBoton = document.createElement('i');
+		nuevoIconoBoton.setAttribute("class", "material-icons")
+		var nuevoIconoBotonTexto = document.createTextNode("delete");
+					
+		nuevoIconoBoton.appendChild(nuevoIconoBotonTexto);
+		nuevoBotonEdit.appendChild(nuevoIconoBoton);
+		nuevoOPC.appendChild(nuevoBotonEdit);
+		
+		nuevaFila.appendChild(nuevoOPC);
+		
+		
+		
+		tBody.appendChild(nuevaFila);			
+		tabla.appendChild(tBody);
+		
+	} */

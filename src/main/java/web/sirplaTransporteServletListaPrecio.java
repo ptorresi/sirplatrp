@@ -50,22 +50,11 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 			case "LISTARLISTAPRECIO":
 				ServicioListaPrecio.mostrarListaPrecio(req, resp, usuarioLogin);
 				break;
+			case "LISTARDETALLES":
+				String idListaPrecio = req.getParameter("idListaPrecio");
 			
-//			case "MOSTRARCLIENTE":
-//				String idCliente = req.getParameter("id");
-//				try {
-//					ServicioCliente.mostrarDatoCliente(req,resp,usuarioLogin, idCliente);
-//				} catch (SQLException e) {
-//					// TODO Auto-generated catch block
-//					e.printStackTrace();
-//				}
-//				break;
-//			case "BAJACLIENTE":
-//				String idClienteBaja = req.getParameter("id");
-//				ServicioCliente.borrarDatoCliente(req, resp, usuarioLogin, idClienteBaja);
-//				
-//				break;
-//			}
+				ServicioListaPrecio.mostrarListaDetalle(req,resp,idListaPrecio, usuarioLogin);
+	
 			
 		}}
 		
@@ -91,19 +80,21 @@ Usuario usuarioLogin = new Usuario();
 		
 		
 		if(accion!=null) {
-			
-			if(accion.equals("ALTALISTAPRECIO")) {
-				
-				
+			switch(accion) {
+			case("ALTALISTAPRECIO"):
 				ServicioListaPrecio.agregarListaPrecio(req, resp, usuarioLogin);
-				
-
-					log.error("Error al intentar agregar camion");
-				
-				
-				
-			
+			 	log.error("Error al intentar agregar camion");
+			break;
+			case("ALTALISTAPRECIODETALLE"):
+				try {
+					ServicioListaPrecio.agregarListaPrecioDetalle(req, resp, usuarioLogin);
+				} catch (Exception e) {
+					log.error("Error al generar la lista de Detalle." + e.getMessage() + e.getCause());
+				}
+			break;
+			default:
 			}
+			
 		}
 	}
 }
