@@ -236,7 +236,8 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			
 			try {
 				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
-				ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_ID_LISTA_PRECIO);
+				ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_ID_LISTA_PRECIO + " ORDER BY "
+						+ Colecciones.listaPreciosDetalle.LIMITEMIN + " ASC, " + Colecciones.listaPreciosDetalle.TIPOMAGNITUD);
 				ps.setString(1, IdListaPrecioCabecera);
 				rs=ps.executeQuery();
 				while(rs.next()) {

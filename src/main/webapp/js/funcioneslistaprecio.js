@@ -4,7 +4,7 @@
 	var campoConfirmacion = document.getElementById('campoConfirmacion')
 
 	var prueba= document.getElementById("prueba")
-	var btnSubmitListaPrecioDetalle = document.getElementById('var btnSubmitListaPrecioDetalle');
+	
 	
 
 	
@@ -38,12 +38,67 @@
 	
 	//Funcion para el alta de lista de Precio Detalle.
 	//Creada por ptorresi
-	btnSubmitListaPrecioDetalle.addEventListener('click', e =>{
+	
+	var btnSubmitListaPrecioDetalle = document.getElementById('submitListaPrecioDetalle');
+	if(btnSubmitListaPrecioDetalle){
+		btnSubmitListaPrecioDetalle.addEventListener('click', e =>{
+			let tipoABM = document.getElementById('tipoABM').value;
+			switch(tipoABM){
+				case "A":
+					var ListaPrecioDetalle = new Object();
+					AsignarValores(ListaPrecioDetalle);
+					
+					fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIODETALLE',{
+						method:'POST',
+						headers: {
+							'Accept': 'application/json',
+							'Content-type': 'application/json'
+						},
+						body: JSON.stringify(ListaPrecioDetalle)
+					}).then((response)=>response.json()	)
+					.then((dato)=>{
+						armarListaDetalle(dato);
+						}
+					)
+					
+					
+				break;
+				case "M":
+				break;
+			}
+			
+			
+		})	
+	}
+	
+	function asignarDetallesDefault(){
 		let tipoABM = document.getElementById('tipoABM');
+		tipoABM.value = "A";
+	}
+	
+	function AsignarValores(Det){
 		let idListaPrecioModalDet = document.getElementById('idListaPrecioModalDet');
 		let idListaPrecioDet = document.getElementById('idListaPrecioDet');
 		let txtLimiteMinimo = document.getElementById('txtLimiteMinimo');
-	})
+		let txtLimiteMaximo = document.getElementById('txtLimiteMax');
+		let magnitud = document.getElementById('magnitud');
+		let txtPrecio = document.getElementById('txtPrecio');
+		let esFragil = document.getElementById('chkEsFragil');
+		let impuesto1 = document.getElementById('txtImpuesto1');
+		let impuesto2 = document.getElementById('txtImpuesto2');
+		let precioFinal = document.getElementById('txtPrecioFinal');
+		
+		Det.idListaPrecioDet = idListaPrecioDet.value;
+		Det.idListaPrecio = idListaPrecioModalDet.value;
+		Det.limitemin = txtLimiteMinimo.value;
+		Det.limitemax = txtLimiteMax.value;
+		Det.tipomagnitud = magnitud.value;
+		Det.precio = txtPrecio.value;
+		Det.esfragil = esFragil.checked;
+		Det.impuesto1 = impuesto1.value;
+		Det.impuesto2 = impuesto2.value;
+		Det.precioTotal = precioFinal.value;
+	}
 	
 	
 	
@@ -92,7 +147,7 @@
 		
 		    let nuevoTipo = document.createElement("td")
 			let auxTexto
-			switch(element.tipoMagnitud){
+			switch(element.tipomagnitud){
 				case '1': //volumen
 					auxTexto="Volumen"
 				break;

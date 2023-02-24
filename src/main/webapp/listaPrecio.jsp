@@ -63,7 +63,7 @@
 						<th class="visually-hidden">idListaPrecio</th>
 						<th data-priority="1">nombreLista</th>
 						<th data-priority="2">fechaCreacion</th>
-						<th data-priority="1">estado</th>
+						<th data-priority="1">Activada</th>
 						<th class="visually-hidden">usuario</th>
 						<th class="visually-hidden">empresa</th>
 						<th class="visually-hidden">ubicacion</th>
@@ -77,7 +77,7 @@
 							<td id="idListaPrecio_${orderLista.count}"class="visually-hidden">${listaPrecio.idListaPrecio}</td>
 							<td id="nombrelista_${orderLista.count}"data-priority="1">${listaPrecio.nombreLista}</td>
 							<td id="fechaCreacion_${orderLista.count}"data-priority="2">${listaPrecio.fechaCreacion}</td>
-							<td id="estado_${orderLista.count}"data-priority="1">${listaPrecio.estado}</td>
+							<td id="estado_${orderLista.count}"data-priority="1">${listaPrecio.estado}==true?Si:No</td>
 							<td id="usuario_${orderLista.count}"class="visually-hidden">${listaPrecio.usuario}</td>
 							<td id="empresa_${orderLista.count}"class="visually-hidden">${listaPrecio.empresa}</td>
 							<td id="ubicacion_${orderLista.count}"class="visually-hidden">${listaPrecio.ubicacion}</td>
@@ -106,9 +106,10 @@
 		<div class="col-md-6 col-sm-12 border border-primary">
 			<p>Lista de Precio Detalle</p>
 			<input type="hidden" name="idListaPrecioListaPrincipal" id="idListaPrecioListaPrincipal">
-			<button id="btnListaPrecioDetNueva" data-bs-toggle="modal" data-bs-target="#modalListaPrecioDetalle" >ListaPrecio nueva</button> 
+			<button id="btnListaPrecioDetNueva" data-bs-toggle="modal" data-bs-target="#modalListaPrecioDetalle"
+				onclick="asignarDetallesDefault()" >Nuevo Precio</button> 
 			
-			<table id="listaPrecioDetalle" class="display" style="width:100%">
+			<table id="DetallePrecios" class="table table-striped" style="width:100%">
 				<thead>
 					<tr>
 						<th data-priority="1">#</th>
@@ -121,7 +122,7 @@
 						<th data-priority="1">esfragil</th>
 						<th class="visually-hidden">impuesto1</th>
 						<th class="visually-hidden">impuesto2</th>
-						<th class="visually-hidden">precioTotal</th>
+						<th>Precio</th>
 						<th data-priority="1">opciones</th>
 					</tr>
 				</thead>
@@ -198,12 +199,17 @@
 		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
 		        }
 		    } )
-		    var table = $('#listaPrecioDetalle').DataTable( {
-		        responsive: true,
-		        language: {
-		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
-		        }
-		    } )
+// 		    var table = $('#DetallePrecios').DataTable( {
+// 		        responsive: true,
+// 		        scrollY: '200px',
+// 		        scrollCollapse: true,
+// 		        paging: false,
+// 		        language: {
+// 		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
+// 		        }
+// 		    } );
+		    
+		   
 		});
 		</script>
 		<script type="application/javascript"

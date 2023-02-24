@@ -38,7 +38,7 @@
               <div class="row">
               <div class="col-md-4">
                       <label for="txtPrecio" class="form-label">Precio</label> 
-                      <input id="txtPrecio" name="txtPrecio" type="number" class="form-control" required />
+                      <input id="txtPrecio" name="txtPrecio" type="number" step=".01" class="form-control" required />
                       <div class="invalid-feedback">
                           El nombre es requerido
                       </div>
@@ -53,19 +53,19 @@
                </div>
                <div class="col-md-4">
                       <label for="txtImpuesto1" class="form-label">IVA %</label> 
-                      <input id="txtImpuesto1" name="txtImpuesto1" type="number" class="form-control"  />
+                      <input id="txtImpuesto1" name="txtImpuesto1" type="number" step=".01" class="form-control"  />
                       
                </div>
                      </div>
                 <div class="row">
                <div class="col-md-4">
                       <label for="txtImpuesto2" class="form-label">Seguro %</label> 
-                      <input id="txtImpuesto2" name="txtImpuesto2" type="number" class="form-control" />
+                      <input id="txtImpuesto2" name="txtImpuesto2" type="number" step=".01" class="form-control" />
                       
                </div>
                <div class="col-md-4">
                       <label for="txtPrecioFinal" class="form-label">PrecioTotal</label> 
-                      <input id="txtPrecioFinal" name="txtPrecioFinal" value="0" type="text" class="form-control" disabled  />
+                      <input id="txtPrecioFinal" name="txtPrecioFinal" value="0" type="number" step=".01" class="form-control" disabled  />
                       
                </div>
                </div>
@@ -75,7 +75,7 @@
           <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
           
-          <input type="submit" class="btn btn-primary" value="Guardar" id="submitListaPrecioDetalle">
+          <button type="button" class="btn btn-primary" id="submitListaPrecioDetalle" data-bs-dismiss="modal"> Guardar </button>
           
         	
         	

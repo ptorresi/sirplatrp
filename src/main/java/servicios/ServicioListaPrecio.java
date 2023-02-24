@@ -1,6 +1,8 @@
 package servicios;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.io.Serializable;
 import java.sql.SQLException;
@@ -211,29 +213,62 @@ return existeCamion;
 
 public static void agregarListaPrecioDetalle(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws Exception, Exception {
 	
-		ListaPrecioDetalle Detalle = new ListaPrecioDetalle();
+	String jsonDetalle = "";
+	ListaPrecioDetalle detalle = new ListaPrecioDetalle();
+	ListaPrecioDetalleDAO dD = new ListaPrecioDetalleDAO();
+	
+	BufferedReader brDetalle = new BufferedReader(new InputStreamReader(req.getInputStream()));
+	if(brDetalle!=null) {
+		jsonDetalle = brDetalle.readLine();
+		detalle = new Gson().fromJson(jsonDetalle, ListaPrecioDetalle.class);
 		
-		Usuario usuarioInto = new Usuario();
-		usuarioInto=usuarioLogin;
+		log.info("Parametro Json recibido" + detalle.toString());
+	
+		detalle = (ListaPrecioDetalle) dD.AgregarDatos(detalle, usuarioLogin);
 		
+		if(detalle.getIdListaPrecioDet()!=null || (!detalle.getIdListaPrecioDet().isEmpty())){
+			
+			generarJsonListaDetalle(req,resp,usuarioLogin,detalle.getIdListaPrecio());
+			
+//			Gson gsonDetalle = new Gson();
+//			String strDetalle = gsonDetalle.toJson(detalle);
+//			
+//			PrintWriter printWriter;
+//			printWriter = resp.getWriter();
+//			resp.setContentType("application/json");
+//			resp.setCharacterEncoding("UTF-8");
+//			printWriter.write(strDetalle);
+//			printWriter.close();
+		}
 		
-		AsignarDatosListaPrecioDetalle(req, resp, usuarioLogin, Detalle);
-		
-		
-		try {
-					if (ExisteListaPrecioDet(req,resp,Detalle)) {
-						CargarListaPrecioConError(req,resp);
-					}else {
-						if( GuardarListaPrecioDet(req,resp,Detalle, usuarioLogin)){
-							mostrarListaPrecioDet(req, resp, usuarioLogin, Detalle.getIdListaPrecio());
-						}
-					}
-			} catch (SQLException e) {
-//						// TODO Auto-generated catch block
-						e.printStackTrace();
-						log.error(e);
-			}
-				
+	}
+	
+	
+	
+//	
+//	ListaPrecioDetalle Detalle = new ListaPrecioDetalle();
+//		
+//		Usuario usuarioInto = new Usuario();
+//		usuarioInto=usuarioLogin;
+//		
+//		
+//		AsignarDatosListaPrecioDetalle(req, resp, usuarioLogin, Detalle);
+//		
+//		
+//		try {
+//					if (ExisteListaPrecioDet(req,resp,Detalle)) {
+//						CargarListaPrecioConError(req,resp);
+//					}else {
+//						if( GuardarListaPrecioDet(req,resp,Detalle, usuarioLogin)){
+//							mostrarListaPrecioDet(req, resp, usuarioLogin, Detalle.getIdListaPrecio());
+//						}
+//					}
+//			} catch (SQLException e) {
+////						// TODO Auto-generated catch block
+//						e.printStackTrace();
+//						log.error(e);
+//			}
+//				
 				
 	
 }
@@ -242,7 +277,7 @@ private static void mostrarListaPrecioDet(HttpServletRequest req, HttpServletRes
 	HttpSession session = req.getSession();
 	
 	session.setAttribute("usuario", usuarioLogin);
-	//req.setAttribute("listaPrecios", cargarListaPrecio(usuarioLogin)) ;
+	req.setAttribute("listaPrecios", cargarListaPrecio(usuarioLogin)) ;
 	req.setAttribute("pablo", cargarListaPrecioDet(usuarioLogin, idListaPrecio));
 	
 	
