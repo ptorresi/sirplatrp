@@ -96,8 +96,16 @@ Usuario usuarioLogin = new Usuario();
 			}
 			
 		}
+		
+		if(accion.equals("EDITARLISTAPRECIO")) {
+			try {
+			ServicioListaPrecio.editarListaPrecio(req, resp, usuarioLogin);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
 	}
-}
+}}
 
 	
 

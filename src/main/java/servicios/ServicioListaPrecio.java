@@ -387,6 +387,11 @@ private static void generarJsonListaDetalle(HttpServletRequest req, HttpServletR
 	
 }
 
+public static void editarListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+	// TODO Auto-generated method stub
+	
+}
+
 //public static void borrarDatoCamion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String idCamion) {
 //	
 //	ListaPrecioDAO listaprecio = new ListaPrecioDAO();
