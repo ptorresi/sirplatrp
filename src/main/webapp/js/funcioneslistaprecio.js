@@ -1,5 +1,6 @@
 	var auxIdListaPrecio = document.getElementById('idListaPrecioListaPrincipal');
-	var prueba= document.getElementById("prueba")
+	var listaPrecioTipoABM01 = document.getElementById('tipoABM').value;
+	var campoConfirmacion = document.getElementById('campoConfirmacion')
 	
 	function mostrarDetalleLista(btn, idUser){
 		let indice = btn.id.split('_');
