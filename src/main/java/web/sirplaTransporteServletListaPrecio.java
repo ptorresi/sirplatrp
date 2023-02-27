@@ -94,19 +94,20 @@ Usuario usuarioLogin = new Usuario();
 			break;
 			case("BORRARLISTA"):
 				break;
+			case("EDITARLISTAPRECIO"):
+				try {
+					
+					ServicioListaPrecio.editarListaPrecio(req, resp, usuarioLogin);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+				break;
 			default:
 			}
 			
 		}
 		
-		if(accion.equals("EDITARLISTAPRECIO")) {
-			try {
-			ServicioListaPrecio.editarListaPrecio(req, resp, usuarioLogin);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
 		
-	}
 }}
 
 	

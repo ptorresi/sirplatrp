@@ -443,20 +443,22 @@ public static void editarListaPrecio(HttpServletRequest req, HttpServletResponse
 		
 		if (!lista.equals(listaNew)) {
 	    	if (lD.ModificarDatos(listaNew, usuarioLogin)){
-	    		cargarListaPrecio(usuarioLogin);	
+	    		mostrarListaPrecio(req, resp,usuarioLogin);	
 	    	}else {
 	    		CargarListaPrecioConError(req,resp);
 	    	}
 	    }
 
 		} catch (SQLException e) {
-//					// TODO Auto-generated catch block
+					// TODO Auto-generated catch block
 					e.printStackTrace();
 					log.error(e);
 		}
 			
 			
 }
+
+
 	
 }
 

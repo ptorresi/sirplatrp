@@ -16,16 +16,16 @@ public class Conex {
 	
 	//CONEXION DESARROLLO
    
-	private static final String JDBC_URL = "jdbc:mysql://168.181.184.162:3306/transportedesarrollo?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
-    private static final String JDBC_USER = "frontend";
-    private static final String JDBC_PASSWORD = "front123";
+//	private static final String JDBC_URL = "jdbc:mysql://168.181.184.162:3306/transportedesarrollo?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
+//    private static final String JDBC_USER = "frontend";
+//    private static final String JDBC_PASSWORD = "front123";
     
 	
 	//CONEXION SERVIDOR
 	
-//	private static final String JDBC_URL = "jdbc:mysql://168.181.184.162:3306/sirplatransporte?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
-//    private static final String JDBC_USER = "frontend";
-//    private static final String JDBC_PASSWORD = "front123";
+	private static final String JDBC_URL = "jdbc:mysql://168.181.184.162:3306/sirplatransporte?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
+    private static final String JDBC_USER = "frontend";
+    private static final String JDBC_PASSWORD = "front123";
 	
   //DEFINO EL POOL DE CONEXIONES DEL MYSQL
     public static DataSource getDataSource(){
