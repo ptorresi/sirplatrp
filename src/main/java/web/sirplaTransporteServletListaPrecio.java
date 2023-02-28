@@ -93,6 +93,12 @@ Usuario usuarioLogin = new Usuario();
 				}
 			break;
 			case("BORRARLISTA"):
+				try {
+					String idListaPrecio = req.getParameter("id");
+					ServicioListaPrecio.borrarListaPrecio(req, resp, usuarioLogin, idListaPrecio);
+				} catch (Exception e) {
+					log.error("Error al generar la lista de Detalle." + e.getMessage() + e.getCause());
+				}
 				break;
 			case("EDITARLISTAPRECIO"):
 				try {

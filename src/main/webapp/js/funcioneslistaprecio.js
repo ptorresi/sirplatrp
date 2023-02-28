@@ -2,7 +2,15 @@
 
 	var listaPrecioTipoABM01 = document.getElementById('tipoABMFichaCabecera').value;
 	var campoConfirmacion = document.getElementById('campoConfirmacion')
+	let precio = document.getElementById('txtPrecio').value;
+	console.log(precio)
+	let impuesto1 = document.getElementById('txtImpuesto1').value;
+	console.log(impuesto1)
+	let impuesto2 = document.getElementById('txtImpuesto2').value;
+	let precioFinal = document.getElementById('txtPrecioFinal').value;
+	precioFinal =  precio*1+impuesto1/100*1+impuesto2/100
 
+	
 	function ocultarBtnEnviar(){
 		let btnSubmitLista = document.getElementById('submitListaPrecioAlta');
 		let btnSubmitModificarLista = document.getElementById('submitListaPrecioEditar');
@@ -181,7 +189,12 @@
 		tbody.innerHTML="";
 		let iX = filas.length ;
 		
-		
+		let precio = document.getElementById('txtPrecio').value;
+	let impuesto1 = document.getElementById('txtImpuesto1').value;
+	let impuesto2 = document.getElementById('txtImpuesto2').value;
+	let precioFinal = document.getElementById('txtPrecioFinal').value;
+	precioFinal =  precio*1+impuesto1/100*1+impuesto2/100
+    console.log(precioFinal)
 		
 		detalle.forEach(element=>{
 			let nuevaFila = document.createElement('tr');
@@ -269,10 +282,10 @@
 			
 			//precio 
 			
-			let precio = document.createElement("td")
-			let textoPrecioTotal = document.createTextNode(element.precioTotal)
-			precio.appendChild(textoPrecioTotal)			
-			nuevaFila.appendChild(precio)
+			let precioo = document.createElement("td")
+			 precioFinal = document.createTextNode(element.precioTotal)
+			precioo.appendChild(precioFinal)			
+			nuevaFila.appendChild(precioo)
 			
 			//botones
 			

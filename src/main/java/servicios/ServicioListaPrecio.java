@@ -458,6 +458,21 @@ public static void editarListaPrecio(HttpServletRequest req, HttpServletResponse
 			
 }
 
+public static void borrarListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,String idListaPrecio) {
+	// TODO Auto-generated method stub
+	ListaPrecio listaprecio = new ListaPrecio();
+	ListaPrecioDAO listaPrecioDao = new ListaPrecioDAO();
+	listaprecio.setIdListaPrecio(idListaPrecio);
+	try {
+		if(listaPrecioDao.BorrarDatos(listaprecio, usuarioLogin)) {
+			cargarListaPrecio(usuarioLogin);
+		}
+	}
+	catch(SQLException e){
+		e.printStackTrace();
+	}
+}
+
 
 	
 }

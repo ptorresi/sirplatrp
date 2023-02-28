@@ -19,6 +19,7 @@
 	<link rel="stylesheet" href="https://cdn.datatables.net/1.11.4/css/jquery.dataTables.min.css">
 	<!-- Link para el DataTable Responsive -->
 	<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css">
+	<link rel="stylesheet" href=".css/listaprecio.css">
 	<!-- Bean de Usuario -->
 	<jsp:useBean id="usuario" class="entities.Usuario" scope="session"></jsp:useBean>	
 	<!-- BootsTrap -->
@@ -89,7 +90,7 @@
 								<a type="button" class="btn btn-light" data-bs-toggle="modal" 
         				    		data-bs-placement="top" data-bs-target="#modalBorrar"  title="Borrar Lista de Precio"
         							id="btnBorrarListaPrecio_${orderLista.count}" name="btnBorrarListaPrecio"
-        							onclick="mostrarFuncionAEliminar(this,<%= usuario.getIdUsuario()%>)"
+        							href="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=BORRARLISTA&&usuario=<%= usuario.getIdUsuario()%>&id=${listaPrecio.idListaPrecio}"
         							><i class="fa-solid fa-trash-can"></i></a>
         						<button type="button" class="btn btn-light" data-bs-placement="top" title="Mostrar Detalle"
         						id="btnMostrarDetalle_${orderLista.count}" name="btnMostrarDetalle"
@@ -103,13 +104,13 @@
 			</table>
 			
 		</div>
-		<div class="col-md-6 col-sm-12 border border-primary">
+		<div class="col-md-6 col-sm-12 border border-primary" style="overflow-y: scroll;height: 400px;">
 			<p>Lista de Precio Detalle</p>
 			<input type="hidden" name="idListaPrecioListaPrincipal" id="idListaPrecioListaPrincipal">
 			<button id="btnListaPrecioDetNueva" data-bs-toggle="modal" data-bs-target="#modalListaPrecioDetalle"
 				onclick="asignarDetallesDefault()" >Nuevo Precio</button> 
 			
-			<table id="DetallePrecios" class="table table-striped" style="width:100%">
+			<table id="DetallePrecios" class="table col-xs-7 table-bordered table-striped table-condensed table-fixed" style="width:100%">
 				<thead>
 					<tr>
 						<th data-priority="1">#</th>
