@@ -214,7 +214,7 @@
 		});
 		</script>
 		<script type="application/javascript"
-	      src="./js/funcioneslistaprecio.js">></script>
+	      src="./js/funcioneslistaprecio.js"></script>
 		
 </body>
 </html>

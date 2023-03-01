@@ -189,12 +189,7 @@
 		tbody.innerHTML="";
 		let iX = filas.length ;
 		
-		let precio = document.getElementById('txtPrecio').value;
-	let impuesto1 = document.getElementById('txtImpuesto1').value;
-	let impuesto2 = document.getElementById('txtImpuesto2').value;
-	let precioFinal = document.getElementById('txtPrecioFinal').value;
-	precioFinal =  precio*1+impuesto1/100*1+impuesto2/100
-    console.log(precioFinal)
+	
 		
 		detalle.forEach(element=>{
 			let nuevaFila = document.createElement('tr');
@@ -283,8 +278,8 @@
 			//precio 
 			
 			let precioo = document.createElement("td")
-			 precioFinal = document.createTextNode(element.precioTotal)
-			precioo.appendChild(precioFinal)			
+			 let textoPrecioTotal = document.createTextNode(element.precioTotal)
+			precioo.appendChild(textoPrecioTotal)			
 			nuevaFila.appendChild(precioo)
 			
 			//botones
@@ -334,6 +329,15 @@
 		})
 	}
 	
+	function calcularTotal() {
+	let precio = document.getElementById('txtPrecio').value;
+	let impuesto1 = document.getElementById('txtImpuesto1').value;
+	let impuesto2 = document.getElementById('txtImpuesto2').value;
+	let precioFinal = document.getElementById('txtPrecioFinal');
+	precioFinal.value =  precio*(1+impuesto1/100)*(1+impuesto2/100)
+	
+    
+	}
 	
 /* 	function agregarDatoALista(dato){
 		let tabla = document.getElementById('novedadesParte');

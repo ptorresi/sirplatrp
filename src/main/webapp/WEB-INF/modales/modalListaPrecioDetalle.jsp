@@ -63,10 +63,13 @@
                       <input id="txtImpuesto2" name="txtImpuesto2" type="number" step=".01" class="form-control" />
                       
                </div>
-               <div class="col-md-4">
-                      <label for="txtPrecioFinal" class="form-label">PrecioTotal</label> 
+             
+                <div class="col-md-4">             
+                      <label for="txtPrecioFinal" class="form-label">PrecioTotal</label>
+                  <div style="display: flex;">
+                      <button type="button" onclick="calcularTotal()">Calcular</button>
                       <input id="txtPrecioFinal" name="txtPrecioFinal" value="0" type="number" step=".01" class="form-control" disabled  />
-                      
+                      </div> 
                </div>
                </div>
 

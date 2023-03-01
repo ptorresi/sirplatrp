@@ -377,7 +377,7 @@ private static void AsignarDatosListaPrecioDetalle(HttpServletRequest req, HttpS
 	listaPrecioDet.setEsfragil(Boolean.parseBoolean(req.getParameter("chkEsFragil")));
 	listaPrecioDet.setImpuesto1(Double.parseDouble(req.getParameter("txtImpuesto1")));
 	listaPrecioDet.setImpuesto2(Double.parseDouble(req.getParameter("txtImpuesto2")));
-	listaPrecioDet.setPrecioTotal(0D);
+	listaPrecioDet.setPrecioTotal(Double.parseDouble(req.getParameter("txtPrecioFinal")));
 	
 	log.info("Se genero el registro de lista de precio detalle" + listaPrecioDet.toString());
 }
