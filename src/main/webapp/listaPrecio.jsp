@@ -87,11 +87,11 @@
 									data-bs-placement="top" data-bs-target="#modalListaPrecio"  title="Editar Lista de Precio"
 									id="btnEditarListaPrecio_${orderLista.count}" name="btnEditarListaPrecio"	
 									onclick="mostrarListaPrecioCabecera(this)"><i class="fa-solid fa-pen-to-square"></i></button>	
-								<a type="button" class="btn btn-light" data-bs-toggle="modal" 
-        				    		data-bs-placement="top" data-bs-target="#modalBorrar"  title="Borrar Lista de Precio"
+								<a type="button" class="btn btn-light"
+        				    		data-bs-placement="top"  title="Borrar Lista de Precio"
         							id="btnBorrarListaPrecio_${orderLista.count}" name="btnBorrarListaPrecio"
-        							href="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=BORRARLISTA&&usuario=<%= usuario.getIdUsuario()%>&id=${listaPrecio.idListaPrecio}"
-        							><i class="fa-solid fa-trash-can"></i></a>
+        							href="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=BORRARLISTA&&usuario=<%= usuario.getIdUsuario()%>&id=${listaPrecio.idListaPrecio}">
+        							<i class="fa-solid fa-trash-can"></i></a>
         						<button type="button" class="btn btn-light" data-bs-placement="top" title="Mostrar Detalle"
         						id="btnMostrarDetalle_${orderLista.count}" name="btnMostrarDetalle"
         						onclick="mostrarDetalleLista(this,<%=usuario.getIdUsuario()%>)"><i class="fa-solid fa-list-ol"></i>	</button>				

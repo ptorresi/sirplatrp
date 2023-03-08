@@ -54,7 +54,16 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 				String idListaPrecio = req.getParameter("idListaPrecio");
 			
 				ServicioListaPrecio.mostrarListaDetalle(req,resp,idListaPrecio, usuarioLogin);
-	
+				break;
+			case"BORRARLISTA":
+				
+					String idListaPrecioo= req.getParameter("id");
+				//	String idListaPrecioo = req.getParameter("idListaPrecio");
+					String usuarioLista = req.getParameter("usuario");
+					ServicioListaPrecio.borrarListaPrecio(req, resp, usuarioLogin, idListaPrecioo);
+					
+				log.debug("por aca pasa");
+				break;
 			
 		}}
 		
@@ -92,14 +101,25 @@ Usuario usuarioLogin = new Usuario();
 					log.error("Error al generar la lista de Detalle." + e.getMessage() + e.getCause());
 				}
 			break;
-			case("BORRARLISTA"):
+			case"BORRARLISTA":
 				try {
-					String idListaPrecio = req.getParameter("id");
-					ServicioListaPrecio.borrarListaPrecio(req, resp, usuarioLogin, idListaPrecio);
+					String idListaPrecioo = req.getParameter("id");
+				//	String idListaPrecioo = req.getParameter("idListaPrecio");
+					String usuarioLista = req.getParameter("usuario");
+					ServicioListaPrecio.borrarListaPrecio(req, resp, usuarioLogin, idListaPrecioo);
 				} catch (Exception e) {
 					log.error("Error al generar la lista de Detalle." + e.getMessage() + e.getCause());
 				}
 				break;
+			
+//			case("BORRARLISTA"):
+//				try {
+//					String idListaPrecio = req.getParameter("id");
+//					ServicioListaPrecio.borrarListaPrecio(req, resp, usuarioLogin, idListaPrecio);
+//				} catch (Exception e) {
+//					log.error("Error al generar la lista de Detalle." + e.getMessage() + e.getCause());
+//				}
+//				break;
 			case("EDITARLISTAPRECIO"):
 				try {
 					

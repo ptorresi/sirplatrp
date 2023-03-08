@@ -465,7 +465,10 @@ public static void borrarListaPrecio(HttpServletRequest req, HttpServletResponse
 	listaprecio.setIdListaPrecio(idListaPrecio);
 	try {
 		if(listaPrecioDao.BorrarDatos(listaprecio, usuarioLogin)) {
-			cargarListaPrecio(usuarioLogin);
+			mostrarListaPrecio(req,resp,usuarioLogin);
+		}
+		else {
+			mostrarListaPrecio(req,resp,usuarioLogin);
 		}
 	}
 	catch(SQLException e){

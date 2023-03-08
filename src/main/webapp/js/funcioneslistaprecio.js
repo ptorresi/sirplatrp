@@ -41,7 +41,7 @@
 	function formularioEliminar(){
 		let formUbicacion =
 		document.getElementById("frmConfirmDelete")
-		formUbicacion.setAttribute("action","/sirpla-transporte/sirplaTransporteServletUbicacion?accion=BORRARLISTA");
+		formUbicacion.setAttribute("action","/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=BORRARLISTA");
 		
 		formUbicacion.setAttribute("method","POST");
 	}
