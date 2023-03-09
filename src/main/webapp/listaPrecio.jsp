@@ -94,7 +94,10 @@
         							<i class="fa-solid fa-trash-can"></i></a>
         						<button type="button" class="btn btn-light" data-bs-placement="top" title="Mostrar Detalle"
         						id="btnMostrarDetalle_${orderLista.count}" name="btnMostrarDetalle"
-        						onclick="mostrarDetalleLista(this,<%=usuario.getIdUsuario()%>)"><i class="fa-solid fa-list-ol"></i>	</button>				
+        						onclick="mostrarDetalleLista(this,<%=usuario.getIdUsuario()%>)"><i class="fa-solid fa-list-ol"></i>	</button>	
+        						<button type="button" class="btn btn-light" data-bs-placement="top" title="Clonar"
+        						id="btnClonarLista_${orderLista.count}" name="btnClonarLista"
+        						onclick="mostrarClonadoLista(this)"><i class="fa-sharp fa-solid fa-clone"></i></button>				
 						</tr>
 					</c:forEach>
 				

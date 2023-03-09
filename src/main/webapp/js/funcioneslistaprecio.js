@@ -84,9 +84,37 @@
 		
 	}
 	
+	function mostrarClonadoLista(btn){
+		let indice = btn.id.split("_");
+		let i = indice[1];
+		
+		let palabraClone = "clonado"
+		let diaHoy =  new Date().toLocaleString()
+		
+		let idListaPrecioCab = document.getElementById('idListaPrecio_'+i).innerText; 
+		let nombreLista= document.getElementById('nombrelista_'+i+palabraClone).innerText;
+		let fechaCreacionLista= document.getElementById('fechaCreacion_'+i+diaHoy).innerText;
+		let estadoLista= document.getElementById('estado_'+i).innerText;
 	
+		
+		listaPrecioTipoABM01 = "M";
+		
+		let txtIdListaPrecio = document.getElementById('idListaPrecio');
+		let txtNombreLista = document.getElementById('txtNombreLista');
+		let txtFechaCreacion = document.getElementById('txtFechaCreacion');
+		let txtEstado = document.getElementById('txtEstado');
+		
+		txtIdListaPrecio.value=idListaPrecioCab;
+		txtNombreLista.value = nombreLista;
+		txtFechaCreacion.value = fechaCreacionLista;
+		txtEstado.checked=(estadoLista==true?true:false);
+		formularioModificar();
+		ocultarBtnEnviar();
+		
 
-	
+	}
+
+	console.log(mostrarClonadoLista())
 	function mostrarDetalleLista(btn, idUser){
 		let indice = btn.id.split('_');
 		let i=indice[1];
