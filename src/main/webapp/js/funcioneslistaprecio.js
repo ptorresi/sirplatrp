@@ -87,6 +87,18 @@
 	function mostrarClonadoLista(btn){
 		let indice = btn.id.split("_");
 		let i = indice[1];
+		let idLista = document.getElementById('idListaPrecio_'+indice[1]).value;
+		
+		fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=CLONARLISTA&idLista=" + idLista);
+		
+		//PREGUNTO SI LA DEVOLUCION ES VERDADERO
+		//SI ES VERDADERO RECARGO LA LISTA EN FORMA MANUAL
+		
+		
+
+		
+		
+		
 		
 		let palabraClone = "clonado"
 		let diaHoy =  new Date().toLocaleString()

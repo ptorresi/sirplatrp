@@ -5,6 +5,8 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.io.Serializable;
+import java.sql.Connection;
+import java.sql.Date;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +22,7 @@ import org.apache.log4j.Logger;
 import com.google.gson.Gson;
 
 import database.ClienteDAO;
+import database.Conex;
 import database.MovilesDAO;
 import database.ListaPrecioDAO;
 import database.ListaPrecioDetalleDAO;
@@ -477,8 +480,78 @@ public static void borrarListaPrecio(HttpServletRequest req, HttpServletResponse
 }
 
 
+
+public static boolean clonar(HttpServletRequest req, HttpServletResponse resp, String idListaPrecio, Usuario usuarioLogin,ListaPrecio lp) {
+	// 0 - HACEMOS VARIABLE RETORNO BOOLEANA EN FALSO
+	boolean retorno = false;
+	//1 - DEFINIR OBJETO LISTA CABECERA
+	ListaPrecio listaPrecio = new ListaPrecio();
+	ListaPrecio listaClonada= new ListaPrecio();
+	
+	ListaPrecioDAO listaPrecioDao = new ListaPrecioDAO();
+	
+	//2 - DEFINIR ARRAYLIST DE DETALLES DE LISTA
+
+	List<ListaPrecioDetalle> detalles = new ArrayList<ListaPrecioDetalle>();
+	ListaPrecioDetalleDAO lpdD = new ListaPrecioDetalleDAO();
+	
+	
+	//4 - ABRIR TRANSACCION
+	Connection cnn = null;
+	try {
+		listaPrecio = (ListaPrecio) listaPrecioDao.CargarClase(lp, usuarioLogin);
+		
+		//3 - CAMBIAR NOMBRE DE LISTA AL OBJETO CABECERA
+		Date hoy = (Date) Tools.DiaDeHoy();
+		listaPrecio.setNombreLista("Nueva Lista Clonada");
+		listaPrecio.setFechaCreacion(hoy);
+		
+		listaPrecio.setIdListaPrecio("");
+		
+		
+		cnn = Conex.getConnection(true);
+		//5 - GRABAR EL OBJETO CABECERA COMO NUEVO => NUEVO ID DE LISTA DE PRECIO CABECERA.
+		listaPrecioDao.setConnTrans(cnn);
+		lpdD.setConnTrans(cnn);
+		
+		listaClonada = (ListaPrecio) listaPrecioDao.AgregarDatos(listaPrecio, usuarioLogin);
+	
+		//6 - ITERO SOBRE EL ARRAYLIST Y A CADA ITEM LE CAMBIO EL ID_LISTA_CABECERA Y LO GRABO EN LISTA_PRECIO_DETALLE
+		for (ListaPrecioDetalle det : detalles) {
+			det.setIdListaPrecio(listaClonada.getIdListaPrecio());
+			lpdD.AgregarDatos(det, usuarioLogin);
+				
+		}
+		
+		//7 - CIERRO TRANSACCION
+		retorno=true;
+		cnn.commit();
+		
+	} catch (SQLException e) {
+		// TODO Auto-generated catch block
+		retorno=false;
+		try {
+			cnn.rollback();
+		} catch (SQLException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
+		e.printStackTrace();
+	}
+	
+	
+	
+	
+	//8 RETORNO DE VALOR BOOLEANO
+	
+	
+	return retorno;
+}
+
+
 	
 }
+
 
 //public static void borrarDatoCamion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String idCamion) {
 //	

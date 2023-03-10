@@ -2,6 +2,7 @@ package web;
 
 
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.io.Serializable;
 import java.sql.SQLException;
 
@@ -13,7 +14,10 @@ import javax.servlet.http.HttpServletResponse;
 
 import org.apache.log4j.Logger;
 
+import com.google.gson.Gson;
+
 import database.UsuarioDAO;
+import entities.ListaPrecio;
 import entities.Usuario;
 import servicios.ServicioCamion;
 import servicios.ServicioListaPrecio;
@@ -64,7 +68,21 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 					
 				log.debug("por aca pasa");
 				break;
-			
+			case "CLONAR":
+					String idListaPrecioParaClon = req.getParameter("idLista");
+					ListaPrecio lp = new ListaPrecio();
+					Boolean resultado = true;
+					Gson gson = new Gson();
+					
+					if(ServicioListaPrecio.clonar(req,resp,idListaPrecioParaClon,usuarioLogin,lp)) {
+						resp.setContentType("application/json");
+						resp.setCharacterEncoding("UTF-8");
+						String valor = gson.toJson(resultado);
+	    				PrintWriter printWriter = resp.getWriter();
+						printWriter.write(valor);
+						printWriter.close();					}
+					
+				break;
 		}}
 		
 	}
