@@ -96,8 +96,7 @@
         						id="btnMostrarDetalle_${orderLista.count}" name="btnMostrarDetalle"
         						onclick="mostrarDetalleLista(this,<%=usuario.getIdUsuario()%>)"><i class="fa-solid fa-list-ol"></i>	</button>	
         						<button type="button" class="btn btn-light" data-bs-placement="top" title="Clonar"
-        						id="btnClonarLista_${orderLista.count}" name="btnClonarLista"
-        						onclick="mostrarClonadoLista(this)"><i class="fa-sharp fa-solid fa-clone"></i></button>				
+        						id="btnClonarLista_${orderLista.count}" name="btnClonarLista"><i class="fa-sharp fa-solid fa-clone"></i></button>				
 						</tr>
 					</c:forEach>
 				

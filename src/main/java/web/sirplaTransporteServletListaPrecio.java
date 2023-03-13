@@ -70,17 +70,28 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 				break;
 			case "CLONAR":
 					String idListaPrecioParaClon = req.getParameter("idLista");
+					
+				try {
+					usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
+				} catch (SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+					
+					
 					ListaPrecio lp = new ListaPrecio();
-					Boolean resultado = true;
+					lp.setIdListaPrecio(idListaPrecioParaClon);
+					
+					Boolean resultado = false;
 					Gson gson = new Gson();
 					
-					if(ServicioListaPrecio.clonar(req,resp,idListaPrecioParaClon,usuarioLogin,lp)) {
-						resp.setContentType("application/json");
-						resp.setCharacterEncoding("UTF-8");
-						String valor = gson.toJson(resultado);
-	    				PrintWriter printWriter = resp.getWriter();
-						printWriter.write(valor);
-						printWriter.close();					}
+					resultado = ServicioListaPrecio.clonar(req,resp,idListaPrecioParaClon,usuarioLogin,lp);
+					resp.setContentType("application/json");
+					resp.setCharacterEncoding("UTF-8");
+					String valor = gson.toJson(resultado);
+	    			PrintWriter printWriter = resp.getWriter();
+					printWriter.write(valor);
+					printWriter.close();					
 					
 				break;
 		}}

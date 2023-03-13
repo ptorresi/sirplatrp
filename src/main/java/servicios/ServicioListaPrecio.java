@@ -8,6 +8,7 @@ import java.io.Serializable;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -495,6 +496,12 @@ public static boolean clonar(HttpServletRequest req, HttpServletResponse resp, S
 	List<ListaPrecioDetalle> detalles = new ArrayList<ListaPrecioDetalle>();
 	ListaPrecioDetalleDAO lpdD = new ListaPrecioDetalleDAO();
 	
+	try {
+		detalles = lpdD.ListarPorCabecera(idListaPrecio);
+	} catch (SQLException e2) {
+		// TODO Auto-generated catch block
+		e2.printStackTrace();
+	}
 	
 	//4 - ABRIR TRANSACCION
 	Connection cnn = null;
@@ -502,7 +509,10 @@ public static boolean clonar(HttpServletRequest req, HttpServletResponse resp, S
 		listaPrecio = (ListaPrecio) listaPrecioDao.CargarClase(lp, usuarioLogin);
 		
 		//3 - CAMBIAR NOMBRE DE LISTA AL OBJETO CABECERA
-		Date hoy = (Date) Tools.DiaDeHoy();
+		
+		
+		
+		Date hoy = new java.sql.Date(new java.util.Date().getTime());
 		listaPrecio.setNombreLista("Nueva Lista Clonada");
 		listaPrecio.setFechaCreacion(hoy);
 		

@@ -84,49 +84,79 @@
 		
 	}
 	
-	function mostrarClonadoLista(btn){
-		let indice = btn.id.split("_");
-		let i = indice[1];
-		let idLista = document.getElementById('idListaPrecio_'+indice[1]).value;
-		
-		fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=CLONARLISTA&idLista=" + idLista);
-		
-		//PREGUNTO SI LA DEVOLUCION ES VERDADERO
-		//SI ES VERDADERO RECARGO LA LISTA EN FORMA MANUAL
-		
-		
-
-		
-		
-		
-		
-		let palabraClone = "clonado"
-		let diaHoy =  new Date().toLocaleString()
-		
-		let idListaPrecioCab = document.getElementById('idListaPrecio_'+i).innerText; 
-		let nombreLista= document.getElementById('nombrelista_'+i+palabraClone).innerText;
-		let fechaCreacionLista= document.getElementById('fechaCreacion_'+i+diaHoy).innerText;
-		let estadoLista= document.getElementById('estado_'+i).innerText;
 	
+	
+	const tablaLista = document.getElementById('listaPrecio');
+	if(tablaLista){
+		tablaLista.addEventListener('click', (event)=>{
+			if(event.target.parentNode.name=='btnClonarLista'){
+				let indice = event.target.parentNode.id.split('_');
+				let i=indice[1];
+				
+				let idLista=document.getElementById('idListaPrecio_'+i);
+				
+				fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=CLONAR&idLista=" + idLista.innerText ) 
+				.then(response=>response.json())
 		
-		listaPrecioTipoABM01 = "M";
-		
-		let txtIdListaPrecio = document.getElementById('idListaPrecio');
-		let txtNombreLista = document.getElementById('txtNombreLista');
-		let txtFechaCreacion = document.getElementById('txtFechaCreacion');
-		let txtEstado = document.getElementById('txtEstado');
-		
-		txtIdListaPrecio.value=idListaPrecioCab;
-		txtNombreLista.value = nombreLista;
-		txtFechaCreacion.value = fechaCreacionLista;
-		txtEstado.checked=(estadoLista==true?true:false);
-		formularioModificar();
-		ocultarBtnEnviar();
-		
+				.then((dato)=>{
+				if(dato){
+					
+					console.log(dato)	
+				}
 
+		})
+			}
+			
+		})
 	}
+	
+//	function mostrarClonadoLista(id){
+//		
+//		
+//		let i = id;
+//		let idListaa =  document.getElementById('idListaPrecio_'+i).innerText;
+//		
+//		fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=CLONAR&idLista=" + idListaa)
+//		
+//		//PREGUNTO SI LA DEVOLUCION ES VERDADERO
+//		//SI ES VERDADERO RECARGO LA LISTA EN FORMA MANUAL
+//		.then(response=>response.json())
+//		
+//		.then((dato)=>{
+//			if(dato){
+//				
+//				console.log(dato)	
+//			}
+//
+//		})
+//		
+//		const funcionSinUso = () =>{
+//		let palabraClone = "clonado"
+//		let diaHoy =  new Date().toLocaleString()
+//		
+//		let idListaPrecioCab = document.getElementById('idListaPrecio_'+i).innerText; 
+//		let nombreLista= document.getElementById('nombrelista_'+i+palabraClone).innerText;
+//		let fechaCreacionLista= document.getElementById('fechaCreacion_'+i+diaHoy).innerText;
+//		let estadoLista= document.getElementById('estado_'+i).innerText;
+//	
+//		
+//		listaPrecioTipoABM01 = "M";
+//		
+//		let txtIdListaPrecio = document.getElementById('idListaPrecio');
+//		let txtNombreLista = document.getElementById('txtNombreLista');
+//		let txtFechaCreacion = document.getElementById('txtFechaCreacion');
+//		let txtEstado = document.getElementById('txtEstado');
+//		
+//		txtIdListaPrecio.value=idListaPrecioCab;
+//		txtNombreLista.value = nombreLista;
+//		txtFechaCreacion.value = fechaCreacionLista;
+//		txtEstado.checked=(estadoLista==true?true:false);
+//		formularioModificar();
+//		ocultarBtnEnviar();
+//		}
+//
+//	}
 
-	console.log(mostrarClonadoLista())
 	function mostrarDetalleLista(btn, idUser){
 		let indice = btn.id.split('_');
 		let i=indice[1];
