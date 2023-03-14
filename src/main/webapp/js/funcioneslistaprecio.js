@@ -12,8 +12,8 @@
 
 	
 	function ocultarBtnEnviar(){
-		let btnSubmitLista = document.getElementById('submitListaPrecioAlta');
-		let btnSubmitModificarLista = document.getElementById('submitListaPrecioEditar');
+		let btnSubmitLista = document.getElementById('submitListaPrecioEditar');
+		let btnSubmitModificarLista = document.getElementById('submitListaPrecioAlta');
 		btnSubmitLista.style.display="none";
 		btnSubmitModificarLista.style.display="block";
 	}
@@ -86,7 +86,7 @@
 	
 	
 	
-	const tablaLista = document.getElementById('listaPrecio');
+ const tablaLista = document.getElementById('listaPrecio');
 	if(tablaLista){
 		tablaLista.addEventListener('click', (event)=>{
 			if(event.target.parentNode.name=='btnClonarLista'){

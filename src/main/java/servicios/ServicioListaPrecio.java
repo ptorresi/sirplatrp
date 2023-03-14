@@ -485,6 +485,7 @@ public static void borrarListaPrecio(HttpServletRequest req, HttpServletResponse
 public static boolean clonar(HttpServletRequest req, HttpServletResponse resp, String idListaPrecio, Usuario usuarioLogin,ListaPrecio lp) {
 	// 0 - HACEMOS VARIABLE RETORNO BOOLEANA EN FALSO
 	boolean retorno = false;
+
 	//1 - DEFINIR OBJETO LISTA CABECERA
 	ListaPrecio listaPrecio = new ListaPrecio();
 	ListaPrecio listaClonada= new ListaPrecio();
@@ -537,6 +538,7 @@ public static boolean clonar(HttpServletRequest req, HttpServletResponse resp, S
 		retorno=true;
 		cnn.commit();
 		
+
 	} catch (SQLException e) {
 		// TODO Auto-generated catch block
 		retorno=false;

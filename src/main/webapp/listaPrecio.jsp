@@ -54,7 +54,7 @@
 	
 	</div>
 	<div class="row">
-		<div class="col-md-6 col-sm-12 border border-primary">
+		<div class="col-md-6 col-sm-12 border border-primary"style="overflow-y: scroll;height: 400px;">
 			<p>Lista de Precio Cabecera</p>
 			
 			<table id="listaPrecio" class="display" style="width:100%">
@@ -96,7 +96,10 @@
         						id="btnMostrarDetalle_${orderLista.count}" name="btnMostrarDetalle"
         						onclick="mostrarDetalleLista(this,<%=usuario.getIdUsuario()%>)"><i class="fa-solid fa-list-ol"></i>	</button>	
         						<button type="button" class="btn btn-light" data-bs-placement="top" title="Clonar"
-        						id="btnClonarLista_${orderLista.count}" name="btnClonarLista"><i class="fa-sharp fa-solid fa-clone"></i></button>				
+        						id="btnClonarLista_${orderLista.count}" name="btnClonarLista"><i class="fa-sharp fa-solid fa-clone"></i></button>
+        						<button type="button" class="btn btn-light" data-bs-placement="top" title="Actualizar Precio" data-bs-toggle="modal"
+									data-bs-placement="top" data-bs-target="#modalActualizar"
+        						id="btnActualizarPrecio_${orderLista.count}"  name="btnActualizarPrecio"><i class="fa-solid fa-dollar-sign"></i></button>				
 						</tr>
 					</c:forEach>
 				
@@ -177,6 +180,7 @@
     <!-- Estructura del Modal de Clientes -->
     <jsp:include page="/WEB-INF/modales/modalListaPrecio.jsp"></jsp:include> 
         <jsp:include page="/WEB-INF/modales/modalListaPrecioDetalle.jsp"></jsp:include> 
+            <jsp:include page="/WEB-INF/modales/actualizarPrecio.jsp"></jsp:include> 
     
 </div>
 

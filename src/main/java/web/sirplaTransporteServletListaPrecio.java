@@ -86,12 +86,18 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 					Gson gson = new Gson();
 					
 					resultado = ServicioListaPrecio.clonar(req,resp,idListaPrecioParaClon,usuarioLogin,lp);
+					
 					resp.setContentType("application/json");
 					resp.setCharacterEncoding("UTF-8");
 					String valor = gson.toJson(resultado);
 	    			PrintWriter printWriter = resp.getWriter();
 					printWriter.write(valor);
-					printWriter.close();					
+					printWriter.close();	
+					
+					if (resultado) {
+						ServicioListaPrecio.mostrarListaPrecio(req,resp,usuarioLogin);
+
+					}
 					
 				break;
 		}}
