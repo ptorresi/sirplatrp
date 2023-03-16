@@ -462,6 +462,13 @@ public static void editarListaPrecio(HttpServletRequest req, HttpServletResponse
 			
 }
 
+/**
+ * Funcion que borra la lista de precio cabecera
+ * @param req
+ * @param resp
+ * @param usuarioLogin
+ * @param idListaPrecio
+ */
 public static void borrarListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,String idListaPrecio) {
 	// TODO Auto-generated method stub
 	ListaPrecio listaprecio = new ListaPrecio();
@@ -480,6 +487,22 @@ public static void borrarListaPrecio(HttpServletRequest req, HttpServletResponse
 	}
 }
 
+public static void borrarListaPrecioDetalle (HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,String idListaPrecioDetalle) {
+	ListaPrecioDetalle listapreciodetalle = new ListaPrecioDetalle();
+	ListaPrecioDetalleDAO listaPrecioDetalleDao = new ListaPrecioDetalleDAO();
+	listapreciodetalle.setIdListaPrecioDet(idListaPrecioDetalle);
+	try {
+		if(listaPrecioDetalleDao.BorrarDatos(listapreciodetalle, usuarioLogin)) {
+			mostrarListaPrecio(req,resp,usuarioLogin);
+		}
+		else {
+			mostrarListaPrecio(req,resp,usuarioLogin);
+		}
+	}
+	catch(SQLException e) {
+		e.printStackTrace();
+	}
+}
 
 
 public static boolean clonar(HttpServletRequest req, HttpServletResponse resp, String idListaPrecio, Usuario usuarioLogin,ListaPrecio lp) {
