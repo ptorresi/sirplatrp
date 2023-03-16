@@ -82,7 +82,7 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 					ListaPrecio lp = new ListaPrecio();
 					lp.setIdListaPrecio(idListaPrecioParaClon);
 					
-					Boolean resultado = false;
+					ListaPrecio resultado = new ListaPrecio();
 					Gson gson = new Gson();
 					
 					resultado = ServicioListaPrecio.clonar(req,resp,idListaPrecioParaClon,usuarioLogin,lp);
@@ -93,12 +93,8 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 	    			PrintWriter printWriter = resp.getWriter();
 					printWriter.write(valor);
 					printWriter.close();	
-					
-					if (resultado) {
-						ServicioListaPrecio.mostrarListaPrecio(req,resp,usuarioLogin);
-
-					}
-					
+					//no tocar esta funcion, ya que si se coomenta no se hace clonacion
+					//ServicioListaPrecio.mostrarListaPrecio(req,resp,usuarioLogin);
 				break;
 		}}
 		

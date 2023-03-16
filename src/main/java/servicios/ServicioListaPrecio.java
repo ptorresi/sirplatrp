@@ -482,9 +482,9 @@ public static void borrarListaPrecio(HttpServletRequest req, HttpServletResponse
 
 
 
-public static boolean clonar(HttpServletRequest req, HttpServletResponse resp, String idListaPrecio, Usuario usuarioLogin,ListaPrecio lp) {
+public static ListaPrecio clonar(HttpServletRequest req, HttpServletResponse resp, String idListaPrecio, Usuario usuarioLogin,ListaPrecio lp) {
 	// 0 - HACEMOS VARIABLE RETORNO BOOLEANA EN FALSO
-	boolean retorno = false;
+	ListaPrecio retorno = null;
 
 	//1 - DEFINIR OBJETO LISTA CABECERA
 	ListaPrecio listaPrecio = new ListaPrecio();
@@ -535,13 +535,13 @@ public static boolean clonar(HttpServletRequest req, HttpServletResponse resp, S
 		}
 		
 		//7 - CIERRO TRANSACCION
-		retorno=true;
-		cnn.commit();
 		
-
+		cnn.commit();		
+		retorno=listaClonada;
+		
 	} catch (SQLException e) {
 		// TODO Auto-generated catch block
-		retorno=false;
+		
 		try {
 			cnn.rollback();
 		} catch (SQLException e1) {
@@ -549,6 +549,8 @@ public static boolean clonar(HttpServletRequest req, HttpServletResponse resp, S
 			e1.printStackTrace();
 		}
 		e.printStackTrace();
+	}finally {
+		Conex.close(cnn);
 	}
 	
 	

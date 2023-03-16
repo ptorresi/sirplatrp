@@ -14,8 +14,8 @@
 	function ocultarBtnEnviar(){
 		let btnSubmitLista = document.getElementById('submitListaPrecioEditar');
 		let btnSubmitModificarLista = document.getElementById('submitListaPrecioAlta');
-		btnSubmitLista.style.display="none";
-		btnSubmitModificarLista.style.display="block";
+		btnSubmitModificarLista.style.display="none";
+		btnSubmitLista.style.display="block";
 	}
 	
 	function ocultarBtnModificar(){
@@ -84,7 +84,8 @@
 		
 	}
 	
-	
+
+
 	
  const tablaLista = document.getElementById('listaPrecio');
 	if(tablaLista){
@@ -96,18 +97,179 @@
 				let idLista=document.getElementById('idListaPrecio_'+i);
 				
 				fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=CLONAR&idLista=" + idLista.innerText ) 
-				.then(response=>response.json())
+				.then(response=>console.log(response.json()))
 		
 				.then((dato)=>{
-				if(dato){
 					
-					console.log(dato)	
-				}
+				console.log(dato)
+//                  
+				agregarAListaCabecera(dato);
+				
 
-		})
+				})
 			}
 			
 		})
+	}
+	
+	function agregarAListaCabecera(dato){
+		
+		let tabla=document.getElementById('listaPrecio');
+		let tbody = document.getElementById('tbodylista');
+		let filas = tabla.getElementsByTagName('tr');
+		let iX = filas.length ;
+		
+		let nuevaFila = document.createElement('tr');
+		
+		//columna orden
+			let nuevoOrden = document.createElement('td');
+			let textoOrden = document.createTextNode(iX);
+			nuevoOrden.appendChild(textoOrden);
+			nuevaFila.appendChild(nuevoOrden);
+			
+		//columna idListaPrecio
+			let nuevoIdLista = document.createElement('td');
+			let textIdLista = document.createTextNode(dato.idListaPrecio);
+			nuevoIdLista.appendChild(textIdLista);
+			nuevoIdLista.className += " visually-hidden";
+			nuevoIdDet.setAttribute("id","idListaPrecio_"+iX);
+			nuevaFila.appendChild(nuevoIdLista);
+			
+			//Columna Nombre Lista
+			let nuevoNombre = document.createElement('td');
+			let textoNom = document.createTextNode(dato.nombreLista);
+			nuevoNombre.appendChild(textoNom);
+			nuevoNombre.setAttribute("data-priority","1");
+			nuevaFila.appendChild(nuevoNombre);
+		//FechaCreacion
+		//Estado
+		//Usuario
+		//Empresa
+		//Ubicacion
+		//Botones
+		
+		
+			
+			
+			
+			//columna minimo
+
+			
+			//columna maximo
+//			let nuevoMax=document.createElement('td');
+//			let textoMax=document.createTextNode(element.limitemax)
+//			nuevoMax.appendChild(textoMax)
+//			nuevoMax.setAttribute("data-priority","1");
+//			nuevaFila.appendChild(nuevoMax);
+//						
+//		//olumna tipo
+//		
+//		    let nuevoTipo = document.createElement("td")
+//			let auxTexto
+//			switch(element.tipomagnitud){
+//				case '1': //volumen
+//					auxTexto="Volumen"
+//				break;
+//				case '2': //peso
+//					auxTexto="Peso"
+//				break;
+//				case '3': //tamaño
+//					auxTexto="Tamaño"
+//				break;
+//				default:
+//					auxTexto="Peso"
+//			}
+//			let textoTipo = document.createTextNode(auxTexto);
+//			nuevoTipo.appendChild(textoTipo)
+//			nuevoTipo.setAttribute("data-priority","1")
+//			nuevaFila.appendChild(nuevoTipo)
+//			
+//			//columna precio
+//			let nuevoPrecio = document.createElement("td")
+//			let textoPrecio = document.createTextNode(element.precio)
+//			nuevoPrecio.appendChild(textoPrecio)
+//			nuevoPrecio.className += "visually-hidden"
+//			nuevaFila.appendChild(nuevoPrecio)
+//		
+//			
+//			//columna fragil(quedo asi ya q tuve un error al escribir, pero igualmente anda perfecto)
+//			let tipoMagnitud = document.createElement("td")
+//			let textoMagnitud = document.createTextNode(element.esfragil==true?'Si':'No');
+//			tipoMagnitud.appendChild(textoMagnitud)
+//			tipoMagnitud.setAttribute("data-priority","1")
+//			nuevaFila.appendChild(tipoMagnitud)
+//			
+//			//columna immpuesto uno
+//			
+//			let impuestoUno = document.createElement("td")
+//			let textoImpuestoUno = document.createTextNode(element.impuesto1)
+//			impuestoUno.appendChild(textoImpuestoUno)
+//			impuestoUno.className += "visually-hidden"
+//			nuevaFila.appendChild(impuestoUno)
+//			
+//			//impuesto 2
+//			
+//			let impuestoDos = document.createElement("td")
+//			let xtoImpuestoDos = document.createTextNode(element.impuesto2)
+//			impuestoDos.appendChild(xtoImpuestoDos)
+//			impuestoDos.className += "visually-hidden"
+//			nuevaFila.appendChild(impuestoDos)
+//			
+//			//precio 
+//			
+//			let precioo = document.createElement("td")
+//			 let textoPrecioTotal = document.createTextNode(element.precioTotal)
+//			precioo.appendChild(textoPrecioTotal)			
+//			nuevaFila.appendChild(precioo)
+//			
+//			//botones
+//			
+//			let botones = document.createElement("td");
+//			
+//			let botonEdit = document.createElement("i");
+//			botonEdit.setAttribute("class", "btn btn-light");
+//			botonEdit.setAttribute("id", "btnEditDetalle_" + iX);
+//			botonEdit.setAttribute("name", "btnEditDetalle");
+//			botonEdit.setAttribute("data-bs-toggle", "modal");
+//			botonEdit.setAttribute("data-bs-placement","top");			
+//			botonEdit.setAttribute("data-bs-target", "#modalListaPrecioDetalle");
+//			botonEdit.setAttribute("title","Modificar Detalle");
+//			botonEdit.setAttribute("onclick", "mostrarEdicionDetalle(this)");
+//			
+//			let nuevoIconoBotonEdit = document.createElement('i');
+//			nuevoIconoBotonEdit.setAttribute("class", "fa-solid fa-pen-to-square")
+//			
+//			botonEdit.appendChild(nuevoIconoBotonEdit);
+//			botones.appendChild(botonEdit);
+//			
+//			let botonDelete = document.createElement("i");
+//			botonDelete.setAttribute("class", "btn btn-light");
+//			botonDelete.setAttribute("id", "btnDeleteDetalle_" + iX);
+//			botonDelete.setAttribute("name", "btnDeleteDetalle");
+//			botonDelete.setAttribute("data-bs-toggle", "modal");
+//			botonDelete.setAttribute("data-bs-placement","top");			
+//			botonDelete.setAttribute("data-bs-target", "#modalConfirmacionBorrar");
+//			botonDelete.setAttribute("title","Borrar Detalle");
+//			botonDelete.setAttribute("onclick", "mostrarBorrarDetalle(this)");
+//			
+//			let nuevoIconoBotonDelete = document.createElement('i');
+//			nuevoIconoBotonDelete.setAttribute("class", "fa-solid fa-trash-can")
+//			
+//			botonDelete.appendChild(nuevoIconoBotonDelete);
+//			botones.appendChild(botonDelete);
+//		
+//			let botonBorrar = document.createElement("i")
+//			
+//			nuevaFila.appendChild(botones)
+			
+			tbody.appendChild(nuevaFila);
+			tabla.appendChild(tbody);
+			
+			
+		
+		
+		
+		
 	}
 	
 //	function mostrarClonadoLista(id){
