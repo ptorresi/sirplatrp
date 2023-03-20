@@ -480,7 +480,23 @@ public static void borrarListaPrecio(HttpServletRequest req, HttpServletResponse
 	}
 }
 
-
+public static void borrarListaPrecioDet(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,String idListaPrecio) {
+	// TODO Auto-generated method stub
+	ListaPrecioDetalle detalle = new ListaPrecioDetalle();
+	ListaPrecioDetalleDAO dD = new ListaPrecioDetalleDAO();
+	detalle.setIdListaPrecio(idListaPrecio);
+	try {
+		if(dD.BorrarDatos(detalle, usuarioLogin)) {
+			mostrarListaPrecio(req,resp,usuarioLogin);
+		}
+		else {
+			mostrarListaPrecio(req,resp,usuarioLogin);
+		}
+	}
+	catch(SQLException e){
+		e.printStackTrace();
+	}
+}
 
 public static ListaPrecio clonar(HttpServletRequest req, HttpServletResponse resp, String idListaPrecio, Usuario usuarioLogin,ListaPrecio lp) {
 	// 0 - HACEMOS VARIABLE RETORNO BOOLEANA EN FALSO

@@ -46,6 +46,15 @@
 		formUbicacion.setAttribute("method","POST");
 	}
 	
+	function formularioEliminarDet(){
+		let formUbicacion =
+		document.getElementById("frmConfirmDelete")
+		formUbicacion.setAttribute("action","/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=BORRARLISTA");
+		
+		formUbicacion.setAttribute("method","POST");
+	}
+	
+	
 	function blanquearFormularioDeLista(){
 		let txtNombreLista = document.getElementById('txtNombreLista');
 		let txtFechaCreacion = document.getElementById('txtFechaCreacion');
@@ -538,14 +547,11 @@
 			botonDelete.setAttribute("class", "btn btn-light");
 			botonDelete.setAttribute("id", "btnDeleteDetalle_" + iX);
 			botonDelete.setAttribute("name", "btnDeleteDetalle");
-			botonDelete.setAttribute("data-bs-toggle", "modal");
-			botonDelete.setAttribute("data-bs-placement","top");			
-			botonDelete.setAttribute("data-bs-target", "#modalConfirmacionBorrar");
 			botonDelete.setAttribute("title","Borrar Detalle");
-			botonDelete.setAttribute("onclick", "mostrarBorrarDetalle(this)");
 			
+			botonDelete.setAttribute("href", "/sirplaTransporteServletListaPrecio?accion=BORRARDETALLE&&usuario=<%= usuario.getIdUsuario()%>&id=${listaPrecio.idListaPrecio}");
 			let nuevoIconoBotonDelete = document.createElement('i');
-			nuevoIconoBotonDelete.setAttribute("class", "fa-solid fa-trash-can")
+			nuevoIconoBotonDelete.setAttribute("class", "fa-solid fa-trash-can cs")
 			
 			botonDelete.appendChild(nuevoIconoBotonDelete);
 			botones.appendChild(botonDelete);
