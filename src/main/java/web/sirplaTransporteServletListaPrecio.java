@@ -68,6 +68,21 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 					
 				log.debug("por aca pasa");
 				break;
+			case "BORRARLISTAPRECIODET":
+				String idListaDet=req.getParameter("id");
+				String valor="";
+				boolean retorno=false;
+				Gson gson= new Gson();
+				
+				retorno=ServicioListaPrecio.borrarListaPrecioDet(req, resp, usuarioLogin, idListaDet);
+				resp.setContentType("application/json");
+				resp.setCharacterEncoding("UTF-8");
+				valor = gson.toJson(retorno);
+				PrintWriter printWriter = resp.getWriter();
+				printWriter.write(valor);
+				printWriter.close();
+				
+				break;
 			case "CLONAR":
 					String idListaPrecioParaClon = req.getParameter("idLista");
 					
@@ -83,16 +98,16 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 					lp.setIdListaPrecio(idListaPrecioParaClon);
 					
 					ListaPrecio resultado = new ListaPrecio();
-					Gson gson = new Gson();
+					Gson gsonClonar = new Gson();
 					
 					resultado = ServicioListaPrecio.clonar(req,resp,idListaPrecioParaClon,usuarioLogin,lp);
 					
 					resp.setContentType("application/json");
 					resp.setCharacterEncoding("UTF-8");
-					String valor = gson.toJson(resultado);
-	    			PrintWriter printWriter = resp.getWriter();
-					printWriter.write(valor);
-					printWriter.close();	
+					String valorClonar = gsonClonar.toJson(resultado);
+	    			PrintWriter printWriterClonar = resp.getWriter();
+	    			printWriterClonar.write(valorClonar);
+	    			printWriterClonar.close();	
 					//no tocar esta funcion, ya que si se coomenta no se hace clonacion
 					//ServicioListaPrecio.mostrarListaPrecio(req,resp,usuarioLogin);
 				break;
@@ -132,16 +147,16 @@ Usuario usuarioLogin = new Usuario();
 					log.error("Error al generar la lista de Detalle." + e.getMessage() + e.getCause());
 				}
 			break;
-			case"BORRARLISTA":
-				try {
-					String idListaPrecioo = req.getParameter("id");
-				//	String idListaPrecioo = req.getParameter("idListaPrecio");
-					String usuarioLista = req.getParameter("usuario");
-					ServicioListaPrecio.borrarListaPrecio(req, resp, usuarioLogin, idListaPrecioo);
-				} catch (Exception e) {
-					log.error("Error al generar la lista de Detalle." + e.getMessage() + e.getCause());
-				}
-				break;
+//			case"BORRARLISTA":
+//				try {
+//					String idListaPrecioo = req.getParameter("id");
+//				//	String idListaPrecioo = req.getParameter("idListaPrecio");
+//					String usuarioLista = req.getParameter("usuario");
+//					ServicioListaPrecio.borrarListaPrecio(req, resp, usuarioLogin, idListaPrecioo);
+//				} catch (Exception e) {
+//					log.error("Error al generar la lista de Detalle." + e.getMessage() + e.getCause());
+//				}
+//				break;
 			
 			case"BORRARDETALLE":
 				try {

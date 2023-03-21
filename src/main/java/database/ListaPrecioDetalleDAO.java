@@ -97,6 +97,11 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 		private static final String SQL_DELETE = 
 				"DELETE FROM " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA
 				+ " WHERE " + Colecciones.listaPreciosDetalle.ID + " = ?" ;
+		
+		private static final String SQL_DELETE_BY_ID_LISTA = 
+				"DELETE FROM " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA
+				+ " WHERE " + Colecciones.listaPreciosDetalle.ID_LISTA_PRECIO + " = ?" ;
+		
 
 		
 		@Override
@@ -204,7 +209,7 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);	
 			
 			ps = cnn.prepareStatement(SQL_DELETE);
-			ps.setString(1, listaPrecio.getIdListaPrecio());
+			ps.setString(1, listaPrecio.getIdListaPrecioDet());
 //			revisarlineacodigoarriba
 			registrosAfectados = ps.executeUpdate();
 			
@@ -216,7 +221,43 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 				Conex.close(cnn);
 			}
 			
-			log.info("Se realizo la baja del cliente " + listaPrecio.toString());
+			log.info("Se realizo la baja del detalle de lista de precio " + listaPrecio.toString());
+			
+			
+			
+			
+			return retorno;
+		}
+		
+		public boolean BorrarDatosByCabecera(String idLista, Usuario usuario) throws SQLException {
+			Connection cnn = null;
+			PreparedStatement ps = null;		
+			Integer registrosAfectados = 0;
+			
+			
+			//Defino un objeto cliente 
+			ListaPrecioDetalle listaPrecio = new ListaPrecioDetalle();
+			//le casteo el objeto o de los parametros
+			
+			Boolean retorno = false;
+			
+			//si existe una conexxion transaccional 
+			cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);	
+			
+			ps = cnn.prepareStatement(SQL_DELETE_BY_ID_LISTA);
+			ps.setString(1, idLista);
+//			revisarlineacodigoarriba
+			registrosAfectados = ps.executeUpdate();
+			
+			retorno=registrosAfectados>0?true:false;
+			
+			Conex.close(ps);
+			
+			if(connTrans==null) {
+				Conex.close(cnn);
+			}
+			
+			log.info("Se realizo la baja de todo el detalle de Lista de Precio " + listaPrecio.toString());
 			
 			
 			

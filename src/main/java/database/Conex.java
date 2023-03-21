@@ -17,8 +17,8 @@ public class Conex {
 	//CONEXION DESARROLLO
    
 	private static final String JDBC_URL = "jdbc:mysql://127.0.0.1:3306/transportedesarrollo?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
-    private static final String JDBC_USER = "root";
-    private static final String JDBC_PASSWORD = "Julian123";
+    private static final String JDBC_USER = "frontend";
+    private static final String JDBC_PASSWORD = "front123";
     
 	
 	//CONEXION SERVIDOR

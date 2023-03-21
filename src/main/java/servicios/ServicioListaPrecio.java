@@ -462,40 +462,81 @@ public static void editarListaPrecio(HttpServletRequest req, HttpServletResponse
 			
 }
 
+/**
+ * Funcion que borra toda la lista de precio (cabecera + detalle completo)
+ * @param req
+ * @param resp
+ * @param usuarioLogin = Usuario Conectado
+ * @param idListaPrecio = id LIsta de precio cabecera
+ */
 public static void borrarListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,String idListaPrecio) {
 	// TODO Auto-generated method stub
 	ListaPrecio listaprecio = new ListaPrecio();
+	
 	ListaPrecioDAO listaPrecioDao = new ListaPrecioDAO();
-	listaprecio.setIdListaPrecio(idListaPrecio);
+	ListaPrecioDetalleDAO ldpD = new ListaPrecioDetalleDAO();
+	
 	try {
+		Connection cnn = Conex.getConnection(true);
+		listaPrecioDao.setConnTrans(cnn);
+		ldpD.setConnTrans(cnn);
+		listaprecio.setIdListaPrecio(idListaPrecio);
+		
 		if(listaPrecioDao.BorrarDatos(listaprecio, usuarioLogin)) {
-			mostrarListaPrecio(req,resp,usuarioLogin);
+			if(ldpD.BorrarDatosByCabecera(listaprecio.getIdListaPrecio(), usuarioLogin)){
+		
+				cnn.commit();
+				mostrarListaPrecio(req,resp,usuarioLogin);
+			}else {
+				cnn.rollback();
+			}
+			
 		}
 		else {
+			cnn.rollback();
 			mostrarListaPrecio(req,resp,usuarioLogin);
 		}
-	}
-	catch(SQLException e){
+		
+		
+		
+	} catch (SQLException e) {
+		// TODO Auto-generated catch block
 		e.printStackTrace();
+		mostrarListaPrecio(req,resp,usuarioLogin);
+		log.error("Error al borrar toda la lista de precio");
 	}
+	
+	
+	
+	
+	
+	
 }
 
-public static void borrarListaPrecioDet(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,String idListaPrecio) {
+public static boolean borrarListaPrecioDet(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,String idListaPrecioDet) {
 	// TODO Auto-generated method stub
 	ListaPrecioDetalle detalle = new ListaPrecioDetalle();
 	ListaPrecioDetalleDAO dD = new ListaPrecioDetalleDAO();
-	detalle.setIdListaPrecio(idListaPrecio);
-	try {
-		if(dD.BorrarDatos(detalle, usuarioLogin)) {
-			mostrarListaPrecio(req,resp,usuarioLogin);
+//	Gson gson=new Gson();
+	Boolean retorno = false;
+	
+	detalle.setIdListaPrecioDet(idListaPrecioDet);
+	
+		try {
+			retorno = dD.BorrarDatos(detalle, usuarioLogin);
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
 		}
-		else {
-			mostrarListaPrecio(req,resp,usuarioLogin);
-		}
-	}
-	catch(SQLException e){
-		e.printStackTrace();
-	}
+//		resp.setContentType("application/json");
+//		resp.setCharacterEncoding("UTF-8");
+//		String valor = gson.toJson(retorno);
+//		PrintWriter printWriter = resp.getWriter();
+//		printWriter.write(valor);
+//		printWriter.close();
+			
+		
+	return retorno;
 }
 
 public static ListaPrecio clonar(HttpServletRequest req, HttpServletResponse resp, String idListaPrecio, Usuario usuarioLogin,ListaPrecio lp) {

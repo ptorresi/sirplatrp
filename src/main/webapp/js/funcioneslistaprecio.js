@@ -9,6 +9,7 @@
 	let impuesto2 = document.getElementById('txtImpuesto2').value;
 	let precioFinal = document.getElementById('txtPrecioFinal').value;
 	precioFinal =  precio*1+impuesto1/100*1+impuesto2/100
+	var usuarioLogin = document.getElementById('idUser').value;
 
 	
 	function ocultarBtnEnviar(){
@@ -95,6 +96,8 @@
 	
 
 
+
+	
 	
  const tablaLista = document.getElementById('listaPrecio');
 	if(tablaLista){
@@ -106,7 +109,7 @@
 				let idLista=document.getElementById('idListaPrecio_'+i);
 				
 				fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=CLONAR&idLista=" + idLista.innerText ) 
-				.then(response=>console.log(response.json()))
+				.then(response=>response.json())
 		
 				.then((dato)=>{
 					
@@ -423,6 +426,8 @@
 	
 	
 	function armarListaDetalle(detalle){
+
+		
 		let tabla=document.getElementById('DetallePrecios');
 		let tbody = document.getElementById('tbodyDetalle');
 		let filas = tabla.getElementsByTagName('tr');
@@ -548,8 +553,9 @@
 			botonDelete.setAttribute("id", "btnDeleteDetalle_" + iX);
 			botonDelete.setAttribute("name", "btnDeleteDetalle");
 			botonDelete.setAttribute("title","Borrar Detalle");
+			botonDelete.setAttribute("onclick","borrarListaDet(this)")
 			
-			botonDelete.setAttribute("href", "/sirplaTransporteServletListaPrecio?accion=BORRARDETALLE&&usuario=<%= usuario.getIdUsuario()%>&id=${listaPrecio.idListaPrecio}");
+			//botonDelete.setAttribute("href", "/sirplaTransporteServletListaPrecio?accion=BORRARDETALLE&&usuario=<%= usuario.getIdUsuario()%>&id=${listaPrecio.idListaPrecio}");
 			let nuevoIconoBotonDelete = document.createElement('i');
 			nuevoIconoBotonDelete.setAttribute("class", "fa-solid fa-trash-can cs")
 			
@@ -575,6 +581,39 @@
 	precioFinal.value =  precio*(1+impuesto1/100)*(1+impuesto2/100)
 	
     
+	}
+
+	function borrarListaDet(btn){
+		let indice = btn.id.split('_');
+		let i=indice[1];
+		
+		let idListaDet=document.getElementById('IdListaPrecioDet_'+i);
+		
+		
+		fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=BORRARLISTAPRECIODET&id=" + idListaDet.innerText + "&usuario=" + usuarioLogin ) 
+		.then(response=>console.log(response.json()))
+
+		.then((dato)=>{
+			
+		console.log(dato)
+//                  
+		//agregarAListaCabecera(dato);
+		})
+
+	}
+
+
+	const tablaDet = document.getElementById('DetallePrecios');
+	if(tablaDet){
+		tablaDet.addEventListener('click', (event)=>{
+			if(event.target.parentNode.name=='btnDeleteDetalle'){
+				
+				
+
+				
+			}
+			
+		})
 	}
 	
 /* 	function agregarDatoALista(dato){

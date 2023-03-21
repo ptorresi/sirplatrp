@@ -90,7 +90,7 @@
 								<a type="button" class="btn btn-light"
         				    		data-bs-placement="top"  title="Borrar Lista de Precio"
         							id="btnBorrarListaPrecio_${orderLista.count}" name="btnBorrarListaPrecio"
-        							href="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=BORRARLISTA&&usuario=<%= usuario.getIdUsuario()%>&id=${listaPrecio.idListaPrecio}">
+        							href="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=BORRARLISTA&usuario=<%= usuario.getIdUsuario()%>&id=${listaPrecio.idListaPrecio}">
         							<i class="fa-solid fa-trash-can"></i></a>
         						<button type="button" class="btn btn-light" data-bs-placement="top" title="Mostrar Detalle"
         						id="btnMostrarDetalle_${orderLista.count}" name="btnMostrarDetalle"

@@ -4,9 +4,11 @@
 	
 <!-- Bean de Usuario -->
 <jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>	
-
-
+<input hidden = "true" name="idUser" id="idUser" value= <jsp:getProperty name="usuariologin" property="idUsuario"></jsp:getProperty>>
+<input hidden = "true" name="userName" id="userName" value = <jsp:getProperty name="usuariologin" property="userName"></jsp:getProperty>>
 <!-- Menu Principal -->
+	
+	
 	<nav class="navbar navbar-expand-lg navbar-light bg-light" style="background-color:#fd7e14">
 		<div class="container-fluid">
 
@@ -44,7 +46,8 @@
 					<li class="nav-item dropdown"><a
 						class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
 						role="button" data-bs-toggle="dropdown" aria-expanded="false">
-							Usuario </a>
+							Usuario
+							 </a>
 						<ul class="dropdown-menu" aria-labelledby="navbarDropdown">
 							<li><a class="dropdown-item" href="#">Salir</a></li>
 							<li><a class="dropdown-item" href="#">Propiedades</a></li>
