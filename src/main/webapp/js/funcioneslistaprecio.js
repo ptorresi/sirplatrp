@@ -101,28 +101,31 @@
 	
  const tablaLista = document.getElementById('listaPrecio');
 	if(tablaLista){
-		tablaLista.addEventListener('click', (event)=>{
+		tablaLista.addEventListener('click', async (event)=>{
 			if(event.target.parentNode.name=='btnClonarLista'){
 				let indice = event.target.parentNode.id.split('_');
 				let i=indice[1];
 				
 				let idLista=document.getElementById('idListaPrecio_'+i);
 				
-				fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=CLONAR&idLista=" + idLista.innerText ) 
-				.then(response=>response.json())
+			    const response = await fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=CLONAR&idLista=" + idLista.innerText ) ;
+				const dato = await response.json();
+				//.then(response=>response.json())
 		
-				.then((dato)=>{
-					
-				console.log(dato)
+				//.then((dato)=>{
+				if(dato!=null){
+					console.log(dato)
 //                  
-				agregarAListaCabecera(dato);
+					agregarAListaCabecera(dato);
+				}
 				
+			}					
 
-				})
-			}
-			
 		})
 	}
+			
+		
+
 	
 	function agregarAListaCabecera(dato){
 		
@@ -144,7 +147,7 @@
 			let textIdLista = document.createTextNode(dato.idListaPrecio);
 			nuevoIdLista.appendChild(textIdLista);
 			nuevoIdLista.className += " visually-hidden";
-			nuevoIdDet.setAttribute("id","idListaPrecio_"+iX);
+			nuevoIdLista.setAttribute("id","idListaPrecio_"+iX);
 			nuevaFila.appendChild(nuevoIdLista);
 			
 			//Columna Nombre Lista
@@ -153,7 +156,16 @@
 			nuevoNombre.appendChild(textoNom);
 			nuevoNombre.setAttribute("data-priority","1");
 			nuevaFila.appendChild(nuevoNombre);
-		//FechaCreacion
+			
+			//Columna FechaCreacion
+			let nuevoFecha = document.createElement('td');
+			let textoFecha = document.createTextNode(dato.fechaCreacion);
+			nuevoFecha.appendChild(txtoFecha);
+			nuevoFecha.setAttribute("data-priority","2");
+			nuevoFecha.setAttribute("id","fechaCreacion_"+iX);
+			nuevoFecha.className += " visually-hidden";
+			nuevaFila.appendChild(nuevoFecha);
+			
 		//Estado
 		//Usuario
 		//Empresa
@@ -343,8 +355,8 @@
 		let aux = idLista.innerText;
 		
 		fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=LISTARDETALLES&idListaPrecio=' + aux + '&usuario=' + idUser )
-		.then(response => response.json())
-		.then(dato => {
+		.then((response) => response.json())
+		.then((dato) => {
 			console.log(dato);
 			armarListaDetalle(dato);
 		})
@@ -583,22 +595,22 @@
     
 	}
 
-	function borrarListaDet(btn){
+
+	//Funcion que borra el detalle de la lista de precio y rearma la lista
+	async function borrarListaDet(btn){
 		let indice = btn.id.split('_');
 		let i=indice[1];
 		
 		let idListaDet=document.getElementById('IdListaPrecioDet_'+i);
 		
 		
-		fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=BORRARLISTAPRECIODET&id=" + idListaDet.innerText + "&usuario=" + usuarioLogin ) 
-		.then(response=>console.log(response.json()))
+		const response = await fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=BORRARLISTAPRECIODET&id=" + idListaDet.innerText + "&usuario=" + usuarioLogin ); 
+		const dato = await response.json();
+		
+		if (dato!=null){
+			armarListaDetalle(dato);
 
-		.then((dato)=>{
-			
-		console.log(dato)
-//                  
-		//agregarAListaCabecera(dato);
-		})
+		}		
 
 	}
 

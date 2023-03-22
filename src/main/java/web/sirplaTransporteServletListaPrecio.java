@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.Serializable;
 import java.sql.SQLException;
+import java.util.*;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -18,6 +19,7 @@ import com.google.gson.Gson;
 
 import database.UsuarioDAO;
 import entities.ListaPrecio;
+import entities.ListaPrecioDetalle;
 import entities.Usuario;
 import servicios.ServicioCamion;
 import servicios.ServicioListaPrecio;
@@ -69,15 +71,18 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 				log.debug("por aca pasa");
 				break;
 			case "BORRARLISTAPRECIODET":
-				String idListaDet=req.getParameter("id");
-				String valor="";
-				boolean retorno=false;
-				Gson gson= new Gson();
 				
-				retorno=ServicioListaPrecio.borrarListaPrecioDet(req, resp, usuarioLogin, idListaDet);
+				String idListaDet=req.getParameter("id");
+				Gson gson= new Gson();	
+				String valor="";	
+				
+				List<ListaPrecioDetalle> detalles = new ArrayList<ListaPrecioDetalle>();
+				detalles=ServicioListaPrecio.borrarListaPrecioDet(req, resp, usuarioLogin, idListaDet);
+				
+				
 				resp.setContentType("application/json");
 				resp.setCharacterEncoding("UTF-8");
-				valor = gson.toJson(retorno);
+				valor = gson.toJson(detalles);
 				PrintWriter printWriter = resp.getWriter();
 				printWriter.write(valor);
 				printWriter.close();

@@ -513,28 +513,32 @@ public static void borrarListaPrecio(HttpServletRequest req, HttpServletResponse
 	
 }
 
-public static boolean borrarListaPrecioDet(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,String idListaPrecioDet) {
+public static List<ListaPrecioDetalle> borrarListaPrecioDet(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,String idListaPrecioDet) {
 	// TODO Auto-generated method stub
+	List<ListaPrecioDetalle>retorno = new ArrayList<ListaPrecioDetalle>();
 	ListaPrecioDetalle detalle = new ListaPrecioDetalle();
 	ListaPrecioDetalleDAO dD = new ListaPrecioDetalleDAO();
 //	Gson gson=new Gson();
-	Boolean retorno = false;
 	
-	detalle.setIdListaPrecioDet(idListaPrecioDet);
+	try {
+		detalle.setIdListaPrecioDet(idListaPrecioDet);
 	
-		try {
-			retorno = dD.BorrarDatos(detalle, usuarioLogin);
-		} catch (SQLException e) {
+		detalle=(ListaPrecioDetalle) dD.CargarClase(detalle, usuarioLogin);
+	
+		String idListaPrecio = detalle.getIdListaPrecio();
+		
+		if(dD.BorrarDatos(detalle, usuarioLogin)){
+				retorno = dD.ListarPorCabecera(idListaPrecio);
+		} else {
+			retorno = null;
+		}
+			
+	} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			log.error("Error al generar la baja del detalle de la lista de precio");
+			retorno = null;
 		}
-//		resp.setContentType("application/json");
-//		resp.setCharacterEncoding("UTF-8");
-//		String valor = gson.toJson(retorno);
-//		PrintWriter printWriter = resp.getWriter();
-//		printWriter.write(valor);
-//		printWriter.close();
-			
 		
 	return retorno;
 }
