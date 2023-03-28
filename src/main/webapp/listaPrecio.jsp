@@ -71,7 +71,7 @@
 						<th data-priority="1">opciones</th>
 					</tr>
 				</thead>
-				<tbody>
+				<tbody id="tbodyCabecera">
 					<c:forEach var="listaPrecio" items="${listaPrecios}" varStatus="orderLista">
 						<tr>
 							<td>${orderLista.count}</td>
@@ -79,27 +79,32 @@
 							<td id="nombrelista_${orderLista.count}"data-priority="1">${listaPrecio.nombreLista}</td>
 							<td id="fechaCreacion_${orderLista.count}"data-priority="2">${listaPrecio.fechaCreacion}</td>
 							<td id="estado_${orderLista.count}"data-priority="1">${listaPrecio.estado}</td>
-							<td id="usuario_${orderLista.count}"class="visually-hidden">${listaPrecio.usuario}</td>
-							<td id="empresa_${orderLista.count}"class="visually-hidden">${listaPrecio.empresa}</td>
-							<td id="ubicacion_${orderLista.count}"class="visually-hidden">${listaPrecio.ubicacion}</td>
+							<td id="usuario_${orderLista.count}"class="visually-hidden">${listaPrecio.usuario.userName}</td>
+							<td id="empresa_${orderLista.count}"class="visually-hidden">${listaPrecio.empresa.nombre}</td>
+							<td id="ubicacion_${orderLista.count}"class="visually-hidden">${listaPrecio.ubicacion.codUbicacion}</td>
 							<td>
-								<button type="button" class="btn btn-light" data-bs-toggle="modal"
-									data-bs-placement="top" data-bs-target="#modalListaPrecio"  title="Editar Lista de Precio"
-									id="btnEditarListaPrecio_${orderLista.count}" name="btnEditarListaPrecio"	
-									onclick="mostrarListaPrecioCabecera(this)"><i class="fa-solid fa-pen-to-square"></i></button>	
-								<a type="button" class="btn btn-light"
-        				    		data-bs-placement="top"  title="Borrar Lista de Precio"
-        							id="btnBorrarListaPrecio_${orderLista.count}" name="btnBorrarListaPrecio"
-        							href="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=BORRARLISTA&usuario=<%= usuario.getIdUsuario()%>&id=${listaPrecio.idListaPrecio}">
-        							<i class="fa-solid fa-trash-can"></i></a>
-        						<button type="button" class="btn btn-light" data-bs-placement="top" title="Mostrar Detalle"
-        						id="btnMostrarDetalle_${orderLista.count}" name="btnMostrarDetalle"
-        						onclick="mostrarDetalleLista(this,<%=usuario.getIdUsuario()%>)"><i class="fa-solid fa-list-ol"></i>	</button>	
-        						<button type="button" class="btn btn-light" data-bs-placement="top" title="Clonar"
-        						id="btnClonarLista_${orderLista.count}" name="btnClonarLista"><i class="fa-sharp fa-solid fa-clone"></i></button>
-        						<button type="button" class="btn btn-light" data-bs-placement="top" title="Actualizar Precio" data-bs-toggle="modal"
-									data-bs-placement="top" data-bs-target="#modalActualizar"
-        						id="btnActualizarPrecio_${orderLista.count}"  name="btnActualizarPrecio"><i class="fa-solid fa-dollar-sign"></i></button>				
+								<div class="btn-group" role="group" aria-label="Basic example">
+									<button type="button" class="btn btn-light" data-bs-toggle="modal"
+										data-bs-placement="top" data-bs-target="#modalListaPrecio"  title="Editar Lista de Precio"
+										id="btnEditarListaPrecio_${orderLista.count}" name="btnEditarListaPrecio"	
+										onclick="mostrarListaPrecioCabecera(this)"><i class="fa-solid fa-pen-to-square"></i></button>	
+									<a type="button" class="btn btn-light"
+	        				    		data-bs-placement="top"  title="Borrar Lista de Precio"
+	        							id="btnBorrarListaPrecio_${orderLista.count}" name="btnBorrarListaPrecio"
+	        							href="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=BORRARLISTA&usuario=<%= usuario.getIdUsuario()%>&id=${listaPrecio.idListaPrecio}">
+        								<i class="fa-solid fa-trash-can"></i></a>
+        							<button type="button" class="btn btn-light" data-bs-placement="top" title="Mostrar Detalle"
+		        						id="btnMostrarDetalle_${orderLista.count}" name="btnMostrarDetalle"
+		        						onclick="mostrarDetalleLista(this,<%=usuario.getIdUsuario()%>)"><i class="fa-solid fa-list-ol"></i>	</button>	
+<!-- 	        						<button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#modalSelectListaPrecio" -->
+<!-- 	        						title="Clonar" id="btnClonarLista_${orderLista.count}" name="btnClonarLista"><i class="fa-sharp fa-solid fa-clone"></i></button> -->
+	        						<button type="button" class="btn btn-light" data-bs-placement="top" title="Clonar Lista" data-bs-toggle="modal"
+										data-bs-placement="top" data-bs-target="#modalSelectListaPrecio"
+	        							id="btnClonarLista_${orderLista.count}"  name="btnClonarLista"><i class="fa-sharp fa-solid fa-clone"></i></button>
+	        						<button type="button" class="btn btn-light" data-bs-placement="top" title="Actualizar Precio" data-bs-toggle="modal"
+										data-bs-placement="top" data-bs-target="#modalActualizar"
+	        							id="btnActualizarPrecio_${orderLista.count}"  name="btnActualizarPrecio"><i class="fa-solid fa-dollar-sign"></i></button>
+        						</div>				
 						</tr>
 					</c:forEach>
 				
@@ -179,11 +184,13 @@
     <!-- Para que ande en vscode comentar -->
     <!-- Estructura del Modal de Clientes -->
     <jsp:include page="/WEB-INF/modales/modalListaPrecio.jsp"></jsp:include> 
-        <jsp:include page="/WEB-INF/modales/modalListaPrecioDetalle.jsp"></jsp:include> 
-            <jsp:include page="/WEB-INF/modales/actualizarPrecio.jsp"></jsp:include> 
+    <jsp:include page="/WEB-INF/modales/modalListaPrecioDetalle.jsp"></jsp:include> 
+    <jsp:include page="/WEB-INF/modales/modalSelectListaPrecio.jsp"></jsp:include>
+    <jsp:include page="/WEB-INF/modales/actualizarPrecio.jsp"></jsp:include> 
     
 </div>
-
+	<!-- SweetAlert 2 -->
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 	<!-- BootsTrap -->
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
 

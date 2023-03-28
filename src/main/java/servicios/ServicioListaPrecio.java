@@ -35,6 +35,7 @@ import entities.Movil;
 import entities.Ubicacion;
 import entities.Usuario;
 import entities.beans.BeanCamion;
+import entities.beans.BeanCampoSelect;
 import tools.Tools;
 
 public class ServicioListaPrecio implements Serializable {
@@ -543,84 +544,59 @@ public static List<ListaPrecioDetalle> borrarListaPrecioDet(HttpServletRequest r
 	return retorno;
 }
 
-public static ListaPrecio clonar(HttpServletRequest req, HttpServletResponse resp, String idListaPrecio, Usuario usuarioLogin,ListaPrecio lp) {
+public static Boolean clonarListaDetalle(HttpServletRequest req, HttpServletResponse resp, String idListaPrecioOriginal, String idListaPrecioClonada, Usuario usuarioLogin) {
 	// 0 - HACEMOS VARIABLE RETORNO BOOLEANA EN FALSO
-	ListaPrecio retorno = null;
+	Boolean retorno = false;
 
-	//1 - DEFINIR OBJETO LISTA CABECERA
-	ListaPrecio listaPrecio = new ListaPrecio();
-	ListaPrecio listaClonada= new ListaPrecio();
-	
-	ListaPrecioDAO listaPrecioDao = new ListaPrecioDAO();
-	
-	//2 - DEFINIR ARRAYLIST DE DETALLES DE LISTA
+	//1 - DEFINIR ARRAYLIST DE DETALLES DE LISTA
 
 	List<ListaPrecioDetalle> detalles = new ArrayList<ListaPrecioDetalle>();
 	ListaPrecioDetalleDAO lpdD = new ListaPrecioDetalleDAO();
+	ListaPrecioDetalle ld = new ListaPrecioDetalle();
 	
 	try {
-		detalles = lpdD.ListarPorCabecera(idListaPrecio);
-	} catch (SQLException e2) {
-		// TODO Auto-generated catch block
-		e2.printStackTrace();
-	}
+		detalles = lpdD.ListarPorCabecera(idListaPrecioOriginal);
 	
-	//4 - ABRIR TRANSACCION
-	Connection cnn = null;
-	try {
-		listaPrecio = (ListaPrecio) listaPrecioDao.CargarClase(lp, usuarioLogin);
-		
-		//3 - CAMBIAR NOMBRE DE LISTA AL OBJETO CABECERA
-		
-		
-		
-		Date hoy = new java.sql.Date(new java.util.Date().getTime());
-		listaPrecio.setNombreLista("Nueva Lista Clonada");
-		listaPrecio.setFechaCreacion(hoy);
-		
-		listaPrecio.setIdListaPrecio("");
-		
-		
-		cnn = Conex.getConnection(true);
-		//5 - GRABAR EL OBJETO CABECERA COMO NUEVO => NUEVO ID DE LISTA DE PRECIO CABECERA.
-		listaPrecioDao.setConnTrans(cnn);
-		lpdD.setConnTrans(cnn);
-		
-		listaClonada = (ListaPrecio) listaPrecioDao.AgregarDatos(listaPrecio, usuarioLogin);
-	
-		//6 - ITERO SOBRE EL ARRAYLIST Y A CADA ITEM LE CAMBIO EL ID_LISTA_CABECERA Y LO GRABO EN LISTA_PRECIO_DETALLE
 		for (ListaPrecioDetalle det : detalles) {
-			det.setIdListaPrecio(listaClonada.getIdListaPrecio());
-			lpdD.AgregarDatos(det, usuarioLogin);
+			det.setIdListaPrecio(idListaPrecioClonada);
+			ld=(ListaPrecioDetalle) lpdD.AgregarDatos(det, usuarioLogin);
 				
 		}
+		retorno=true;
 		
-		//7 - CIERRO TRANSACCION
-		
-		cnn.commit();		
-		retorno=listaClonada;
 		
 	} catch (SQLException e) {
 		// TODO Auto-generated catch block
-		
-		try {
-			cnn.rollback();
-		} catch (SQLException e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
-		}
 		e.printStackTrace();
-	}finally {
-		Conex.close(cnn);
+		retorno = false;
 	}
 	
 	
 	
-	
-	//8 RETORNO DE VALOR BOOLEANO
-	
-	
 	return retorno;
+}
+
+/**
+ * Funcion que retorna un arraylist con las listas de precio que estan disponibles para clonar
+ *  (aquellas que tienen detalles)
+ * @param req
+ * @param resp
+ * @param usuarioLogin El usuario conectado
+ * @return List de ListaPrecio
+ */
+public static List<BeanCampoSelect> ListarListasDisponiblesAClonar(HttpServletRequest req, HttpServletResponse resp,
+		Usuario usuarioLogin) {
+	
+	
+	List<BeanCampoSelect> listas = new ArrayList<BeanCampoSelect>();
+	ListaPrecioDAO lpD = new ListaPrecioDAO();
+	
+	listas=lpD.listasParaClonar(usuarioLogin);
+	
+	
+	
+	// TODO Auto-generated method stub
+	return listas;
 }
 
 

@@ -18,6 +18,7 @@ import entities.ListaPrecio;
 import entities.Movil;
 import entities.Ubicacion;
 import entities.Usuario;
+import entities.beans.BeanCampoSelect;
 import tools.Tools;
 
 public class ListaPrecioDAO extends FuncionesConex implements Serializable {
@@ -63,6 +64,12 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 
 		private static final String BY_ID_UBICACION = Colecciones.listaPrecios.ID_UBICACION + " = ? ";
 		
+		private static final String SQL_SELECT_LISTAS_A_CLONAR =  "SELECT distinct( " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID + ") , " 
+		+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.NOMBRE_LISTA + ", " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID_EMPRESA 
+		+ " FROM " + Colecciones.listaPrecios.NOMBRE_TABLA + " inner join " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA 
+		+ " on " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID + " = " 
+		+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.ID_LISTA_PRECIO 
+		+ " WHERE " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID_EMPRESA + " = ? ";
 
 		private static final String SQL_INSERT =
 				"INSERT INTO " + Colecciones.listaPrecios.NOMBRE_TABLA + " ( "
@@ -353,6 +360,52 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			
 			
 		}
+		
+		/**
+		 * Funcion que se utiliza para generar el listado de listas de precio que estan disponibles para clonar
+		 * @param usuario
+		 * @return retorna el bean de CampoSelect con los datos de las listas de precio disponibles
+		 */
+		public List<BeanCampoSelect> listasParaClonar (Usuario usuario){
+			List<BeanCampoSelect> listas = new ArrayList<BeanCampoSelect>();
+			Connection cnn = null;
+			PreparedStatement ps = null;
+			ResultSet rs = null;
+			BeanCampoSelect listaPrecio = null;
+			
+			try {
+				
+				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+				
+				ps=cnn.prepareStatement(SQL_SELECT_LISTAS_A_CLONAR);
+				ps.setString(1, usuario.getEmpresa().getIdEmpresa());
+				rs=ps.executeQuery();
+				while(rs.next()) {
+					listaPrecio=new BeanCampoSelect();
+					listaPrecio.setCampoId(rs.getString(Colecciones.listaPrecios.ID));
+					listaPrecio.setCampoValor(rs.getString(Colecciones.listaPrecios.NOMBRE_LISTA));
+					listas.add(listaPrecio);
+				}
+			} catch(Exception e) {
+				log.error("Error al generar la lista de Precio - " + e.getMessage() 
+				+ e.getCause());
+				listas = null ;
+				
+			}finally{
+				Conex.close(rs);
+				Conex.close(ps);
+				if(connTrans == null) {
+					Conex.close(cnn);
+				}
+			}
+		
+			
+			log.debug("Se genero la lista de Precio " + listas);
+			
+			return listas;
+			
+			
+		}
 
 		private void CargarDatos(ListaPrecio listaPrecio, ResultSet rs, Usuario usuario) throws SQLException {
 			
@@ -390,6 +443,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			
 		}
 
+		
 		
 
 		

@@ -17,10 +17,13 @@ import org.apache.log4j.Logger;
 
 import com.google.gson.Gson;
 
-import database.UsuarioDAO;
+import colecciones.Colecciones;
+import database.*;
 import entities.ListaPrecio;
 import entities.ListaPrecioDetalle;
 import entities.Usuario;
+import entities.beans.BeanCampoSelect;
+import entities.Empresa;
 import servicios.ServicioCamion;
 import servicios.ServicioListaPrecio;
 import servicios.ServicioLogin;
@@ -32,6 +35,7 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 
 	private static final Logger log = Logger.getLogger(sirplaTransporteServletListaPrecio.class);
 
+	@SuppressWarnings("static-access")
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		String accion = req.getParameter("accion");
@@ -88,34 +92,47 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 				printWriter.close();
 				
 				break;
-			case "CLONAR":
-					String idListaPrecioParaClon = req.getParameter("idLista");
-					
-				try {
-					usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
-				} catch (SQLException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
-					
-					
-					ListaPrecio lp = new ListaPrecio();
-					lp.setIdListaPrecio(idListaPrecioParaClon);
-					
-					ListaPrecio resultado = new ListaPrecio();
-					Gson gsonClonar = new Gson();
-					
-					resultado = ServicioListaPrecio.clonar(req,resp,idListaPrecioParaClon,usuarioLogin,lp);
-					
-					resp.setContentType("application/json");
-					resp.setCharacterEncoding("UTF-8");
-					String valorClonar = gsonClonar.toJson(resultado);
-	    			PrintWriter printWriterClonar = resp.getWriter();
-	    			printWriterClonar.write(valorClonar);
-	    			printWriterClonar.close();	
-					//no tocar esta funcion, ya que si se coomenta no se hace clonacion
-					//ServicioListaPrecio.mostrarListaPrecio(req,resp,usuarioLogin);
+			
+			case "LISTASACLONAR":
+				List<BeanCampoSelect>listasDisponibles = new ArrayList<BeanCampoSelect>();
+				
+				listasDisponibles=ServicioListaPrecio.ListarListasDisponiblesAClonar(req,resp,usuarioLogin);
+				Gson gsonClonar=new Gson();	
+				resp.setContentType("application/json");
+				resp.setCharacterEncoding("UTF-8");
+				String valorClonar = gsonClonar.toJson(listasDisponibles);
+				PrintWriter printWriterClonar=resp.getWriter();
+				printWriterClonar.write(valorClonar);
+				printWriterClonar.close();	
 				break;
+			
+			case "TIENEDETALLES":
+				List<ListaPrecioDetalle> listDet = new ArrayList<ListaPrecioDetalle>();
+				ListaPrecioDetalleDAO lpdD = new ListaPrecioDetalleDAO();
+				Boolean tieneDetalle = false;
+				
+				String idListaOriginal = req.getParameter("idLista");
+				
+				try {
+					listDet = lpdD.ListarPorCabecera(idListaOriginal);
+					if (listDet.size()>0) {
+						tieneDetalle=true;
+					}
+				} catch (SQLException e) {
+					tieneDetalle=false;
+				}
+				Gson gsonConsultar=new Gson();	
+				resp.setContentType("application/json");
+				resp.setCharacterEncoding("UTF-8");
+				String valorConsultar = gsonConsultar.toJson(tieneDetalle);
+				PrintWriter printWriterConsultar=resp.getWriter();
+				printWriterConsultar.write(valorConsultar);
+				printWriterConsultar.close();	
+				
+				
+				break;
+				
+				
 		}}
 		
 	}
@@ -179,6 +196,21 @@ Usuario usuarioLogin = new Usuario();
 					e.printStackTrace();
 				}
 				break;
+			case "CLONARLISTAPRECIO":
+				String idListaPrecioOriginal = req.getParameter("selectListaPrecio");
+				
+				String idListaPrecioClonada = req.getParameter("idListaClonada");
+				
+				boolean resultado = false;
+				
+				resultado=ServicioListaPrecio.clonarListaDetalle( req,resp, idListaPrecioOriginal, idListaPrecioClonada, usuarioLogin);
+				
+				if(resultado) {
+					ServicioListaPrecio.mostrarListaPrecio(req, resp, usuarioLogin);
+				}
+			
+			break;
+				
 			default:
 			}
 			

@@ -96,43 +96,111 @@
 	
 
 
+	
 
 	
 	
- const tablaLista = document.getElementById('listaPrecio');
+	const tablaLista = document.getElementById('listaPrecio');
 	if(tablaLista){
-		tablaLista.addEventListener('click', async (event)=>{
+		tablaLista.addEventListener('click',async (event)=>{
 			if(event.target.parentNode.name=='btnClonarLista'){
+
+				
+
 				let indice = event.target.parentNode.id.split('_');
 				let i=indice[1];
+				let posicion = document.getElementById('posicion');
+				posicion.value = i;
+
+				let usuario = document.getElementById('idUser').value;
+				//Aqui levanto el id de la lista de precio original
+				let idListaOriginal = document.getElementById('idListaPrecio_'+i).innerText;
 				
-				let idLista=document.getElementById('idListaPrecio_'+i);
-				
-			    const response = await fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=CLONAR&idLista=" + idLista.innerText ) ;
-				const dato = await response.json();
-				//.then(response=>response.json())
-		
-				//.then((dato)=>{
-				if(dato!=null){
-					console.log(dato)
-//                  
-					agregarAListaCabecera(dato);
+				//Aqui tiene que validar si la lista seleccionada no tiene detalles cargados.
+				const rtaCargados = await fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=TIENEDETALLES&idLista=' + idListaOriginal);
+				const datoParaValidarCarga = await rtaCargados.json();
+				if(datoParaValidarCarga){
+					Swal.fire({
+						title:'Clonar Lista de Precio',
+						icon:'warning',
+						text: 'La lista a la que quiere clonarle detalles, ya posee detalles. No se realizara la clonación',
+						showDenyButton: false,
+						confirmButtonText:'Aceptar'
+					}).then((result)=>{
+						$('#modalSelectListaPrecio').modal('hide')
+
+					})
+				}else{
+
+					const respuesta1 = await fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=LISTASACLONAR&usuario=' + usuario );
+					const datoParaLista = await respuesta1.json();
+					console.log(datoParaLista);
+
+					if (datoParaLista != null){
+						selectListaPrecio.innerHTML='';
+						datoParaLista.forEach( element=> (armarListaSelect(element, selectListaPrecio)))
+					}
+
 				}
-				
 			}					
 
-		})
+ 		})
 	}
-			
 		
+
+		
+
+
+	function armarListaSelect(dato,lista){
+		
+		const option = document.createElement('option');
+		option.value = dato.campoId;
+		option.text = dato.campoValor;
+		lista.appendChild(option);
+
+	}
+
+	function enviarAClonar(){
+		const pos = document.getElementById('posicion');
+		let i = pos.value;
+		
+		//la lista lleva el dato del id que se selecciona de molde.
+		let selectLista = document.getElementById('selectListaPrecio');	
+		
+		//este recibe el id de la lista cabecera
+		let idListaNueva=document.getElementById('idListaPrecio_'+i).innerText;
+		//este es el campo oculto del modal de clonacion de listas
+		let idListaClonada = document.getElementById('idListaClonada');
+
+		idListaClonada.value = idListaNueva;
+
+
+		let formClonar = document.getElementById('frmSelectListaPrecio');
+		formClonar.submit();
+		
+	}
+
 
 	
 	function agregarAListaCabecera(dato){
 		
 		let tabla=document.getElementById('listaPrecio');
-		let tbody = document.getElementById('tbodylista');
+		let tbody = document.getElementById('tbodyCabecera');
+
+		tbody.innerHTML='';
+
 		let filas = tabla.getElementsByTagName('tr');
+		//let pagina = tbody.page();
+		//let filas = tbody.rows.length;
 		let iX = filas.length ;
+
+		//var oTable = $('#tblVentas').DataTable();
+   
+ 		
+   
+  
+
+		
 		
 		let nuevaFila = document.createElement('tr');
 		
@@ -160,131 +228,140 @@
 			//Columna FechaCreacion
 			let nuevoFecha = document.createElement('td');
 			let textoFecha = document.createTextNode(dato.fechaCreacion);
-			nuevoFecha.appendChild(txtoFecha);
+			nuevoFecha.appendChild(textoFecha);
 			nuevoFecha.setAttribute("data-priority","2");
 			nuevoFecha.setAttribute("id","fechaCreacion_"+iX);
 			nuevoFecha.className += " visually-hidden";
 			nuevaFila.appendChild(nuevoFecha);
 			
-		//Estado
-		//Usuario
-		//Empresa
-		//Ubicacion
-		//Botones
+			//Columna Estado
+			let nuevoEstado = document.createElement('td');
+			let textoEstado = document.createTextNode(dato.estado);
+			nuevoEstado.appendChild(textoEstado);
+			nuevoEstado.setAttribute("data-priority", "1");
+			nuevoEstado.setAttribute("id","estado_"+iX);
+			nuevoEstado.className += " visually-hidden";
+			nuevaFila.appendChild(nuevoEstado);
+
+			//Columna Usuario
+			let nuevoUsuario = document.createElement('td');
+			let textoUsuario = document.createTextNode(dato.usuario.userName);
+			nuevoUsuario.appendChild(textoUsuario);
+			nuevoUsuario.setAttribute("id","usuario_" + iX);
+			nuevoUsuario.className += " visually-hidden";
+			nuevaFila.appendChild(nuevoUsuario);
+
+			//Columna Empresa
+			let nuevaEmpresa = document.createElement('td');
+			let textoEmpresa = document.createTextNode(dato.empresa.nombre);
+			nuevaEmpresa.appendChild(textoEmpresa);
+			nuevaEmpresa.setAttribute("id","empresa_" + iX);
+			nuevaEmpresa.className += " visually-hidden";
+			nuevaFila.appendChild(nuevaEmpresa);
+
+			//Columna Ubicacion
+			let nuevaUbicacion = document.createElement('td');
+			let textoUbicacion = document.createTextNode(dato.ubicacion.codUbicacion);
+			nuevaUbicacion.appendChild(textoUbicacion);
+			nuevaUbicacion.setAttribute("id","ubicacion_" + iX);
+			nuevaUbicacion.className += " visually-hidden";
+			nuevaFila.appendChild(nuevaUbicacion);
 		
-		
-			
-			
-			
-			//columna minimo
+			//Grupo de Botones
+			let botones = document.createElement('td');
+
+			let grupoBotones=document.createElement('div');
+			grupoBotones.className += "btn-group";
+			grupoBotones.setAttribute("role","group");
+			grupoBotones.setAttribute("aria-label", "Basic example");
 
 			
-			//columna maximo
-//			let nuevoMax=document.createElement('td');
-//			let textoMax=document.createTextNode(element.limitemax)
-//			nuevoMax.appendChild(textoMax)
-//			nuevoMax.setAttribute("data-priority","1");
-//			nuevaFila.appendChild(nuevoMax);
-//						
-//		//olumna tipo
-//		
-//		    let nuevoTipo = document.createElement("td")
-//			let auxTexto
-//			switch(element.tipomagnitud){
-//				case '1': //volumen
-//					auxTexto="Volumen"
-//				break;
-//				case '2': //peso
-//					auxTexto="Peso"
-//				break;
-//				case '3': //tamaño
-//					auxTexto="Tamaño"
-//				break;
-//				default:
-//					auxTexto="Peso"
-//			}
-//			let textoTipo = document.createTextNode(auxTexto);
-//			nuevoTipo.appendChild(textoTipo)
-//			nuevoTipo.setAttribute("data-priority","1")
-//			nuevaFila.appendChild(nuevoTipo)
-//			
-//			//columna precio
-//			let nuevoPrecio = document.createElement("td")
-//			let textoPrecio = document.createTextNode(element.precio)
-//			nuevoPrecio.appendChild(textoPrecio)
-//			nuevoPrecio.className += "visually-hidden"
-//			nuevaFila.appendChild(nuevoPrecio)
-//		
-//			
-//			//columna fragil(quedo asi ya q tuve un error al escribir, pero igualmente anda perfecto)
-//			let tipoMagnitud = document.createElement("td")
-//			let textoMagnitud = document.createTextNode(element.esfragil==true?'Si':'No');
-//			tipoMagnitud.appendChild(textoMagnitud)
-//			tipoMagnitud.setAttribute("data-priority","1")
-//			nuevaFila.appendChild(tipoMagnitud)
-//			
-//			//columna immpuesto uno
-//			
-//			let impuestoUno = document.createElement("td")
-//			let textoImpuestoUno = document.createTextNode(element.impuesto1)
-//			impuestoUno.appendChild(textoImpuestoUno)
-//			impuestoUno.className += "visually-hidden"
-//			nuevaFila.appendChild(impuestoUno)
-//			
-//			//impuesto 2
-//			
-//			let impuestoDos = document.createElement("td")
-//			let xtoImpuestoDos = document.createTextNode(element.impuesto2)
-//			impuestoDos.appendChild(xtoImpuestoDos)
-//			impuestoDos.className += "visually-hidden"
-//			nuevaFila.appendChild(impuestoDos)
-//			
-//			//precio 
-//			
-//			let precioo = document.createElement("td")
-//			 let textoPrecioTotal = document.createTextNode(element.precioTotal)
-//			precioo.appendChild(textoPrecioTotal)			
-//			nuevaFila.appendChild(precioo)
-//			
-//			//botones
-//			
-//			let botones = document.createElement("td");
-//			
-//			let botonEdit = document.createElement("i");
-//			botonEdit.setAttribute("class", "btn btn-light");
-//			botonEdit.setAttribute("id", "btnEditDetalle_" + iX);
-//			botonEdit.setAttribute("name", "btnEditDetalle");
-//			botonEdit.setAttribute("data-bs-toggle", "modal");
-//			botonEdit.setAttribute("data-bs-placement","top");			
-//			botonEdit.setAttribute("data-bs-target", "#modalListaPrecioDetalle");
-//			botonEdit.setAttribute("title","Modificar Detalle");
-//			botonEdit.setAttribute("onclick", "mostrarEdicionDetalle(this)");
-//			
-//			let nuevoIconoBotonEdit = document.createElement('i');
-//			nuevoIconoBotonEdit.setAttribute("class", "fa-solid fa-pen-to-square")
-//			
-//			botonEdit.appendChild(nuevoIconoBotonEdit);
-//			botones.appendChild(botonEdit);
-//			
-//			let botonDelete = document.createElement("i");
-//			botonDelete.setAttribute("class", "btn btn-light");
-//			botonDelete.setAttribute("id", "btnDeleteDetalle_" + iX);
-//			botonDelete.setAttribute("name", "btnDeleteDetalle");
-//			botonDelete.setAttribute("data-bs-toggle", "modal");
-//			botonDelete.setAttribute("data-bs-placement","top");			
-//			botonDelete.setAttribute("data-bs-target", "#modalConfirmacionBorrar");
-//			botonDelete.setAttribute("title","Borrar Detalle");
-//			botonDelete.setAttribute("onclick", "mostrarBorrarDetalle(this)");
-//			
-//			let nuevoIconoBotonDelete = document.createElement('i');
-//			nuevoIconoBotonDelete.setAttribute("class", "fa-solid fa-trash-can")
-//			
-//			botonDelete.appendChild(nuevoIconoBotonDelete);
-//			botones.appendChild(botonDelete);
-//		
-//			let botonBorrar = document.createElement("i")
-//			
-//			nuevaFila.appendChild(botones)
+
+			//Boton Editar
+			let botonEditar=document.createElement("button");
+			botonEditar.setAttribute("type","button");
+			botonEditar.setAttribute("class","btn btn-light");
+			botonEditar.setAttribute("data-bs-toggle","modal");
+			botonEditar.setAttribute("data-bs-placement","top");
+			botonEditar.setAttribute("data-bs-target","#modalListaPrecio");
+			botonEditar.setAttribute("title","Editar Lista de Precio");
+			botonEditar.setAttribute("id","btnEditarListaPrecio_" + iX);
+			botonEditar.setAttribute("name","btnEditarListaPrecio");
+			botonEditar.setAttribute("onclick","mostrarListaPrecioCabecera(this)");
+
+			let nuevoIconoBotonEditar = document.createElement("i");
+			nuevoIconoBotonEditar.setAttribute("class","fa-solid fa-pen-to-square");
+
+			botonEditar.appendChild(nuevoIconoBotonEditar);
+			grupoBotones.appendChild(botonEditar);
+
+			//Boton Borrar
+			let botonBorrar=document.createElement("a");
+			botonBorrar.setAttribute("type","button");
+			botonBorrar.setAttribute("class","btn btn-light");
+			botonBorrar.setAttribute("data-bs-placement","top");
+			botonBorrar.setAttribute("title","Borrar Lista de Precio");
+			botonBorrar.setAttribute("id","btnBorrarListaPrecio_" + iX);
+			botonBorrar.setAttribute("name","btnBorrarListaPrecio");
+			botonBorrar.setAttribute("href","${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=BORRARLISTA&usuario=" + dato.usuario.idUsuario + "&id=" + dato.idListaPrecio);
+
+			let nuevoIconoBotonBorrar = document.createElement("i");
+			nuevoIconoBotonBorrar.setAttribute("class","fa-solid fa-trash-can");
+
+			botonBorrar.appendChild(nuevoIconoBotonBorrar);
+			grupoBotones.appendChild(botonBorrar);
+
+			//Boton MostrarDetalle
+			let botonMostrarDetalle=document.createElement("button");
+			botonMostrarDetalle.setAttribute("type","button");
+			botonMostrarDetalle.setAttribute("class","btn btn-light");
+			botonMostrarDetalle.setAttribute("data-bs-placement","top");
+			botonMostrarDetalle.setAttribute("title","Mostrar Detalle");
+			botonMostrarDetalle.setAttribute("id","btnMostrarDetalle_" + iX);
+			botonMostrarDetalle.setAttribute("name","btnMostrarDetalle");
+			botonMostrarDetalle.setAttribute("onclick","mostrarDetalleLista(this," + dato.usuario.idUsuario + ")");
+
+			let nuevoIconoBotonMostrarDetalle = document.createElement("i");
+			nuevoIconoBotonMostrarDetalle.setAttribute("class","fa-solid fa-list-ol");
+
+			botonMostrarDetalle.appendChild(nuevoIconoBotonMostrarDetalle);
+			grupoBotones.appendChild(botonMostrarDetalle);
+
+			//Boton Clonar
+			let botonClonar=document.createElement("button");
+			botonClonar.setAttribute("type","button");
+			botonClonar.setAttribute("class","btn btn-light");
+			botonClonar.setAttribute("data-bs-placement","top");
+			botonClonar.setAttribute("title","Clonar");
+			botonClonar.setAttribute("id","btnClonarLista_" + iX);
+			botonClonar.setAttribute("name","btnClonarLista");
+			
+			let nuevoIconoBotonClonar = document.createElement("i");
+			nuevoIconoBotonClonar.setAttribute("class","fa-sharp fa-solid fa-clone");
+
+			botonClonar.appendChild(nuevoIconoBotonClonar);
+			grupoBotones.appendChild(botonClonar);
+
+			//Boton Actualizar
+			let botonActualizar=document.createElement("button");
+			botonActualizar.setAttribute("type","button");
+			botonActualizar.setAttribute("class","btn btn-light");
+			botonActualizar.setAttribute("data-bs-placement","top");
+			botonActualizar.setAttribute("data-bs-toggle","modal");
+			botonActualizar.setAttribute("data-bs-target","#modalActualizar");
+			botonActualizar.setAttribute("title","Actualizar Precios");
+			botonActualizar.setAttribute("id","btnActualizarPrecio_" + iX);
+			botonActualizar.setAttribute("name","btnActualizarPrecio");
+			
+			let nuevoIconoBotonActualizar = document.createElement("i");
+			nuevoIconoBotonActualizar.setAttribute("class","fa-solid fa-dollar-sign");
+
+			botonActualizar.appendChild(nuevoIconoBotonActualizar);
+			grupoBotones.appendChild(botonActualizar);
+
+			botones.appendChild(grupoBotones)
+
+			nuevaFila.appendChild(botones);
 			
 			tbody.appendChild(nuevaFila);
 			tabla.appendChild(tbody);
