@@ -190,7 +190,14 @@ private static ListaPrecio AsignarDatosListaPrecio (HttpServletRequest request, 
 	li.setEmpresa (login.getEmpresa()); 
 	li.setNombreLista(request.getParameter("txtNombreLista"));
 	li.setFechaCreacion(Tools.DarFormatoFecha(request.getParameter("txtFechaCreacion")));
-	li.setEstado(Boolean.parseBoolean(request.getParameter("txtEstado")));
+	
+	String ch = request.getParameter("txtEstado");
+	
+	
+	
+	
+	
+	
 	//cam.setEstado(request.getParameter("txtEstado"));
 	log.debug(request.getParameter("txtEstado"));
 	

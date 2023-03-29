@@ -42,7 +42,12 @@
 <div class="container">
 	<div class="header">
 		<span>Listas de Precio</span>
-		<button id="btnListaPrecioNueva" data-bs-toggle="modal" data-bs-target="#modalListaPrecio">ListaPrecio nueva</button> 
+		<button type="button" id="btnListaPrecioNueva" class="btn btn-primary btn-sm"
+		data-bs-toggle="modal" data-bs-target="#modalListaPrecio"
+		onclick="mostrarAltaListaPrecioCabecera()"">Lista Precio Nueva</button>
+		
+		
+		 
 	<%
 			if(request.getAttribute("tieneerror") == "si") {
      	%>
@@ -53,6 +58,7 @@
      	<%} %>
 	
 	</div>
+	</br>
 	<div class="row">
 		<div class="col-md-6 col-sm-12 border border-primary"style="overflow-y: scroll;height: 400px;">
 			<p>Lista de Precio Cabecera</p>

@@ -21,7 +21,7 @@
                       <label for="txtFechaCreacion" class="form-label">fechaCreacion</label> 
                       <input id="txtFechaCreacion" type="date" name="txtFechaCreacion" class="form-control" required />
                       <div class="invalid-feedback">
-                        El modelo es requerido
+                        La fecha de Creacion es requerida
                     </div>
                   </div>
                   <div class="col-md-4">
@@ -30,8 +30,8 @@
                       <input id="txtEstado" type="checkbox" name="txtEstado" class="form-control" required />
                    -->	
 	                  	<div class="form-check">
-		  					<input class="form-check-input" type="checkbox" value="" id="txtEstado">
-		  					<label class="form-check-label" for="txtEstado">
+		  					<input class="form-check-input" type="checkbox" value="" id="chkEstado">
+		  					<label class="form-check-label" for="chkEstado">
 							    Lista Activa
 							</label>
 						</div>
@@ -43,9 +43,9 @@
           <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
           
-          <input type="submit" class="btn btn-primary" value="Guardar" id="submitListaPrecioAlta">
+          <input type="button" class="btn btn-primary" value="Guardar" id="submitListaPrecioAlta">
           
-          <input type="submit" class="btn btn-primary" value="Modificar" id="submitListaPrecioEditar">
+          <input type="button" class="btn btn-primary" value="Modificar" id="submitListaPrecioEditar">
           
         	
         	

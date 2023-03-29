@@ -59,17 +59,21 @@
 	function blanquearFormularioDeLista(){
 		let txtNombreLista = document.getElementById('txtNombreLista');
 		let txtFechaCreacion = document.getElementById('txtFechaCreacion');
-		let txtEstado = document.getElementById('txtEstado');
+		let chkEstado = document.getElementById('chkEstado');
 		
 		txtNombreLista.value='';
 		txtFechaCreacion.value = '';
-		txtEstado.check=false;
+		chkEstado.check=false;
 	}
 	
+
+	//Funcion que llama al modal de lista de precio cabecera en formato edicion
 	function mostrarListaPrecioCabecera(btn)	{
 		let indice = btn.id.split("_");
 		let i = indice[1];
 		
+
+
 		let idListaPrecioCab = document.getElementById('idListaPrecio_'+i).innerText; 
 		let nombreLista= document.getElementById('nombrelista_'+i).innerText;
 		let fechaCreacionLista= document.getElementById('fechaCreacion_'+i).innerText;
@@ -78,6 +82,7 @@
 		let empresaLista= document.getElementById('empresa_'+i).innerText;
 		let ubicacionLista= document.getElementById('ubicacion_'+i).innerText;
 		
+		listaPrecioTipoABM01 = document.getElementById('tipoABMFichaCabecera').value;
 		listaPrecioTipoABM01 = "M";
 		
 		let txtIdListaPrecio = document.getElementById('idListaPrecio');
@@ -93,13 +98,26 @@
 		ocultarBtnEnviar();
 		
 	}
+
+	//Funcion que llama al modal alta de lista de precio enformato alta
+	function mostrarAltaListaPrecioCabecera(){
+
+		blanquearFormularioDeLista();
+		
+		listaPrecioTipoABM = document.getElementById('tipoABMFichaCabecera').value;
+		listaPrecioTipoABM = "A";
+
+		formularioAgregar();
+		ocultarBtnModificar();
+
+	}
 	
 
 
 	
 
 	
-	
+	// Funcion que se utiliza 
 	const tablaLista = document.getElementById('listaPrecio');
 	if(tablaLista){
 		tablaLista.addEventListener('click',async (event)=>{
@@ -196,11 +214,6 @@
 
 		//var oTable = $('#tblVentas').DataTable();
    
- 		
-   
-  
-
-		
 		
 		let nuevaFila = document.createElement('tr');
 		
