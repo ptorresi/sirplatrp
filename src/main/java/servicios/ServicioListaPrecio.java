@@ -181,6 +181,7 @@ private static boolean GuardarMovil(HttpServletRequest req, HttpServletResponse 
 	return retorno;
 }
 
+//TODO Arreglar este alta
 private static ListaPrecio AsignarDatosListaPrecio (HttpServletRequest request, HttpServletResponse response,Usuario login, ListaPrecio li) {
 	
 	
@@ -205,6 +206,7 @@ private static ListaPrecio AsignarDatosListaPrecio (HttpServletRequest request, 
 	
 
 }
+
 private static boolean ExisteCamion(HttpServletRequest request, HttpServletResponse response, ListaPrecio movil) throws ServletException, IOException, SQLException {
 boolean existeCamion = false;
 ListaPrecio cam = new ListaPrecio();
@@ -336,23 +338,7 @@ private static boolean GuardarListaPrecioDet(HttpServletRequest req, HttpServlet
 		
 		
 		
-		
-//		ListaPrecioDAO listaprecio = new ListaPrecioDAO();
-//		ListaPrecio listaPrecio = new ListaPrecio();
-//	    
-//	    try {
-//	    	listaPrecio=(ListaPrecio) (listaprecio.AgregarDatos((Object) movil, usuario));
-//	        if(! listaPrecio.getIdListaPrecio().equals(null)) {
-//	        	retorno=true;
-//	        }
-//	    } catch (SQLException ex) {
-//	        //throw new SQLException("Se ha producido un error al intentar grabar los datos del usuario",ex);
-//	    	log.error("Error al intentar guardar un camion " + ex.getMessage() + " " + ex.getCause());
-//	    
-//	    }
-//	    
-//		
-//		return retorno;
+
 }
 
 private static boolean ExisteListaPrecioDet(HttpServletRequest req, HttpServletResponse resp,
@@ -470,6 +456,22 @@ public static void editarListaPrecio(HttpServletRequest req, HttpServletResponse
 			
 }
 
+public static void actualizarPrecioDet(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,String idListaPrecio) {
+	
+	ListaPrecioDetalle detalle = new ListaPrecioDetalle();
+	ListaPrecioDetalle listaNew = new ListaPrecioDetalle();
+	ListaPrecioDetalleDAO dD = new ListaPrecioDetalleDAO();
+	List<ListaPrecioDetalle> detalleAActualizar = new ArrayList<ListaPrecioDetalle>();
+	try {
+		detalleAActualizar = dD.ListarPorCabecera(idListaPrecio);
+	} catch (SQLException e1) {
+		// TODO Auto-generated catch block
+		e1.printStackTrace();
+	}
+	
+			
+}
+
 /**
  * Funcion que borra toda la lista de precio (cabecera + detalle completo)
  * @param req
@@ -513,10 +515,6 @@ public static void borrarListaPrecio(HttpServletRequest req, HttpServletResponse
 		mostrarListaPrecio(req,resp,usuarioLogin);
 		log.error("Error al borrar toda la lista de precio");
 	}
-	
-	
-	
-	
 	
 	
 }
@@ -606,82 +604,62 @@ public static List<BeanCampoSelect> ListarListasDisponiblesAClonar(HttpServletRe
 	return listas;
 }
 
+public static Boolean actualizacionGeneralPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
+		String idListaPrecio, String tipoActualizacion, Double montoActualizacion) throws SQLException {
+	Connection cnn = null;
+	Boolean retorno = false;
+	List<ListaPrecioDetalle>detalles = new ArrayList<ListaPrecioDetalle>();
+	ListaPrecioDetalleDAO lpdD = new ListaPrecioDetalleDAO();
+	Double precio, iva, seguro, precioFinal, aux, aux2;
+	//Cargo Lista Detalles
+	detalles = lpdD.ListarPorCabecera(idListaPrecio);
+	
+	cnn = Conex.getConnection(true);
+	lpdD.setConnTrans(cnn);
+	
+	for (ListaPrecioDetalle det : detalles) {
+		precio = det.getPrecio();
+		switch(tipoActualizacion) {
+		case "M":
+			precio += montoActualizacion;
+			break;
+		case "P":
+			precio = precio *(1 + (montoActualizacion/100));
+			break;
+		}
+		iva = det.getImpuesto1();
+		seguro = det.getImpuesto2();
+		
+		aux = iva>0?precio*(1+(iva/100)):precio;  // 1000 * 1.21
+		aux2 = seguro>0?precio*(seguro/100):0;    // 1000 * 0.15
+		
+		precioFinal = aux + aux2;
+		
+		det.setPrecio(precio);
+		det.setPrecioTotal(precioFinal);
+		
+		retorno= lpdD.ModificarDatos(det, usuarioLogin);
+		
+		if(!retorno) {
+			break;
+		}
+	
+	}
+	
+	if (retorno) {
+		cnn.commit();
+	} else {
+		cnn.rollback();
+	}
+		
+	
+	// TODO Auto-generated method stub
+	return retorno;
+}
+
 
 	
 }
 
 
-//public static void borrarDatoCamion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String idCamion) {
-//	
-//	ListaPrecioDAO listaprecio = new ListaPrecioDAO();
-//	ListaPrecio cam = new ListaPrecio();
-//	cam.setIdMovil(idCamion);
-//	try {
-//		
-//		
-//			
-//			if(listaprecio.BorrarDatos(cam, usuarioLogin)) {
-//				cargarListaPrecio(req,resp, usuarioLogin);
-//			}
-//		
-//		 else {
-//			//TODO Mostrar lista con mensaje de no poder borrar
-//			 cargarListaPrecio(req,resp, usuarioLogin);
-//		}
-//		log.info("Se borro el siguiente dato: " + cam.toString());
-//	} catch (SQLException e) {
-//		// TODO Auto-generated catch block
-//		e.printStackTrace();
-//	}
-//}
-
-
-//private static ListaPrecio AsignarDatosListaPrecioModificados (HttpServletRequest req, HttpServletResponse resp,Usuario login) {
-//	ListaPrecio l = new ListaPrecio ();
-//	
-//	l.setEmpresa(login.getEmpresa());
-//	l.setEstado(Boolean.parseBoolean(req.getParameter("txtEstado")));
-//	l.setFechaCreacion(Tools.DarFormatoFecha(req.getParameter("txtFechaCreacion")));
-//	l.setIdListaPrecio(req.getParameter("IdListaPrecio"));
-//	l.setNombreLista(req.getParameter("txtNombreLista"));
-//	l.setUbicacion(login.getUbicacion());
-//	l.setUsuario(login);
-//		
-//	return l;
-//}
-//
-//public static void modificarCamion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
-//	Movil camionold = new Movil();
-//	Movil camionNew = new Movil();
-//	MovilesDAO movilDaoCamion = new MovilesDAO();
-//	try {
-//		//1 - Cargo los datos del formulario
-//		camionNew = AsignarDatosCamionesModificados(req, resp, usuarioLogin);
-//		//2 - Valido que el cliente cargado no exista
-//		camionold.setIdMovil(camionNew.getIdMovil());
-//		
-//		camionold = (Movil) movilDaoCamion.CargarClase(camionold, usuarioLogin);
-//	    
-//		camionNew.setIdEmpresa(camionold.getIdEmpresa());
-//		camionNew.setUserName(camionold.getUserName());
-//		camionNew.setIdUbicacion(camionold.getIdUbicacion());
-//		
-//		
-//		if (!camionold.equals(camionNew)) {
-//	    	if (movilDaoCamion.ModificarDatos(camionNew, usuarioLogin)){
-//	    		cargarListaPrecio(req,resp, usuarioLogin);	
-//	    	}else {
-//	    		CargarListaCamionConError(req,resp);
-//	    	}
-//	    }
-//
-//		} catch (SQLException e) {
-////					// TODO Auto-generated catch block
-//					e.printStackTrace();
-//					log.error(e);
-//		}
-//			
-//			
-//}
-	
 
