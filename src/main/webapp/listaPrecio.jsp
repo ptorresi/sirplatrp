@@ -102,14 +102,12 @@
         							<button type="button" class="btn btn-light" data-bs-placement="top" title="Mostrar Detalle"
 		        						id="btnMostrarDetalle_${orderLista.count}" name="btnMostrarDetalle"
 		        						onclick="mostrarDetalleLista(this,<%=usuario.getIdUsuario()%>)"><i class="fa-solid fa-list-ol"></i>	</button>	
-<!-- 	        						<button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#modalSelectListaPrecio" -->
-<!-- 	        						title="Clonar" id="btnClonarLista_${orderLista.count}" name="btnClonarLista"><i class="fa-sharp fa-solid fa-clone"></i></button> -->
 	        						<button type="button" class="btn btn-light" data-bs-placement="top" title="Clonar Lista" data-bs-toggle="modal"
 										data-bs-placement="top" data-bs-target="#modalSelectListaPrecio"
 	        							id="btnClonarLista_${orderLista.count}"  name="btnClonarLista"><i class="fa-sharp fa-solid fa-clone"></i></button>
 	        						<button type="button" class="btn btn-light" data-bs-placement="top" title="Actualizar Precio" data-bs-toggle="modal"
-										data-bs-placement="top" data-bs-target="#modalActualizar"
-	        							id="btnActualizarPrecio_${orderLista.count}"  name="btnActualizarPrecio"><i class="fa-solid fa-dollar-sign"></i></button>
+										data-bs-placement="top" data-bs-target="#modalActualizar" 
+        								id="btnActualizarPrecio_${orderLista.count}"  name="btnActualizarPrecio"><i class="fa-solid fa-dollar-sign"></i></button>
         						</div>				
 						</tr>
 					</c:forEach>
