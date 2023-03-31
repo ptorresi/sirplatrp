@@ -1,5 +1,7 @@
 	var auxIdListaPrecio = document.getElementById('idListaPrecioListaPrincipal');
-
+	let inputPorcentaje = document.getElementById("inputPorcentaje")
+	let inputMonto = document.getElementById("inputMonto")
+	let btnPrecioAct = document.getElementById("btnPrecioAct")
 	var listaPrecioTipoABM01 = document.getElementById('tipoABMFichaCabecera').value;
 	var campoConfirmacion = document.getElementById('campoConfirmacion')
 	let precio = document.getElementById('txtPrecio').value;
@@ -10,8 +12,98 @@
 	let precioFinal = document.getElementById('txtPrecioFinal').value;
 	precioFinal =  precio*1+impuesto1/100*1+impuesto2/100
 	var usuarioLogin = document.getElementById('idUser').value;
+	let flexRadioDefault2 = document.getElementById("flexRadioDefault2")
+	let flexRadioDefault1 = document.getElementById("flexRadioDefault1")
+	let formcheckinput = document.querySelectorAll(".form-check-input")
+	let idListaPrecio = document.getElementById("mactlpIdListaPrecio")
+	let btnActualizarPrecio = document.getElementsByName("btnActualizarPrecio")
+
+	// evento para el input radio del "si"
+flexRadioDefault1.addEventListener('click', function(e) {
+	inputPorcentaje.disabled = true;
+	  inputMonto.disabled = false;
+		  //como pongo q esto valide q solo se ponga uno
+		  
+		  
+  });
+  
+  flexRadioDefault1.addEventListener('dblclick', function(e) {
+	inputPorcentaje.disabled = false
+  });
+  
+  // evento para el input radio del "no"
+  flexRadioDefault2.addEventListener('click', function(e) {
+	inputMonto.disabled = true;
+	  inputPorcentaje.disabled = false;
+  });
+	  
+  flexRadioDefault2.addEventListener('dblclick', function(e) {
+	inputMonto.disabled = false
+  });
+  
+	
+
 
 	
+  btnPrecioAct.addEventListener("click",async ()=>{
+	let tipoActualizacion;
+	
+	let montoNum = inputMonto.value
+	let porcNum = inputPorcentaje.value
+	
+	let cadena = "";
+	let obj ={
+		id:idListaPrecio.value,
+		t:"",
+		v:0,
+	}
+	//DECLARA UN OBEJTO
+	//OBJETO.id = (ID LISTAPRECIO)
+	//OBJETO.t = TIPO ACTUALIZACION
+	//OBJETO.v = VALOR ACTUALIZA
+	
+//	fetch("/SirplaChkLst/ServletPartesDiarios?accion=CARGARCLASEPARTE", {
+//					method: 'POST',
+//					headers: {
+//						'Accept' : 'application/json',
+//						'Content-type' : 'application/json'
+//					},
+//					body: JSON.stringify(OBJETO)
+//	
+	
+	
+	
+	if((montoNum.length>0) || (montoNum!=0)){
+		
+		obj.t="M";
+		obj.v=montoNum;
+		cadena = "/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ACTUALIZARLISTAPRECIO";
+		
+	}
+	else if((porcNum.length>0) ||(porcNum!=0)){
+		obj.t="P";
+		obj.v=porcNum;
+		cadena = "/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ACTUALIZARLISTAPRECIO";
+	}
+	
+	if(cadena!=""){
+		let respuesta= await fetch(cadena, {method:'POST', headers:{'Accept':'application/json', 'Content-type':'application/json'},
+		body:JSON.stringify(obj)})
+		//linea aabajo no se si bien. 
+		dato = await respuesta.json(obj);
+		if(dato){ 
+			window.location.reload();
+		}
+		//creo que seriia
+//		if(respuesta){
+//			window.location.reload();
+//		}
+	}
+	
+	
+})
+	
+
 	function ocultarBtnEnviar(){
 		let btnSubmitLista = document.getElementById('submitListaPrecioEditar');
 		let btnSubmitModificarLista = document.getElementById('submitListaPrecioAlta');
@@ -160,14 +252,17 @@
 					}
 
 				}
+			}
+			if(event.target.parentNode.name == 'btnActualizarPrecio'){
+				let indice = event.target.parentNode.id.split('_');
+				let i=indice[1];
+				let idLista=document.getElementById('idListaPrecio_'+i);
+				idListaPrecio.value=idLista.innerText;
 			}					
 
  		})
 	}
 		
-
-		
-
 
 	function armarListaSelect(dato,lista){
 		
