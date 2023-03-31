@@ -1,7 +1,9 @@
 package web;
 
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.io.Serializable;
 import java.sql.SQLException;
@@ -17,16 +19,12 @@ import org.apache.log4j.Logger;
 
 import com.google.gson.Gson;
 
-import colecciones.Colecciones;
+import colecciones.*;
 import database.*;
-import entities.ListaPrecio;
-import entities.ListaPrecioDetalle;
-import entities.Usuario;
-import entities.beans.BeanCampoSelect;
-import entities.Empresa;
-import servicios.ServicioCamion;
-import servicios.ServicioListaPrecio;
-import servicios.ServicioLogin;
+import entities.*;
+import entities.beans.*;
+import servicios.*;
+import web.sirplaTransporteServletListaPrecio.ParametroActualizacion;
 
 @WebServlet("/sirplaTransporteServletListaPrecio")
 public class sirplaTransporteServletListaPrecio extends HttpServlet implements Serializable{
@@ -210,14 +208,91 @@ Usuario usuarioLogin = new Usuario();
 				}
 			
 			break;
-				
+			case"ACTUALIZARLISTAPRECIO":
+            	try {
+            		
+            		String jsonActualizacion = "";
+            		BufferedReader brActualizacion = new BufferedReader(new InputStreamReader(req.getInputStream()));
+                		if(brActualizacion!=null) {
+                			jsonActualizacion = brActualizacion.readLine();
+                			
+                			ParametroActualizacion paramAct = new Gson().fromJson(jsonActualizacion, ParametroActualizacion.class);
+                			
+	    					String idListaPrecio = paramAct.id;
+	    					String tipoActualizacion = paramAct.t;
+	    					Double montoActualizacion = paramAct.v;
+	    					Boolean valorRetorno;
+	    					//Recibis el valor del option (si es % o es monto)
+	    					valorRetorno=ServicioListaPrecio.actualizacionGeneralPrecio(req, resp, usuarioLogin,idListaPrecio,tipoActualizacion,montoActualizacion);
+	    					
+	    					
+	    					Gson gsonActualizarPrecio = new Gson();
+	    					
+	    					resp.setContentType("application/json");
+	    					resp.setCharacterEncoding("UTF-8");
+	    					String valor = gsonActualizarPrecio.toJson(valorRetorno);
+	    	    			PrintWriter printWriter = resp.getWriter();
+	    					printWriter.write(valor);
+	    					printWriter.close();	
+                		}
+    				
+                	} catch (Exception e) {
+    					e.printStackTrace();
+    				}
+            	
+			break;
 			default:
 			}
 			
 		}
 		
 		
-}}
+}
+	
+	public class ParametroActualizacion implements Serializable {
+		/**
+		 * 
+		 */
+		private static final long serialVersionUID = 1L;
+		
+		private String id;
+		private String t;
+		private Double v;
+		
+		public ParametroActualizacion() {
+		}
+		public ParametroActualizacion(String id, String t, Double v) {
+			this.id = id;
+			this.t = t;
+			this.v = v;
+		}
+		public String getId() {
+			return id;
+		}
+		public void setId(String id) {
+			this.id = id;
+		}
+		public String getT() {
+			return t;
+		}
+		public void setT(String t) {
+			this.t = t;
+		}
+		public Double getV() {
+			return v;
+		}
+		public void setV(Double v) {
+			this.v = v;
+		}
+		@Override
+		public String toString() {
+			return "ParametroActualizacion [id=" + id + ", t=" + t + ", v=" + v + "]";
+		}
+		
+		 
+		
+	}
+}
 
 	
 
