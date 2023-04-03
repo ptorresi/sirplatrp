@@ -220,7 +220,7 @@ Usuario usuarioLogin = new Usuario();
                 			
 	    					String idListaPrecio = paramAct.id;
 	    					String tipoActualizacion = paramAct.t;
-	    					Double montoActualizacion = paramAct.v;
+	    					Double montoActualizacion = Double.parseDouble(paramAct.v);
 	    					Boolean valorRetorno;
 	    					//Recibis el valor del option (si es % o es monto)
 	    					valorRetorno=ServicioListaPrecio.actualizacionGeneralPrecio(req, resp, usuarioLogin,idListaPrecio,tipoActualizacion,montoActualizacion);
@@ -257,11 +257,11 @@ Usuario usuarioLogin = new Usuario();
 		
 		private String id;
 		private String t;
-		private Double v;
+		private String v;
 		
 		public ParametroActualizacion() {
 		}
-		public ParametroActualizacion(String id, String t, Double v) {
+		public ParametroActualizacion(String id, String t, String v) {
 			this.id = id;
 			this.t = t;
 			this.v = v;
@@ -278,10 +278,10 @@ Usuario usuarioLogin = new Usuario();
 		public void setT(String t) {
 			this.t = t;
 		}
-		public Double getV() {
+		public String getV() {
 			return v;
 		}
-		public void setV(Double v) {
+		public void setV(String v) {
 			this.v = v;
 		}
 		@Override

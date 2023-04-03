@@ -51,57 +51,43 @@ flexRadioDefault1.addEventListener('click', function(e) {
 	let montoNum = inputMonto.value
 	let porcNum = inputPorcentaje.value
 	
-	let cadena = "";
+	let cadena = '';
 	let obj ={
 		id:idListaPrecio.value,
 		t:"",
-		v:0,
+		v:0
 	}
-	//DECLARA UN OBEJTO
-	//OBJETO.id = (ID LISTAPRECIO)
-	//OBJETO.t = TIPO ACTUALIZACION
-	//OBJETO.v = VALOR ACTUALIZA
-	
-//	fetch("/SirplaChkLst/ServletPartesDiarios?accion=CARGARCLASEPARTE", {
-//					method: 'POST',
-//					headers: {
-//						'Accept' : 'application/json',
-//						'Content-type' : 'application/json'
-//					},
-//					body: JSON.stringify(OBJETO)
-//	
-	
-	
-	
+
 	if((montoNum.length>0) || (montoNum!=0)){
 		
 		obj.t="M";
 		obj.v=montoNum;
 		cadena = "/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ACTUALIZARLISTAPRECIO";
 		
-	}
-	else if((porcNum.length>0) ||(porcNum!=0)){
+	}else if((porcNum.length>0) ||(porcNum!=0)){
 		obj.t="P";
 		obj.v=porcNum;
 		cadena = "/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ACTUALIZARLISTAPRECIO";
 	}
 	
 	if(cadena!=""){
-		let respuesta= await fetch(cadena, {method:'POST', headers:{'Accept':'application/json', 'Content-type':'application/json'},
-		body:JSON.stringify(obj)})
+		let jsonObj = {
+			"id": `${idListaPrecio.value}`,
+			"t":  `${obj.t}`,
+			"v":  `${obj.v}`
+		}
+		let respuesta= await fetch(cadena, {method:'POST', headers:{'Accept':'application/json', 'Content-type':'application/json'},body:JSON.stringify(jsonObj)})
 		//linea aabajo no se si bien. 
 		dato = await respuesta.json(obj);
 		if(dato){ 
 			window.location.reload();
 		}
-		//creo que seriia
-//		if(respuesta){
-//			window.location.reload();
-//		}
+
 	}
 	
 	
 })
+
 	
 
 	function ocultarBtnEnviar(){
@@ -473,11 +459,6 @@ flexRadioDefault1.addEventListener('click', function(e) {
 			
 			tbody.appendChild(nuevaFila);
 			tabla.appendChild(tbody);
-			
-			
-		
-		
-		
 		
 	}
 	
@@ -813,97 +794,3 @@ flexRadioDefault1.addEventListener('click', function(e) {
 		})
 	}
 	
-/* 	function agregarDatoALista(dato){
-		let tabla = document.getElementById('novedadesParte');
-		let tBody = document.getElementById('tbody'); 
-		let filas = tabla.getElementsByTagName('tr');
-		let iX = filas.length;
-		
-		let nuevaFila = document.createElement('tr');
-		
-		//orden en la lista			
-		let nuevoDato = document.createElement('td');
-		let nuevoTexto = document.createTextNode(iX);
-		nuevoDato.appendChild(nuevoTexto);
-		nuevaFila.appendChild(nuevoDato);
-					
-		let nuevoIdParteDetCondicion = document.createElement('td');
-		nuevoIdParteDetCondicion.setAttribute("id", "idParteDetCondicion_" + iX);
-		nuevoIdParteDetCondicion.setAttribute("name", "idNovedad");
-		nuevoIdParteDetCondicion.setAttribute("class" , "hide");
-		let nuevoIdParteDetCondicionTexto=document.createTextNode(dato.idParteDetCondiciones);
-		nuevoIdParteDetCondicion.appendChild(nuevoIdParteDetCondicionTexto);
-		nuevaFila.appendChild(nuevoIdParteDetCondicion);
-					
-		let nuevoPdcIdSistema = document.createElement('td');
-		nuevoPdcIdSistema.setAttribute("id", "pdcIdSistema_" + iX);
-		nuevoPdcIdSistema.setAttribute("class", "hide");
-		let nuevoPdcIdSistemaTexto = document.createTextNode(dato.idSistema);
-		nuevoPdcIdSistema.appendChild(nuevoPdcIdSistemaTexto);
-		nuevaFila.appendChild(nuevoPdcIdSistema);
-					
-		let nuevoPdcSistema = document.createElement('td');
-		nuevoPdcSistema.setAttribute("id", "pdcSistema_" + filas.length);
-		let nuevoPdcSistemaTexto = document.createTextNode(dato.descripcionSistema);
-		nuevoPdcSistema.appendChild(nuevoPdcSistemaTexto);
-		nuevaFila.appendChild(nuevoPdcSistema);
-					
-		let nuevoPdcReferencia = document.createElement('td');
-		nuevoPdcReferencia.setAttribute("id", "pdcReferencia_" + iX);
-		let nuevoPdcReferenciaTexto = document.createTextNode(dato.referencia);
-		nuevoPdcReferencia.appendChild(nuevoPdcReferenciaTexto);
-		nuevaFila.appendChild(nuevoPdcReferencia);
-					
-		let nuevoPdcIdNotaGral = document.createElement('td');
-		nuevoPdcIdNotaGral.setAttribute("id", "pdcIdNotaGral_" + iX);
-		nuevoPdcIdNotaGral.setAttribute("class", "hide");
-		let nuevoPdcIdNotaGralTexto = document.createTextNode(dato.detalleCondicion);
-		nuevoPdcIdNotaGral.appendChild(nuevoPdcIdNotaGralTexto);
-		nuevaFila.appendChild(nuevoPdcIdNotaGral);
-					
-		let nuevoPdcAbreSim = document.createElement('td');
-		nuevoPdcAbreSim.setAttribute("id", "pdcAbreSim_" + iX);
-		let abreSim = dato.requiereIntervencion == 1? 'Si': 'No';
-		let nuevoPdcAbreSimNota = document.createTextNode(abreSim);
-		nuevoPdcAbreSim.appendChild(nuevoPdcAbreSimNota);
-		nuevaFila.appendChild(nuevoPdcAbreSim);
-					
-		let nuevoOPC = document.createElement('td');
-		var nuevoBotonEdit = document.createElement('a');
-		nuevoBotonEdit.setAttribute("class", "btn-floating btn-small waves-effect waves-light green modal-trigger")
-		nuevoBotonEdit.setAttribute("id", "pdcBotonAccion_" + iX);
-		nuevoBotonEdit.setAttribute("name", "btnModalNovedades");
-		nuevoBotonEdit.setAttribute("href", "#modal1");
-		
-				
-		var nuevoIconoBoton = document.createElement('i');
-		nuevoIconoBoton.setAttribute("class", "material-icons")
-		var nuevoIconoBotonTexto = document.createTextNode("note");
-					
-		nuevoIconoBoton.appendChild(nuevoIconoBotonTexto);
-		nuevoBotonEdit.appendChild(nuevoIconoBoton);
-		nuevoOPC.appendChild(nuevoBotonEdit);
-		//Boton de borrar
-		var nuevoBotonEdit = document.createElement('a');
-		nuevoBotonEdit.setAttribute("class", "btn-floating btn-small waves-effect waves-light green modal-trigger")
-		nuevoBotonEdit.setAttribute("id", "pdcBotonBorrar_" + iX);
-		nuevoBotonEdit.setAttribute("name", "btnBorrarNovedades");
-		nuevoBotonEdit.setAttribute("href", "#modalconfirmacion");
-		
-				
-		var nuevoIconoBoton = document.createElement('i');
-		nuevoIconoBoton.setAttribute("class", "material-icons")
-		var nuevoIconoBotonTexto = document.createTextNode("delete");
-					
-		nuevoIconoBoton.appendChild(nuevoIconoBotonTexto);
-		nuevoBotonEdit.appendChild(nuevoIconoBoton);
-		nuevoOPC.appendChild(nuevoBotonEdit);
-		
-		nuevaFila.appendChild(nuevoOPC);
-		
-		
-		
-		tBody.appendChild(nuevaFila);			
-		tabla.appendChild(tBody);
-		
-	} */
