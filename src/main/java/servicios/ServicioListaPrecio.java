@@ -37,6 +37,7 @@ import entities.Usuario;
 import entities.beans.BeanCamion;
 import entities.beans.BeanCampoSelect;
 import tools.Tools;
+import web.sirplaTransporteServletListaPrecio.ParametroActualizacion;
 
 public class ServicioListaPrecio implements Serializable {
 
@@ -77,30 +78,29 @@ public class ServicioListaPrecio implements Serializable {
 
 
 
-public static void agregarListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario user) throws IOException {
-	//Defino objeto chofer
-	ListaPrecio listaPrecio = new ListaPrecio();
-	//Recupero el chofer logineado
-	Usuario usuarioLogin = user;
-	
-	//1 - Cargo los datos del formulario
-	AsignarDatosListaPrecio(req, resp, usuarioLogin, listaPrecio);
-	//2 - Valido que el cliente cargado no exista
-	
-	try {
-				if (ExisteListaPrecio(req,resp,listaPrecio)) {
-					CargarListaPrecioConError(req,resp);
-				}else {
-					if( GuardarMovil(req,resp,listaPrecio, usuarioLogin)){
-						mostrarListaPrecio(req, resp, usuarioLogin);
-					}
+public static void agregarListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario user, ListaPrecio lCabecera) throws IOException {
+	if (lCabecera != null) {
+
+		try {
+			if (ExisteListaPrecio(req, resp, lCabecera)) {
+				CargarListaPrecioConError(req, resp, "La lista de precios ya existe. Por favor verifique los datos.");
+			} else {
+				if (GuardarLista(req, resp, lCabecera, user)) {
+					mostrarListaPrecio(req, resp, user);
 				}
+			}
 		} catch (SQLException e) {
-//					// TODO Auto-generated catch block
-					e.printStackTrace();
-					log.error(e);
+//				// TODO Auto-generated catch block
+			e.printStackTrace();
+			log.error(e);
 		}
-			
+
+	} else {
+		CargarListaPrecioConError(req,resp,"La lista de precio no pudo generarse. Intentelo nuevamente.");
+	}
+	
+	
+		
 			
 }
 	
@@ -118,7 +118,7 @@ private static boolean ExisteListaPrecio(HttpServletRequest req, HttpServletResp
 	
 	
 	if (listaPrecio!=null) {
-		if (listaPrecio.getIdListaPrecio()!=null) {	
+		if (listaPrecio.getIdListaPrecio()!="VACIO") {	
 			if(!listaPrecio.getIdListaPrecio().isEmpty()) {
 				existeMovil = true;
 			}
@@ -132,12 +132,12 @@ private static boolean ExisteListaPrecio(HttpServletRequest req, HttpServletResp
 
 
 
-public static void CargarListaPrecioConError(HttpServletRequest req, HttpServletResponse resp) {
+public static void CargarListaPrecioConError(HttpServletRequest req, HttpServletResponse resp, String errorMsg) {
 	HttpSession session = req.getSession();
 	
 	
 	req.setAttribute("tieneerror", "si");
-	req.setAttribute("mensajeerror", "El Camion ya existe. Revise los datos ingresados.");
+	req.setAttribute("mensajeerror", errorMsg);
 	ListaPrecio listaPrecio = new ListaPrecio();
 	ListaPrecioDAO listaprecio = new ListaPrecioDAO();
 	try {		
@@ -161,13 +161,13 @@ public static void CargarListaPrecioConError(HttpServletRequest req, HttpServlet
 
 
 @SuppressWarnings("unused")
-private static boolean GuardarMovil(HttpServletRequest req, HttpServletResponse resp, ListaPrecio movil, Usuario usuario) {
+private static boolean GuardarLista(HttpServletRequest req, HttpServletResponse resp, ListaPrecio l, Usuario usuario) {
 	boolean retorno = false;
 	ListaPrecioDAO listaprecio = new ListaPrecioDAO();
 	ListaPrecio listaPrecio = new ListaPrecio();
     
     try {
-    	listaPrecio=(ListaPrecio) (listaprecio.AgregarDatos((Object) movil, usuario));
+    	listaPrecio=(ListaPrecio) (listaprecio.AgregarDatos((Object) l, usuario));
         if(! listaPrecio.getIdListaPrecio().equals(null)) {
         	retorno=true;
         }
@@ -443,7 +443,7 @@ public static void editarListaPrecio(HttpServletRequest req, HttpServletResponse
 	    	if (lD.ModificarDatos(listaNew, usuarioLogin)){
 	    		mostrarListaPrecio(req, resp,usuarioLogin);	
 	    	}else {
-	    		CargarListaPrecioConError(req,resp);
+	    		CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
 	    	}
 	    }
 

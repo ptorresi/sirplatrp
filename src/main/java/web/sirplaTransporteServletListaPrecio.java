@@ -24,6 +24,7 @@ import database.*;
 import entities.*;
 import entities.beans.*;
 import servicios.*;
+import tools.Tools;
 import web.sirplaTransporteServletListaPrecio.ParametroActualizacion;
 
 @WebServlet("/sirplaTransporteServletListaPrecio")
@@ -60,40 +61,40 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 				break;
 			case "LISTARDETALLES":
 				String idListaPrecio = req.getParameter("idListaPrecio");
-			
+
 				ServicioListaPrecio.mostrarListaDetalle(req,resp,idListaPrecio, usuarioLogin);
 				break;
 			case"BORRARLISTA":
-				
-					String idListaPrecioo= req.getParameter("id");
+
+				String idListaPrecioo= req.getParameter("id");
 				//	String idListaPrecioo = req.getParameter("idListaPrecio");
-					String usuarioLista = req.getParameter("usuario");
-					ServicioListaPrecio.borrarListaPrecio(req, resp, usuarioLogin, idListaPrecioo);
-					
+				String usuarioLista = req.getParameter("usuario");
+				ServicioListaPrecio.borrarListaPrecio(req, resp, usuarioLogin, idListaPrecioo);
+
 				log.debug("por aca pasa");
 				break;
 			case "BORRARLISTAPRECIODET":
-				
+
 				String idListaDet=req.getParameter("id");
 				Gson gson= new Gson();	
 				String valor="";	
-				
+
 				List<ListaPrecioDetalle> detalles = new ArrayList<ListaPrecioDetalle>();
 				detalles=ServicioListaPrecio.borrarListaPrecioDet(req, resp, usuarioLogin, idListaDet);
-				
-				
+
+
 				resp.setContentType("application/json");
 				resp.setCharacterEncoding("UTF-8");
 				valor = gson.toJson(detalles);
 				PrintWriter printWriter = resp.getWriter();
 				printWriter.write(valor);
 				printWriter.close();
-				
+
 				break;
-			
+
 			case "LISTASACLONAR":
 				List<BeanCampoSelect>listasDisponibles = new ArrayList<BeanCampoSelect>();
-				
+
 				listasDisponibles=ServicioListaPrecio.ListarListasDisponiblesAClonar(req,resp,usuarioLogin);
 				Gson gsonClonar=new Gson();	
 				resp.setContentType("application/json");
@@ -103,14 +104,14 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 				printWriterClonar.write(valorClonar);
 				printWriterClonar.close();	
 				break;
-			
+
 			case "TIENEDETALLES":
 				List<ListaPrecioDetalle> listDet = new ArrayList<ListaPrecioDetalle>();
 				ListaPrecioDetalleDAO lpdD = new ListaPrecioDetalleDAO();
 				Boolean tieneDetalle = false;
-				
+
 				String idListaOriginal = req.getParameter("idLista");
-				
+
 				try {
 					listDet = lpdD.ListarPorCabecera(idListaOriginal);
 					if (listDet.size()>0) {
@@ -126,10 +127,10 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 				PrintWriter printWriterConsultar=resp.getWriter();
 				printWriterConsultar.write(valorConsultar);
 				printWriterConsultar.close();	
-				
-				
+
+
 				break;
-				
+
 				
 		}}
 		
@@ -138,7 +139,7 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-Usuario usuarioLogin = new Usuario();
+		Usuario usuarioLogin = new Usuario();
 		
 		try {
 			usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
@@ -157,7 +158,35 @@ Usuario usuarioLogin = new Usuario();
 		if(accion!=null) {
 			switch(accion) {
 			case("ALTALISTAPRECIO"):
-				ServicioListaPrecio.agregarListaPrecio(req, resp, usuarioLogin);
+				String jsonAlta = "";
+				BufferedReader brAltaLista = new BufferedReader(new InputStreamReader(req.getInputStream()));
+				Boolean valorRetornoFetch = false;
+				if(brAltaLista!=null) {
+					jsonAlta = brAltaLista.readLine();
+					
+					ParametroAlta paramAlta = new Gson().fromJson(jsonAlta, ParametroAlta.class);
+					
+					if (paramAlta!=null) {
+						
+						ListaPrecio lCabecera = new ListaPrecio();						
+						CargarDatosDesdeJson(lCabecera, paramAlta);
+						ServicioListaPrecio.agregarListaPrecio(req, resp, usuarioLogin, lCabecera );
+						
+						valorRetornoFetch = true;
+					}
+					
+					Gson gsonAlta=new Gson();	
+					resp.setContentType("application/json");
+					resp.setCharacterEncoding("UTF-8");
+					String valorRetornoAlta = gsonAlta.toJson(valorRetornoFetch);
+					PrintWriter printWriterConsultar=resp.getWriter();
+					printWriterConsultar.write(valorRetornoAlta);
+					printWriterConsultar.close();	
+					
+					
+			
+				}	
+				
 			 	log.error("Error al intentar agregar camion");
 			break;
 			case("ALTALISTAPRECIODETALLE"):
@@ -247,8 +276,47 @@ Usuario usuarioLogin = new Usuario();
 		}
 		
 		
-}
+	}
 	
+	
+
+	private void CargarDatosDesdeJson(ListaPrecio l, ParametroAlta p) {
+		Usuario u = new Usuario();
+		UsuarioDAO uD = new UsuarioDAO();
+		
+		Empresa e = new Empresa();
+		EmpresaDAO eD = new EmpresaDAO();
+		
+		Ubicacion ub = new Ubicacion();
+		UbicacionDAO ubD = new UbicacionDAO();
+		
+		
+		try {
+			u.setIdUsuario(p.getIdUsuario());
+			u=uD.CargarClase(u);
+			e=eD.cargarClase(u.getEmpresa().getIdEmpresa(), Colecciones.Empresas.ID);
+			
+			ub=ubD.CargarClase(u.getUbicacion().getIdUbicacion(), e.getIdEmpresa());
+			
+			l.setIdListaPrecio(p.getIdListaPrecio());
+			l.setNombreLista(p.getNombreLista());
+			l.setEstado(p.getEstado());
+			l.setFechaCreacion(Tools.DarFormatoFecha(p.getFechaCreacion()));
+			l.setUsuario(u);
+			l.setEmpresa(e);
+			l.setUbicacion(ub);
+			
+			
+		} catch (SQLException e1) {
+			log.error("Error al pasar los datos desde el json al objeto lista cabecera" + e1.getMessage() + e1.getCause());
+			l=null;
+		}
+		
+				
+	}
+
+
+
 	public class ParametroActualizacion implements Serializable {
 		/**
 		 * 
@@ -292,8 +360,72 @@ Usuario usuarioLogin = new Usuario();
 		 
 		
 	}
+	
+	public class ParametroAlta implements Serializable {
+		
+		private static final long serialVersionUID = 1L;
+	
+		private String idListaPrecio;
+		private String nombreLista;
+		private String fechaCreacion;
+		private Boolean estado;
+		private String idUsuario;
+		
+		public ParametroAlta() {
+		}
+
+		public String getIdListaPrecio() {
+			return idListaPrecio;
+		}
+
+		public void setIdListaPrecio(String idListaPrecio) {
+			this.idListaPrecio = idListaPrecio;
+		}
+
+		public String getNombreLista() {
+			return nombreLista;
+		}
+
+		public void setNombreLista(String nombreLista) {
+			this.nombreLista = nombreLista;
+		}
+
+		public String getFechaCreacion() {
+			return fechaCreacion;
+		}
+
+		public void setFechaCreacion(String fechaCreacion) {
+			this.fechaCreacion = fechaCreacion;
+		}
+
+		public Boolean getEstado() {
+			return estado;
+		}
+
+		public void setEstado(Boolean estado) {
+			this.estado = estado;
+		}
+
+		public String getIdUsuario() {
+			return idUsuario;
+		}
+
+		public void setIdUsuario(String idUsuario) {
+			this.idUsuario = idUsuario;
+		}
+
+		@Override
+		public String toString() {
+			return "ParametroAlta [idListaPrecio=" + idListaPrecio + ", nombreLista=" + nombreLista + ", fechaCreacion="
+					+ fechaCreacion + ", estado=" + estado + ", idUsuario=" + idUsuario + "]";
+		}
+		
+		
+		
+	}
 }
 
+	
 	
 
 

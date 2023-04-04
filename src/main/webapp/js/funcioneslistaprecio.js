@@ -793,4 +793,41 @@ flexRadioDefault1.addEventListener('click', function(e) {
 			
 		})
 	}
+
+
+async function altaListaCabecera(){
+	tipoABM.value="A";
+	let txtNombreLista = document.getElementById('txtNombreLista').value;
+	let txtFechaCreacion = document.getElementById('txtFechaCreacion').value;
+	let txtEstado = document.getElementById('chkEstado').checked;
+	let cabecera = new Object();
+
+
+	cabecera.idListaPrecio = "VACIO";
+	cabecera.nombreLista=txtNombreLista;
+	cabecera.fechaCreacion = txtFechaCreacion;
+	if(txtEstado.checked==true){
+		cabecera.estado=true;
+	}else{
+		cabecera.estado=false;
+	}
+	cabecera.idUsuario = usuarioLogin;
+
+	respuestaAlta = await fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIO',{
+		method:'POST',
+		headers: {
+			'Accept': 'application/json',
+			'Content-type': 'application/json'
+		},
+		body: JSON.stringify(cabecera)
+	})
+
+	datoAlta=await respuestaAlta.json();
+
+
+}
+
+
+	
+	
 	
