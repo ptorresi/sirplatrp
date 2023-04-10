@@ -107,7 +107,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			ListaPrecio retorno = null;
 			listaPrecio = (ListaPrecio) o;
 			String auxId="";
-			
+//comentario
 			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 			
 			ps=cnn.prepareStatement(SQL_INSERT);
