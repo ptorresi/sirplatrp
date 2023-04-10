@@ -84,7 +84,20 @@
 							<td id="idListaPrecio_${orderLista.count}"class="visually-hidden">${listaPrecio.idListaPrecio}</td>
 							<td id="nombrelista_${orderLista.count}"data-priority="1">${listaPrecio.nombreLista}</td>
 							<td id="fechaCreacion_${orderLista.count}"data-priority="2">${listaPrecio.fechaCreacion}</td>
-							<td id="estado_${orderLista.count}"data-priority="1">${listaPrecio.estado}</td>
+							
+							<td id="estado_${orderLista.count}"data-priority="1">
+								<c:choose>
+								
+									<c:when test="${listaPrecio.estado == false}">
+										No
+									</c:when>
+									<c:when test="${listaPrecio.estado == true}">
+										<b>Si</b>
+									</c:when>
+								</c:choose>							
+							
+							</td>
+							
 							<td id="usuario_${orderLista.count}"class="visually-hidden">${listaPrecio.usuario.userName}</td>
 							<td id="empresa_${orderLista.count}"class="visually-hidden">${listaPrecio.empresa.nombre}</td>
 							<td id="ubicacion_${orderLista.count}"class="visually-hidden">${listaPrecio.ubicacion.codUbicacion}</td>

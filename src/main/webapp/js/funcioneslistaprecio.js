@@ -6,18 +6,25 @@
 	var campoConfirmacion = document.getElementById('campoConfirmacion')
 	let precio = document.getElementById('txtPrecio').value;
 	console.log(precio)
-	let impuesto1 = document.getElementById('txtImpuesto1').value;
-	console.log(impuesto1)
-	let impuesto2 = document.getElementById('txtImpuesto2').value;
-	let precioFinal = document.getElementById('txtPrecioFinal').value;
-	precioFinal =  precio*1+impuesto1/100*1+impuesto2/100
+	
 	var usuarioLogin = document.getElementById('idUser').value;
 	let flexRadioDefault2 = document.getElementById("flexRadioDefault2")
 	let flexRadioDefault1 = document.getElementById("flexRadioDefault1")
 	let formcheckinput = document.querySelectorAll(".form-check-input")
 	let idListaPrecio = document.getElementById("mactlpIdListaPrecio")
 	let btnActualizarPrecio = document.getElementsByName("btnActualizarPrecio")
-
+	//a partir de aca accedo a variables del det
+     let idListaPrecioModalDet = document.getElementById('idListaPrecioModalDet');
+	let idListaPrecioDet = document.getElementById('idListaPrecioDet').value;	
+	let txtLimiteMinimo = document.getElementById('txtLimiteMinimo').value;	
+	let txtLimiteMaximo = document.getElementById('txtLimiteMax').value;	
+	let magnitud = document.getElementById('magnitud').value;	
+	let txtPrecio = document.getElementById('txtPrecio').value;	
+	let esFragil = document.getElementById('chkEsFragil').value;	
+	let impuesto1 = document.getElementById('txtImpuesto1').value;	
+	let impuesto2 = document.getElementById('txtImpuesto2').value;	
+	let precioFinal = document.getElementById('txtPrecioFinal').value;	
+	
 	// evento para el input radio del "si"
 flexRadioDefault1.addEventListener('click', function(e) {
 	inputPorcentaje.disabled = true;
@@ -827,7 +834,14 @@ async function altaListaCabecera(){
 
 }
 
-
+function guardarEstado(chk){
+		estadoOperativo = document.getElementById('valorOperativa');
+		if(chk.checked){
+			estadoOperativo.value="1";
+		} else{
+			estadoOperativo.value="0";
+		}
+	}
 	
 	
 	

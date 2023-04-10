@@ -158,36 +158,8 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 		if(accion!=null) {
 			switch(accion) {
 			case("ALTALISTAPRECIO"):
-				String jsonAlta = "";
-				BufferedReader brAltaLista = new BufferedReader(new InputStreamReader(req.getInputStream()));
-				Boolean valorRetornoFetch = false;
-				if(brAltaLista!=null) {
-					jsonAlta = brAltaLista.readLine();
-					
-					ParametroAlta paramAlta = new Gson().fromJson(jsonAlta, ParametroAlta.class);
-					
-					if (paramAlta!=null) {
-						
-						ListaPrecio lCabecera = new ListaPrecio();						
-						CargarDatosDesdeJson(lCabecera, paramAlta);
-						ServicioListaPrecio.agregarListaPrecio(req, resp, usuarioLogin, lCabecera );
-						
-						valorRetornoFetch = true;
-					}
-					
-					Gson gsonAlta=new Gson();	
-					resp.setContentType("application/json");
-					resp.setCharacterEncoding("UTF-8");
-					String valorRetornoAlta = gsonAlta.toJson(valorRetornoFetch);
-					PrintWriter printWriterConsultar=resp.getWriter();
-					printWriterConsultar.write(valorRetornoAlta);
-					printWriterConsultar.close();	
-					
-					
-			
-				}	
+				ServicioListaPrecio.agregarListaPrecio(req, resp, usuarioLogin);
 				
-			 	log.error("Error al intentar agregar camion");
 			break;
 			case("ALTALISTAPRECIODETALLE"):
 				try {
@@ -219,6 +191,14 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 				try {
 					
 					ServicioListaPrecio.editarListaPrecio(req, resp, usuarioLogin);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+				break;
+			case("EDITARLISTAPRECIODETALLE"):
+				try {
+					
+					ServicioListaPrecio.editarListaPrecioDet(req, resp, usuarioLogin);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}

@@ -15,6 +15,7 @@
 					<input type="hidden" name="tipoABMFichaCabecera"
 						id="tipoABMFichaCabecera"> <input type="hidden"
 						name="idListaPrecio" id="idListaPrecio">
+						<input type="hidden" name="valorOperativa" id="valorOperativa">
 					<div class="row">
 						<div class="col-md-4">
 							<label for="txtNombreLista" class="form-label">NombreLista</label>
@@ -35,7 +36,7 @@
                       <input id="txtEstado" type="checkbox" name="txtEstado" class="form-control" required />
                    -->
 							<div class="form-check">
-								<input class="form-check-input" type="checkbox" value=""
+								<input class="form-check-input" type="checkbox" value="" onclick="guardarEstado(this)"
 									id="chkEstado" name="chkEstado"> <label
 									class="form-check-label" for="chkEstado"> Lista Activa
 								</label>
@@ -49,10 +50,10 @@
 						<button type="button" class="btn btn-secondary"
 							data-bs-dismiss="modal">Cerrar</button>
 
-						<input type="button" class="btn btn-primary" value="Guardar"
+						<input type="submit" class="btn btn-primary" value="Guardar"
 							id="submitListaPrecioAlta" name="submitListaPrecioAlta" onclick="altaListaCabecera()">
 
-						<input type="button" class="btn btn-primary" value="Modificar"
+						<input type="submit" class="btn btn-primary" value="Modificar"
 							id="submitListaPrecioEditar" name="submitListaPrecioEditar">
 
 

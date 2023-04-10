@@ -78,14 +78,21 @@ public class ServicioListaPrecio implements Serializable {
 
 
 
-public static void agregarListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario user, ListaPrecio lCabecera) throws IOException {
-	if (lCabecera != null) {
-
+public static void agregarListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario user) throws IOException {
+	//Defino objeto Lista de Precio
+		ListaPrecio listaPrecio = new ListaPrecio();
+		//Recupero el chofer logineado
+		Usuario usuarioLogin = user;
+		
+		//1 - Cargo los datos del formulario
+		AsignarDatosListaPrecio(req, resp, usuarioLogin, listaPrecio);
+		//2 - Valido que el cliente cargado no exista
+	
 		try {
-			if (ExisteListaPrecio(req, resp, lCabecera)) {
+			if (ExisteListaPrecio(req, resp, listaPrecio)) {
 				CargarListaPrecioConError(req, resp, "La lista de precios ya existe. Por favor verifique los datos.");
 			} else {
-				if (GuardarLista(req, resp, lCabecera, user)) {
+				if (GuardarLista(req, resp, listaPrecio, user)) {
 					mostrarListaPrecio(req, resp, user);
 				}
 			}
@@ -95,9 +102,6 @@ public static void agregarListaPrecio(HttpServletRequest req, HttpServletRespons
 			log.error(e);
 		}
 
-	} else {
-		CargarListaPrecioConError(req,resp,"La lista de precio no pudo generarse. Intentelo nuevamente.");
-	}
 	
 	
 		
@@ -191,16 +195,14 @@ private static ListaPrecio AsignarDatosListaPrecio (HttpServletRequest request, 
 	li.setEmpresa (login.getEmpresa()); 
 	li.setNombreLista(request.getParameter("txtNombreLista"));
 	li.setFechaCreacion(Tools.DarFormatoFecha(request.getParameter("txtFechaCreacion")));
+	li.setUbicacion(login.getUbicacion());
 	
-	String ch = request.getParameter("txtEstado");
-	
-	
-	
-	
-	
-	
-	//cam.setEstado(request.getParameter("txtEstado"));
-	log.debug(request.getParameter("txtEstado"));
+	String ch = request.getParameter("valorOperativa");
+	if(ch.equals("1")) {
+		li.setEstado(true);
+	}else {
+		li.setEstado(false);
+	}
 	
 	return li;
 	
@@ -364,7 +366,7 @@ private static boolean ExisteListaPrecioDet(HttpServletRequest req, HttpServletR
 	
 }
 
-private static void AsignarDatosListaPrecioDetalle(HttpServletRequest req, HttpServletResponse resp,
+private static ListaPrecioDetalle AsignarDatosListaPrecioDetalle(HttpServletRequest req, HttpServletResponse resp,
 		Usuario usuarioLogin, ListaPrecioDetalle listaPrecioDet) {
 	
 	listaPrecioDet.setIdListaPrecio(req.getParameter("idListaPrecioModalDet"));
@@ -378,6 +380,8 @@ private static void AsignarDatosListaPrecioDetalle(HttpServletRequest req, HttpS
 	listaPrecioDet.setPrecioTotal(Double.parseDouble(req.getParameter("txtPrecioFinal")));
 	
 	log.info("Se genero el registro de lista de precio detalle" + listaPrecioDet.toString());
+	//nueva linea
+	return listaPrecioDet;
 }
 
 public static void mostrarListaDetalle(HttpServletRequest req, HttpServletResponse resp, String idListaPrecio,
@@ -451,6 +455,49 @@ public static void editarListaPrecio(HttpServletRequest req, HttpServletResponse
 					// TODO Auto-generated catch block
 					e.printStackTrace();
 					log.error(e);
+		}
+			
+			
+}
+
+public static void editarListaPrecioDet(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+	ListaPrecioDetalle detalle = new ListaPrecioDetalle();
+	ListaPrecioDetalle listaNew = new ListaPrecioDetalle();
+	ListaPrecioDetalleDAO dD = new ListaPrecioDetalleDAO();
+	try {
+		//1 - Cargo los datos actuales de la pantalla
+		listaNew = AsignarDatosListaPrecioDetalle(req, resp, usuarioLogin, listaNew);
+		//2 - Cargo el objeto con los datos antiguos
+		detalle.setIdListaPrecio(listaNew.getIdListaPrecio());		
+		detalle = (ListaPrecioDetalle) dD.CargarClase(detalle, usuarioLogin);
+	   
+//		
+		
+		if (!detalle.equals(listaNew)) {
+	    	if (dD.ModificarDatos(listaNew, usuarioLogin)){
+	    		//hay q pasar id lista en la clase de mostrarListaDet
+	    		
+	    		try {
+					mostrarListaPrecioDet(req, resp,usuarioLogin,detalle.getIdListaPrecio());
+				} catch (IOException e) {
+					// TODO Auto-generated catch block
+					CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
+					e.printStackTrace();
+				} catch (Exception e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+					CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
+				}	
+	    	}else {
+	    		CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
+	    	}
+	    }
+
+		} catch (SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+					log.error(e);
+					CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
 		}
 			
 			
