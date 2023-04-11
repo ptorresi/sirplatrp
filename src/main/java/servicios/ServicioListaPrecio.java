@@ -449,13 +449,15 @@ public static void editarListaPrecio(HttpServletRequest req, HttpServletResponse
 	    	}else {
 	    		CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
 	    	}
+	    } else {
+	    	mostrarListaPrecio(req, resp,usuarioLogin);	
 	    }
 
-		} catch (SQLException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-					log.error(e);
-		}
+	} catch (SQLException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+				log.error(e);
+	}
 			
 			
 }

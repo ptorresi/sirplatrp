@@ -104,9 +104,21 @@ flexRadioDefault1.addEventListener('click', function(e) {
 		btnSubmitLista.style.display="block";
 	}
 	
+	function ocultarBtnEnviarDet(){
+		let btnSubmitLista = document.getElementById('modificarListaPrecioDetalle');
+		let btnSubmitModificarLista = document.getElementById('submitListaPrecioDetalle');
+		btnSubmitModificarLista.style.display="none";
+		btnSubmitLista.style.display="block";
+	}
 	function ocultarBtnModificar(){
 		let btnSubmitLista = document.getElementById('submitListaPrecioAlta');
 		let btnSubmitModificarLista = document.getElementById('submitListaPrecioEditar');
+		btnSubmitLista.style.display="block";
+		btnSubmitModificarLista.style.display="none";
+	}
+	function ocultarBtnModificarDet(){
+	let btnSubmitLista = document.getElementById('submitListaPrecioDetalle');
+		let btnSubmitModificarLista = document.getElementById('modificarListaPrecioDetalle');
 		btnSubmitLista.style.display="block";
 		btnSubmitModificarLista.style.display="none";
 	}
@@ -117,11 +129,22 @@ flexRadioDefault1.addEventListener('click', function(e) {
 		formListaPrecio.setAttribute("method", "POST");
 		
 	}
+	function formularioAgregarDet(){
+		let formListaPrecioDet = document.getElementById('frmFichaListaPrecioDet');
+		formListaPrecioDet.setAttribute("action", "/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIODETALLE");
+		formListaPrecioDet.setAttribute("method", "POST");
+		
+	}
 	
 	function formularioModificar(){
 		let formListaPrecio = document.getElementById('frmFichaListaPrecio');
 		formListaPrecio.setAttribute("action", "/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=EDITARLISTAPRECIO");
 		formListaPrecio.setAttribute("method", "POST");
+	}
+	function formularioModificarDet(){
+		let formListaPrecioDet = document.getElementById('frmFichaListaPrecioDet');
+		formListaPrecioDet.setAttribute("action", "/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=EDITARLISTAPRECIODETALLE");
+		formListaPrecioDet.setAttribute("method", "POST");
 	}
 	
 	function formularioEliminar(){
@@ -173,12 +196,17 @@ flexRadioDefault1.addEventListener('click', function(e) {
 		let txtIdListaPrecio = document.getElementById('idListaPrecio');
 		let txtNombreLista = document.getElementById('txtNombreLista');
 		let txtFechaCreacion = document.getElementById('txtFechaCreacion');
-		let txtEstado = document.getElementById('txtEstado');
+		let txtEstado = document.getElementById('chkEstado');
 		
 		txtIdListaPrecio.value=idListaPrecioCab;
 		txtNombreLista.value = nombreLista;
 		txtFechaCreacion.value = fechaCreacionLista;
-		txtEstado.checked=(estadoLista==true?true:false);
+		
+		if(estadoLista=="Si"){
+			txtEstado.checked = true;
+		}
+
+
 		formularioModificar();
 		ocultarBtnEnviar();
 		
@@ -621,6 +649,8 @@ flexRadioDefault1.addEventListener('click', function(e) {
 		let iX = filas.length ;
 		
 	
+
+	
 		
 		detalle.forEach(element=>{
 			let nuevaFila = document.createElement('tr');
@@ -644,6 +674,7 @@ flexRadioDefault1.addEventListener('click', function(e) {
 			let textoMinimo = document.createTextNode(element.limitemin);
 			nuevoMinimo.appendChild(textoMinimo);
 			nuevoMinimo.setAttribute("data-priority","1");
+			nuevoMinimo.setAttribute("id","Min_"+iX);
 			nuevaFila.appendChild(nuevoMinimo);
 			
 			//columna maximo
@@ -651,6 +682,7 @@ flexRadioDefault1.addEventListener('click', function(e) {
 			let textoMax=document.createTextNode(element.limitemax)
 			nuevoMax.appendChild(textoMax)
 			nuevoMax.setAttribute("data-priority","1");
+			nuevoMax.setAttribute("id","Max_"+iX);
 			nuevaFila.appendChild(nuevoMax);
 						
 		//olumna tipo
@@ -673,6 +705,7 @@ flexRadioDefault1.addEventListener('click', function(e) {
 			let textoTipo = document.createTextNode(auxTexto);
 			nuevoTipo.appendChild(textoTipo)
 			nuevoTipo.setAttribute("data-priority","1")
+			nuevoTipo.setAttribute("id","Tipo_"+iX);
 			nuevaFila.appendChild(nuevoTipo)
 			
 			//columna precio
@@ -680,6 +713,7 @@ flexRadioDefault1.addEventListener('click', function(e) {
 			let textoPrecio = document.createTextNode(element.precio)
 			nuevoPrecio.appendChild(textoPrecio)
 			nuevoPrecio.className += "visually-hidden"
+			nuevoPrecio.setAttribute("id","precio_"+iX);
 			nuevaFila.appendChild(nuevoPrecio)
 		
 			
@@ -688,6 +722,7 @@ flexRadioDefault1.addEventListener('click', function(e) {
 			let textoMagnitud = document.createTextNode(element.esfragil==true?'Si':'No');
 			tipoMagnitud.appendChild(textoMagnitud)
 			tipoMagnitud.setAttribute("data-priority","1")
+			tipoMagnitud.setAttribute("id","esfragil_"+iX);
 			nuevaFila.appendChild(tipoMagnitud)
 			
 			//columna immpuesto uno
@@ -696,6 +731,7 @@ flexRadioDefault1.addEventListener('click', function(e) {
 			let textoImpuestoUno = document.createTextNode(element.impuesto1)
 			impuestoUno.appendChild(textoImpuestoUno)
 			impuestoUno.className += "visually-hidden"
+			impuestoUno.setAttribute("id","impuesto1_"+iX);
 			nuevaFila.appendChild(impuestoUno)
 			
 			//impuesto 2
@@ -704,13 +740,15 @@ flexRadioDefault1.addEventListener('click', function(e) {
 			let xtoImpuestoDos = document.createTextNode(element.impuesto2)
 			impuestoDos.appendChild(xtoImpuestoDos)
 			impuestoDos.className += "visually-hidden"
+			impuestoDos.setAttribute("id","impuesto2_"+iX);
 			nuevaFila.appendChild(impuestoDos)
 			
 			//precio 
 			
 			let precioo = document.createElement("td")
 			 let textoPrecioTotal = document.createTextNode(element.precioTotal)
-			precioo.appendChild(textoPrecioTotal)			
+			precioo.appendChild(textoPrecioTotal)
+			precioo.setAttribute("id","precioTotal_"+iX);		
 			nuevaFila.appendChild(precioo)
 			
 			//botones
@@ -756,6 +794,71 @@ flexRadioDefault1.addEventListener('click', function(e) {
 			
 			iX++;
 		})
+	}
+	
+	function mostrarEdicionDetalle(btn){
+		
+		//	"idListaPrecioDet_${orderListaDet.count}"class="visually-hidden">${listaPrecioDet.idListaPrecioDet}</td> --%>
+//<%-- 							<td id="idListaPrecio_${orderListaDet.count}"class="visually-hidden">${listaPrecioDet.idListaPrecio}</td> --%>
+//<%-- 							<td id="Min_${orderListaDet.count}"data-priority="1">${listaPrecioDet.limitemin}</td> --%>
+//<%-- 							<td id="Max_${orderListaDet.count}"data-priority="2">${listaPrecioDet.limitemax}</td> --%>
+//<%-- 							<td id="Tipo_${orderListaDet.count}"data-priority="1">${listaPrecioDet.tipomagnitud}</td> --%>
+//<%-- 							<td id="precio_${orderListaDet.count}"class="visually-hidden">${listaPrecioDet.precio}</td> --%>
+//<%-- 							<td id="esfragil_${orderListaDet.count}"data-priority="1">${listaPrecioDet.esfragil}</td> --%>
+//<%-- 							<td id="impuesto1_${orderListaDet.count}"class="visually-hidden">${listaPrecioDet.impuesto1}</td> --%>
+//<%-- 							<td id="impuesto2_${orderListaDet.count}"class="visually-hidden">${listaPrecioDet.impuesto2}</td> --%>
+//<%-- 							<td id="precioTotal_${o
+//	
+	
+				
+		let ind = btn.id.split("_");
+		let i = ind[1];
+		
+		let idDetalle = document.getElementById('IdListaPrecioDet_' + i)
+		let idListaPrecio = document.getElementById('idListaPrecio_' + i)
+		let min = document.getElementById('Min_' + i)
+		let max = document.getElementById('Max_' + i)
+		let tipomagintud = document.getElementById('Tipo_' + i)
+		let precio = document.getElementById('precio_' + i)
+		let fragil = document.getElementById('esfragil_' + i);
+		let impuesto1 = document.getElementById('impuesto1_' + i)
+		let impuesto2 = document.getElementById('impuesto2_' + i)
+		let precioTotal = document.getElementById('precioTotal_' + i)
+		
+		let tipoABM = document.getElementById('tipoABM')
+		let idListaPrecioModalDet = document.getElementById("idListaPrecioModalDet")
+		let idListaPrecioDet = document.getElementById("idListaPrecioDet")
+		let txtLimiteMinimo = document.getElementById("txtLimiteMinimo")
+		let txtLimiteMax = document.getElementById("txtLimiteMax")
+		let magnitud = document.getElementById("magnitud")
+		let txtPrecio = document.getElementById("txtPrecio")
+		let chkEsFragil = document.getElementById("chkEsFragil")
+		let txtImpuesto1 = document.getElementById("txtImpuesto1")
+		let txtImpuesto2 = document.getElementById("txtImpuesto2")
+		let txtPrecioFinal = document.getElementById("txtPrecioFinal")
+		
+		
+		
+		
+		tipoABM.value= "M";
+		
+		idListaPrecioModalDet.value = idListaPrecio.innerText;
+		idListaPrecioDet.value= idDetalle.innerText;
+		txtLimiteMinimo.value=min.innerText;
+		txtLimiteMax.value=max.innerText;
+		magnitud.select=tipomagintud.innerText;
+		txtPrecio.value=precio.innerText;
+		alert(tipomagintud.innerText)
+		if(fragil.innerText=="Si"){
+			chkEsFragil.checked=true
+		}
+		txtImpuesto1.value=impuesto1.innerText;
+		txtImpuesto2.value=impuesto2.innerText;
+		txtPrecioFinal.value=precioTotal.innerText;
+		
+		
+		ocultarBtnEnviarDet()
+		formularioModificarDet()
 	}
 	
 	function calcularTotal() {

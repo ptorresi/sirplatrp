@@ -104,22 +104,25 @@ public class ListaPrecio implements Serializable {
 		this.ubicacion = ubicacion;
 	}
 
+	
 	@Override
 	public int hashCode() {
-		return Objects.hash(empresa, fechaCreacion, idListaPrecio, nombreLista);
+		return Objects.hash(empresa, estado, fechaCreacion, idListaPrecio, nombreLista, ubicacion, usuario);
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj)
+		if (this == obj) {
 			return true;
-		if (obj == null)
+		}
+		if (!(obj instanceof ListaPrecio)) {
 			return false;
-		if (getClass() != obj.getClass())
-			return false;
+		}
 		ListaPrecio other = (ListaPrecio) obj;
-		return Objects.equals(empresa, other.empresa) && Objects.equals(fechaCreacion, other.fechaCreacion)
-				&& Objects.equals(idListaPrecio, other.idListaPrecio) && Objects.equals(nombreLista, other.nombreLista);
+		return Objects.equals(empresa, other.empresa) && estado == other.estado
+				&& Objects.equals(fechaCreacion, other.fechaCreacion)
+				&& Objects.equals(idListaPrecio, other.idListaPrecio) && Objects.equals(nombreLista, other.nombreLista)
+				&& Objects.equals(ubicacion, other.ubicacion) && Objects.equals(usuario, other.usuario);
 	}
 
 	@Override

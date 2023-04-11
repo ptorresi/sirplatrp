@@ -6,7 +6,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-            <form id="frmFichaListaPrecio" action="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIODETALLE" method="post">
+            <form id="frmFichaListaPrecioDet" action="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIODETALLE" method="post">
                 <input type="hidden" name="tipoABM" id="tipoABM">
                 <input type="hidden" name="idListaPrecioModalDet" id="idListaPrecioModalDet">
                 <input type="hidden" name="idListaPrecioDet" id="idListaPrecioDet">
@@ -78,9 +78,10 @@
           <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
           
-          <button type="button" class="btn btn-primary" id="submitListaPrecioDetalle" data-bs-dismiss="modal"> Guardar </button>
+          <button type="button" class="btn btn-primary" id="submitListaPrecioDetalle" data-bs-dismiss="modal" > Guardar </button>
           
-        	
+    	   <button type="submit" class="btn btn-primary" id="modificarListaPrecioDetalle" data-bs-dismiss="modal"> Modificar </button>
+        
         	
         
         </div>            
