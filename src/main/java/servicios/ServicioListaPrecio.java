@@ -374,10 +374,18 @@ private static ListaPrecioDetalle AsignarDatosListaPrecioDetalle(HttpServletRequ
 	listaPrecioDet.setLimitemax(Double.parseDouble(req.getParameter("txtLimiteMax")));
 	listaPrecioDet.setTipomagnitud(req.getParameter("magnitud"));
 	listaPrecioDet.setPrecio(Double.parseDouble(req.getParameter("txtPrecio")));
-	listaPrecioDet.setEsfragil(Boolean.parseBoolean(req.getParameter("chkEsFragil")));
+	
+	if(req.getParameter("chkEsFragil")!=null) {
+		listaPrecioDet.setEsfragil(true);
+	}else {
+		listaPrecioDet.setEsfragil(false);
+	}
+	//listaPrecioDet.setEsfragil(Boolean.parseBoolean(req.getParameter("chkEsFragil")));
 	listaPrecioDet.setImpuesto1(Double.parseDouble(req.getParameter("txtImpuesto1")));
 	listaPrecioDet.setImpuesto2(Double.parseDouble(req.getParameter("txtImpuesto2")));
-	listaPrecioDet.setPrecioTotal(Double.parseDouble(req.getParameter("txtPrecioFinal")));
+	//listaPrecioDet.setPrecioTotal(Double.parseDouble(req.getParameter("txtPrecioFinal")));
+	log.info("Precio final:" + req.getParameter("precioFinalOculto"));
+	listaPrecioDet.setPrecioTotal(Double.parseDouble(req.getParameter("precioFinalOculto")));
 	
 	log.info("Se genero el registro de lista de precio detalle" + listaPrecioDet.toString());
 	//nueva linea
@@ -462,47 +470,83 @@ public static void editarListaPrecio(HttpServletRequest req, HttpServletResponse
 			
 }
 
-public static void editarListaPrecioDet(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+
+/**
+ * Funcion que realiza la modificacion de un detalle de la lista de precio
+ * @param req request
+ * @param resp response
+ * @param usuarioLogin usuario que esta logineado en el sistema en el momento
+ * @return retorna la lista de detalles de la lista de precio
+ */
+public static List<ListaPrecioDetalle> editarListaPrecioDet(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 	ListaPrecioDetalle detalle = new ListaPrecioDetalle();
 	ListaPrecioDetalle listaNew = new ListaPrecioDetalle();
 	ListaPrecioDetalleDAO dD = new ListaPrecioDetalleDAO();
+	List<ListaPrecioDetalle>retorno = new ArrayList<ListaPrecioDetalle>();
+	parametroEditDetalle lpd = null;
+	
+	
+	String jsonEditDet = "";
+	
 	try {
-		//1 - Cargo los datos actuales de la pantalla
-		listaNew = AsignarDatosListaPrecioDetalle(req, resp, usuarioLogin, listaNew);
-		//2 - Cargo el objeto con los datos antiguos
-		detalle.setIdListaPrecio(listaNew.getIdListaPrecio());		
-		detalle = (ListaPrecioDetalle) dD.CargarClase(detalle, usuarioLogin);
-	   
-//		
+			BufferedReader br = new BufferedReader(new InputStreamReader(req.getInputStream()));
+			if(br != null) {
+				jsonEditDet = br.readLine();
+				lpd = new Gson().fromJson(jsonEditDet, parametroEditDetalle.class);
+				
+				log.info("detalle antes de editar:" + lpd.toString());
+				
+				listaNew.setIdListaPrecioDet(lpd.getIdListaPrecioDet());
+				listaNew.setIdListaPrecio(lpd.getIdListaPrecio());
+				listaNew.setLimitemin(lpd.getLimitemin());
+				listaNew.setLimitemax(lpd.getLimitemax());
+				listaNew.setTipomagnitud(lpd.getTipomagnitud());
+				listaNew.setPrecio(lpd.getPrecio());
+				listaNew.setEsfragil(lpd.getEsfragil());
+				listaNew.setImpuesto1(lpd.getImpuesto1());
+				listaNew.setImpuesto2(lpd.getImpuesto2());
+				listaNew.setPrecioTotal(lpd.getPrecioTotal());
 		
-		if (!detalle.equals(listaNew)) {
-	    	if (dD.ModificarDatos(listaNew, usuarioLogin)){
-	    		//hay q pasar id lista en la clase de mostrarListaDet
-	    		
-	    		try {
-					mostrarListaPrecioDet(req, resp,usuarioLogin,detalle.getIdListaPrecio());
-				} catch (IOException e) {
-					// TODO Auto-generated catch block
-					CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
-					e.printStackTrace();
-				} catch (Exception e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-					CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
-				}	
-	    	}else {
-	    		CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
-	    	}
-	    }
+				//2 - Cargo el objeto con los datos antiguos
+				detalle.setIdListaPrecioDet(listaNew.getIdListaPrecioDet());		
+				detalle = (ListaPrecioDetalle) dD.CargarClase(detalle, usuarioLogin);
+					   
+				if (!detalle.equals(listaNew)) {
+			    	if (dD.ModificarDatos(listaNew, usuarioLogin)){
+			    		//hay q pasar id lista en la clase de mostrarListaDet
+			    		retorno = dD.ListarPorCabecera(listaNew.getIdListaPrecio());
+			    		try {
+							//mostrarListaPrecioDet(req, resp,usuarioLogin,detalle.getIdListaPrecio());
+						} catch (Exception e) {
+							// TODO Auto-generated catch block
+							e.printStackTrace();
+							CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
+							retorno=null;
+						}	
+			    	}else {
+			    		CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
+			    		retorno=null;
+			    	}
+			    }
+				
+			}
 
+	
 		} catch (SQLException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-					log.error(e);
-					CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+			log.error(e);
+			CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
+			retorno = null;
+		} catch (IOException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+			log.error(e1);
+			CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
+			retorno = null;
 		}
 			
-			
+		return retorno;	
 }
 
 public static void actualizarPrecioDet(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,String idListaPrecio) {
@@ -707,8 +751,122 @@ public static Boolean actualizacionGeneralPrecio(HttpServletRequest req, HttpSer
 }
 
 
+
+
+public class parametroEditDetalle implements Serializable {
+private static final long serialVersionUID = 1L;
+	
+	private String idListaPrecioDet;
+	private String idListaPrecio;
+	private Double limitemin;
+	private Double limitemax;
+	private String tipomagnitud;
+	private Double precio;
+	private Boolean esfragil;
+	private Double impuesto1;
+	private Double impuesto2;
+	private Double precioTotal;
+	
+	public parametroEditDetalle() {
+	
+	}
+
+	public String getIdListaPrecioDet() {
+		return idListaPrecioDet;
+	}
+
+	public void setIdListaPrecioDet(String idListaPrecioDet) {
+		this.idListaPrecioDet = idListaPrecioDet;
+	}
+
+	public String getIdListaPrecio() {
+		return idListaPrecio;
+	}
+
+	public void setIdListaPrecio(String idListaPrecio) {
+		this.idListaPrecio = idListaPrecio;
+	}
+
+	public Double getLimitemin() {
+		return limitemin;
+	}
+
+	public void setLimitemin(Double limitemin) {
+		this.limitemin = limitemin;
+	}
+
+	public Double getLimitemax() {
+		return limitemax;
+	}
+
+	public void setLimitemax(Double limitemax) {
+		this.limitemax = limitemax;
+	}
+
+	public String getTipomagnitud() {
+		return tipomagnitud;
+	}
+
+	public void setTipomagnitud(String tipomagnitud) {
+		this.tipomagnitud = tipomagnitud;
+	}
+
+	public Double getPrecio() {
+		return precio;
+	}
+
+	public void setPrecio(Double precio) {
+		this.precio = precio;
+	}
+
+	public Boolean getEsfragil() {
+		return esfragil;
+	}
+
+	public void setEsfragil(Boolean esfragil) {
+		this.esfragil = esfragil;
+	}
+
+	public Double getImpuesto1() {
+		return impuesto1;
+	}
+
+	public void setImpuesto1(Double impuesto1) {
+		this.impuesto1 = impuesto1;
+	}
+
+	public Double getImpuesto2() {
+		return impuesto2;
+	}
+
+	public void setImpuesto2(Double impuesto2) {
+		this.impuesto2 = impuesto2;
+	}
+
+	public Double getPrecioTotal() {
+		return precioTotal;
+	}
+
+	public void setPrecioTotal(Double precioTotal) {
+		this.precioTotal = precioTotal;
+	}
+
+	@Override
+	public String toString() {
+		return "parametroEditDetalle [idListaPrecioDet=" + idListaPrecioDet + ", idListaPrecio=" + idListaPrecio
+				+ ", limitemin=" + limitemin + ", limitemax=" + limitemax + ", tipomagnitud=" + tipomagnitud
+				+ ", precio=" + precio + ", esfragil=" + esfragil + ", impuesto1=" + impuesto1 + ", impuesto2="
+				+ impuesto2 + ", precioTotal=" + precioTotal + "]";
+	}
+	
+	
+	
+
+}
 	
 }
+
+
 
 
 

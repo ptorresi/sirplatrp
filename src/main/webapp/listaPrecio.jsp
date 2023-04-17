@@ -67,14 +67,14 @@
 				<thead>
 					<tr>
 						<th data-priority="1">#</th>
-						<th class="visually-hidden">idListaPrecio</th>
-						<th data-priority="1">nombreLista</th>
-						<th data-priority="2">fechaCreacion</th>
+						<th class="visually-hidden">id</th>
+						<th data-priority="1">Nombre Lista</th>
+						<th data-priority="2">Fecha Creacion</th>
 						<th data-priority="1">Activada</th>
-						<th class="visually-hidden">usuario</th>
-						<th class="visually-hidden">empresa</th>
-						<th class="visually-hidden">ubicacion</th>
-						<th data-priority="1">opciones</th>
+						<th class="visually-hidden">Usuario</th>
+						<th class="visually-hidden">Empresa</th>
+						<th class="visually-hidden">Ubicacion</th>
+						<th data-priority="1">Opciones</th>
 					</tr>
 				</thead>
 				<tbody id="tbodyCabecera">
@@ -119,7 +119,7 @@
 										data-bs-placement="top" data-bs-target="#modalSelectListaPrecio"
 	        							id="btnClonarLista_${orderLista.count}"  name="btnClonarLista"><i class="fa-sharp fa-solid fa-clone"></i></button>
 	        						<button type="button" class="btn btn-light" data-bs-placement="top" title="Actualizar Precio" data-bs-toggle="modal"
-										data-bs-placement="top" data-bs-target="#modalActualizar" 
+										data-bs-placement="top" data-bs-target="#modalActualizar" onclick="pasarIdBoton(this)"
         								id="btnActualizarPrecio_${orderLista.count}"  name="btnActualizarPrecio"><i class="fa-solid fa-dollar-sign"></i></button>
         						</div>				
 						</tr>
@@ -132,7 +132,7 @@
 			
 		</div>
 		<div class="col-md-6 col-sm-12 border border-primary" style="overflow-y: scroll;height: 400px;">
-			<p>Lista de Precio Detalle</p>
+			<p id="tituloDetalle">Lista de Precio Detalle</p>
 			<input type="hidden" name="idListaPrecioListaPrincipal" id="idListaPrecioListaPrincipal">
 			<button id="btnListaPrecioDetNueva" data-bs-toggle="modal" data-bs-target="#modalListaPrecioDetalle"
 				onclick="asignarDetallesDefault()" >Nuevo Precio</button> 

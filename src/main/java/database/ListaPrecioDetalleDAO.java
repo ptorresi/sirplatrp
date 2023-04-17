@@ -84,7 +84,6 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 		private static final String SQL_UPDATE = 
 				"UPDATE " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA +
 				" SET " + Colecciones.listaPreciosDetalle.LIMITEMIN + " = ? , "
-				+ Colecciones.listaPreciosDetalle.ID_LISTA_PRECIO + " = ? , "
 				+ Colecciones.listaPreciosDetalle.LIMITEMAX + " = ? , "
 				+ Colecciones.listaPreciosDetalle.TIPOMAGNITUD + " = ? , "
 				+ Colecciones.listaPreciosDetalle.PRECIO + " = ? , "
@@ -168,15 +167,14 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			
 //			ps.setString(1, auxId);
 			ps.setDouble(1, listaPrecio.getLimitemin());
-			ps.setString(2, listaPrecio.getIdListaPrecio());
-			ps.setDouble(3, listaPrecio.getLimitemax());
-			ps.setString(4, listaPrecio.getTipomagnitud());
-			ps.setDouble(5, listaPrecio.getPrecio());
-			ps.setInt(6, ( listaPrecio.getEsfragil()?1:0));
-			ps.setDouble(7, listaPrecio.getImpuesto1());
-			ps.setDouble(8, listaPrecio.getImpuesto2());
-			ps.setDouble(9, listaPrecio.getPrecioTotal());
-			ps.setString(10, listaPrecio.getIdListaPrecioDet());
+			ps.setDouble(2, listaPrecio.getLimitemax());
+			ps.setString(3, listaPrecio.getTipomagnitud());
+			ps.setDouble(4, listaPrecio.getPrecio());
+			ps.setInt(5, ( listaPrecio.getEsfragil()?1:0));
+			ps.setDouble(6, listaPrecio.getImpuesto1());
+			ps.setDouble(7, listaPrecio.getImpuesto2());
+			ps.setDouble(8, listaPrecio.getPrecioTotal());
+			ps.setString(9, listaPrecio.getIdListaPrecioDet());
 			
 			registrosAfectados = ps.executeUpdate();
 			
@@ -188,7 +186,7 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 				Conex.close(cnn);
 			}
 			
-			log.info("Se realizo la modificacion del chofer " + listaPrecio.toString());
+			log.info("Detalle de Lista De Precio Modificado " + listaPrecio.toString());
 			
 			return retorno;
 		}
@@ -229,7 +227,7 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			return retorno;
 		}
 		
-		public boolean BorrarDatosByCabecera(String idLista, Usuario usuario) throws SQLException {
+		public boolean BorrarDatosByCabecera(String idLista, Usuario usuario)  {
 			Connection cnn = null;
 			PreparedStatement ps = null;		
 			Integer registrosAfectados = 0;
@@ -242,24 +240,31 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			Boolean retorno = false;
 			
 			//si existe una conexxion transaccional 
-			cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);	
 			
-			ps = cnn.prepareStatement(SQL_DELETE_BY_ID_LISTA);
-			ps.setString(1, idLista);
-//			revisarlineacodigoarriba
-			registrosAfectados = ps.executeUpdate();
 			
-			retorno=registrosAfectados>0?true:false;
+			try {
+				cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);	
+				ps = cnn.prepareStatement(SQL_DELETE_BY_ID_LISTA);
+				ps.setString(1, idLista);
+				registrosAfectados = ps.executeUpdate();
+				
+				retorno=true;
+			} catch (SQLException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+				retorno=false;
+			} finally {
 			
-			Conex.close(ps);
-			
-			if(connTrans==null) {
-				Conex.close(cnn);
+				Conex.close(ps);
+				
+				if(connTrans==null) {
+					Conex.close(cnn);
+				}
+				
 			}
 			
+			
 			log.info("Se realizo la baja de todo el detalle de Lista de Precio " + listaPrecio.toString());
-			
-			
 			
 			
 			return retorno;
@@ -278,7 +283,7 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			try {
 				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 				ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_ID_LISTA_PRECIO + " ORDER BY "
-						+ Colecciones.listaPreciosDetalle.LIMITEMIN + " ASC, " + Colecciones.listaPreciosDetalle.TIPOMAGNITUD);
+						+ Colecciones.listaPreciosDetalle.TIPOMAGNITUD + ", " + Colecciones.listaPreciosDetalle.LIMITEMIN + " ASC" );
 				ps.setString(1, IdListaPrecioCabecera);
 				rs=ps.executeQuery();
 				while(rs.next()) {
@@ -356,7 +361,7 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			listaPrecioDet.setImpuesto2(rs.getDouble(Colecciones.listaPreciosDetalle.IMPUESTO2));
 			listaPrecioDet.setPrecioTotal(rs.getDouble(Colecciones.listaPreciosDetalle.PRECIO_FINAL));
 			
-			log.debug("Se genero registro de la lista de choferes: " + listaPrecioDet.toString());
+			log.debug("Se genero registro del detalle de la lista de precios: " + listaPrecioDet.toString());
 			
 		}
 

@@ -198,9 +198,31 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 			case("EDITARLISTAPRECIODETALLE"):
 				try {
 					
-					ServicioListaPrecio.editarListaPrecioDet(req, resp, usuarioLogin);
+					String valor;
+					
+					List<ListaPrecioDetalle> listaActualizada=ServicioListaPrecio.editarListaPrecioDet(req, resp, usuarioLogin);
+					
+//					valorRetorno=ServicioListaPrecio.actualizacionGeneralPrecio(req, resp, usuarioLogin,idListaPrecio,tipoActualizacion,montoActualizacion);
+//					
+//					
+					
+					Gson gsonActualizarDetalles = new Gson();					
+					resp.setContentType("application/json");
+					resp.setCharacterEncoding("UTF-8");
+					if (listaActualizada!=null) {
+						valor = gsonActualizarDetalles.toJson(listaActualizada);
+					}else {
+						String valorRetorno = "false";
+						valor = gsonActualizarDetalles.toJson(valorRetorno);
+					}
+	    			PrintWriter printWriter = resp.getWriter();
+					printWriter.write(valor);
+					printWriter.close();	
+					
+					
+					
 				} catch (Exception e) {
-					e.printStackTrace();
+					log.error("Error al generar la modificacion de lista de precio" + e.getMessage() + e.getCause());
 				}
 				break;
 			case "CLONARLISTAPRECIO":

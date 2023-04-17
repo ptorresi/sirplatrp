@@ -35,7 +35,7 @@
       <div class="row">
         <div class="col-12 col-md-2 col-lg-3 col-xl-4"></div>
         <div class="col-12 col-md-8 col-lg-6 col-xl-4">
-          <div class="card h-100 bg-white mb-0 border-3 pb-5">
+          <div class="card h-100 bg-white mb-0 border-3 pb-2">
             <div class="card-header">
               <img
                 src="./images/Sirpla1_500_def.gif"
@@ -137,8 +137,12 @@
               </div>
             </form>
           </div>
+          <div class="row" style="font-size: 12px;">
+			<p><small>version: 0.7.3</small></p>
+			<p style="display: flex;justify-content: end;" ><small  style="margin-top: -33px;">DB: 230417-01</small></p>
+		</div>
         </div>
-
+		
         <div class="col-12 col-md-2 col-lg-3 col-xl-4"></div>
       </div>
     </div>

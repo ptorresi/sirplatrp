@@ -10,6 +10,8 @@
                 <input type="hidden" name="tipoABM" id="tipoABM">
                 <input type="hidden" name="idListaPrecioModalDet" id="idListaPrecioModalDet">
                 <input type="hidden" name="idListaPrecioDet" id="idListaPrecioDet">
+                <input class="d-none" type="number" name="precioFinalOculto" id="precioFinalOculto">
+                <input type="hidden" name="indice" id="indice">
                 <div class="row">
                   <div class="col-md-4">
                       <label for="txtLimiteMinimo" class="form-label">LimiteMinimo</label> 
@@ -38,9 +40,9 @@
               <div class="row">
               <div class="col-md-4">
                       <label for="txtPrecio" class="form-label">Precio</label> 
-                      <input id="txtPrecio" name="txtPrecio" type="number" step=".01" class="form-control" required />
+                      <input id="txtPrecio" name="txtPrecio" type="number" step=".01" oninput="deshabilitarBotonEnviar()" class="form-control" required />
                       <div class="invalid-feedback">
-                          El nombre es requerido
+                          El precio es requerido
                       </div>
                </div>
                 <div class="col-md-4">
@@ -53,23 +55,23 @@
                </div>
                <div class="col-md-4">
                       <label for="txtImpuesto1" class="form-label">IVA %</label> 
-                      <input id="txtImpuesto1" name="txtImpuesto1" type="number" step=".01" class="form-control"  />
+                      <input id="txtImpuesto1" name="txtImpuesto1" type="number" step=".01" oninput="deshabilitarBotonEnviar()" class="form-control"  />
                       
                </div>
                      </div>
                 <div class="row">
                <div class="col-md-4">
                       <label for="txtImpuesto2" class="form-label">Seguro %</label> 
-                      <input id="txtImpuesto2" name="txtImpuesto2" type="number" step=".01" class="form-control" />
+                      <input id="txtImpuesto2" name="txtImpuesto2" type="number" step=".01" oninput="deshabilitarBotonEnviar()" class="form-control" />
                       
                </div>
              
                 <div class="col-md-4">             
                       <label for="txtPrecioFinal" class="form-label">PrecioTotal</label>
-                  <div style="display: flex;">
+                  
                       <button type="button" onclick="calcularTotal()">Calcular</button>
                       <input id="txtPrecioFinal" name="txtPrecioFinal" value="0" type="number" step=".01" class="form-control" disabled  />
-                      </div> 
+                   	  
                </div>
                </div>
 
@@ -80,7 +82,7 @@
           
           <button type="button" class="btn btn-primary" id="submitListaPrecioDetalle" data-bs-dismiss="modal" > Guardar </button>
           
-    	   <button type="submit" class="btn btn-primary" id="modificarListaPrecioDetalle" data-bs-dismiss="modal"> Modificar </button>
+    	   <button type="button" class="btn btn-primary" id="modificarListaPrecioDetalle" data-bs-dismiss="modal" onclick="enviarModificacionDetalle(this)"> Modificar </button>
         
         	
         

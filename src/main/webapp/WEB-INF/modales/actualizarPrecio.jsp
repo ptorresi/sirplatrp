@@ -3,6 +3,7 @@
           <div class="modal-content">
             <div class="modal-header">
             <input type="hidden" name="mactlpIdListaPrecio" id="mactlpIdListaPrecio">
+            <input type="hidden" name="mactlpIndice" id="mactlpIndice">  
               <h5 class="modal-title" id="exampleModalLabel">Actualizar precio</h5>
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -27,7 +28,7 @@
                 </form>
                 </div>
             <div class="modal-footer">
-           <input type="submit" class="btn btn-primary" id="btnPrecioAct">
+           <input type="submit" class="btn btn-primary" id="btnPrecioAct" data-bs-dismiss="modal">
            </form>
            
             </div>
