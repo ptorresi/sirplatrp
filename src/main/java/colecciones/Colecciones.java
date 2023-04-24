@@ -56,7 +56,57 @@ public class Colecciones implements Serializable {
 		public static final String PRECIO_FINAL = "precioTotal";
 
 	}
+	public static class servicio{
+		public static final String NOMBRE_TABLA ="servicio";
+		public static final String ID ="idservicio";
+		public static final String IDCLIENTEREMITE = "idclienteremite";
+		public static final String NOMBRECLIENTEREMITE ="nombreclienteremite";
+		public static final String APELLIDOCLIENTEREMITE ="apellidoclienteremite";
+		public static final String DOMICILIOCLIENTEREMITE ="domicilioclienteremite";
+		public static final String EMAILCLIENTEREMITE ="emailclienteremite";
+		public static final String TELEFONOCLIENTEREMITE="telefonoclienteremite";
+		public static final String IDUBICACIONCLIENTEREMITE="idubicacionclienteremite";
+		public static final String IDCLIENTEDESTINO = "idclientedestino";
+		public static final String NOMBRECLIENTEDESTINO = "nombreclientedestino";
+		public static final String APELLIDOCLIENTEDESTINO = "apellidoclientedestino";
+		public static final String DOMICILIOCLIENTEDESTINO = "domicilioclientedestino";
+		public static final String EMAILCLIENTEDESTINO = "emailclientedestino";
+		public static final String TELEFONOCLIENTEDESTINO = "telefonoclientedestino";
+		public static final String IDUBICACIONDESTINO = "idubicaciondestino";
+		public static final String SEFRACCIONA = "sefracciona";
+		public static final String ESTADODESPACHO = "estadodespacho";
+		public static final String ESTADOCOBRO = "estadocobro";
+		public static final String NOTA = "nota";
+		public static final String USERNAME = "username";
+		public static final String IDEMPRESA = "idempresa";
+	}
 	
+	public static class servicioDet{
+		public static final String NOMBRE_TABLA ="servdet";
+		public static final String ID ="idservdet";
+		public static final String IDSERVICIO = "idservicio";
+		public static final String LINEADETALLE ="lineadetalle";
+		public static final String CANTIDAD ="cantidad";
+		public static final String REFERENCIA ="referencia";
+		public static final String DESCRIPCIONENVIO ="descripcionenvio";
+		public static final String VALORDECLARADO="valordeclarado";
+		public static final String PESO="peso";
+		public static final String LARGO = "largo";
+		public static final String ANCHO = "ancho";
+		public static final String ALTO = "alto";
+		public static final String VOLUMEN = "volumen";
+		public static final String IDLISTAPRECIO = "idlistaprecio";
+		public static final String PRECIOENVIO = "precioenvio";
+		public static final String PORCENTAJESEGURO = "porcentajeseguro";
+		public static final String MONTOSEGURO = "montoseguro";
+		public static final String PORCENTAJEDTO = "porcentajedto";
+		public static final String MONTODESCUENTO = "montodescuento";
+		public static final String MONTOTOTAL = "montototal";
+		public static final String SEDESPACHO = "sedespacho";
+		public static final String SECOBRO = "secobro";
+		public static final String IDEMPRESA = "idempresa";
+
+	}
 	//TODO Hacer Coleccion para listaPreciosDetalle
 
 	public static class Empresas{
