@@ -15,6 +15,10 @@ public class Servicio implements Serializable  {
 	private String nota;
 	private Usuario user;
 	private Empresa empresa;
+	
+   public Servicio() {
+		
+	}
 	public Servicio(String idServicio, Cliente origen, Cliente destino, Boolean seFracciona, String estadoDespacho,
 			String estadoCobro, String nota, Usuario user, Empresa empresa) {
 		super();
