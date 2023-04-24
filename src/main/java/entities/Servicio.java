@@ -7,24 +7,159 @@ public class Servicio implements Serializable  {
 	private static final long serialVersionUID = 1L;
 	
 	private String idServicio;
-	private String idClienteRemite;
-	private String nombreClienteRemite;
-	private String apellidoClienteRemite;
-	private String domicilioClienteRemite;
-	private String emailClienteRemite;
-	private String telefonoClienteRemite;
-	private String idUbicacionClienteRemite;
-	private String idClienteDestino;
-	private String nombreClienteDestino;
-	private String apellidoClienteDestino;
-	private String domicilioClienteDestino;
-	private String emailClienteDestino;
-	private String telefonoClienteDestino;
-	private String idUbicacionDestino;
+	private Cliente origen;
+	private Cliente destino;
 	private Boolean seFracciona;
 	private	String estadoDespacho;
 	private String estadoCobro;
 	private String nota;
-	private String username;
-	private String idempresa;
+	private Usuario user;
+	private Empresa empresa;
+	public Servicio(String idServicio, Cliente origen, Cliente destino, Boolean seFracciona, String estadoDespacho,
+			String estadoCobro, String nota, Usuario user, Empresa empresa) {
+		super();
+		this.idServicio = idServicio;
+		this.origen = origen;
+		this.destino = destino;
+		this.seFracciona = seFracciona;
+		this.estadoDespacho = estadoDespacho;
+		this.estadoCobro = estadoCobro;
+		this.nota = nota;
+		this.user = user;
+		this.empresa = empresa;
+	}
+	/**
+	 * @return the idServicio
+	 */
+	public String getIdServicio() {
+		return idServicio;
+	}
+	/**
+	 * @param idServicio the idServicio to set
+	 */
+	public void setIdServicio(String idServicio) {
+		this.idServicio = idServicio;
+	}
+	/**
+	 * @return the origen
+	 */
+	public Cliente getOrigen() {
+		return origen;
+	}
+	/**
+	 * @param origen the origen to set
+	 */
+	public void setOrigen(Cliente origen) {
+		this.origen = origen;
+	}
+	/**
+	 * @return the destino
+	 */
+	public Cliente getDestino() {
+		return destino;
+	}
+	/**
+	 * @param destino the destino to set
+	 */
+	public void setDestino(Cliente destino) {
+		this.destino = destino;
+	}
+	/**
+	 * @return the seFracciona
+	 */
+	public Boolean getSeFracciona() {
+		return seFracciona;
+	}
+	/**
+	 * @param seFracciona the seFracciona to set
+	 */
+	public void setSeFracciona(Boolean seFracciona) {
+		this.seFracciona = seFracciona;
+	}
+	/**
+	 * @return the estadoDespacho
+	 */
+	public String getEstadoDespacho() {
+		return estadoDespacho;
+	}
+	/**
+	 * @param estadoDespacho the estadoDespacho to set
+	 */
+	public void setEstadoDespacho(String estadoDespacho) {
+		this.estadoDespacho = estadoDespacho;
+	}
+	/**
+	 * @return the estadoCobro
+	 */
+	public String getEstadoCobro() {
+		return estadoCobro;
+	}
+	/**
+	 * @param estadoCobro the estadoCobro to set
+	 */
+	public void setEstadoCobro(String estadoCobro) {
+		this.estadoCobro = estadoCobro;
+	}
+	/**
+	 * @return the nota
+	 */
+	public String getNota() {
+		return nota;
+	}
+	/**
+	 * @param nota the nota to set
+	 */
+	public void setNota(String nota) {
+		this.nota = nota;
+	}
+	/**
+	 * @return the user
+	 */
+	public Usuario getUser() {
+		return user;
+	}
+	/**
+	 * @param user the user to set
+	 */
+	public void setUser(Usuario user) {
+		this.user = user;
+	}
+	/**
+	 * @return the empresa
+	 */
+	public Empresa getEmpresa() {
+		return empresa;
+	}
+	/**
+	 * @param empresa the empresa to set
+	 */
+	public void setEmpresa(Empresa empresa) {
+		this.empresa = empresa;
+	}
+	//hize hasta getters and seter
+	@Override
+	public String toString() {
+		return "Servicio [idServicio=" + idServicio + ", origen=" + origen + ", destino=" + destino + ", seFracciona="
+				+ seFracciona + ", estadoDespacho=" + estadoDespacho + ", estadoCobro=" + estadoCobro + ", nota=" + nota
+				+ ", user=" + user + ", empresa=" + empresa + "]";
+	}
+	@Override
+	public int hashCode() {
+		return Objects.hash(destino, empresa, estadoCobro, estadoDespacho, idServicio, nota, origen, seFracciona, user);
+	}
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj) {
+			return true;
+		}
+		if (!(obj instanceof Servicio)) {
+			return false;
+		}
+		Servicio other = (Servicio) obj;
+		return Objects.equals(destino, other.destino) && Objects.equals(empresa, other.empresa)
+				&& Objects.equals(estadoCobro, other.estadoCobro)
+				&& Objects.equals(estadoDespacho, other.estadoDespacho) && Objects.equals(idServicio, other.idServicio)
+				&& Objects.equals(nota, other.nota) && Objects.equals(origen, other.origen)
+				&& Objects.equals(seFracciona, other.seFracciona) && Objects.equals(user, other.user);
+	}
 }
