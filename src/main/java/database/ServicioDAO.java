@@ -47,8 +47,10 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 	 * Sentencias SQL
 	 */
 		private static final String SQL_BASE = "SELECT * FROM " + Colecciones.servicio.NOMBRE_TABLA ;
+		private static final String BY_ID = Colecciones.servicio.ID + " = ? ";
 		
 		private static final String BY_IDCLIENTEREMITE = Colecciones.servicio.IDCLIENTEREMITE + " = ? ";
+		
 		private static final String BY_APELLIDOCLIENTEREMITE = Colecciones.servicio.APELLIDOCLIENTEREMITE + " = ? ";
 		private static final String BY_DOMICILIOCLIENTEREMITE = Colecciones.servicio.DOMICILIOCLIENTEREMITE + " = ? ";
 		private static final String BY_EMAILCLIENTEREMITE = Colecciones.servicio.EMAILCLIENTEREMITE + " = ? ";
@@ -144,33 +146,35 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			auxId = Tools.newId();
 			
 			ps.setString(1, auxId);
-			ps.setString(2, servicio.getOrigen.Apellido()); //get origen
-			ps.setString(3, servicio.getApellido()); //get destino
-			ps.setBoolean(4, servicio.getSeFracciona());
-			ps.setString(5, servicio.getEstadoDespacho());
-			ps.setString(6, servicio.getEstadoCobro());
-			
-			ps.setString(7, servicio.getNota());
-			ps.setString(8, servicio.getEmail());//aca iria get user
-			ps.setString(9, servicio.getCalle());//aca empresa
-			ps.setString(10, servicio.getNumero());
-			ps.setString(11, servicio.getPiso());
-			ps.setString(12, servicio.getDto());
-			ps.setString(13, servicio.getCodPost());
-			ps.setString(14, servicio.getLocalidad());
-			ps.setString(15,servicio.getProvincia());
-			ps.setString(16, servicio.getPais());
-			ps.setString(17, usuario.getEmpresa().getIdEmpresa());
-			ps.setString(18, usuario.getUbicacion().getIdUbicacion());
-			ps.setString(19, usuario.getUserName());
+			ps.setString(2, servicio.getOrigen().getIdCliente());
+			ps.setString(3, servicio.getOrigen().getApellido()); //get origen
+			ps.setString(4, servicio.getOrigen().getCalle());//deberia ser doomicilio, creo q andaria asi
+			ps.setString(5, servicio.getOrigen().getEmail()); 
+			ps.setString(6, servicio.getOrigen().getTelefono());
+			ps.setString(7, servicio.getDestino().);//necesitaria IDUBICACIONCLIENTEREMITE
+			//creo que no tieene q ir id cliente remite
+			ps.setString(7, servicio.getDestino().getIdCliente());
+			ps.setString(8, servicio.getDestino().getNombre());
+			ps.setString(9, servicio.getDestino().getApellido());
+			ps.setString(10, servicio.getDestino().getCalle());//aca iria get domicilio
+			ps.setString(11, servicio.getDestino().getEmail());
+			ps.setString(12, servicio.getDestino().getTelefono());
+			ps.setString(13, servicio.getDestino().);//pide ubicacion, no sabria q poner
+			ps.setBoolean(14, servicio.getSeFracciona());
+			ps.setString(15, servicio.getEstadoDespacho());
+			ps.setString(16, servicio.getEstadoCobro());
+			ps.setString(17, servicio.getNota());
+			ps.setString(18, servicio.getOrigen().getNombre()); 			
+			ps.setString(19, usuario.getEmpresa().getIdEmpresa());
+			ps.setString(20, usuario.getUserName());
 			
 			registrosAfectados = ps.executeUpdate();
 			
 			if(registrosAfectados>0) {
-				servicio.setIdChoferes(auxId);
-				servicio.setUserName(usuario.getUserName());
-				servicio.setIdEmpresa(usuario.getEmpresa().getIdEmpresa());
-				servicio.setIdUbicacion(usuario.getUbicacion().getIdUbicacion());
+				servicio.setIdServicio(auxId);
+				servicio.setUser(usuario.getUserName());//uso metodo servicio setuser
+				servicio.getEmpresa(); //anteriormente, en esta linea habia un getidempresa, en servicios no esta defunido
+				servicio.setIdUbicacion(usuario.getUbicacion().getIdUbicacion()); //no hay ningun metodo en servicio q para ubicacion
 				
 				retorno = servicio;
 			}
@@ -338,23 +342,24 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			return (Object) servicio;
 		}
 		
-		public Chofer CargarClase(String nombre, String apellido, String nroRegistro, Usuario usuario) throws SQLException {
-			Chofer retorno = null;
+		public Servicio CargarClase(String nombre, String nombreCli, String nota, Usuario usuario) throws SQLException {
+			Servicio retorno = null;
 			Connection cnn = null;
 			PreparedStatement ps = null;
 			ResultSet rs = null;
 			
 			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 			
-			ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_NOMBRE + " AND " + BY_NROREGISTRO + " AND " + BY_EMPRESA );
+			//le puse by nota xq no hay un campo muy unico como en lista precio, chofer u otras.
+			ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_NOMBRECLIENTEREMITE + " AND " + BY_NOTA + " AND " + BY_IDEMPRESA );
 			ps.setString(1, nombre);
-			ps.setString(2, apellido);
-			ps.setString(3, nroRegistro);
+			ps.setString(2, nombreCli);
+			ps.setString(3, nota);
 			ps.setString(4, usuario.getEmpresa().getIdEmpresa());
 			rs=ps.executeQuery();
 			
 			while(rs.next()) {
-				retorno=new Chofer();
+				retorno=new Servicio();
 				CargarDatos(retorno, rs, usuario);
 				
 			}
@@ -389,7 +394,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				
 				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 				
-				ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_EMPRESA);
+				ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_IDEMPRESA);
 				ps.setString(1, usuario.getEmpresa().getIdEmpresa());
 				rs=ps.executeQuery();
 				while(rs.next()) {
@@ -418,26 +423,28 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			
 		}
 
-		private void CargarDatos(Chofer chofer, ResultSet rs, Usuario usuario) throws SQLException {
-			chofer.setIdChoferes(rs.getString(Colecciones.choferes.ID));
-			chofer.setNombre(rs.getString(Colecciones.choferes.NOMBRE));
-			chofer.setApellido(rs.getString(Colecciones.choferes.APELLIDO));
-			chofer.setNroRegistro(rs.getString(Colecciones.choferes.NUMERO_REGISTRO));
-			chofer.setCategoria(rs.getString(Colecciones.choferes.CATEGORIA_REGISTRO));
-			chofer.setVencimiento(rs.getDate(Colecciones.choferes.VENCIMIENTO_REGISTRO));
-			chofer.setEmail(rs.getString(Colecciones.choferes.EMAIL));
-			chofer.setCalle(rs.getString(Colecciones.choferes.CALLE));
-			chofer.setNumero(rs.getString(Colecciones.choferes.NUMERO));
-			chofer.setPiso(rs.getString(Colecciones.choferes.PISO));
-			chofer.setDto(rs.getString(Colecciones.choferes.DTO));
-			chofer.setCodPost(rs.getString(Colecciones.choferes.CODIGO_POSTAL));
-			chofer.setLocalidad(rs.getString(Colecciones.choferes.LOCALIDAD));
-			chofer.setProvincia(rs.getString(Colecciones.choferes.PROVINCIA));
-			chofer.setPais(rs.getString(Colecciones.choferes.PAIS));
-			chofer.setIdUbicacion(rs.getString(Colecciones.choferes.UBICACION));
-			chofer.setUserName(rs.getString(Colecciones.choferes.USERNAME));
-			chofer.setIdEmpresa(rs.getString(Colecciones.choferes.EMPRESA));
-			chofer.setTelefono(rs.getString(Colecciones.choferes.TELEFONO));
+		private void CargarDatos(Servicio servicio, ResultSet rs, Usuario usuario) throws SQLException {
+			servicio.setIdServicio(rs.getString(Colecciones.servicio.ID));
+			//me faltan los set. creo que estan bien creados, pero no se, xq me faltan muchos metoodos.
+			// no se si deberia instanciar el objeto de cliente tambien
+			servicio.set(rs.getString(Colecciones.servicio.APELLIDOCLIENTEREMITE));
+			servicio.set(rs.getString(Colecciones.servicio.IDCLIENTEREMITE));
+			servicio.setNroRegistro(rs.getString(Colecciones.servicio.NUMERO_REGISTRO));
+			servicio.setCategoria(rs.getString(Colecciones.servicio.CATEGORIA_REGISTRO));
+			servicio.setVencimiento(rs.getDate(Colecciones.servicio.VENCIMIENTO_REGISTRO));
+			servicio.setEmail(rs.getString(Colecciones.servicio.EMAIL));
+			servicio.setCalle(rs.getString(Colecciones.servicio.CALLE));
+			servicio.setNumero(rs.getString(Colecciones.servicio.NUMERO));
+			servicio.setPiso(rs.getString(Colecciones.servicio.PISO));
+			servicio.setDto(rs.getString(Colecciones.servicio.DTO));
+			servicio.setCodPost(rs.getString(Colecciones.servicio.CODIGO_POSTAL));
+			servicio.setLocalidad(rs.getString(Colecciones.servicio.LOCALIDAD));
+			servicio.setProvincia(rs.getString(Colecciones.servicio.PROVINCIA));
+			servicio.setPais(rs.getString(Colecciones.servicio.PAIS));
+			servicio.setIdUbicacion(rs.getString(Colecciones.servicio.UBICACION));
+			servicio.setUserName(rs.getString(Colecciones.servicio.USERNAME));
+			servicio.setIdEmpresa(rs.getString(Colecciones.servicio.EMPRESA));
+			servicio.setTelefono(rs.getString(Colecciones.servicio.TELEFONO));
 			
 			
 			log.debug("Se genero registro de la lista de choferes: " + chofer.toString());
