@@ -101,13 +101,6 @@ public static void agregarCamion(HttpServletRequest req, HttpServletResponse res
 
 
 
-
-
-
-
-
-
-
 @SuppressWarnings("unused")
 private static boolean GuardarServicio(HttpServletRequest req, HttpServletResponse resp, Servicio servicio, Usuario usuario) {
 	boolean retorno = false;
@@ -116,7 +109,7 @@ private static boolean GuardarServicio(HttpServletRequest req, HttpServletRespon
     
     try {
     	sD=(Servicio) (sDAO.AgregarDatos((Object) servicio, usuario));
-        if(! sD.getNroBien().equals(null)) {
+        if(! sD.getIdServicio().equals(null)) {
         	retorno=true;
         }
     } catch (SQLException ex) {
@@ -133,7 +126,7 @@ private static Movil AsignarDatosServicio (HttpServletRequest request, HttpServl
 	Servicio sD = new Servicio();
 	
 	
-	cam.setIdUbicacion (login.getUbicacion().getIdUbicacion()); 
+	sD.setIdUbicacion(login.getUbicacion().getIdUbicacion()); 
 	cam.setUserName(login.getUserName()); 
 	cam.setIdEmpresa (login.getEmpresa().getIdEmpresa()); 
 	cam.setMarca(request.getParameter("txtMarca"));
@@ -148,7 +141,7 @@ private static Movil AsignarDatosServicio (HttpServletRequest request, HttpServl
 	
 
 	
-return cam;
+return sD;
 }
 private static boolean ExisteCamion(HttpServletRequest request, HttpServletResponse response, Movil movil) throws ServletException, IOException, SQLException {
 boolean existeCamion = false;
