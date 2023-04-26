@@ -50,7 +50,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 		private static final String BY_ID = Colecciones.servicio.ID + " = ? ";
 		
 		private static final String BY_IDCLIENTEREMITE = Colecciones.servicio.IDCLIENTEREMITE + " = ? ";
-		
+		private static final String BY_NROSERVICIO = Colecciones.servicio.NROSERVICIO + " = ? ";		
 		private static final String BY_APELLIDOCLIENTEREMITE = Colecciones.servicio.APELLIDOCLIENTEREMITE + " = ? ";
 		private static final String BY_DOMICILIOCLIENTEREMITE = Colecciones.servicio.DOMICILIOCLIENTEREMITE + " = ? ";
 		private static final String BY_EMAILCLIENTEREMITE = Colecciones.servicio.EMAILCLIENTEREMITE + " = ? ";
@@ -80,6 +80,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 		private static final String SQL_INSERT =
 				"INSERT INTO " + Colecciones.servicio.NOMBRE_TABLA + " ( "
 				+ Colecciones.servicio.ID + ", "
+				+ Colecciones.servicio.NROSERVICIO + ", "
 				+ Colecciones.servicio.IDCLIENTEREMITE + ", "
 				+ Colecciones.servicio.APELLIDOCLIENTEREMITE + ", "
 				+ Colecciones.servicio.DOMICILIOCLIENTEREMITE + ", "
@@ -100,7 +101,9 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.servicio.NOMBRECLIENTEREMITE + " , "
 				+ Colecciones.servicio.IDEMPRESA + " , "
 				+ Colecciones.servicio.USERNAME +  
-				" ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+				
+				//poner un signo de pregunta x cada coleccion. no contar insert into
+				" ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 		
 //EL UPDATE Y DELETE TODAVIA NO LO TOQUE, ME ESTOY CENTRANDO AHORA EN EL ALTA.
 		private static final String SQL_UPDATE = 
@@ -146,35 +149,34 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			auxId = Tools.newId();
 			
 			ps.setString(1, auxId);
-			ps.setString(2, servicio.getOrigen().getIdCliente());
-			ps.setString(3, servicio.getOrigen().getApellido()); //get origen
-			ps.setString(4, servicio.getOrigen().getCalle());//deberia ser doomicilio, creo q andaria asi
-			ps.setString(5, servicio.getOrigen().getEmail()); 
-			ps.setString(6, servicio.getOrigen().getTelefono());
-			ps.setString(7, servicio.getDestino().);//necesitaria IDUBICACIONCLIENTEREMITE
-			//creo que no tieene q ir id cliente remite
-			ps.setString(7, servicio.getDestino().getIdCliente());
-			ps.setString(8, servicio.getDestino().getNombre());
-			ps.setString(9, servicio.getDestino().getApellido());
-			ps.setString(10, servicio.getDestino().getCalle());//aca iria get domicilio
-			ps.setString(11, servicio.getDestino().getEmail());
-			ps.setString(12, servicio.getDestino().getTelefono());
-			ps.setString(13, servicio.getDestino().);//pide ubicacion, no sabria q poner
-			ps.setBoolean(14, servicio.getSeFracciona());
-			ps.setString(15, servicio.getEstadoDespacho());
-			ps.setString(16, servicio.getEstadoCobro());
-			ps.setString(17, servicio.getNota());
-			ps.setString(18, servicio.getOrigen().getNombre()); 			
-			ps.setString(19, usuario.getEmpresa().getIdEmpresa());
-			ps.setString(20, usuario.getUserName());
+			ps.setString(2, servicio.getNroservicio());
+			ps.setString(3, servicio.getOrigen().getIdCliente());
+			ps.setString(4, servicio.getOrigen().getApellido()); 
+			ps.setString(5, servicio.getOrigen().getCalle() + " " + servicio.getOrigen().getNumero() + " " + servicio.getOrigen().getDto() + " " + servicio.getOrigen().getPiso() + " " + servicio.getOrigen().getCodPost() + " " + servicio.getOrigen().getLocalidad() + " " + servicio.getOrigen().getProvincia() );
+			ps.setString(6, servicio.getOrigen().getEmail()); 
+			ps.setString(7, servicio.getOrigen().getTelefono());
+			ps.setString(8, servicio.getOrigen().getusuario().getUbicacion().getIdUbicacion());
+			ps.setString(9, servicio.getDestino().getIdCliente());
+			ps.setString(10, servicio.getDestino().getNombre());
+			ps.setString(11, servicio.getDestino().getApellido());
+			ps.setString(12, servicio.getDestino().getCalle() + " " + servicio.getDestino().getNumero() + " " + servicio.getDestino().getDto() + " " + servicio.getDestino().getPiso() + " " + servicio.getDestino().getCodPost() + " " + servicio.getDestino().getLocalidad() + " " + servicio.getDestino().getProvincia()); 
+			ps.setString(13, servicio.getDestino().getEmail());
+			ps.setString(14, servicio.getDestino().getTelefono());
+			ps.setString(15, servicio.getDestino().getusuario().getUbicacion().getIdUbicacion());
+			ps.setBoolean(16, servicio.getSeFracciona());
+			ps.setString(17, servicio.getEstadoDespacho());
+			ps.setString(18, servicio.getEstadoCobro());
+			ps.setString(19, servicio.getNota());
+			ps.setString(20, servicio.getOrigen().getNombre()); 			
+			ps.setString(21, usuario.getEmpresa().getIdEmpresa());
+			ps.setString(22, usuario.getUserName());
 			
 			registrosAfectados = ps.executeUpdate();
 			
 			if(registrosAfectados>0) {
 				servicio.setIdServicio(auxId);
-				servicio.setUser(usuario.getUserName());//uso metodo servicio setuser
-				servicio.getEmpresa(); //anteriormente, en esta linea habia un getidempresa, en servicios no esta defunido
-				servicio.setIdUbicacion(usuario.getUbicacion().getIdUbicacion()); //no hay ningun metodo en servicio q para ubicacion
+				servicio.setUser(usuario);
+				servicio.setEmpresa(usuario.getEmpresa()); 
 				
 				retorno = servicio;
 			}
@@ -192,128 +194,93 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 
 		@Override
 		public boolean ModificarDatos(Object o, Usuario usuario) throws SQLException {
-			Connection cnn = null;
-			PreparedStatement ps = null;		
-			Integer registrosAfectados = 0;
-			
-			//Defino un objeto cliente 
-			Chofer chofer = new Chofer();
-			//le casteo el objeto o de los parametros
-			chofer = (Chofer) o;
+//			Connection cnn = null;
+//			PreparedStatement ps = null;		
+//			Integer registrosAfectados = 0;
+//			
+//			//Defino un objeto cliente 
+//			Chofer chofer = new Chofer();
+//			//le casteo el objeto o de los parametros
+//			chofer = (Chofer) o;
 			Boolean retorno = false;
-			
-			//si existe una conexxion transaccional 
-			cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);
-			
-			ps = cnn.prepareStatement(SQL_UPDATE);
-//			ps.setString(1, auxId);
-			ps.setString(1, chofer.getNombre());
-			ps.setString(2, chofer.getApellido());
-			ps.setString(3, chofer.getNroRegistro());
-			ps.setString(4, chofer.getCategoria());
-			ps.setDate(5, chofer.getVencimiento());
-			
-			ps.setString(6, chofer.getTelefono());
-			ps.setString(7, chofer.getEmail());
-			ps.setString(8, chofer.getCalle());
-			ps.setString(9, chofer.getNumero());
-			ps.setString(10, chofer.getPiso());
-			ps.setString(11, chofer.getDto());
-			ps.setString(12, chofer.getCodPost());
-			ps.setString(13, chofer.getLocalidad());
-			ps.setString(14,chofer.getProvincia());
-			ps.setString(15, chofer.getPais());
-			ps.setString(16, usuario.getEmpresa().getIdEmpresa());
-			ps.setString(17, usuario.getUbicacion().getIdUbicacion());
-			ps.setString(18, usuario.getUserName());
-			ps.setString(19,chofer.getIdChoferes());
-			
-			registrosAfectados = ps.executeUpdate();
-			
-			retorno=registrosAfectados>0?true:false;
-			
-			Conex.close(ps);
-			
-			if(connTrans==null) {
-				Conex.close(cnn);
-			}
-			
-			log.info("Se realizo la modificacion del chofer " + chofer.toString());
-			
+//			
+//			//si existe una conexxion transaccional 
+//			cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);
+//			
+//			ps = cnn.prepareStatement(SQL_UPDATE);
+////			ps.setString(1, auxId);
+//			ps.setString(1, chofer.getNombre());
+//			ps.setString(2, chofer.getApellido());
+//			ps.setString(3, chofer.getNroRegistro());
+//			ps.setString(4, chofer.getCategoria());
+//			ps.setDate(5, chofer.getVencimiento());
+//			
+//			ps.setString(6, chofer.getTelefono());
+//			ps.setString(7, chofer.getEmail());
+//			ps.setString(8, chofer.getCalle());
+//			ps.setString(9, chofer.getNumero());
+//			ps.setString(10, chofer.getPiso());
+//			ps.setString(11, chofer.getDto());
+//			ps.setString(12, chofer.getCodPost());
+//			ps.setString(13, chofer.getLocalidad());
+//			ps.setString(14,chofer.getProvincia());
+//			ps.setString(15, chofer.getPais());
+//			ps.setString(16, usuario.getEmpresa().getIdEmpresa());
+//			ps.setString(17, usuario.getUbicacion().getIdUbicacion());
+//			ps.setString(18, usuario.getUserName());
+//			ps.setString(19,chofer.getIdChoferes());
+//			
+//			registrosAfectados = ps.executeUpdate();
+//			
+//			retorno=registrosAfectados>0?true:false;
+//			
+//			Conex.close(ps);
+//			
+//			if(connTrans==null) {
+//				Conex.close(cnn);
+//			}
+//			
+//			log.info("Se realizo la modificacion del chofer " + chofer.toString());
+//			
 			return retorno;
 		}
 
 		@Override
 		public boolean BorrarDatos(Object o, Usuario usuario) throws SQLException {
-			Connection cnn = null;
-			PreparedStatement ps = null;		
-			Integer registrosAfectados = 0;
-			
-			//Defino un objeto cliente 
-			Chofer chofer = new Chofer();
-			//le casteo el objeto o de los parametros
-			chofer = (Chofer) o;
+//			Connection cnn = null;
+//			PreparedStatement ps = null;		
+//			Integer registrosAfectados = 0;
+//			
+//			//Defino un objeto cliente 
+//			Chofer chofer = new Chofer();
+//			//le casteo el objeto o de los parametros
+//			chofer = (Chofer) o;
 			Boolean retorno = false;
-			
-			//si existe una conexxion transaccional 
-			cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);	
-			
-			ps = cnn.prepareStatement(SQL_DELETE);
-			ps.setString(1, chofer.getIdChoferes());
-//			revisarlineacodigoarriba
-			registrosAfectados = ps.executeUpdate();
-			
-			retorno=registrosAfectados>0?true:false;
-			
-			Conex.close(ps);
-			
-			if(connTrans==null) {
-				Conex.close(cnn);
-			}
-			
-			log.info("Se realizo la baja del cliente " + chofer.toString());
+//			
+//			//si existe una conexxion transaccional 
+//			cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);	
+//			
+//			ps = cnn.prepareStatement(SQL_DELETE);
+//			ps.setString(1, chofer.getIdChoferes());
+////			revisarlineacodigoarriba
+//			registrosAfectados = ps.executeUpdate();
+//			
+//			retorno=registrosAfectados>0?true:false;
+//			
+//			Conex.close(ps);
+//			
+//			if(connTrans==null) {
+//				Conex.close(cnn);
+//			}
+//			
+//			log.info("Se realizo la baja del cliente " + chofer.toString());
 			
 			
 			
 			
 			return retorno;
 		}
-		public List<Chofer> ListarPorUbicacion(String idUbicacion, Usuario usuario) throws SQLException{
-			List<Chofer> choferes = new ArrayList<Chofer>();
-			Connection cnn = null;
-			PreparedStatement ps = null;
-			ResultSet rs = null;
-			Chofer chofer = null;
-			
-			try {
-				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
-				ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_UBICACION);
-				ps.setString(1, idUbicacion);
-				rs=ps.executeQuery();
-				while(rs.next()) {
-					chofer = new Chofer();
-					CargarDatos(chofer, rs, usuario);
-					choferes.add(chofer);
-				}	
-				
-			} catch (SQLException e) {
-				// TODO Auto-generated catch block
-				log.error("Error al generar la lista de Equipos por Ubicacion " + e.getMessage() + " " + e.getCause());
-				choferes = null;
-			} finally {
-				Conex.close(rs);
-				Conex.close(ps);
-				if(connTrans == null) {
-					Conex.close(cnn);
-				}
-			}
-			
-			log.info("Se genero la lista de moviles por ubicacion " + choferes.toString());
-			return choferes;
-			
-		}
-
-
+		
 		@Override
 		public Object CargarClase(Object o, Usuario usuario) throws SQLException {
 			Servicio servicio = null;
@@ -342,7 +309,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			return (Object) servicio;
 		}
 		
-		public Servicio CargarClase(String nombre, String nombreCli, String nota, Usuario usuario) throws SQLException {
+		public Servicio CargarClase(String nombre, String nombreCli, Usuario usuario) throws SQLException {
 			Servicio retorno = null;
 			Connection cnn = null;
 			PreparedStatement ps = null;
@@ -351,11 +318,10 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 			
 			//le puse by nota xq no hay un campo muy unico como en lista precio, chofer u otras.
-			ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_NOMBRECLIENTEREMITE + " AND " + BY_NOTA + " AND " + BY_IDEMPRESA );
+			ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_NOMBRECLIENTEREMITE + " AND " + BY_IDEMPRESA );
 			ps.setString(1, nombre);
 			ps.setString(2, nombreCli);
-			ps.setString(3, nota);
-			ps.setString(4, usuario.getEmpresa().getIdEmpresa());
+			ps.setString(3, usuario.getEmpresa().getIdEmpresa());
 			rs=ps.executeQuery();
 			
 			while(rs.next()) {
@@ -384,70 +350,83 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 
 		@Override
 		public List<?> Listar(Usuario usuario) throws SQLException {
-			List<Chofer> listaChoferes = new ArrayList<Chofer>();
-			Connection cnn = null;
-			PreparedStatement ps = null;
-			ResultSet rs = null;
-			Chofer chofer = null;
+//			List<Chofer> listaChoferes = new ArrayList<Chofer>();
+//			Connection cnn = null;
+//			PreparedStatement ps = null;
+//			ResultSet rs = null;
+//			Chofer chofer = null;
+//			
+//			try {
+//				
+//				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+//				
+//				ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_IDEMPRESA);
+//				ps.setString(1, usuario.getEmpresa().getIdEmpresa());
+//				rs=ps.executeQuery();
+//				while(rs.next()) {
+//					chofer=new Chofer();
+//					CargarDatos(chofer,rs,usuario);
+//					listaChoferes.add(chofer);
+//				}
+//			} catch(Exception e) {
+//				log.error("Error al generar la lista de choferes - " + e.getMessage() 
+//				+ e.getCause());
+//				listaChoferes = null ;
+//				
+//			}finally{
+//				Conex.close(rs);
+//				Conex.close(ps);
+//				if(connTrans == null) {
+//					Conex.close(cnn);
+//				}
+//			}
+//		
+//			
+//			log.debug("Se genero la lista de choferes " + listaChoferes);
 			
-			try {
-				
-				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
-				
-				ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_IDEMPRESA);
-				ps.setString(1, usuario.getEmpresa().getIdEmpresa());
-				rs=ps.executeQuery();
-				while(rs.next()) {
-					chofer=new Chofer();
-					CargarDatos(chofer,rs,usuario);
-					listaChoferes.add(chofer);
-				}
-			} catch(Exception e) {
-				log.error("Error al generar la lista de choferes - " + e.getMessage() 
-				+ e.getCause());
-				listaChoferes = null ;
-				
-			}finally{
-				Conex.close(rs);
-				Conex.close(ps);
-				if(connTrans == null) {
-					Conex.close(cnn);
-				}
-			}
-		
-			
-			log.debug("Se genero la lista de choferes " + listaChoferes);
-			
-			return listaChoferes;
-			
+			//return listaChoferes;
+			return null;
 			
 		}
 
 		private void CargarDatos(Servicio servicio, ResultSet rs, Usuario usuario) throws SQLException {
+			
 			servicio.setIdServicio(rs.getString(Colecciones.servicio.ID));
-			//me faltan los set. creo que estan bien creados, pero no se, xq me faltan muchos metoodos.
-			// no se si deberia instanciar el objeto de cliente tambien
-			servicio.set(rs.getString(Colecciones.servicio.APELLIDOCLIENTEREMITE));
-			servicio.set(rs.getString(Colecciones.servicio.IDCLIENTEREMITE));
-			servicio.setNroRegistro(rs.getString(Colecciones.servicio.NUMERO_REGISTRO));
-			servicio.setCategoria(rs.getString(Colecciones.servicio.CATEGORIA_REGISTRO));
-			servicio.setVencimiento(rs.getDate(Colecciones.servicio.VENCIMIENTO_REGISTRO));
-			servicio.setEmail(rs.getString(Colecciones.servicio.EMAIL));
-			servicio.setCalle(rs.getString(Colecciones.servicio.CALLE));
-			servicio.setNumero(rs.getString(Colecciones.servicio.NUMERO));
-			servicio.setPiso(rs.getString(Colecciones.servicio.PISO));
-			servicio.setDto(rs.getString(Colecciones.servicio.DTO));
-			servicio.setCodPost(rs.getString(Colecciones.servicio.CODIGO_POSTAL));
-			servicio.setLocalidad(rs.getString(Colecciones.servicio.LOCALIDAD));
-			servicio.setProvincia(rs.getString(Colecciones.servicio.PROVINCIA));
-			servicio.setPais(rs.getString(Colecciones.servicio.PAIS));
-			servicio.setIdUbicacion(rs.getString(Colecciones.servicio.UBICACION));
-			servicio.setUserName(rs.getString(Colecciones.servicio.USERNAME));
-			servicio.setIdEmpresa(rs.getString(Colecciones.servicio.EMPRESA));
-			servicio.setTelefono(rs.getString(Colecciones.servicio.TELEFONO));
 			
 			
-			log.debug("Se genero registro de la lista de choferes: " + chofer.toString());
+			Cliente origen = new Cliente();
+			Cliente destino = new Cliente();
+			
+			ClienteDAO cD = new ClienteDAO();
+			
+			origen.setIdCliente(rs.getString(Colecciones.servicio.IDCLIENTEREMITE));
+			origen.setNombre(rs.getString(Colecciones.servicio.NOMBRECLIENTEREMITE));
+			origen.setApellido(rs.getString(Colecciones.servicio.APELLIDOCLIENTEREMITE));
+			origen.setDomicilio(rs.getString(Colecciones.servicio.NOMBRECLIENTEREMITE));//aca tendre q concatenar todo como arriba
+			origen.setEmail(rs.getString(Colecciones.servicio.EMAILCLIENTEREMITE));
+			origen.setTelefono(rs.getString(Colecciones.servicio.TELEFONOCLIENTEREMITE));
+			origen.setUbicacion(rs.getString(Colecciones.servicio.NOMBRECLIENTEREMITE));//va?
+
+			origen=(Cliente) cD.CargarClase(origen, usuario);
+			
+			destino.setIdCliente(rs.getString(Colecciones.servicio.IDCLIENTEDESTINO));
+			destino.setNombre(rs.getString(Colecciones.servicio.NOMBRECLIENTEDESTINO));
+			destino.setApellido(rs.getString(Colecciones.servicio.APELLIDOCLIENTEDESTINO));
+			destino.setDomicilio(rs.getString(Colecciones.servicio.APELLIDOCLIENTEDESTINO));//aca tendre q concatenar todo como arriba
+			destino.setEmail(rs.getString(Colecciones.servicio.EMAILCLIENTEDESTINO));
+			destino.setTelefono(rs.getString(Colecciones.servicio.TELEFONOCLIENTEDESTINO));
+			destino.setUbicacion(rs.getString(Colecciones.servicio.NOMBRECLIENTEREMITE));//va??
+
+			destino= (Cliente) cD.CargarClase(destino, usuario);
+			
+			servicio.setNroservicio(rs.getString(Colecciones.servicio.NROSERVICIO));
+			servicio.setEstadoDespacho(rs.getString(Colecciones.servicio.ESTADODESPACHO));
+			servicio.setEstadoCobro(rs.getString(Colecciones.servicio.ESTADOCOBRO));
+			servicio.setNota(rs.getString(Colecciones.servicio.NOTA));
+			
+			servicio.setOrigen(origen);
+			servicio.setDestino(destino);
+			
 			
 		}
 
@@ -455,9 +434,6 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 
 		
 
-	
-	/**
-	 * 
-	 */
+
 
 }

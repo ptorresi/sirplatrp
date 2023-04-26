@@ -59,6 +59,7 @@ public class Colecciones implements Serializable {
 	public static class servicio{
 		public static final String NOMBRE_TABLA ="servicio";
 		public static final String ID ="idservicio";
+		public static final String NROSERVICIO ="numeroservicio";
 		public static final String IDCLIENTEREMITE = "idclienteremite";
 		public static final String NOMBRECLIENTEREMITE ="nombreclienteremite";
 		public static final String APELLIDOCLIENTEREMITE ="apellidoclienteremite";
