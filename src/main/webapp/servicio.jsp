@@ -27,10 +27,10 @@
 <div class="header">
 		<span>Listado de Servicios</span>
 						<div style="display:flex;">
-				<button id="btnNuevoChofer" data-bs-toggle="modal" data-bs-target="#modalChofer" onclick="mostrarNuevo()">Nuevo Servicio</button> 
-				<a href="${pageContext.request.contextPath}/echo.jsp" class="nav-link" id="btnNuevoChofer" data-bs-toggle="modal" data-bs-target="#modalChofer" onclick="mostrarNuevo()">Realizado</a> 
-				<a href="encamino.jsp" class="nav-link" id="btnNuevoChofer" data-bs-toggle="modal" data-bs-target="#modalChofer" onclick="mostrarNuevo()">En camino</a> 
-				<a href="pendiente.jsp" class="nav-link" id="btnNuevoChofer" data-bs-toggle="modal" data-bs-target="#modalChofer" onclick="mostrarNuevo()">Pendiente</a> 
+				<a class="btn btn-primary" href="${pageContext.request.contextPath}/nuevoservice.jsp" id="btnNuevoServicio">Nuevo Servicio</a> 
+				<a href="${pageContext.request.contextPath}/echo.jsp" class="nav-link">Realizado</a> 
+				<a href="${pageContext.request.contextPath}/encamino.jsp" class="nav-link">En camino</a> 
+				<a href="${pageContext.request.contextPath}/pendiente.jsp" class="nav-link" >Pendiente</a> 
 		</div>
 
 </div>
@@ -101,7 +101,7 @@
 		<script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
 		
 		<!-- Inicializacion DataTable -->
-				<script src="./js/funcionchofer.js"></script>
+			<!--  	<script src="./js/funcionchofer.js"></script> -->
 		
 		<script >
 		$(document).ready(function() {
