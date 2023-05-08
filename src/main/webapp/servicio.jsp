@@ -25,13 +25,26 @@
 
 <div class="container">
 <div class="header">
-		<span>Listado de Servicios</span>
-						<div style="display:flex;">
+<div class="mb-1">
+		<h5>Listado de Servicios</h5>
+	</div>
+		<br>
+						<div style="display:flex;justify-content: end;margin-top: -14px;"">
 				<a class="btn btn-primary" href="${pageContext.request.contextPath}/nuevoservice.jsp" id="btnNuevoServicio">Nuevo Servicio</a> 
-				<a href="${pageContext.request.contextPath}/echo.jsp" class="nav-link">Realizado</a> 
+				</div>
+				<ul class="nav nav-tabs" style="margin-top: -38px;">
+				  <li class="nav-item">
+				<a href="${pageContext.request.contextPath}/pendiente.jsp" class="nav-link">Pendiente</a> 
+				  </li>
+				  <li class="nav-item">
 				<a href="${pageContext.request.contextPath}/encamino.jsp" class="nav-link">En camino</a> 
-				<a href="${pageContext.request.contextPath}/pendiente.jsp" class="nav-link" >Pendiente</a> 
-		</div>
+				  </li>
+				  <li class="nav-item">
+				<a href="${pageContext.request.contextPath}/echo.jsp" class="nav-link" >Realizado</a> 
+                 </li>
+		</ul>
+		
+	
 
 </div>
 	
