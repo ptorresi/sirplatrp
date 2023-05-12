@@ -49,6 +49,19 @@ public class ServicioServicio implements Serializable {
 					+ e.getMessage() + " " + e.getCause());
 		}
 	}
+	
+	public static void mostrarAltaServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		HttpSession session = req.getSession();
+		session.setAttribute("usuario", usuarioLogin);
+		req.setAttribute("nuevoservice.jsp", cargarListaServicio(usuarioLogin)) ;
+		
+		try {
+			req.getRequestDispatcher("servicio.jsp").forward(req, resp);
+		} catch (ServletException | IOException e) {
+			log.error("Error al intentar mostrar la lista de servicio " 
+					+ e.getMessage() + " " + e.getCause());
+		}
+	}
 
 	@SuppressWarnings("unchecked")
 	private static Object cargarListaServicio(Usuario usuarioLogin) {
