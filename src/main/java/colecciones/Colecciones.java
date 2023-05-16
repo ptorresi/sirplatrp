@@ -131,10 +131,25 @@ public class Colecciones implements Serializable {
 				 
 	}
 	
+	public static class configuracion{
+		// Nombre de la tabla
+	    public static final String NOMBRE_TABLA = "configuracion";
+
+	    // Columnas de la tabla
+	    public static final String ID_CONFIGURACION = "idconfiguracion";
+	    public static final String NOMBRE_CONFIGURACION = "nombreconfiguracion";
+	    public static final String VALOR_CONFIGURABLE = "valorconfigurable";
+	    public static final String DESCRIPCION = "descripcion";
+	    public static final String CODIGO_CONFIGURACION = "codigoconfiguracion";
+	    public static final String ID_EMPRESA = "idempresa";
+	    public static final String ID_UBICACION="idubicacion";
+	}
+	
 	
 	public static final Integer TIPOPERMISO_ADMINISTRADOR = 1;
 	public static final Integer TIPOPERMISO_SUPERUSUARIO = 2;
 	public static final Integer TIPOPERMISO_USUARIO = 3;
 	
-	
+	public static final String NUEVO_SERVICIO = "NUEVOSERVICIO";
+	public static final String NUEVO_DESPACHO = "NUEVODESPACHO";
 }
