@@ -94,6 +94,15 @@
 	<!--  	<script src="./js/funcionchofer.js"></script> -->
 
 	<script>
+	
+		$(document).ready(function() {
+		    var table = $('#examplePendiente').DataTable( {
+		        responsive: true,
+		        language: {
+		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
+		        }
+		    } )
+		});
 		
 	</script>
 </body>

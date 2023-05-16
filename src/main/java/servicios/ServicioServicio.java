@@ -135,7 +135,7 @@ private static boolean GuardarServicio(HttpServletRequest req, HttpServletRespon
 	return retorno;
 }
 
-private static Movil AsignarDatosServicio (HttpServletRequest request, HttpServletResponse response,Usuario login) {
+private static Servicio AsignarDatosServicio (HttpServletRequest request, HttpServletResponse response,Usuario login) {
 	Servicio sD = new Servicio();
 	
 	

@@ -29,40 +29,7 @@
 					</thead>
 					<tbody>
 						<!-- Para que ande en vscode comentar -->
-						<c:forEach var="choferes" items="${listaChoferes}"
-							varStatus="orderCho">
-							<tr>
-
-								<td>${orderCho.count}</td>
-								<td class="visually-hidden" id="idChofer_${orderCho.count}"><a>${choferes.idChoferes}</a></td>
-								<td id="calle_${orderCho.count}" class="visually-hidden"><a>${choferes.calle}</a></td>
-								<td id="numero_${orderCho.count}" class="visually-hidden"><a>${choferes.numero}</a></td>
-								<td id="piso_${orderCho.count}" class="visually-hidden"><a>${choferes.piso}</a></td>
-								<td id="dto_${orderCho.count}" class="visually-hidden"><a>${choferes.dto}</a></td>
-								<td id="codPost_${orderCho.count}" class="visually-hidden"><a>${choferes.codPost}</a></td>
-								<td id="provincia_${orderCho.count}" class="visually-hidden"><a>${choferes.provincia}</a></td>
-								<td id="localidad_${orderCho.count}" class="visually-hidden"><a>${choferes.localidad}</a></td>
-								<td id="pais_${orderCho.count}" class="visually-hidden"><a>${choferes.pais}</a></td>
-								<td id="nombre_${orderCho.count}"><a>${choferes.nombre}</a></td>
-								<td id="apellido_${orderCho.count}"><a>${choferes.apellido}</a></td>
-								<td id="nroRegistro_${orderCho.count}"><a>${choferes.nroRegistro}</a></td>
-								<td id="categoria_${orderCho.count}"><a>${choferes.categoria}</a></td>
-								<td id="vencimiento_${orderCho.count}"><a>${choferes.vencimiento}</a></td>
-								<td>
-									<button type="button" class="btn btn-light"
-										data-bs-toggle="modal" data-bs-placement="top"
-										data-bs-target="#modalChofer" title="Seleccionar"
-										id="btnEditarChofer_${orderCho.count}" name="btnEditarChofer"
-										onclick="detectarChofer(this)">
-										<i class="fa-solid fa-pen-to-square"></i>
-									</button>
-
-
-								</td>
-								<!--         			le mando el usuario arriba. ver dsp si se usa. -->
-							</tr>
-
-						</c:forEach>
+						
 					</tbody>
 				</table>				
 			</div>

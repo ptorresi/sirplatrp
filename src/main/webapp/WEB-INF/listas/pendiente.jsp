@@ -81,15 +81,6 @@
 		<!-- Vinculo de responsive Datatables -->
 		<script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
 		
-		<script >
-		$(document).ready(function() {
-		    var table = $('#examplePendiente').DataTable( {
-		        responsive: true,
-		        language: {
-		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
-		        }
-		    } )
-		});
-		</script>
+
 </body>
 </html>
