@@ -3,7 +3,9 @@ package tools;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
+import java.time.format.TextStyle;
 import java.util.Date;
+import java.util.Locale;
 import java.util.UUID;
 
 public class Tools {
@@ -33,5 +35,23 @@ public class Tools {
 		Date diaDeHoy=new Date(millis);
 		return diaDeHoy;
 	
+	}
+	
+	public static Integer MesActual() {
+		int mes;
+		
+		LocalDate dia = LocalDate.now();
+		mes = dia.getMonthValue();
+		
+		return mes;
+	}
+	
+	public static String TresLetrasNombreMesActual() {
+		LocalDate dia = LocalDate.now();
+        int mes = dia.getMonthValue();
+        String nombreMes = dia.getMonth().getDisplayName(TextStyle.SHORT, Locale.getDefault());
+        String tresLetrasMes = nombreMes.substring(0, 3);
+        
+        return tresLetrasMes;
 	}
 }
