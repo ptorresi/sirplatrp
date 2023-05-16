@@ -18,25 +18,33 @@
            <div class="container">
 				<h5 class="modal-title" id="modalFichaChoferesTitle">Nuevo Servicio</h5>
 				<br>
+				<div class="d-grid" style="grid-template-columns: 1fr 1fr 1fr;"> 
 				        <div> 
 						<button class="btn btn-primary" data-bs-toggle="modal" 
         					data-bs-placement="top" data-bs-target="#modalSelectCliente"> Destino</button>
 						<button class=" btn btn-primary" data-bs-toggle="modal" 
         					data-bs-placement="top" data-bs-target="#modalSelectCliente" > Origen</button>
-        					<div>
+        				<div >
         					<br>
         					<label class="form-check-label" for="chkSeFracciona">
 							    Se Fracciona?
 							</label>
         					<input class="form-check-input" type="checkbox" value="" id="chkSeFracciona" name="chkSeFracciona">
 					</div>
-					</div>
-					<div class="" style="display: flex;justify-content: end; margin-top:-87px;">
-						<div class="">
-                          <div style="display: grid;grid-template-columns: 1fr 1fr;">
+        		   </div>
+        				   <div class="d-grid" style="justify-content: center;">
+        					<div class="" >
+        					<p class="destinoParrafo"> Destino: Julian Ariel Colli</p>
+        					<p class="origenParrafo"> Origen: Pablo Torresi </p>
+        					</div>
+        					</div>
+
+        					
+						<div class="d-grid" style="justify-content: center;">
+                          <div class="">
 							<h6>Numero Servicio: </h6>
 							<h6> (tabla configuracion) </h6>
-							</div>
+							
 							<p id="diaHoy"></p>
 							<p class="btn" title="Detalles Servicio"data-bs-toggle="modal" 
         					data-bs-placement="top" data-bs-target="#modalServicioDetalle"><i class='bx bxs-plus-circle'></i></p>	
@@ -45,7 +53,7 @@
 						</div>
 					</div>
 					<br>
-					
+					</div>
 <!-- 					otro datatable que contenga la opcion de agregar detalle del servicio -->
 					
 <!-- 					dsp me faltaria boton de detalle servicio q es como en la maqueta -->
@@ -61,11 +69,11 @@
             <tr>
                 <th data-priority="1">#</th>
                 <th class="visually-hidden">idServicio</th>
-                <th data-priority="1">NombreApellidoClienteRemite</th>
-                <th data-priority="1">NombreApellidoClienteDestino</th>
                 <th data-priority="1">Cantidad</th>
-                <th data-priority="3">Descripcion</th>
-                <th data-priority="2">Volumen</th>
+                <th data-priority="1">Cantidad Bultos</th>
+                <th data-priority="1">Descripcion</th>
+                <th data-priority="3">Magnitud</th>
+                <th data-priority="2">Precio</th>
 				<th data-priority="5">Acciones</th>
                
          </tr>

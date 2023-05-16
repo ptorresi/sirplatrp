@@ -20,11 +20,12 @@
                 <th data-priority="1">#</th>
                 <th class="visually-hidden">idServicio</th>
                 <th data-priority="1">Numero de Servicio</th>
-                <th data-priority="1">Se Fracciona</th>
-                <th data-priority="1">Estado de cobro</th>
-                <th data-priority="3">Estado despacho</th>
-                <th data-priority="2">Nota</th>
-				<th data-priority="5">Acciones</th>
+                <th data-priority="1">Origen</th>
+                <th data-priority="1">Desino</th>
+                 <th data-priority="2">Valor D</th>
+                 <th data-priority="5">Seguro</th>
+                 <th data-priority="2">Precio</th>
+				<th data-priority="1">Acciones</th>
                
          </tr>
         </thead>
@@ -47,6 +48,8 @@
 					<td id="nroRegistro_${orderCho.count}">${choferes.nroRegistro}</td>
 					<td id="categoria_${orderCho.count}">${choferes.categoria}</td>
 					<td id="vencimiento_${orderCho.count}">${choferes.vencimiento}</td>
+										<td id="vencimiento_${orderCho.count}">${choferes.vencimiento}</td>
+					
 					<td>
 						<button type="button" class="btn btn-light" data-bs-toggle="modal" 
         					data-bs-placement="top" data-bs-target="#modalChofer"  title="Editar Chofer"
