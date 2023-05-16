@@ -18,6 +18,7 @@
            <div class="container">
 				<h5 class="modal-title" id="modalFichaChoferesTitle">Nuevo Servicio</h5>
 				<br>
+<<<<<<< HEAD
 				<div class="d-grid" style="grid-template-columns: 1fr 1fr 1fr;"> 
 				        <div> 
 						<button class="btn btn-primary" data-bs-toggle="modal" 
@@ -74,46 +75,39 @@
                 <th data-priority="1">Descripcion</th>
                 <th data-priority="3">Magnitud</th>
                 <th data-priority="2">Precio</th>
-				<th data-priority="5">Acciones</th>
-               
-         </tr>
-        </thead>
-        <tbody>
-        <!-- Para que ande en vscode comentar -->
-        	 <c:forEach var="choferes" items="${listaChoferes}" varStatus="orderCho">
-        		<tr>
-        			<td>${orderCho.count}</td>
-        			<td class="visually-hidden" id="idChofer_${orderCho.count}">${choferes.idChoferes}</td>
-        			 <td id="calle_${orderCho.count}" class="visually-hidden">${choferes.calle}</td>
-        			 <td id="numero_${orderCho.count}" class="visually-hidden">${choferes.numero}</td>
-        			 <td id="piso_${orderCho.count}" class="visually-hidden">${choferes.piso}</td>
-        			 <td id="dto_${orderCho.count}" class="visually-hidden">${choferes.dto}</td>
-        			 <td id="codPost_${orderCho.count}" class="visually-hidden">${choferes.codPost}</td>
-        			 <td id="provincia_${orderCho.count}" class="visually-hidden">${choferes.provincia}</td>
-        			 <td id="localidad_${orderCho.count}" class="visually-hidden">${choferes.localidad}</td>
-        			 <td id="pais_${orderCho.count}" class="visually-hidden">${choferes.pais}</td>
-        			<td id="nombre_${orderCho.count}">${choferes.nombre}</td>
-				     <td id="apellido_${orderCho.count}">${choferes.apellido}</td>
-					<td id="nroRegistro_${orderCho.count}">${choferes.nroRegistro}</td>
-					<td id="categoria_${orderCho.count}">${choferes.categoria}</td>
-					<td id="vencimiento_${orderCho.count}">${choferes.vencimiento}</td>
-					<td>
-						<button type="button" class="btn btn-light" data-bs-toggle="modal" 
-        					data-bs-placement="top" data-bs-target="#modalChofer"  title="Editar Chofer"
-        					id="btnEditarChofer_${orderCho.count}" name="btnEditarChofer"
-        					onclick="detectarChofer(this)"><i class="fa-solid fa-pen-to-square"></i></button>
-        				<a type="button" class="btn btn-light" 
-        					href="${pageContext.request.contextPath}/sirplaTransporteServletChofer?accion=BAJACHOFER&&usuario=<%= usuariologin.getIdUsuario()%>&id=${choferes.idChoferes}"
-        					id="btnBorrarCliente_${orderCho.count}" 
-        					data-bs-placement="top" title="Borrar"><i class="fa-solid fa-trash-can"></i></a>
-        				
-                    </td>
-<!--         			le mando el usuario arriba. ver dsp si se usa. -->
-        		</tr>
-        	
-        	</c:forEach>
-        </tbody>
-    </table>
+=======
+				        <div> 
+						<button class="btn btn-primary" data-bs-toggle="modal" 
+        					data-bs-placement="top" data-bs-target="#modalSelectCliente"> Destino</button>
+						<button class=" btn btn-primary" data-bs-toggle="modal" 
+        					data-bs-placement="top" data-bs-target="#modalSelectCliente" > Origen</button>
+        					<div>
+        					<br>
+        					<label class="form-check-label" for="chkSeFracciona">
+							    Se Fracciona?
+							</label>
+        					<input class="form-check-input" type="checkbox" value="" id="chkSeFracciona" name="chkSeFracciona">
+					</div>
+					</div>
+					<div class="" style="display: flex;justify-content: end; margin-top:-87px;">
+						<div class="">
+                          <div style="display: grid;grid-template-columns: 1fr 1fr;">
+							<h6>Numero Servicio: </h6>
+							<h6> (tabla configuracion) </h6>
+							</div>
+							<p id="diaHoy"></p>
+							<p class="btn" title="Detalles Servicio"data-bs-toggle="modal" 
+        					data-bs-placement="top" data-bs-target="#modalServicioDetalle"><i class='bx bxs-plus-circle'></i></p>	
+        					<p class=" btn" data-bs-toggle="modal" 
+        					data-bs-placement="top" data-bs-target="#modalNota" > <i class="bx bx-notepad"></i></p>
+						</div>
+					</div>
+					<br>
+					
+<!-- 					otro datatable que contenga la opcion de agregar detalle del servicio -->
+					
+<!-- 					dsp me faltaria boton de detalle servicio q es como en la maqueta -->
+
 
 					<div class="modal-footer">
 					<div>
@@ -133,15 +127,26 @@
 		<!-- Vinculo de responsive Datatables -->
 		<script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
 		
+		
+		
 		<script >
 		$(document).ready(function() {
-		    var table = $('#example').DataTable( {
+		    var table = $('#clientesDatatable').DataTable( {
 		        responsive: true,
 		        language: {
 		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
 		        }
 		    } )
-		});
+		});				
+		 var table = $('#example').DataTable( {
+		        responsive: true,
+		        language: {
+		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
+		        }
+		    } )
+		   
+		} );
+			
 		</script>
 		
 		<script type="text/javascript">

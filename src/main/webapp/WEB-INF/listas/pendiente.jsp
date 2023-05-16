@@ -2,6 +2,10 @@
     pageEncoding="ISO-8859-1"%>
 <jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>	
 
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<fmt:setLocale value="es_AR" />
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -49,7 +53,6 @@
 					<td id="categoria_${orderCho.count}">${choferes.categoria}</td>
 					<td id="vencimiento_${orderCho.count}">${choferes.vencimiento}</td>
 										<td id="vencimiento_${orderCho.count}">${choferes.vencimiento}</td>
-					
 					<td>
 						<button type="button" class="btn btn-light" data-bs-toggle="modal" 
         					data-bs-placement="top" data-bs-target="#modalChofer"  title="Editar Chofer"

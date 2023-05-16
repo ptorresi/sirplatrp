@@ -49,8 +49,8 @@
 							Usuario
 							 </a>
 						<ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-							<li><a class="dropdown-item" href="#">Salir</a></li>
-							<li><a class="dropdown-item" href="#">Propiedades</a></li>
+							<li><a class="dropdown-item" href="#">Configuracion</a></li>
+							<li><a class="dropdown-item" href="#">Salir</a></li>							
 						</ul></li>
 				</ul>
 			</div>

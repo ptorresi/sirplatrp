@@ -1,0 +1,299 @@
+package database;
+
+import java.io.Serializable;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.apache.log4j.Logger;
+
+import colecciones.Colecciones;
+import entities.Configuracion;
+import entities.Usuario;
+import tools.Tools;
+
+public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
+
+	private static final Logger log = Logger.getLogger(ConfiguracionDAO.class);
+	
+	private static final long serialVersionUID = 1L;
+	//Conexion Transaccional
+	private Connection connTrans;
+	
+	public ConfiguracionDAO(Connection connTrans) {
+	
+		this.connTrans = connTrans;
+	}
+
+	public ConfiguracionDAO() {
+	}
+
+	public Connection getConnTrans() {
+		return connTrans;
+	}
+
+	public void setConnTrans(Connection connTrans) {
+		this.connTrans = connTrans;
+	}
+	
+	
+	/**
+	 * Sentencias SQL
+	 * 
+	 * 
+	 */
+	
+	private static final String SQL_BASE = "SELECT * FROM " + Colecciones.configuracion.NOMBRE_TABLA ;
+	
+	private static final String BY_ID = Colecciones.configuracion.ID_CONFIGURACION + " = ? ";
+	
+	private static final String BY_NOMBRE = Colecciones.configuracion.NOMBRE_CONFIGURACION + " = ? ";
+	
+	private static final String BY_CODIGO = Colecciones.configuracion.CODIGO_CONFIGURACION + " = ? ";
+	
+	private static final String BY_EMPRESA = Colecciones.configuracion.ID_EMPRESA + " = ? ";
+	
+	private static final String BY_UBICACION = Colecciones.configuracion.ID_UBICACION + " = ? ";
+	
+	public static final String SQL_INSERT =
+		        "INSERT INTO " + Colecciones.configuracion.NOMBRE_TABLA + " (" +
+		        		Colecciones.configuracion.ID_CONFIGURACION + ", " +
+		        		Colecciones.configuracion.NOMBRE_CONFIGURACION + ", " +
+		        		Colecciones.configuracion.VALOR_CONFIGURABLE + ", " +
+		        		Colecciones.configuracion.DESCRIPCION + ", " +
+		        		Colecciones.configuracion.CODIGO_CONFIGURACION + ", " +
+		        		Colecciones.configuracion.ID_EMPRESA + ", " + 
+		        		Colecciones.configuracion.ID_UBICACION + ") " +
+		        		"VALUES (?, ?, ?, ?, ?, ?, ?)";
+	
+	public static final String SQL_UPDATE =
+	        "UPDATE " + Colecciones.configuracion.NOMBRE_TABLA + " SET " +
+	        		Colecciones.configuracion.NOMBRE_CONFIGURACION + " = ?, " +
+	        		Colecciones.configuracion.VALOR_CONFIGURABLE + " = ?, " +
+	        		Colecciones.configuracion.DESCRIPCION + " = ?, " +
+	        		Colecciones.configuracion.CODIGO_CONFIGURACION + " = ?, " +
+	        		Colecciones.configuracion.ID_EMPRESA + " = ?, " +
+	        		Colecciones.configuracion.ID_UBICACION + " = ? " +
+	        		"WHERE " + Colecciones.configuracion.ID_CONFIGURACION + " = ?";
+	
+	public static final String SQL_DELETE =
+	        "DELETE FROM " + Colecciones.configuracion.NOMBRE_TABLA + " WHERE " + Colecciones.configuracion.ID_CONFIGURACION + " = ?";
+
+	
+	
+	public String insertarConfiguracion(Configuracion configuracion, Usuario usuario) throws SQLException {
+		Configuracion conf = (Configuracion) AgregarDatos((Object) configuracion, usuario);
+		return conf.getIdConfiguracion();
+	}
+	
+	@Override
+	public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
+			Connection cnn = null;
+			PreparedStatement ps = null;
+		    String id = Tools.newId();
+		    Configuracion resultado = null;
+		    resultado = (Configuracion) o;
+		    try {
+		    	
+		    	cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+				
+		        ps = cnn.prepareStatement(SQL_INSERT);
+		        ps.setString(1, id);
+		        ps.setString(2, resultado.getNombreConfiguracion());
+		        ps.setString(3, resultado.getValorConfigurable());
+		        ps.setString(4, resultado.getDescripcion());
+		        ps.setDouble(5, resultado.getCodigoConfiguracion());
+		        ps.setString(6, resultado.getIdEmpresa());
+		        ps.setString(7, resultado.getIdUbicacion());
+		        int filasAfectadas = ps.executeUpdate();
+
+		        if (filasAfectadas > 0) {
+		            resultado.setIdConfiguracion(id);
+		            log.debug("Se dio de alta el objeto configuracion" + resultado.toString());
+		        }
+
+		        
+		    } catch (SQLException e) {
+		        log.error("Error al agregar datos: " + resultado.toString() + e.getMessage() + e.getCause());
+		    }finally {
+		    	Conex.close(ps);
+		    	if(connTrans==null) {
+					Conex.close(cnn);
+				}
+				
+		    }
+
+		    return resultado;
+		}
+
+	
+
+	@Override
+	public boolean ModificarDatos(Object o, Usuario usuario) throws SQLException {
+		Connection cnn = null;
+		boolean retorno = false;
+		PreparedStatement ps = null;
+		Configuracion resultado = null;
+		resultado = (Configuracion) o;
+		try {
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			ps=cnn.prepareStatement(SQL_UPDATE);
+			ps.setString(1, resultado.getNombreConfiguracion());
+	        ps.setString(2, resultado.getValorConfigurable());
+	        ps.setString(3, resultado.getDescripcion());
+	        ps.setDouble(4, resultado.getCodigoConfiguracion());
+	        ps.setString(5, resultado.getIdEmpresa());
+	        ps.setString(6, resultado.getIdUbicacion());
+			ps.setString(7, resultado.getIdConfiguracion());
+			
+			int filasAfectadas = ps.executeUpdate();
+			
+			if ( filasAfectadas > 0) {
+				retorno=true;
+				log.debug("Se modifico el objeto Configuracion " + resultado.toString());
+			}
+		} catch(SQLException e) {
+			log.error("Error al modificar el registro de configuracion." + e.getMessage() + e.getCause());
+		}finally {
+			Conex.close(ps);
+			if(connTrans==null) {
+				Conex.close(cnn);
+			}
+		}
+		return retorno;
+	}
+
+	@Override
+	public boolean BorrarDatos(Object o, Usuario usuario) throws SQLException {
+		Connection cnn = null;
+		boolean retorno = false;
+		PreparedStatement ps = null;
+		Configuracion configuracion = null;
+		configuracion = (Configuracion) o;
+		
+		try {
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			ps=cnn.prepareStatement(SQL_DELETE);
+			
+			ps.setString(1, configuracion.getIdConfiguracion());
+			int filasAfectadas = ps.executeUpdate();
+			
+			if (filasAfectadas>1) {
+				log.debug("Se elimino el objeto Configuracion");
+				retorno=true;
+			}
+		}catch(SQLException e) {
+			e.printStackTrace();
+		}finally {
+			Conex.close(ps);
+			if(connTrans==null) {
+				Conex.close(cnn);
+			}
+		}
+		
+				
+		return retorno;
+	}
+
+	@Override
+	public Object CargarClase(Object o, Usuario usuario) throws SQLException {
+		Configuracion configuracion=null;
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		
+		configuracion = (Configuracion)o;
+		
+		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		
+		ps=cnn.prepareStatement( SQL_BASE +  " WHERE " + BY_ID);
+		ps.setString(1,configuracion.getIdConfiguracion());
+		rs=ps.executeQuery();
+		
+		while(rs.next()) {
+			CargarDatosConfiguracion(configuracion, rs, usuario);
+		}
+		
+		return configuracion;
+	}
+	
+	public Object CargarClaseByNombreEmpUbi(Object o, Usuario usuario) throws SQLException {
+		Configuracion configuracion = null;
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		
+		configuracion=(Configuracion) o;
+		
+		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		
+		ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_NOMBRE + " AND " + BY_EMPRESA + " AND " + BY_UBICACION);
+		ps.setString(1, configuracion.getNombreConfiguracion());
+		ps.setString(2, usuario.getEmpresa().getIdEmpresa());
+		ps.setString(3, usuario.getUbicacion().getIdUbicacion());
+		
+		rs=ps.executeQuery();
+		while(rs.next()) {
+			CargarDatosConfiguracion(configuracion,rs,usuario);
+		}
+		
+		return configuracion;
+	}
+	
+
+	
+
+	@Override
+	public List<?> Listar(Usuario usuario) throws SQLException {
+		List<Configuracion>configuraciones = new ArrayList<Configuracion>();
+		Connection cnn = null;
+		PreparedStatement ps=null;
+		ResultSet rs = null;
+		Configuracion configuracion = null;
+		
+		try {
+		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_EMPRESA);
+		ps.setString(1, usuario.getEmpresa().getIdEmpresa());
+		rs=ps.executeQuery();
+		while(rs.next()) {
+			configuracion = new Configuracion();
+			CargarDatosConfiguracion(configuracion,rs,usuario);
+			configuraciones.add(configuracion);
+		}
+		} finally {
+			Conex.close(rs);
+			Conex.close(ps);
+			if(connTrans == null) {
+				Conex.close(cnn);
+			}
+		}
+		
+		
+		return configuraciones;
+	}
+
+	
+	
+	private void CargarDatosConfiguracion(Configuracion configuracion, ResultSet rs, Usuario usuario) throws SQLException {
+		
+		configuracion.setIdConfiguracion(rs.getString(Colecciones.configuracion.ID_CONFIGURACION));
+		configuracion.setNombreConfiguracion(rs.getString(Colecciones.configuracion.NOMBRE_CONFIGURACION));
+		configuracion.setValorConfigurable(rs.getString(Colecciones.configuracion.VALOR_CONFIGURABLE));
+		configuracion.setDescripcion(rs.getString(Colecciones.configuracion.DESCRIPCION));
+		configuracion.setCodigoConfiguracion(rs.getDouble(Colecciones.configuracion.CODIGO_CONFIGURACION));
+		configuracion.setIdEmpresa(rs.getString(Colecciones.configuracion.ID_EMPRESA));
+		configuracion.setIdUbicacion(rs.getString(Colecciones.configuracion.ID_UBICACION));
+		
+	}
+	//**********
+	
+	
+	
+
+
+	
+}
