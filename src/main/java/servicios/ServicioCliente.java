@@ -19,6 +19,7 @@ import org.apache.log4j.Logger;
 import com.google.gson.Gson;
 
 import colecciones.Colecciones;
+import colecciones.Colecciones.Clientes;
 import database.ClienteDAO;
 import database.UsuarioDAO;
 import entities.Cliente;
@@ -306,6 +307,47 @@ public class ServicioCliente implements Serializable {
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+		}
+		
+	}
+
+	@SuppressWarnings("unchecked")
+	public static void listarClientesPorEmpresa(HttpServletRequest req, HttpServletResponse resp, String userId) {
+		Usuario usuario = new Usuario();
+		UsuarioDAO uD = new UsuarioDAO();
+		
+		List<Clientes> Clientes = new ArrayList<Clientes>();
+		ClienteDAO cDAO = new ClienteDAO();
+		
+		
+		usuario.setIdUsuario(userId);
+		try {
+			usuario = uD.CargarClase(usuario);
+			Clientes = (List<colecciones.Colecciones.Clientes>) cDAO.Listar(usuario);
+		
+			log.info("Se genero la lista de clientes para pasarla por Json");
+			log.debug("Cantidad de items en lista:" + Clientes.size());
+			
+			if(Clientes!=null) {
+				
+				Gson gson = new Gson(); //Defino un objeto Gson
+				String clientesJson = gson.toJson(Clientes); //transformo en Json el Bean
+				PrintWriter printWriter;
+				printWriter = resp.getWriter();  //Inicializo un objeto Writer
+				resp.setContentType("application/json");
+				resp.setCharacterEncoding("UTF-8");
+				printWriter.write(clientesJson);
+				printWriter.close();
+				
+				log.info("Se gneero el json con la lista de clientes");
+			}
+			
+		} catch (SQLException | IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+			log.error("Se produjo un error al tratar de generar la lista de clientes en Json " + e.getMessage() + " " + e.getCause());
+			
+		
 		}
 		
 	}

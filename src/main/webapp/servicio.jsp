@@ -1,3 +1,5 @@
+<jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>
+
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
 
@@ -41,8 +43,7 @@
 			<div
 				style="display: flex; justify-content: end; margin-bottom: -62px;">
 				<a class="btn btn-primary"
-					href="${pageContext.request.contextPath}/nuevoservice.jsp">Nuevo
-					Servicio</a>
+					href="${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=NUEVOSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>">Nuevo Servicio</a>
 			</div>
 			<div class="m-4">
 				<ul class="nav nav-tabs" id="myTab">

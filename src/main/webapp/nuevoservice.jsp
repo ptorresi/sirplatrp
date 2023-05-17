@@ -1,10 +1,6 @@
 <jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>
 
-<input hidden="true" name="idUser" id="idUser"
-	value=<jsp:getProperty name="usuariologin" property="idUsuario"></jsp:getProperty>>
-	
-<input hidden="true" name="userName" id="userName"
-	value=<jsp:getProperty name="usuariologin" property="userName"></jsp:getProperty>>
+
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
 
 	pageEncoding="ISO-8859-1"%>
@@ -32,16 +28,27 @@
 <body>
 	<jsp:include page="/WEB-INF/comunes/menu.jsp"></jsp:include>
 	<div class="container">
+		<input hidden="true" name="idUser" id="idUser"
+		value=<jsp:getProperty name="usuariologin" property="idUsuario"></jsp:getProperty>>
+	
+		<input hidden="true" name="userName" id="userName"
+		value=<jsp:getProperty name="usuariologin" property="userName"></jsp:getProperty>>
+		
+		<input hidden="true" name="listaClientes" id="listaClientes">
+		
+		
 		<h5 class="modal-title" id="modalFichaChoferesTitle">Nuevo
 			Servicio</h5>
 		<br>
 		<div class="d-grid" style="grid-template-columns: 1fr 1fr 1fr;">
 			<div>
-				<button class="btn btn-primary" data-bs-toggle="modal"
-					data-bs-placement="top" data-bs-target="#modalSelectCliente">
+				<button class="btn btn-primary" data-bs-toggle="modal" id="clientedestino"
+					data-bs-placement="top" data-bs-target="#modalSelectCliente"
+					onclick="BuscarClienteServicio(this)">
 					Destino</button>
-				<button class=" btn btn-primary" data-bs-toggle="modal"
-					data-bs-placement="top" data-bs-target="#modalSelectCliente">
+				<button class=" btn btn-primary" data-bs-toggle="modal" id="clienteorigen"
+					data-bs-placement="top" data-bs-target="#modalSelectCliente"
+					onclick="BuscarClienteServicio(this)">
 					Origen</button>
 				<div>
 					<br> <label class="form-check-label" for="chkSeFracciona">
@@ -125,6 +132,9 @@
 				<button type="submit" id="submitChoferAlta" class="btn btn-primary">Guardar</button>
 			</div>
 		</div>
+		
+		<script type="application/javascript"
+	      src="./js/funcionservicio.js"></script>
 		<script
 			src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
 			integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"

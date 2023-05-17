@@ -13,6 +13,7 @@
 					aria-label="Close"></button>
 			</div>
 			<div class="modal-body">
+				<input hidden="true" name="tipoBusqueda" id="tipoBusqueda">
 				<table id="clientesDatatable" class="display" style="width: 100%">
 					<thead>
 						<tr>

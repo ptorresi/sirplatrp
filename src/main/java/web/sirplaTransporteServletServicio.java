@@ -63,6 +63,10 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 			if(accion.equals("ALTASERVICIO")) {
 				ServicioServicio.mostrarAltaServicio(req,resp,usuarioLogin);
 			} 
+			
+			if(accion.equals("NUEVOSERVICIO")) {
+				ServicioServicio.nuevoServicio(req,resp,usuarioLogin);
+			}
 		}
 		
 		

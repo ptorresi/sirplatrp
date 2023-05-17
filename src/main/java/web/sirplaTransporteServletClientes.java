@@ -75,8 +75,14 @@ public class sirplaTransporteServletClientes extends HttpServlet implements Seri
 				ServicioCliente.borrarDatoCliente(req, resp, usuarioLogin, idClienteBaja);
 				
 				break;
-			}
 			
+						
+			case "LISTARCLIENTESSERVICE":
+				String userId = req.getParameter("uid");
+				ServicioCliente.listarClientesPorEmpresa(req, resp, userId);
+				break;
+				
+			}
 		}
 		
 	}
