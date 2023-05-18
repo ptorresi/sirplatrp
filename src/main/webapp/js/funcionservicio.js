@@ -3,7 +3,7 @@
  */
 
  
- function BuscarClienteServicio(btn){
+async function BuscarClienteServicio(btn){
 	
 	let tipobusqueda = document.getElementById('listaClientes');
 	

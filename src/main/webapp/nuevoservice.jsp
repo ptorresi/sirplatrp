@@ -21,6 +21,9 @@
 	
 <link href='https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css'
 	rel='stylesheet'>
+	<link rel="stylesheet" href="https://cdn.datatables.net/1.11.4/css/jquery.dataTables.min.css">
+	<!-- Link para el DataTable Responsive -->
+	<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css">
 
 <title>Nuevo Servicio</title>
 </head>
@@ -132,7 +135,7 @@
 				<button type="submit" id="submitChoferAlta" class="btn btn-primary">Guardar</button>
 			</div>
 		</div>
-		
+	</div>	
 		<script type="application/javascript"
 	      src="./js/funcionservicio.js"></script>
 		<script
@@ -175,11 +178,15 @@
 		  document.getElementById("diaHoy").innerText = formatoComoQuiero;
 
 </script>
+ <script
+      src="https://kit.fontawesome.com/bd12a30214.js"
+      crossorigin="anonymous"
+    ></script>
 		<jsp:include page="/WEB-INF/modales/modalBuscarClienteDestino.jsp"></jsp:include>
 		<jsp:include page="/WEB-INF/modales/modalCrearNota.jsp"></jsp:include>
 		<jsp:include page="/WEB-INF/modales/modalServicioDet.jsp"></jsp:include>
 
-	</div>
+	
 
 </body>
 
