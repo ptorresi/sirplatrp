@@ -61,8 +61,8 @@
 			</div>
 			<div class="d-grid" style="justify-content: center;">
 				<div class="">
-					<p class="destinoParrafo">Destino: Julian Ariel Colli</p>
-					<p class="origenParrafo">Origen: Pablo Torresi</p>
+					<p id="nsDestino" class="destinoParrafo">Destino: Julian Ariel Colli</p>
+					<p id="nsOrigen" class="origenParrafo">Origen: Pablo Torresi</p>
 				</div>
 			</div>
 

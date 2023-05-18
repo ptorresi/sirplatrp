@@ -20,28 +20,25 @@
 					<thead>
 						<tr>
 							<th data-priority="1">#</th>
-							<th class="visually-hidden">idServicio</th>
+							<th hidden=true data-priority="6">idServicio</th>
 							<th data-priority="1">Nombre</th>
 							<th data-priority="1">Telefono</th>
 							<th data-priority="1">Domicilio</th>
 							<th data-priority="2">Nro Doc</th>
-							<th data-priority="2">Acciones</th>
+							
 
 						</tr>
 					</thead>
 					<tbody>
-        	<c:forEach var="cliente" items="${clientes}" varStatus="orderClii">
+        	<c:forEach var="cliente" items="${clientes}" varStatus="orderCli">
         	
         	<tr>
-        			<td>${orderClii.count}</td>
-        			<td class="visually-hidden" id="idCliente_${orderCli.count}" >${cliente.idCliente}</td>
-        			<td id="nombreCliente_${orderCli.count}">${cliente.nombre} ${cliente.apellido}</td>
-					<td>${cliente.telefono}</td>
-					<td>${cliente.calle} ${cliente.numero} ${'-'} ${cliente.localidad}</td>        			
-        			<td>${cliente.documento}</td>
-        			<td> <button type="button" class="btn btn-light"
-        					data-bs-placement="top" title="Editar Chofer"
-        					name="btnEditarChofer"><i class="fa-solid fa-square-check"></i></button> </td>
+        			<td>${orderCli.count}</td>
+        			<td hidden=true class="visually-hidden" id="mbcdidCliente_${orderCli.count}" >${cliente.idCliente}</td>
+        			<td id="mbcdnombreCliente_${orderCli.count}"><a id="mbcdselectCliente_${orderCli.count}" onclick="seleccionCliente(${orderCli.count})" href=# data-bs-dismiss="modal">${cliente.nombre} ${cliente.apellido}</a> </td>
+					<td id="mbcdtelefono_${orderCli.count}">${cliente.telefono}</td>
+					<td id="mbcddomicilio_${orderCli.count}">${cliente.calle} ${cliente.numero} ${'-'} ${cliente.localidad} ${'-'} ${cliente.provincia}</td>        			
+        			<td id="mbcddocumento_${orderCli.count}">${cliente.documento}</td>
         			
         		</tr>
         	
