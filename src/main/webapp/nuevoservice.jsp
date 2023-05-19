@@ -61,8 +61,14 @@
 			</div>
 			<div class="d-grid" style="justify-content: center;">
 				<div class="">
-					<p id="nsDestino" class="destinoParrafo">Destino: Julian Ariel Colli</p>
-					<p id="nsOrigen" class="origenParrafo">Origen: Pablo Torresi</p>
+				<div>
+				<strong> Destino: </strong>
+					<p id="nsDestino" class="destinoParrafo"></p>
+					</div>
+					<div>
+					<strong> Origen: </strong>
+					<p id="nsOrigen" class="origenParrafo"></p>
+				</div>
 				</div>
 			</div>
 
@@ -92,7 +98,7 @@
 
 		<div class="row">
 		
-			<table id="nuevoServicio" class="display" style="width: 100%">
+			<table id="DetalleService" class="display" style="width: 100%">
 				<thead>
 					<tr>
 						<th data-priority="1">#</th>
@@ -106,14 +112,10 @@
 	
 					</tr>
 				</thead>
-				<tbody>
-					<!-- Para que ande en vscode comentar -->
-					<c:forEach var="choferes" items="${listaChoferes}"
-						varStatus="orderCho">
+				<tbody id="tbodyDetalle">
 						<tr>
-								</tr>
-	
-					</c:forEach>
+						
+					    </tr>
 				</tbody>
 			</table>
 		
@@ -154,14 +156,7 @@
 
 		<script>
 		$(document).ready(function() {
-		    var table = $('#nuevoServicio').DataTable( {
-		        responsive: true,
-		        searching: false,
-		        paging: false,
-		        language: {
-		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
-		        }
-		    } );
+		   
 	
 		 var table = $('#clientesDatatable').DataTable( {
 		        responsive: true,

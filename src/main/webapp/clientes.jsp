@@ -63,7 +63,7 @@
         <thead>
             <tr>
                 <th data-priority="1">#</th>
-                <th class="visually-hidden">idCliente</th>
+                <th hidden=true>idCliente</th>
                 <th data-priority="1">Nombre</th>
                 <th data-priority="2">Telefono</th>
                 <th data-priority="1">Email</th>
@@ -78,11 +78,11 @@
         	<c:forEach var="cliente" items="${listaclientes}" varStatus="orderCli">
         		<tr>
         			<td>${orderCli.count}</td>
-        			<td class="visually-hidden" id="idCliente_${orderCli.count}" >${cliente.idCliente}</td>
+        			<td hidden=true id="idCliente_${orderCli.count}" >${cliente.idCliente}</td>
         			<td id="nombreCliente_${orderCli.count}">${cliente.nombre} ${cliente.apellido}</td>
 					<td>${cliente.telefono}</td>
 					<td>${cliente.email}</td>
-					<td>${cliente.calle} ${cliente.numero} ${'-'} ${cliente.localidad}></td>
+					<td>${cliente.calle} ${cliente.numero} ${'-'} ${cliente.localidad}</td>
         			<td>${cliente.tipoDoc}</td>
         			<td>${cliente.documento}</td>
         			<td>

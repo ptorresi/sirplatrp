@@ -60,10 +60,10 @@
         <thead>
             <tr>
                 <th data-priority="1">#</th>
-                <th class="visually-hidden">IdUbicacion</th>
+                <th hidden=true>IdUbicacion</th>
                 <th data-priority="1">CodUbicacion</th>
                 <th data-priority="2">NombreUbicacion</th>
-                <th class="visually-hidden">IdEmpresa</th>
+                <th hidden=true>IdEmpresa</th>
                 <th data-priority="5">Acciones</th>
             </tr>
         </thead>
@@ -72,10 +72,10 @@
         	<c:forEach var="ubicacion" items="${listaUbicaciones}" varStatus="orderUbicacion">
         		<tr>
         			<td>${orderUbicacion.count}</td>
-        			<td class="visually-hidden" id="idUbicacion_${orderUbicacion.count}">${ubicacion.idUbicacion}</td>
+        			<td hidden=true id="idUbicacion_${orderUbicacion.count}">${ubicacion.idUbicacion}</td>
         			<td id= "codUbicacion_${orderUbicacion.count}">${ubicacion.codUbicacion}</td>
 					<td id= "nombreUbicacion_${orderUbicacion.count}">${ubicacion.nombreUbicacion}</td>
-					<td class="visually-hidden">${ubicacion.empresa.idEmpresa}</td>
+					<td hidden=true>${ubicacion.empresa.idEmpresa}</td>
         			<td>
         				<button type="button" class="btn btn-light" data-bs-toggle="modal" 
         					data-bs-placement="top" data-bs-target="#modalUbicacion"  title="Editar Ubicacion"

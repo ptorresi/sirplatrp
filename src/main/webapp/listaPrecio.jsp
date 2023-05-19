@@ -67,13 +67,13 @@
 				<thead>
 					<tr>
 						<th data-priority="1">#</th>
-						<th class="visually-hidden">id</th>
+						<th hidden=true>id</th>
 						<th data-priority="1">Nombre Lista</th>
 						<th data-priority="2">Fecha Creacion</th>
 						<th data-priority="1">Activada</th>
-						<th class="visually-hidden">Usuario</th>
-						<th class="visually-hidden">Empresa</th>
-						<th class="visually-hidden">Ubicacion</th>
+						<th hidden=true>Usuario</th>
+						<th hidden=true>Empresa</th>
+						<th hidden=true>Ubicacion</th>
 						<th data-priority="1">Opciones</th>
 					</tr>
 				</thead>
@@ -81,7 +81,7 @@
 					<c:forEach var="listaPrecio" items="${listaPrecios}" varStatus="orderLista">
 						<tr>
 							<td>${orderLista.count}</td>
-							<td id="idListaPrecio_${orderLista.count}"class="visually-hidden">${listaPrecio.idListaPrecio}</td>
+							<td id="idListaPrecio_${orderLista.count}"hidden=true>${listaPrecio.idListaPrecio}</td>
 							<td id="nombrelista_${orderLista.count}"data-priority="1">${listaPrecio.nombreLista}</td>
 							<td id="fechaCreacion_${orderLista.count}"data-priority="2">${listaPrecio.fechaCreacion}</td>
 							
@@ -98,9 +98,9 @@
 							
 							</td>
 							
-							<td id="usuario_${orderLista.count}"class="visually-hidden">${listaPrecio.usuario.userName}</td>
-							<td id="empresa_${orderLista.count}"class="visually-hidden">${listaPrecio.empresa.nombre}</td>
-							<td id="ubicacion_${orderLista.count}"class="visually-hidden">${listaPrecio.ubicacion.codUbicacion}</td>
+							<td id="usuario_${orderLista.count}"hidden=true>${listaPrecio.usuario.userName}</td>
+							<td id="empresa_${orderLista.count}"hidden=true>${listaPrecio.empresa.nombre}</td>
+							<td id="ubicacion_${orderLista.count}"hidden=true>${listaPrecio.ubicacion.codUbicacion}</td>
 							<td>
 								<div class="btn-group" role="group" aria-label="Basic example">
 									<button type="button" class="btn btn-light" data-bs-toggle="modal"

@@ -61,7 +61,7 @@
         <thead>
             <tr>
                 <th data-priority="1">#</th>
-                <th class="visually-hidden">idChofer</th>
+                <th hidden=true>idChofer</th>
                 <th data-priority="1">Nombre</th>
                 <th data-priority="1">Apellido</th>
                 <th data-priority="1">NroRegistro</th>
@@ -78,15 +78,15 @@
         	 <c:forEach var="choferes" items="${listaChoferes}" varStatus="orderCho">
         		<tr>
         			<td>${orderCho.count}</td>
-        			<td class="visually-hidden" id="idChofer_${orderCho.count}">${choferes.idChoferes}</td>
-        			 <td id="calle_${orderCho.count}" class="visually-hidden">${choferes.calle}</td>
-        			 <td id="numero_${orderCho.count}" class="visually-hidden">${choferes.numero}</td>
-        			 <td id="piso_${orderCho.count}" class="visually-hidden">${choferes.piso}</td>
-        			 <td id="dto_${orderCho.count}" class="visually-hidden">${choferes.dto}</td>
-        			 <td id="codPost_${orderCho.count}" class="visually-hidden">${choferes.codPost}</td>
-        			 <td id="provincia_${orderCho.count}" class="visually-hidden">${choferes.provincia}</td>
-        			 <td id="localidad_${orderCho.count}" class="visually-hidden">${choferes.localidad}</td>
-        			 <td id="pais_${orderCho.count}" class="visually-hidden">${choferes.pais}</td>
+        			<td hidden=true id="idChofer_${orderCho.count}">${choferes.idChoferes}</td>
+        			 <td id="calle_${orderCho.count}" hidden=true>${choferes.calle}</td>
+        			 <td id="numero_${orderCho.count}" hidden=true>${choferes.numero}</td>
+        			 <td id="piso_${orderCho.count}" hidden=true>${choferes.piso}</td>
+        			 <td id="dto_${orderCho.count}" hidden=true>${choferes.dto}</td>
+        			 <td id="codPost_${orderCho.count}" hidden=true>${choferes.codPost}</td>
+        			 <td id="provincia_${orderCho.count}" hidden=true>${choferes.provincia}</td>
+        			 <td id="localidad_${orderCho.count}" hidden=true>${choferes.localidad}</td>
+        			 <td id="pais_${orderCho.count}" hidden=true>${choferes.pais}</td>
         			<td id="nombre_${orderCho.count}">${choferes.nombre}</td>
 				     <td id="apellido_${orderCho.count}">${choferes.apellido}</td>
 					<td id="nroRegistro_${orderCho.count}">${choferes.nroRegistro}</td>

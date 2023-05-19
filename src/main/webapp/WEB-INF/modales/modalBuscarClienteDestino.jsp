@@ -38,7 +38,7 @@
         			<td id="mbcdnombreCliente_${orderCli.count}"><a id="mbcdselectCliente_${orderCli.count}" onclick="seleccionCliente(${orderCli.count})" href=# data-bs-dismiss="modal">${cliente.nombre} ${cliente.apellido}</a> </td>
 					<td id="mbcdtelefono_${orderCli.count}">${cliente.telefono}</td>
 					<td id="mbcddomicilio_${orderCli.count}">${cliente.calle} ${cliente.numero} ${'-'} ${cliente.localidad} ${'-'} ${cliente.provincia}</td>        			
-        			<td id="mbcddocumento_${orderCli.count}">${cliente.documento}</td>
+        			<td id="mbcddocumento_${orderCli.count}"> ${cliente.tipoDoc} ${'-'} ${cliente.documento} </td>
         			
         		</tr>
         	

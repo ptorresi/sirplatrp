@@ -62,7 +62,7 @@
         <thead>
             <tr>
                 <th data-priority="1">#</th>
-                <th class="visually-hidden">idCamion</th>
+                <th hidden=true>idCamion</th>
                 <th data-priority="1">NroBien</th>
                 <th data-priority="1">Marca</th>
                 <th data-priority="1">Modelo</th>
@@ -70,9 +70,9 @@
                 <th data-priority="2">Patente</th>
                 <th data-priority="2">Tara</th>
                 <th data-priority="2">Carga Max</th>
-                <th class="visually-hidden">IdUbicacion</th>
-				<th class="visually-hidden">Username</th>
-				<th class="visually-hidden">IdEmpresa</th>
+                <th hidden=true>IdUbicacion</th>
+				<th hidden=true>Username</th>
+				<th hidden=true>IdEmpresa</th>
 				<th data-priority="3">Acciones</th>
 			</tr>
         </thead>
@@ -81,7 +81,7 @@
         	 <c:forEach var="camiones" items="${listaCamiones}" varStatus="orderCli">
         		<tr>
         			<td>${orderCli.count}</td>
-        			<td class="visually-hidden" id="idMovil_${orderCli.count}">${camiones.idMovil}</td>
+        			<td hidden=true id="idMovil_${orderCli.count}">${camiones.idMovil}</td>
         			<td id="nroBien_${orderCli.count}">${camiones.nroBien}</td>
         			<td id="marca_${orderCli.count}">${camiones.marca} </td>
 					<td id="modelo_${orderCli.count}">${camiones.modelo}</td>
@@ -89,9 +89,9 @@
 					<td id="patente_${orderCli.count}">${camiones.patente}</td>
         			<td id="tara_${orderCli.count}">${camiones.tara}</td>
         			<td id="cargaMax_${orderCli.count}">${camiones.cargaMax}</td>
-        			<td id="idUbicacion_${orderCli.count}" class="visually-hidden">${camiones.idUbicacion}</td>
-                    <td id="userName_${orderCli.count}" class="visually-hidden">${camiones.userName}</td>
-                    <td id="idEmpresa_${orderCli.count}" class="visually-hidden">${camiones.idEmpresa}</td>
+        			<td id="idUbicacion_${orderCli.count}" hidden=true>${camiones.idUbicacion}</td>
+                    <td id="userName_${orderCli.count}" hidden=true>${camiones.userName}</td>
+                    <td id="idEmpresa_${orderCli.count}" hidden=true>${camiones.idEmpresa}</td>
         			<td>
         			
         			<button class="btn" data-bs-toggle="modal" data-bs-target="#modalCamion">
