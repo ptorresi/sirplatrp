@@ -46,11 +46,22 @@ function BuscarClienteServicio(btn){
  
  
  const accederAcamposParaGuardar = () =>{
-		let arrayMemoria = []
+	let tabla=document.getElementById('DetalleService');
+		let tbody = document.getElementById('tbodyDetalle');
+		let filas = tabla.getElementsByTagName('tr');
+		
+		tbody.innerHTML="";
+		let iX = filas.length ;
+		
+	
+	
 	let txtCantidad = document.getElementById("txtCantidad").value
 	let txtCantidadBultos = document.getElementById("txtCantidadBultos").value
 	let txtDescripcionEnvio = document.getElementById("txtDescripcionEnvio").value
 
+	tbody.appendChild(nuevaFila);
+			tabla.appendChild(tbody);
+			iX++;
 
 }
  const guardarEnMemoriaService = () =>{
