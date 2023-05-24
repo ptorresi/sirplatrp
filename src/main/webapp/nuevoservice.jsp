@@ -38,7 +38,8 @@
 		value=<jsp:getProperty name="usuariologin" property="userName"></jsp:getProperty>>
 		
 		<input hidden="true" name="listaClientes" id="listaClientes">
-		
+		<input hidden="true" name="listaServDet" id="listaServDet">
+		<input hidden="true" name="tipoABM" id="tipoABM">
 		
 		<h5 class="modal-title" id="modalFichaChoferesTitle">Nuevo
 			Servicio</h5>
@@ -113,9 +114,31 @@
 					</tr>
 				</thead>
 				<tbody id="tbodyDetalle">
-						<tr>
-						
+						<tr >
 					    </tr>
+					    <c:choose>
+					    	<c:when test="${param.tipoABM=='A'}">
+					    	
+					    	
+					    	</c:when>
+					    	<c:when test="${param.tipoABM=='M'}">
+					    		<c:forEach var="servDet" items="${listaServDet}" varStatus="orderServDet">
+					    			<tr>
+					    				<td data-priority="1">${orderServDet.count}</td>
+					    				<td hidden=true id="idServicioDet_${orderServDet.count}">${servDet.idServicioDetalle}</td>
+					    				<td>${servDet.cantidad}</td>
+					    				<td>${servDet.bultos}</td>
+					    				<td>${servDet.descripcion}</td>
+					    				<td>${servDet.magnitud}</td>
+					    				<td>${servDet.precio}</td>
+					    				<td>botones</td>
+					    			</tr>
+					    
+					   			</c:forEach>
+					    			
+					    	</c:when>					    
+					    </c:choose>	
+					    					    
 				</tbody>
 			</table>
 		
