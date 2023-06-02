@@ -6,11 +6,11 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-        	<form id="frmSelectListaPrecio" action="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=CLONARLISTAPRECIO" method="post"> 
+        	<form id="frmSelectListaPrecio" method="post"> 
                 <input type="hidden" name="idListaClonada" id="idListaClonada"> 
 				<input type="hidden" name="posicion" id="posicion">
 				<div class="input-group">
-  <textarea class="form-control" aria-label="With textarea"></textarea>
+  <textarea class="form-control" aria-label="With textarea" maxlength="500"></textarea>
 </div>
                
                           

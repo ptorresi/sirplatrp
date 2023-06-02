@@ -3,6 +3,7 @@
  */
 
 var memorias = [];
+var montoParaCalculo=0;
 
  
 function BuscarClienteServicio(btn){
@@ -49,14 +50,26 @@ function BuscarClienteServicio(btn){
  
 
 
-const calcPrecio = () =>{
+ const calcPrecio = async () =>{
+	
+	//Para peso
+	let txtPeso = document.getElementById("txtPeso").value
+	
+	//Para Volumen
+	
+	fetch()
+	
+	//Para Valor Declarado
+	
+	fetch()
+	
 	let txtVolumen = document.getElementById("txtVolumen")
 	let txtAlto = document.getElementById("txtAlto").value
 	let txtAncho = document.getElementById("txtAncho").value
 	let txtLargo = document.getElementById("txtLargo").value
 	let txtVDeclarado = document.getElementById("txtVDeclarado").value
 	var txtCobrarPeso = document.getElementById("txtCobrarPeso")
-	let txtPeso = document.getElementById("txtPeso").value
+	
 	var txtCobrarVol = document.getElementById("txtCobrarVol")
 	console.log(txtAlto*txtAncho*txtLargo)
 	console.log(txtVDeclarado)
@@ -65,30 +78,62 @@ const calcPrecio = () =>{
 	txtCobrarPeso.value=txtPeso
 	txtCobrarVol.value=txtAlto*txtAncho*txtLargo
 	txtVolumen.value=txtAlto*txtAncho*txtLargo
+	
+	let uno = 1 
+	let dos = 2
+	let tres = 3
+	
+	await fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=PRECIOACTIVO", {method:'GET', headers:{'Accept':'application/json', 'Content-type':'application/json'},body:txtCobrarPeso.value,tres})
+	await fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=PRECIOACTIVO", {method:'GET', headers:{'Accept':'application/json', 'Content-type':'application/json'},body:txtCobrarValor.value,dos})
+	await fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=PRECIOACTIVO", {method:'GET', headers:{'Accept':'application/json', 'Content-type':'application/json'},body:txtCobrarVol.value,uno})
+
 }
 	
 
 let optPrecio = document.getElementsByName('checkk');
+var tm = "";
 
 function seleccionarPrecio(){
 	var txtTotal = document.getElementById("txtTotal");
-	var tm 
+	
 	if(document.getElementById('checkPeso').checked){
-		
+		montoParaCalculo = txtCobrarPeso.value
 		txtTotal.value = txtCobrarPeso.value;
 		tm="Peso"
 		console.log(tm)
 	}
 		if(document.getElementById('checkVolumen').checked){
-		txtTotal.value = txtCobrarVol.value;
-		tm="Volumen"
+			montoParaCalculo = txtCobrarVol.value
+			txtTotal.value = txtCobrarVol.value;
+			tm="Volumen"
 	}
 		if(document.getElementById('checkValor').checked){
-		txtTotal.value = txtCobrarValor.value;
-		tm="Valor"
+			montoParaCalculo = txtCobrarValor.value
+			txtTotal.value = txtCobrarValor.value;
+			tm="Valor"
 
 	}
 	
+}
+
+const btnNuevoServiceModal = () =>{
+    let txtCantidad = document.getElementById("txtCantidad").value=""
+	let txtCantidadBultos = document.getElementById("txtCantidadBultos").value=""
+	let txtDescripcionEnvio = document.getElementById("txtDescripcionEnvio").value=""
+    let txtVolumen = document.getElementById("txtVolumen").value=""
+	let txtAlto = document.getElementById("txtAlto").value=""
+	let txtAncho = document.getElementById("txtAncho").value=""
+	let txtLargo = document.getElementById("txtLargo").value=""
+	let txtVDeclarado = document.getElementById("txtVDeclarado").value=""
+	let txtCobrarPeso = document.getElementById("txtCobrarPeso").value=""
+	let txtPeso = document.getElementById("txtPeso").value=""
+	let txtCobrarVol = document.getElementById("txtCobrarVol").value=""
+	let txtDescuento = document.getElementById("txtDescuento").value=""
+	let txtMontoDescuento = document.getElementById("txtMontoDescuento").value=""
+	let txtSeguro = document.getElementById("txtSeguro").value=""
+	let txtMontoSeguro = document.getElementById("txtMontoSeguro").value=""
+	let txtCobrarValor = document.getElementById("txtCobrarValor").value=""
+	let txtTotal = document.getElementById("txtTotal").value=""
 }
 
 const accederAcamposParaGuardar = () => {
@@ -110,10 +155,10 @@ const accederAcamposParaGuardar = () => {
 		"bultos": txtCantidadBultos,
 		"descripcion":txtDescripcionEnvio,
 		"total":txtTotal.value,
-		"tipoMaggg":tm.value,
+		"tmag":tm,
 	}
 	memorias.push(memoria);
-	
+	console.log("el tipo es",tm)
 	
 
 	
@@ -125,7 +170,7 @@ const accederAcamposParaGuardar = () => {
 	let iX = filas.length;
 
 	console.log(memoria)
-	memorias.forEach((item) => {
+	 memorias.forEach((item) => {
 
 		
 		let nuevaFila = document.createElement('tr');
@@ -167,10 +212,10 @@ const accederAcamposParaGuardar = () => {
 		
 		// Columna mag
 		
-		let nuevaM = document.createElement("td")
-		let nuevoTextM = document.createTextNode(item.tipoMaggg)
-		nuevaM.appendChild(nuevoTextM)
-		nuevaFila.appendChild(nuevaM)
+		let nuevaMag = document.createElement("td")
+		let nuevoTextMag = document.createTextNode(item.tmag)
+		nuevaMag.appendChild(nuevoTextMag)
+		nuevaFila.appendChild(nuevaMag)
 		
 		
 		
@@ -204,7 +249,7 @@ const accederAcamposParaGuardar = () => {
 			botonDelete.setAttribute("id", "btnDeleteDetalle_" + iX);
 			botonDelete.setAttribute("name", "btnDeleteDetalle");
 			botonDelete.setAttribute("title","Borrar Detalle");
-			botonDelete.setAttribute("onclick","borrarListaDet(this)")
+			botonDelete.setAttribute("onclick",`borrarServiceMem(${iX})`)
 			
 			//botonDelete.setAttribute("href", "/sirplaTransporteServletListaPrecio?accion=BORRARDETALLE&&usuario=<%= usuario.getIdUsuario()%>&id=${listaPrecio.idListaPrecio}");
 			let nuevoIconoBotonDelete = document.createElement('i');
@@ -242,17 +287,27 @@ const calcTot = () =>{
 	let txtMontoDescuento = document.getElementById("txtMontoDescuento")
 	let txtSeguro = document.getElementById("txtSeguro").value
 	let txtMontoSeguro = document.getElementById("txtMontoSeguro")
+	// 2000 20% 1.5%
+	// 2000 - 2000 - (2000/(1+(20/100))) + (2000 *(1+(1.5/100)))
+	// 2000 = 2000 - (2000/1.20) + (2000*1.015)
 
-   let cuentaDesc = txtTotal.value - (txtTotal.value * txtDescuento/100)
+   let cuentaDesc = (montoParaCalculo * txtDescuento/100)
+   let cuentaSeg =  (montoParaCalculo * txtSeguro/100)
    console.log(cuentaDesc)
-   let restoDesc = txtTotal.value - cuentaDesc
-   console.log(restoDesc)
+   //let restoDesc = montoParaCalculo - cuentaDesc
+   console.log(cuentaSeg)
+   //let restoSeguro =montoParaCalculo + txtSeguro
    
-//   let cuentaSeguro = txtTotal.value + (txtTotal.value / txtSeguro/10)
-//   console.log(cuentaSeguro)
-//   let restoSeguro = txtTotal.value - cuentaSeguro
-//   console.log(restoSeguro)
-
+   txtMontoSeguro.value=cuentaSeg
+   txtMontoDescuento.value= cuentaDesc
+   txtTotal.value=montoParaCalculo - cuentaDesc + cuentaSeg
+   
+   
+   //let cuentaSeguro = (txtTotal.value / 100 * txtSeguro)
+   //console.log(cuentaSeguro)
+  //let restoSeguro = (txtTotal.value + cuentaSeguro)
+   //console.log(restoSeguro)
+   
    
 
 }
@@ -261,4 +316,14 @@ const guardarEnMemoriaService = () => {
 
 	let submitDetalleService = document.getElementById("submitDetalleService")
 	submitDetalleService.addEventListener("click", accederAcamposParaGuardar())
+}
+
+const borrarServiceMem = (pos) =>{
+		let tbody = document.getElementById('tbodyDetalle');
+	let elemntBorrado = memorias.splice(1, pos)
+	tbody.innerHTML=""
+}
+
+const modServiceMem = (pos) =>{
+	
 }

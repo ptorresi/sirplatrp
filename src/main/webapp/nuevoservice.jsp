@@ -81,7 +81,7 @@
 
 					<p id="diaHoy"></p>
 					<p class="btn" title="Detalles Servicio" data-bs-toggle="modal"
-						data-bs-placement="top" data-bs-target="#modalServicioDetalle">
+						data-bs-placement="top" data-bs-target="#modalServicioDetalle" onclick="btnNuevoServiceModal()">
 						<i class='bx bxs-plus-circle'></i>
 					</p>
 					<p class=" btn" data-bs-toggle="modal" data-bs-placement="top"

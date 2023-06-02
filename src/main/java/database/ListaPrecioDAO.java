@@ -19,6 +19,7 @@ import entities.Movil;
 import entities.Ubicacion;
 import entities.Usuario;
 import entities.beans.BeanCampoSelect;
+import entities.beans.BeanPrecio;
 import tools.Tools;
 
 public class ListaPrecioDAO extends FuncionesConex implements Serializable {
@@ -96,7 +97,31 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 		private static final String SQL_DELETE = 
 				"DELETE FROM " + Colecciones.listaPrecios.NOMBRE_TABLA
 				+ " WHERE " + Colecciones.listaPrecios.ID + " = ?" ;
-
+		
+		
+		
+//		SELECT listaprecio.fechaCreacion, listaprecio.nombre, listapreciodet.precioTotal
+//		FROM listaprecio INNER JOIN listapreciodet ON listaprecio.idlistaprecio = listapreciodet.IdListaPrecio
+//		WHERE listaprecio.idEmpresa = '0001' AND listaprecio.Estado=1
+//
+//
+//		 AND listapreciodet.tipoMagnitud = ?
+//		and ( ? >= listapreciodet.limiteMin and ? <= listapreciodet.limiteMax)
+//		and listapreciodet.esFragil = 1
+		
+		
+		private static final String SQL_TRAER_PRECIO = "SELECT " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.FECHA_DE_CREACION + " , " 
+				+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.NOMBRE_LISTA + " , " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." +  Colecciones.listaPreciosDetalle.PRECIO_FINAL 
+				+ " FROM "
+				+ Colecciones.listaPrecios.NOMBRE_TABLA + " INNER JOIN " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA 
+				+ " ON " + Colecciones.listaPreciosDetalle.ID_LISTA_PRECIO + " = " + Colecciones.listaPrecios.ID 
+				+ " WHERE ("
+				+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID_EMPRESA + " = ? AND "
+				+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ESTA_ACTIVA + " = 1 AND "
+				+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.TIPOMAGNITUD + " = ? AND "
+				+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.LIMITEMIN + " <= ? AND "
+				+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.LIMITEMAX + " >= ? AND "
+				+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.ESFRAGIL + " = ? )";
 		
 		@Override
 		public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
@@ -443,7 +468,57 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			
 		}
 
+		/**
+		 * Funcion que retorna una lista con los precios activos
+		 * @param usuario = Usuario que esta logineado
+		 * @param activa = indica si las listas deben ser activas o no
+		 * @param cantidad = es el valor por el cual va a filtrar la lista de precio
+		 * @param magnitud = es la magnitud asociada a la cantiad para filtra la lista de precio.
+		 * @return Lista de BeanPrecio.
+		 */
+		public List<BeanPrecio> preciosDisponibles (Usuario usuario, Boolean activa, Double cantidad, String magnitud){
+			List<BeanPrecio> listas = new ArrayList<BeanPrecio>();
+			Connection cnn = null;
+			PreparedStatement ps = null;
+			ResultSet rs = null;
+			BeanPrecio listaPrecio = null;
+			
+			try {
+				
+				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+				
+				ps=cnn.prepareStatement(SQL_TRAER_PRECIO);
+				ps.setString(1, usuario.getEmpresa().getIdEmpresa());
+				ps.setBoolean(2, activa);
+				ps.setDouble(3, cantidad);
+				ps.setString(4, magnitud);
+				rs=ps.executeQuery();
+				while(rs.next()) {
+					listaPrecio=new BeanPrecio();
+					listaPrecio.setFechaCreacion(rs.getDate(Colecciones.listaPrecios.FECHA_DE_CREACION));
+					listaPrecio.setNombreLista(rs.getString(Colecciones.listaPrecios.NOMBRE_LISTA));
+					listaPrecio.setPrecioTotal(rs.getDouble(Colecciones.listaPreciosDetalle.PRECIO_FINAL));
+					listas.add(listaPrecio);
+				}
+			} catch(Exception e) {
+				log.error("Error al generar la lista de Precio - " + e.getMessage() 
+				+ e.getCause());
+				listas = null ;
+				
+			}finally{
+				Conex.close(rs);
+				Conex.close(ps);
+				if(connTrans == null) {
+					Conex.close(cnn);
+				}
+			}
 		
+			
+			log.debug("Se genero la lista de Precio " + listas);
+			
+			return listas;
+			
+		}
 		
 
 		

@@ -1,6 +1,7 @@
 package servicios;
 
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.io.Serializable;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -17,15 +18,20 @@ import org.apache.log4j.Logger;
 import com.google.gson.Gson;
 
 import database.ClienteDAO;
+import database.ListaPrecioDAO;
+import database.ListaPrecioDetalleDAO;
 import database.MovilesDAO;
 import database.ServicioDAO;
 import database.UbicacionDAO;
 import entities.Cliente;
+import entities.ListaPrecio;
+import entities.ListaPrecioDetalle;
 import entities.Movil;
 import entities.Servicio;
 import entities.Ubicacion;
 import entities.Usuario;
 import entities.beans.BeanCamion;
+import entities.beans.BeanPrecio;
 
 public class ServicioServicio implements Serializable {
 
@@ -70,8 +76,31 @@ public class ServicioServicio implements Serializable {
 
 
 
-
-
+	public static void generarJsonListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
+			String idListaPrecio, Boolean activa, Double cantidad ,String magnitud) {
+		
+		List<BeanPrecio> listaPrecio = new ArrayList<BeanPrecio>();
+		ListaPrecioDAO lpD = new ListaPrecioDAO();
+		PrintWriter printWriter;
+		
+		try {
+			listaPrecio = lpD.preciosDisponibles(usuarioLogin, activa, cantidad, magnitud);
+			
+			Gson gson = new Gson();
+			String detalleJson = gson.toJson(listaPrecio);
+			
+			printWriter = resp.getWriter();  //Inicializo un objeto Writer
+			resp.setContentType("application/json");
+			resp.setCharacterEncoding("UTF-8");
+			printWriter.write(detalleJson);
+			printWriter.close();
+		
+		
+		} catch (IOException e) {
+			log.error("Error al generar json de precios" + e.getMessage() + " " + e.getCause());
+			
+		}
+	}
 
 private static Servicio AsignarDatosServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 	// TODO Auto-generated method stub

@@ -130,7 +130,24 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 
 
 				break;
-
+				
+			case "PRECIOACTIVO":
+				
+				Double valorRef = Double.parseDouble(req.getParameter("val"));
+				String valorMagnitud = req.getParameter("mgn");
+				
+				List<BeanPrecio>precios = new ArrayList<BeanPrecio>();
+				ListaPrecioDAO lpD = new ListaPrecioDAO();
+				
+				precios = lpD.preciosDisponibles(usuarioLogin, true, valorRef, valorMagnitud);
+				
+				Gson gsonPrecioActivo=new Gson();	
+				resp.setContentType("application/json");
+				resp.setCharacterEncoding("UTF-8");
+				String jsonPrecioActivo = gsonPrecioActivo.toJson(precios);
+				PrintWriter printWriterPrecioActivo=resp.getWriter();
+				printWriterPrecioActivo.write(jsonPrecioActivo);
+				printWriterPrecioActivo.close();	
 				
 		}}
 		

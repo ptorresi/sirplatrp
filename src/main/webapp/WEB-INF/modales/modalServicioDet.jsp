@@ -22,15 +22,20 @@
 
 					</div>
 					<div class="row">
-						<div class="col-md-6">
+						<div class="col-md-5">
 							<label for="txtCantidad" class="form-label">Cantidad</label> <input
 								id="txtCantidad" name="txtCantidad" type="number"
 								class="form-control" required />
 						</div>
-						<div class="col-md-6">
+						<div class="col-md-5">
 							<label for="txtCantidadBultos" class="form-label">Cantidad
 								Bultos</label> <input id="txtCantidadBultos" name="txtCantidadBultos"
 								type="number" class="form-control" required />
+						</div>
+						<div class="col-md-2">
+							<label for="txtEsFragil">Es Fragil
+								</label> <input id="txtEsFragil" name="txtEsFragil"
+								type="checkbox" class="form-check-input" required />
 						</div>
 					</div>
 					<div class="row">
@@ -76,7 +81,7 @@
 
 					<div class="row">
 						<div class="mt-3" style="display: flex; justify-content: center;">
-							<button class="btn" onclick="calcPrecio()" 
+							<button class="btn" type="button" onclick="calcPrecio()" 
 								style="display: grid; justify-content: center;">Precio</button>
 						</div>
 						<div class="col-md-4">
@@ -148,7 +153,7 @@
 							<div class="col-md-4">
 								<label for="txtSeguro" class="form-label">Seguro</label> <input
 									id="txtSeguro" name="txtSeguro" type="number"
-									class="form-control" required value="0" />
+									class="form-control" required  />
 								<div class="invalid-feedback">Descripcion es requerida</div>
 							</div>
 
@@ -165,10 +170,9 @@
 
 							<div class="col-md-4 ">
 								<label for="txtTotal" class="form-label">Total</label>
-								<button onclick="calcTot()">calcular</button>
+								<button onclick="calcTot()" type="button">calcular</button>
 								 <input
-									id="txtTotal" name="txtTotal" class="form-control" 
-									value="0" />
+									id="txtTotal" name="txtTotal" class="form-control"  />
 
 							</div>
 						</div>
