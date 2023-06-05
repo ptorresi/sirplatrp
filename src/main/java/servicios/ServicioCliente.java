@@ -25,6 +25,7 @@ import database.UsuarioDAO;
 import entities.Cliente;
 import entities.Usuario;
 import entities.beans.BeanCliente;
+import entities.beans.BeanClienteSearch;
 
 
 public class ServicioCliente implements Serializable {
@@ -40,10 +41,10 @@ public class ServicioCliente implements Serializable {
 	public static void mostrarListaCliente (HttpServletRequest req, HttpServletResponse res, Usuario usuario){
 		HttpSession session = req.getSession();
 		session.setAttribute("usuariologin", usuario);
-	    req.setAttribute("listaclientes", cargarListaClientes(usuario));
+	    //req.setAttribute("listaclientes", cargarListaClientes(usuario));
 			
 		try {
-			req.getRequestDispatcher("clientes.jsp").forward(req, res);
+			req.getRequestDispatcher("clientesvista.jsp").forward(req, res);
 		} catch (ServletException | IOException e) {
 			// TODO Auto-generated catch block
 			log.error("Error al intentar mostrar la lista de clientes "
@@ -52,6 +53,30 @@ public class ServicioCliente implements Serializable {
 			
 				
 		
+	}
+	
+	public static void mostrarListaClienteServerSide(HttpServletRequest req, HttpServletResponse res, Usuario usuario) {
+		HttpSession session = req.getSession();
+		session.setAttribute("usuariologin", usuario);
+		try {
+			req.getRequestDispatcher("clientesvista.jsp").forward(req, res);
+		} catch (ServletException | IOException e) {
+			// TODO Auto-generated catch block
+			log.error("Error al intentar mostrar la lista de clientes "
+					+ e.getMessage() + " - " + e.getCause());
+		}
+	}
+	
+	public static void mostrarListaClienteTabulator(HttpServletRequest req, HttpServletResponse res, Usuario usuario) {
+		HttpSession session = req.getSession();
+		session.setAttribute("usuariologin", usuario);
+		try {
+			req.getRequestDispatcher("clientestabulator.jsp").forward(req, res);
+		} catch (ServletException | IOException e) {
+			// TODO Auto-generated catch block
+			log.error("Error al intentar mostrar la lista de clientes "
+					+ e.getMessage() + " - " + e.getCause());
+		}
 	}
 	
 	@SuppressWarnings("unchecked")
@@ -162,6 +187,7 @@ public class ServicioCliente implements Serializable {
 			cli.setTipoDoc(request.getParameter("tdp"));
 			cli.setDocumento(request.getParameter("nroDocumento"));
 			cli.setCondicionIva(request.getParameter("condicionAfip"));
+			cli.setTipoCliente(request.getParameter("tipoCliente"));
 			
 			if(request.getParameter("tdp").equals("CUIT")) {
 				cli.setNombreFantasia(request.getParameter("txtNombre"));
@@ -250,9 +276,9 @@ public class ServicioCliente implements Serializable {
 			 bC.setDocumento(c.getDocumento());
 			 bC.setNombreFantasia(c.getNombreFantasia());
 			 bC.setTipoDoc(c.getTipoDoc());
-			 bC.setIdUbicacion(c.getusuario().getUbicacion().getIdUbicacion());
-			 bC.setIdEmpresa(c.getusuario().getEmpresa().getIdEmpresa());
-			 bC.setUserName(c.getusuario().getUserName());
+			 bC.setIdUbicacion(c.getUsuario().getUbicacion().getIdUbicacion());
+			 bC.setIdEmpresa(c.getUsuario().getEmpresa().getIdEmpresa());
+			 bC.setUserName(c.getUsuario().getUserName());
 		}
 
 	
@@ -275,9 +301,9 @@ public class ServicioCliente implements Serializable {
 		clienteOld.setIdCliente(req.getParameter("idCliente"));
 		clienteOld = (Cliente) cD.CargarClase(clienteOld, usuarioLogin);
 		log.info("Se cargo el cliente original - " + clienteOld.toString());
-		clienteNew.setUsuario(clienteOld.getusuario());
+		clienteNew.setUsuario(clienteOld.getUsuario());
 		
-		if(clienteNew.getusuario()==null) {
+		if(clienteNew.getUsuario()==null) {
 			clienteNew.setUsuario(usuarioLogin);
 		}
 		
@@ -349,6 +375,45 @@ public class ServicioCliente implements Serializable {
 			
 		
 		}
+		
+	}
+
+	public static void buscarClienteLista(HttpServletRequest req, HttpServletResponse resp, String userid, String searchValue) {
+		List<BeanClienteSearch> clientes = new ArrayList<BeanClienteSearch>();
+		ClienteDAO cD = new ClienteDAO();
+		Usuario usuarioLogin = new Usuario();
+		UsuarioDAO uD = new UsuarioDAO();
+		
+		try {
+			
+			usuarioLogin.setIdUsuario(userid);
+			usuarioLogin=uD.CargarClase(usuarioLogin);
+			
+			clientes=cD.ListaClientesBusqueda(usuarioLogin.getEmpresa().getIdEmpresa(),searchValue);
+		
+			if(clientes!=null) {
+				Gson gson = new Gson(); //Defino un objeto Gson
+				String clientesJson = gson.toJson(clientes); //transformo en Json el Bean
+				PrintWriter printWriter;
+				
+					printWriter = resp.getWriter();
+				 //Inicializo un objeto Writer
+				resp.setContentType("application/json");
+				resp.setCharacterEncoding("UTF-8");
+				printWriter.write(clientesJson);
+				printWriter.close();
+			}
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} 
+			log.info("Se gneero el json con la lista de clientes");
+		
+		
+		
 		
 	}
 

@@ -29,15 +29,15 @@ public class ServicioLogin {
 		
 		
 		if(usuarioLogin.getTipoPermiso()==Colecciones.TIPOPERMISO_ADMINISTRADOR) {
-			ServicioCliente.mostrarListaCliente(req, res, usuarioLogin);
+			ServicioCliente.mostrarListaClienteServerSide(req, res, usuarioLogin);
 				
 		}
 		if(usuarioLogin.getTipoPermiso()==Colecciones.TIPOPERMISO_SUPERUSUARIO) {
-			ServicioCliente.mostrarListaCliente(req, res, usuarioLogin);
+			ServicioCliente.mostrarListaClienteServerSide(req, res, usuarioLogin);
 		
 		}
 		if(usuarioLogin.getTipoPermiso()==Colecciones.TIPOPERMISO_USUARIO) {
-			ServicioCliente.mostrarListaCliente(req, res, usuarioLogin);
+			ServicioCliente.mostrarListaClienteServerSide(req, res, usuarioLogin);
 		
 		}
 		

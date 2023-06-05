@@ -14,7 +14,10 @@ import colecciones.Colecciones;
 import entities.Cliente;
 import entities.Empresa;
 import entities.Movil;
+import entities.Ubicacion;
 import entities.Usuario;
+import entities.beans.BeanCliente;
+import entities.beans.BeanClienteSearch;
 import tools.Tools;
 
 public class ClienteDAO extends FuncionesConex implements Serializable {
@@ -58,6 +61,28 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		
 		private static final String BY_DOCUMENTO = Colecciones.Clientes.TIPO_DOCUMENTO + " = ? AND " + Colecciones.Clientes.DOCUMENTO + " = ? ";
 		
+
+		
+		private static final String SQL_SEARCH = "SELECT " + Colecciones.Clientes.ID + " , CONCAT( " + Colecciones.Clientes.NOMBRE + " , ' ' ," + Colecciones.Clientes.APELLIDO + " ) AS Nombre ,"
+												+ Colecciones.Clientes.TELEFONO + " , " + Colecciones.Clientes.EMAIL + " , CONCAT( " 
+												+ Colecciones.Clientes.CALLE + " , ' ' ," + Colecciones.Clientes.NUMERO + " , ' ' , " + Colecciones.Clientes.PISO + " , ' ' , " + Colecciones.Clientes.DEPARTAMENTO 
+												+ " ) as Direccion , " + Colecciones.Clientes.TIPO_DOCUMENTO + ", " + Colecciones.Clientes.DOCUMENTO + " , " + Colecciones.Clientes.TIPO_CLIENTE + " FROM "
+												+ Colecciones.Clientes.NOMBRE_TABLA 
+												+ " WHERE ( "
+												+ Colecciones.Clientes.NOMBRE + " LIKE ? OR "
+												+ Colecciones.Clientes.APELLIDO + " LIKE ? OR "
+												+ Colecciones.Clientes.TELEFONO + " LIKE ? OR "
+												+ Colecciones.Clientes.EMAIL + " LIKE ? OR "
+												+ Colecciones.Clientes.CALLE + " LIKE ? OR "
+												+ Colecciones.Clientes.NUMERO + " LIKE ? OR " 
+												+ Colecciones.Clientes.PISO + " LIKE ? OR "
+												+ Colecciones.Clientes.DEPARTAMENTO + " LIKE ? OR "
+												+ Colecciones.Clientes.TIPO_DOCUMENTO + " LIKE ? OR "
+												+ Colecciones.Clientes.DOCUMENTO + " LIKE ? OR "
+												+ Colecciones.Clientes.TIPO_CLIENTE + " LIKE ? ) AND "
+												+ Colecciones.Clientes.EMPRESA + " = ? "
+												+ " LIMIT 500";
+		
 		private static final String SQL_INSERT = 
 				"INSERT INTO " + Colecciones.Clientes.NOMBRE_TABLA + " ( "
 			            + Colecciones.Clientes.ID + " , "
@@ -79,8 +104,9 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 						+ Colecciones.Clientes.TIPO_DOCUMENTO+ " , "
 						+ Colecciones.Clientes.EMPRESA+ " , "
 						+ Colecciones.Clientes.UBICACION+ " , "
-						+ Colecciones.Clientes.USUARIO +
-			            " ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ";
+						+ Colecciones.Clientes.USUARIO + " , "
+						+ Colecciones.Clientes.TIPO_CLIENTE +
+			            " ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ";
 		
 		/**
 		UPDATE ubicaciones
@@ -107,15 +133,46 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.Clientes.TIPO_DOCUMENTO+ " = ?, "
 				+ Colecciones.Clientes.EMPRESA+ " = ?, "
 				+ Colecciones.Clientes.UBICACION+ " = ?, "
-				+ Colecciones.Clientes.USUARIO + "= ? "
+				+ Colecciones.Clientes.USUARIO + "= ?, "
+				+ Colecciones.Clientes.TIPO_CLIENTE + " = ?"
 				+ " WHERE " + Colecciones.Clientes.ID + " = ?";
 		
 		
 		private static final String SQL_DELETE = 
 				"DELETE FROM " + Colecciones.Clientes.NOMBRE_TABLA
-				+ " WHERE " + Colecciones.Clientes.ID + " = ?" ;
-	
-	
+				+ " WHERE ( " 
+				 + Colecciones.Clientes.ID + " = ?)";
+				
+			
+		
+		private static final String SQL_LISTA_CLIENTES = SQL_BASE +
+				" WHERE ( " 
+				+ Colecciones.Clientes.ID + " = ? OR " 
+				+ Colecciones.Clientes.NOMBRE + " = ?  OR "
+				+ Colecciones.Clientes.APELLIDO + " = ? OR "
+				+ Colecciones.Clientes.TELEFONO+ " = ? OR "
+				+ Colecciones.Clientes.EMAIL+ " = ? OR "
+				+ Colecciones.Clientes.CALLE+ " = ? OR "
+				+ Colecciones.Clientes.NUMERO+ " = ? OR "
+				+ Colecciones.Clientes.PISO+ " = ? OR "
+				+ Colecciones.Clientes.DEPARTAMENTO+ " = ? OR "
+				+ Colecciones.Clientes.CODIGO_POSTAL+ " = ? OR "
+				+ Colecciones.Clientes.LOCALIDAD+ " = ? OR "
+				+ Colecciones.Clientes.PROVINCIA+ " = ? OR "
+				+ Colecciones.Clientes.PAIS+ " = ? OR "
+				+ Colecciones.Clientes.CONDICION_IVA+ " = ? OR "
+				+ Colecciones.Clientes.DOCUMENTO+ " = ? OR "
+				+ Colecciones.Clientes.NOMBRE_COMERCIAL + " = ? OR "
+				+ Colecciones.Clientes.TIPO_DOCUMENTO + " = ? OR "
+				+ Colecciones.Clientes.EMPRESA + " = ? OR "				
+				+ Colecciones.Clientes.USUARIO + " = ? OR "
+				+ Colecciones.Clientes.TIPO_CLIENTE + " = ? ) AND " 
+				+ Colecciones.Clientes.UBICACION+ " = ? ";
+		
+		private static final String SQL_ORDER = " ORDER BY ? ?";
+		
+		private static final String SQL_LIMIT = "LIMIT ? , ? ";
+				
 	/**
 	 * FIN SENTENCIAS SQL
 	 */
@@ -167,6 +224,7 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		ps.setString(18, usuario.getEmpresa().getIdEmpresa());
 		ps.setString(19, usuario.getUbicacion().getIdUbicacion());
 		ps.setString(20, usuario.getUserName());
+		ps.setString(21,cliente.getTipoCliente());
 
 		registrosAfectados=ps.executeUpdate();
 		
@@ -218,10 +276,11 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		ps.setString(14,cliente.getDocumento());
 		ps.setString(15,cliente.getNombreFantasia());
 		ps.setString(16, cliente.getTipoDoc());
-		ps.setString(17, cliente.getusuario().getEmpresa().getIdEmpresa());
-		ps.setString(18, cliente.getusuario().getUbicacion().getIdUbicacion());
-		ps.setString(19, cliente.getusuario().getUserName());
-		ps.setString(20, cliente.getIdCliente());
+		ps.setString(17, cliente.getUsuario().getEmpresa().getIdEmpresa());
+		ps.setString(18, cliente.getUsuario().getUbicacion().getIdUbicacion());
+		ps.setString(19, cliente.getUsuario().getUserName());
+		ps.setString(20, cliente.getTipoCliente());
+		ps.setString(21, cliente.getIdCliente());
 		
 		registrosAfectados = ps.executeUpdate();
 		
@@ -448,11 +507,186 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		cli.setNombreFantasia(rs.getString(Colecciones.Clientes.NOMBRE_COMERCIAL));
 		cli.setTipoDoc(rs.getString(Colecciones.Clientes.TIPO_DOCUMENTO));
 		cli.setUsuario(userOwner);
+		cli.setTipoCliente(rs.getString(Colecciones.Clientes.TIPO_CLIENTE));
 		
 		log.debug("Se genero registro de la lista de clientes: " + cli.toString());
 	}
+		
+	
+	@SuppressWarnings("null")
+	public List<BeanCliente> ListaClientesServerSide (int inicio, int largo , String idEmpresa, String valorBusqueda, String ordenColumna, String ordenDireccion) {
+		List<BeanCliente> clientes = new ArrayList<>();
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet resultSet = null;
+		Usuario usu = new Usuario();
+        Empresa emp = new Empresa();
+        Ubicacion ubi = new Ubicacion();
+        BeanCliente cliente = null;
+		String cadenaConsulta = "";
+		int opcionBusqueda = 0;
+		
+		Empresa empresa = new Empresa();
+		EmpresaDAO eD = new EmpresaDAO();
+		UsuarioDAO uD = new UsuarioDAO();
+		
+		
+		
+		cadenaConsulta = SQL_BASE + " WHERE " + BY_EMPRESA;
+		opcionBusqueda = 1;
+		
+		
+		if (largo!=0) {
+			if(!ordenColumna.equals("0")) {
+				cadenaConsulta = cadenaConsulta + SQL_ORDER + SQL_LIMIT;
+				opcionBusqueda = 3;
+			} else {
+				cadenaConsulta = cadenaConsulta + SQL_LIMIT;
+				opcionBusqueda = 4;
+			}
+		}else {
+			if(!ordenColumna.equals("0")) {
+				cadenaConsulta = cadenaConsulta + SQL_ORDER;
+				opcionBusqueda = 2;
+			}
 			
+		}
+		
+		
+		
+		try {
+			
+			
+			//cadenaConsulta = SQL_LISTA_CLIENTES;
+			
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			ps = cnn.prepareStatement(cadenaConsulta);			
+			ps.setString(1, idEmpresa);
+			ps.setInt(2, inicio);
+			ps.setInt(3, largo);
+			
+//			for (int i = 0; i < 20; i++) {
+//				ps.setString(i+1, valorBusqueda ); 
+//			}
+//			ps.setString(21, idEmpresa);
+//			
+//			switch (opcionBusqueda) {
+//			case 2:
+//				ps.setString(22, ordenColumna);
+//				ps.setString(23, ordenDireccion);
+//				break;
+//			case 3:
+//				ps.setString(22, ordenColumna);
+//				ps.setString(23, ordenDireccion);
+//				ps.setInt(24, inicio);
+//				ps.setInt(25, largo);
+//				break;
+//				
+//			case 4:
+//				ps.setInt(22, inicio);
+//				ps.setInt(23, largo);
+//				
+//				break;
+//			default:
+//			}
+			
+			resultSet=ps.executeQuery();
+			
+			log.debug(resultSet.toString());
+			
+			while (resultSet.next()) {
+			    
+				
+				cliente = new BeanCliente();
+			    
+			    cliente.setIdCliente(resultSet.getString("idCliente"));
+			    cliente.setNombre(resultSet.getString("Nombre"));
+			    cliente.setApellido(resultSet.getString("Apellido"));
+			    cliente.setTelefono(resultSet.getString("Telefono"));
+			    cliente.setEmail(resultSet.getString("Email"));
+			    cliente.setCalle(resultSet.getString("Calle"));
+			    cliente.setNumero(resultSet.getString("Numero"));
+			    cliente.setPiso(resultSet.getString("Piso"));
+			    cliente.setDto(resultSet.getString("Dto"));
+			    cliente.setCodPost(resultSet.getString("CodPost"));
+			    cliente.setLocalidad(resultSet.getString("Localidad"));
+			    cliente.setProvincia(resultSet.getString("Provincia"));
+			    cliente.setPais(resultSet.getString("Pais"));
+			    cliente.setCondicionIva(resultSet.getString("CondicionIva"));
+			    cliente.setDocumento(resultSet.getString("Documento"));
+			    cliente.setNombreFantasia(resultSet.getString("NombreFantasia"));
+			    cliente.setTipoDoc(resultSet.getString("TipoDoc"));
+			    cliente.setUserName(resultSet.getString("userName"));
+			    cliente.setIdEmpresa(resultSet.getString("id_empresa"));
+			    cliente.setIdUbicacion(resultSet.getString("id_Ubicacion"));
+//	                    cliente.setUsuario().setIdEmpresa(resultSet.getString("id_empresa"));
+//	                    cliente.setUsuario().setIdUbicacion(resultSet.getString("id_Ubicacion"));
+//	                    cliente.setUsuario().setUserName(resultSet.getString("userName"));
+			    cliente.setTipoCliente(resultSet.getString("tipoCliente"));
+			    clientes.add(cliente);
+			}
+			
+		} catch (SQLException e) {
+			log.error("Error al generar el resultSet de Clientes." + e.getMessage() + " " + e.getCause());
+			resultSet = null;
+		} finally {
+			Conex.close(resultSet);
+			Conex.close(ps);
+			
+				Conex.close(cnn);
+			
+		}
+		
+		
+		
+		return clientes;
+		
+	}
 	
-	
+	public List<BeanClienteSearch> ListaClientesBusqueda(String idEmpresa,String valorBusqueda){
+		List<BeanClienteSearch> clientesBusqueda = new ArrayList<>();
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet resultSet = null;
+        BeanClienteSearch cliente = null;
+        
+        try {
+        	cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			ps = cnn.prepareStatement(SQL_SEARCH);
+			for (int i = 0; i < 11; i++) {
+				ps.setString(i+1, "%" + valorBusqueda + "%");
+			}
+			ps.setString(12, idEmpresa);
+			
+			resultSet = ps.executeQuery();
+			
+			while(resultSet.next()) {
+				cliente = new BeanClienteSearch();
+				cliente.setIdCliente(resultSet.getString(Colecciones.Clientes.ID));
+				cliente.setNombre(resultSet.getString(Colecciones.Clientes.NOMBRE));
+			    
+			    cliente.setTelefono(resultSet.getString(Colecciones.Clientes.TELEFONO));
+			    cliente.setEmail(resultSet.getString(Colecciones.Clientes.EMAIL));
+			    cliente.setDomicilio(resultSet.getString("Direccion"));
+			    cliente.setTipoDoc(resultSet.getString(Colecciones.Clientes.TIPO_DOCUMENTO));
+			    cliente.setDocumento(resultSet.getString(Colecciones.Clientes.DOCUMENTO));
+			    cliente.setTipoCliente(resultSet.getString(Colecciones.Clientes.TIPO_CLIENTE));
+			    clientesBusqueda.add(cliente);
+				
+			}
+        
+		} catch (SQLException e) {
+			log.error("Error al generar el resultSet de Clientes." + e.getMessage() + " " + e.getCause());
+			clientesBusqueda=null;
+		} finally {
+			Conex.close(resultSet);
+			Conex.close(ps);
+			
+				Conex.close(cnn);
+			
+		}
+		
+		return clientesBusqueda;
+	}
 
 }
