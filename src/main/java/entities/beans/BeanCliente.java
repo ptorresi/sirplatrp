@@ -30,8 +30,15 @@ public class BeanCliente implements Serializable {
 	private String idUbicacion;
 	private String idEmpresa;
 	private String userName;
+	private String tipoCliente;
 	
 	
+	public String getTipoCliente() {
+		return tipoCliente;
+	}
+	public void setTipoCliente(String tipoCliente) {
+		this.tipoCliente = tipoCliente;
+	}
 	public String getIdCliente() {
 		return idCliente;
 	}
@@ -152,10 +159,13 @@ public class BeanCliente implements Serializable {
 	public void setUserName(String userName) {
 		this.userName = userName;
 	}
+	
+	public BeanCliente() {
+	}
 	public BeanCliente(String idCliente, String nombre, String apellido, String telefono, String email, String calle,
 			String numero, String piso, String dto, String codPost, String localidad, String provincia, String pais,
 			String condicionIva, String documento, String nombreFantasia, String tipoDoc, String idUbicacion,
-			String idEmpresa, String userName) {
+			String idEmpresa, String userName, String tipoCliente) {
 		this.idCliente = idCliente;
 		this.nombre = nombre;
 		this.apellido = apellido;
@@ -176,36 +186,47 @@ public class BeanCliente implements Serializable {
 		this.idUbicacion = idUbicacion;
 		this.idEmpresa = idEmpresa;
 		this.userName = userName;
-	}
-	public BeanCliente() {
-	}
-	public BeanCliente(String nombre, String apellido, String telefono, String email, String calle, String numero,
-			String piso, String dto, String codPost, String localidad, String provincia, String pais,
-			String condicionIva, String documento, String nombreFantasia, String tipoDoc, String idUbicacion,
-			String idEmpresa, String userName) {
-		this.nombre = nombre;
-		this.apellido = apellido;
-		this.telefono = telefono;
-		this.email = email;
-		this.calle = calle;
-		this.numero = numero;
-		this.piso = piso;
-		this.dto = dto;
-		this.codPost = codPost;
-		this.localidad = localidad;
-		this.provincia = provincia;
-		this.pais = pais;
-		this.condicionIva = condicionIva;
-		this.documento = documento;
-		this.nombreFantasia = nombreFantasia;
-		this.tipoDoc = tipoDoc;
-		this.idUbicacion = idUbicacion;
-		this.idEmpresa = idEmpresa;
-		this.userName = userName;
+		this.tipoCliente = tipoCliente;
 	}
 	public BeanCliente(String idCliente) {
 		this.idCliente = idCliente;
 	}
+	public BeanCliente(String nombre, String apellido, String telefono, String email, String calle, String numero,
+			String piso, String dto, String codPost, String localidad, String provincia, String pais,
+			String condicionIva, String documento, String nombreFantasia, String tipoDoc, String idUbicacion,
+			String idEmpresa, String userName, String tipoCliente) {
+		this.nombre = nombre;
+		this.apellido = apellido;
+		this.telefono = telefono;
+		this.email = email;
+		this.calle = calle;
+		this.numero = numero;
+		this.piso = piso;
+		this.dto = dto;
+		this.codPost = codPost;
+		this.localidad = localidad;
+		this.provincia = provincia;
+		this.pais = pais;
+		this.condicionIva = condicionIva;
+		this.documento = documento;
+		this.nombreFantasia = nombreFantasia;
+		this.tipoDoc = tipoDoc;
+		this.idUbicacion = idUbicacion;
+		this.idEmpresa = idEmpresa;
+		this.userName = userName;
+		this.tipoCliente = tipoCliente;
+	}
+	@Override
+	public String toString() {
+		return "BeanCliente [idCliente=" + idCliente + ", nombre=" + nombre + ", apellido=" + apellido + ", telefono="
+				+ telefono + ", email=" + email + ", calle=" + calle + ", numero=" + numero + ", piso=" + piso
+				+ ", dto=" + dto + ", codPost=" + codPost + ", localidad=" + localidad + ", provincia=" + provincia
+				+ ", pais=" + pais + ", condicionIva=" + condicionIva + ", documento=" + documento + ", nombreFantasia="
+				+ nombreFantasia + ", tipoDoc=" + tipoDoc + ", idUbicacion=" + idUbicacion + ", idEmpresa=" + idEmpresa
+				+ ", userName=" + userName + ", tipoCliente=" + tipoCliente + "]";
+	}
+	
+	
 	
 	
 	

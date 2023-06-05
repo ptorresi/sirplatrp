@@ -1,5 +1,50 @@
 
+    
+   
 
+	var contFila = 1;
+	var mnuIdUser = document.getElementById('idUser').value;
+	
+	
+//	document.addEventListener('DOMContentLoaded', function () {
+//   	
+//   		
+//		   
+//		let table = new DataTable('#example', {
+//		responsive: true,		
+//		language: { url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
+//		        },
+//        ajax: {
+//			url:'/sirpla-transporte/sirplaTransporteServletClientes?accion=BUSCARCLIENTESERVICE&uId=' + mnuIdUser + '&srh=',
+//			dataSrc:''
+//			       
+//        },
+//		columns: [
+//			{
+//				data: null,
+//				"render": function() { return contFila++ }
+//			},
+//			{ data: 'idCliente', visible: false },
+//			{ data: 'nombre' },
+//			{ data: 'telefono' },
+//			{ data: 'email' },
+//			{ data: 'domicilio' },
+//			{ data: 'tipoDoc' },
+//			{ data: 'documento' },
+//			{ data: 'tipoCliente' },
+//			{
+//				data: null,
+//				"defaultContent": "<button type='button' class='btn btn-light' data-bs-toggle='modal' data-bs-placement='top' data-bs-target='#modalCliente'  title='Editar' id='btnEditarCliente_${orderCli.count}' name='btnEditarCliente' onclick='mostrarCliente(this,<%= usuariologin.getIdUsuario()%>)'><i class='fa-solid fa-pen-to-square'></i></button>"
+//			}
+//
+//		]
+//    	} );
+//	  
+//   
+//    
+//    	
+//	} );
+	
 	var idClienteABorrar;
 	
 	function OcultarModificacion(){
@@ -29,9 +74,9 @@
 		Funcion que carga los datos del cliente mediante la llamada de ajax y un json, pasando el idUser logineado y el idCliente 
 		que quiere cargar el usuario
 	*/
-	function mostrarCliente(btn, idUser){
-		let indice = btn.id.split("_");
-		let idCliente = document.getElementById('idCliente_'+indice[1]).innerText;
+	function mostrarCliente(idCli, idUser){
+		//let indice = btn.id.split("_");
+		let idCliente = idCli;
 		
 		OcultarSubmit();
 		formularioModificar();
@@ -68,6 +113,7 @@
 				cliente.idUbicacion = dato.idUbicacion;
 				cliente.idEmpresa=dato.idEmpresa;
 				cliente.userName = dato.userName;
+				cliente.tipoCliente = dato.tipoCliente;
       
 				asignarDatosAModal(cliente);
 			}
@@ -105,6 +151,7 @@
 		document.getElementById('tdp').value=cliente.tipoDoc;
 		document.getElementById('condicionAfip').value=cliente.condicionIva;
 		document.getElementById('nroDocumento').value=cliente.documento;
+		document.getElementById('tipoCliente').value=cliente.tipoCliente;
 		
 		
 		
@@ -143,6 +190,7 @@
 			document.getElementById('tdp').value="";
 			document.getElementById('condicionAfip').value="";
 			document.getElementById('nroDocumento').value="";
+			document.getElementById('tipoCliente').value="";
 			
 			
 	}

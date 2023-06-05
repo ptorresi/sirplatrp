@@ -82,7 +82,15 @@ public class sirplaTransporteServletClientes extends HttpServlet implements Seri
 				ServicioCliente.listarClientesPorEmpresa(req, resp, userId);
 				break;
 				
+			
+			case "BUSCARCLIENTESERVICE":
+				String uId = req.getParameter("uId");
+				String searchValue = req.getParameter("srh");
+				ServicioCliente.buscarClienteLista(req, resp, uId, searchValue);
+				
+			break;
 			}
+				
 		}
 		
 	}
@@ -115,6 +123,7 @@ public class sirplaTransporteServletClientes extends HttpServlet implements Seri
 					e.printStackTrace();
 				}
 				break;
+			
 			
 			}
 			
