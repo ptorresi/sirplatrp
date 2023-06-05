@@ -92,7 +92,7 @@
 						</div>
 					</div>
 					<div class="row">
-						<div class="col-md-4">
+						<div class="col-md-3">
 							<label> Tipo documento <select id="tdp" name="tdp"
 								class="form-select" aria-label="Default select example"
 								class="form-control" required>
@@ -103,7 +103,7 @@
 							</select>
 							</label>
 						</div>
-						<div class="col-md-4">
+						<div class="col-md-3">
 							<label> Condicion AFIP <select id="condicionAfip"
 								name="condicionAfip" class="form-select"
 								aria-label="Default select example" class="form-control"
@@ -118,11 +118,24 @@
 
 						</div>
 
-						<div class="col-md-4">
+						<div class="col-md-3">
 							<label for="nroDocumento" class="form-label">Documento</label> <input
 								id="nroDocumento" name="nroDocumento" type="number"
 							maxlength="13"	class="form-control" required />
 						</div>
+						<div class="col-md-3">
+							<label> Tipo Cliente <select id="tipoCliente"
+								name="tipoCliente" class="form-select"
+								aria-label="Default select example" class="form-control"
+								required>
+									<option value="CHICO">CHICO</option>
+									<option value="MEDIANO">MEDIANO</option>
+									<option value="GRANDE">GRANDE</option>									
+								</select>
+							</label>
+
+						</div>
+						
 					</div>
 			</div>
 			<div class="modal-footer">
