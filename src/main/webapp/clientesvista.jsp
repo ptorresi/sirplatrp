@@ -133,17 +133,32 @@
 						data: null,
 						"defaultContent": "<button type='button' class='btn btn-light' data-bs-toggle='modal' "
 											+ "data-bs-placement='top' data-bs-target='#modalCliente'"  
-											+ "title='Editar' id='btnEditarCliente_' + contFila name='btnEditarCliente'" 
-											+ "><i class='fa-solid fa-pen-to-square'></i></button>"
+											+ "title='Editar' id='btnEditarCliente' name='btnEditarCliente'" 
+											+ "><i class='fa-solid fa-pen-to-square'></i></button>" 
+											+ "<button type='button' class='btn btn-light' data-bs-toggle='modal' "
+											+ "data-bs-placement='top' data-bs-target='#modalBorrar' title='Borrar Cliente' "
+											+ "id='btnBorrarCliente' name='btnBorrarCliente'"
+											+ "><i class='fa-solid fa-trash-can'></i></button>"
 					}
 
 				]
 		    	
 		    });
 		    
-		    $('#example tbody').on('click', 'button', function () {
-		        var data = table.row($(this).parents('tr')).data();
-		        mostrarCliente(data['idCliente'], <%= usuariologin.getIdUsuario()%>);
+		    $('#example tbody').on('click', 'button', function (e) {
+		    	var data = table.row($(this).parents('tr')).data();
+		    	switch(e.currentTarget.id){
+		    	case 'btnEditarCliente':
+		    		mostrarCliente(data['idCliente'], <%= usuariologin.getIdUsuario()%>);
+		    		break;
+		    	case 'btnBorrarCliente':
+		    		mostrarFuncionAEliminar(data,<%= usuariologin.getIdUsuario()%>);
+		    		break;
+		    	 
+		    	}
+		    	
+		    	
+		        
 		    });
 		});
 		</script>

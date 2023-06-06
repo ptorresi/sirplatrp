@@ -4,7 +4,8 @@
 
 	var contFila = 1;
 	var mnuIdUser = document.getElementById('idUser').value;
-	
+	var campoConfirmacion = document.getElementById('campoConfirmacion')
+	var submitBorrar = document.getElementById("submitBorrar")
 	
 //	document.addEventListener('DOMContentLoaded', function () {
 //   	
@@ -68,6 +69,14 @@
 		let formCliente = document.getElementById('frmFichaCliente');
 		formCliente.setAttribute('action', '/sirpla-transporte/sirplaTransporteServletClientes?accion=EDITARCLIENTE');
 		formCliente.setAttribute('method', 'POST');
+	}
+	
+	function formularioEliminar(idCliente){
+		let formUbicacion =
+		document.getElementById("frmConfirmDelete")
+		formUbicacion.setAttribute("action","/sirpla-transporte/sirplaTransporteServletClientes?accion=BAJACLIENTE");
+		
+		formUbicacion.setAttribute("method","POST");
 	}
 
 	/**
@@ -190,7 +199,7 @@
 			document.getElementById('tdp').value="";
 			document.getElementById('condicionAfip').value="";
 			document.getElementById('nroDocumento').value="";
-			document.getElementById('tipoCliente').value="";
+			document.getElementById('tipoCliente').value="CHICO";
 			
 			
 	}
@@ -288,23 +297,74 @@
 	/**
 	codigo que controla el formulario modal de borrado
 	*/
-	function borrarCliente(btn, idUsuario){
-		let indice = btn.id.split("_");
-		idClienteABorrar = document.getElementById('idCliente_'+indice[1]).innerText;
+//	function borrarCliente(btn, idUsuario){
+//		let indice = btn.id.split("_");
+//		idClienteABorrar = document.getElementById('idCliente_'+indice[1]).innerText;
+//		
+//		let idClienteModal = document.getElementById('id').value;
+//		idClienteModal=idClienteABorrar;
+//		
+//		let parrafo1 = document.getElementById('parrafo1').innerText;
+//		parrafo1=document.getElementById('nombreCliente_' + indice[1]).innerText;
+//	}
+//	
+//	
+//	btnBorrarModal = document.getElementById('submitBorrar');
+//	btnBorrarModal.addEventListener('click', (e)=>{
+//		e.preventDefault;
+//		let frmBaja = document.getElementById('frmConfirmDelete');
+//		frmBaja.setAttribute('action', '/sirpla-transporte/sirplaTransporteServletClientes?accion=BAJACLIENTE');
+//		frmBaja.setAttribute('method','POST');
+//		frmBaja.submit();
+//	})
+	
+	
+	function mostrarFuncionAEliminar(dato,idUsuario){
+//		
+//		
+		let idClienteABorrar = dato['idCliente'];
+		let nombreCliente = dato['nombre'];
+		let email = dato['email'];
+		let documento = dato['documento'];
+		let tipoDoc = dato['tipoDoc'];
 		
-		let idClienteModal = document.getElementById('id').value;
-		idClienteModal=idClienteABorrar;
+		campoConfirmacion.value = "";
+
+		let campo1 = document.getElementById('campo1')
+		campo1.value=nombreCliente;
+//		console.log(codigoUbic);
+//		console.log(campo1.value)
+//		
+		let campo2 = document.getElementById('campo2')
+     	campo2.value=tipoDoc + ' ' + documento;
+//     	console.log(nameUbic)
+//		console.log(campo2.value)
+//		
+		let etiqueta1 = document.getElementById("etiqueta1")
+		etiqueta1.innerText="Nombre Cliente"
+		let etiqueta2 = document.getElementById("etiqueta2")
+		etiqueta2.innerText="Documento";
+//		
+		let idABorrar = document.getElementById('idABorrar');
+		idABorrar.value = idClienteABorrar;
 		
-		let parrafo1 = document.getElementById('parrafo1').innerText;
-		parrafo1=document.getElementById('nombreCliente_' + indice[1]).innerText;
+		//		else{
+//		  mostrarFuncionAEliminar(btnEliminar,idUsuario)
+//		}
 	}
-	
-	
-	btnBorrarModal = document.getElementById('submitBorrar');
-	btnBorrarModal.addEventListener('click', (e)=>{
-		e.preventDefault;
-		let frmBaja = document.getElementById('frmConfirmDelete');
-		frmBaja.setAttribute('action', '/sirpla-transporte/sirplaTransporteServletClientes?accion=BAJACLIENTE');
-		frmBaja.setAttribute('method','POST');
-		frmBaja.submit();
+
+
+	let onchhange= campoConfirmacion.addEventListener("change",()=>{
+		if(campoConfirmacion.value==="BoRRar"){
+			submitBorrar.classList.remove("disabled")
+			submitBorrar.addEventListener("click",()=>{
+				let idClienteParaBorrar = document.getElementById('idABorrar').value
+				
+				formularioEliminar(idClienteParaBorrar);
+				
+						})
+		}
 	})
+	
+	
+	

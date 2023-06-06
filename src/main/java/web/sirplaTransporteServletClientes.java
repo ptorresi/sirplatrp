@@ -123,6 +123,11 @@ public class sirplaTransporteServletClientes extends HttpServlet implements Seri
 					e.printStackTrace();
 				}
 				break;
+			case "BAJACLIENTE":
+				String idClienteBaja = req.getParameter("idABorrar");
+				ServicioCliente.borrarDatoCliente(req, resp, usuarioLogin, idClienteBaja);
+				
+				break;
 			
 			
 			}

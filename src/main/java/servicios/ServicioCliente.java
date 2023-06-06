@@ -279,6 +279,7 @@ public class ServicioCliente implements Serializable {
 			 bC.setIdUbicacion(c.getUsuario().getUbicacion().getIdUbicacion());
 			 bC.setIdEmpresa(c.getUsuario().getEmpresa().getIdEmpresa());
 			 bC.setUserName(c.getUsuario().getUserName());
+			 bC.setTipoCliente(c.getTipoCliente());
 		}
 
 	

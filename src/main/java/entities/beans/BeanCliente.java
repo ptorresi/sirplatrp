@@ -160,6 +160,8 @@ public class BeanCliente implements Serializable {
 		this.userName = userName;
 	}
 	
+	
+	
 	public BeanCliente() {
 	}
 	public BeanCliente(String idCliente, String nombre, String apellido, String telefono, String email, String calle,

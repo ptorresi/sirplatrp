@@ -13,11 +13,11 @@
 					<div class = "row">
 						<div class="col-md-7">
 						<p id="etiqueta1" style="color: white;"> </p>
-							<input type="text" class="align-middle text-red" id="campo1" name="campo1" ></input>
+							<input type="text" class="align-middle text-light bg-danger" id="campo1" name="campo1" ></input>
 						</div>
 						<div class="col-md-5">
 						<p id="etiqueta2" style="color: white;">  </p>
-							<input type="text" class="align-middle text-red" id="campo2" name="campo2" ></input>
+							<input type="text" class="align-middle text-light bg-danger" id="campo2" name="campo2" ></input>
 						</div>
 						</div>
 					<div class="row">
@@ -32,9 +32,9 @@
 							<input type="text" class="align-middle" id="campoConfirmacion" name="campoConfirmacion">
 						</div>
 					</div>
-					<div class="modal-footer bg-light">
-						<button type="button" class="btn btn-outline-secondary" id="cerrarModalConfirmBorrar">Cerrar</button>
-						<button type="submit" class="disabled btn btn-outline-danger" id="submitBorrar">Borrar</button>
+					<div class="modal-footer bg-red">
+						<button type="button" class="btn btn-outline-light" id="cerrarModalConfirmBorrar">Cerrar</button>
+						<button type="submit" class="disabled btn btn-outline-light" id="submitBorrar">Borrar</button>
 					</div>
 				</form>
 			</div>
