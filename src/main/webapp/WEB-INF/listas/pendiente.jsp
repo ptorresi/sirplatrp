@@ -25,7 +25,7 @@
                 <th hidden=true>idServicio</th>
                 <th data-priority="1">Numero de Servicio</th>
                 <th data-priority="1">Origen</th>
-                <th data-priority="1">Desino</th>
+                <th data-priority="1">Destino</th>
                  <th data-priority="2">Valor D</th>
                  <th data-priority="5">Seguro</th>
                  <th data-priority="2">Precio</th>

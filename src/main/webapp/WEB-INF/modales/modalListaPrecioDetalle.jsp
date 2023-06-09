@@ -33,7 +33,7 @@
 						  <option selected>Seleccione la Magnitud</option>
 						  <option value="1">Volumen</option>
 						  <option value="2">Peso</option>
-						  <option value="3">Tamaño</option>
+						  <option value="3">Valor</option>
 						</select>
                   </div>
               </div>

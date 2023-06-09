@@ -3,9 +3,15 @@
 <fmt:setLocale value="es_AR" />
 	
 <!-- Bean de Usuario -->
-<jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>	
+<jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>
+<jsp:useBean id="empresaUsuario" class="entities.Empresa" scope="session"></jsp:useBean>
+		
+
 <input hidden = "true" name="idUser" id="idUser" value= <jsp:getProperty name="usuariologin" property="idUsuario"></jsp:getProperty>>
 <input hidden = "true" name="userName" id="userName" value = <jsp:getProperty name="usuariologin" property="userName"></jsp:getProperty>>
+<input hidden = "true" name="mnuidEmpresa" id="mnuidEmpresa" value = <jsp:getProperty name="empresaUsuario" property="idEmpresa"></jsp:getProperty>>
+
+
 <!-- Menu Principal -->
 	
 	

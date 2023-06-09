@@ -645,9 +645,9 @@ flexRadioDefault1.addEventListener('click', function(e) {
 		document.getElementById('magnitud').value = ""
 		document.getElementById('txtPrecio').value = ""
 		document.getElementById('chkEsFragil').check = false;
-		document.getElementById('txtImpuesto1').value = ""
-		document.getElementById('txtImpuesto2').value = ""
-		document.getElementById('txtPrecioFinal').value = ""
+		document.getElementById('txtImpuesto1').value = "0"
+		document.getElementById('txtImpuesto2').value = "0"
+		document.getElementById('txtPrecioFinal').value = "0"
 		
 	}
 	
@@ -741,7 +741,7 @@ flexRadioDefault1.addEventListener('click', function(e) {
 					auxTexto="Peso"
 				break;
 				case '3': //tamaño
-					auxTexto="Tamaño"
+					auxTexto="Valor"
 				break;
 				default:
 					auxTexto="Peso"

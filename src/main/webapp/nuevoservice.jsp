@@ -149,17 +149,22 @@
 
 
 
-		
+
 		<div class="modal-footer">
-			<div>
-				<label for="txtTotal" class="form-label">Total del Servicio</label>
-				<input id="txtTotalServicio" name="txtTotalServicio"
-					class="form-control" disabled value="0" />
-			</div>
-			<div style="margin-top: auto;">
-				<button type="submit" id="submitChoferAlta" class="btn btn-primary">Guardar</button>
-			</div>
+				<div>
+				<br>
+					<label for="txtTotal" class="form-label">Total del Servicio</label>
+					<input id="txtTotalServicio" name="txtTotalServicio"
+						class="form-control" disabled value="0" /> <label
+						for="txtTotalBultos" class="form-label">Cantidad Bultos</label> <input
+						id="txtTotalBultos" name="txtTotalBultos" class="form-control"
+						disabled value="0" />
+				</div>
+				<div style="margin-top: auto;">
+					<button type="submit" id="submitChoferAlta" class="btn btn-primary">Guardar</button>
+				</div>
 		</div>
+
 	</div>	
 		<script type="application/javascript"
 	      src="./js/funcionservicio.js"></script>

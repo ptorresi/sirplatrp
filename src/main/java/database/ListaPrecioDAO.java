@@ -114,7 +114,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.NOMBRE_LISTA + " , " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." +  Colecciones.listaPreciosDetalle.PRECIO_FINAL 
 				+ " FROM "
 				+ Colecciones.listaPrecios.NOMBRE_TABLA + " INNER JOIN " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA 
-				+ " ON " + Colecciones.listaPreciosDetalle.ID_LISTA_PRECIO + " = " + Colecciones.listaPrecios.ID 
+				+ " ON " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.ID_LISTA_PRECIO + " = " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID 
 				+ " WHERE ("
 				+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID_EMPRESA + " = ? AND "
 				+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ESTA_ACTIVA + " = 1 AND "
@@ -476,7 +476,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 		 * @param magnitud = es la magnitud asociada a la cantiad para filtra la lista de precio.
 		 * @return Lista de BeanPrecio.
 		 */
-		public List<BeanPrecio> preciosDisponibles (Usuario usuario, Boolean activa, Double cantidad, String magnitud){
+		public List<BeanPrecio> preciosDisponibles (String idEmpresa, Boolean activa, Double cantidad, String magnitud, Boolean esFragil){
 			List<BeanPrecio> listas = new ArrayList<BeanPrecio>();
 			Connection cnn = null;
 			PreparedStatement ps = null;
@@ -488,10 +488,11 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 				
 				ps=cnn.prepareStatement(SQL_TRAER_PRECIO);
-				ps.setString(1, usuario.getEmpresa().getIdEmpresa());
-				ps.setBoolean(2, activa);
+				ps.setString(1, idEmpresa);
+				ps.setString(2, magnitud);
 				ps.setDouble(3, cantidad);
-				ps.setString(4, magnitud);
+				ps.setDouble(4, cantidad);
+				ps.setBoolean(5, esFragil);
 				rs=ps.executeQuery();
 				while(rs.next()) {
 					listaPrecio=new BeanPrecio();

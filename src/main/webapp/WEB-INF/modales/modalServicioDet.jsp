@@ -81,24 +81,28 @@
 
 					<div class="row">
 						<div class="mt-3" style="display: flex; justify-content: center;">
-							<button class="btn" type="button" onclick="calcPrecio()" 
-								style="display: grid; justify-content: center;">Precio</button>
+							<button class="btn btn-warning" type="button" onclick="calcPrecio()" 
+								style="display: grid; justify-content: center;">Mostrar Precios</button>
 						</div>
 						<div class="col-md-4">
 							<div class="d-flex">
 								<label for="" class="form-label">Peso</label>
 								<div class="form-check form-switch"
 									style="margin-left: 10px; margin-top: 1px;">
-									<input class="form-check-input" type="radio"
-										id="checkPeso"  name="checkk" onclick="seleccionarPrecio()">
+									<input class="form-check-input" type="radio" id="checkPeso"
+										name="checkk" onclick="seleccionarPrecio()">
 								</div>
 							</div>
-							<input id="txtCobrarPeso" name="txtCobrarPeso" 
-								
-								class="form-control" disabled />
+							<div class="input-group mb-3">
 
-
-							<p id="listaPrecioPeso"></p>
+								<span class="input-group-text">$</span> 
+								<select
+									id="txtCobrarPeso" name="txtCobrarPeso" class="form-select"
+									>
+								</select>
+								<br>
+								<p class="text-primary" style="display: block ruby;font-size: 13px;" id="descripcionListaPeso"></p>
+							</div>
 						</div>
 
 						<div class="col-md-4">
@@ -111,9 +115,20 @@
 										id="checkVolumen" name="checkk" onclick="seleccionarPrecio()">
 								</div>
 							</div>
-							<input id="txtCobrarVol" name="txtCobrarVol" class="form-control" 
-								disabled />
-							<p id="listaPrecioVol"></p>
+							
+							<div class="input-group mb-3">
+
+								<span class="input-group-text">$</span> 
+								<select
+									id="txtCobrarVol" name="txtCobrarVol" class="form-select"
+									>
+								</select>
+								<br>
+								<p class="text-primary" style="display: block ruby;font-size: 13px;" id="listaPrecioVol"></p>
+							</div>
+							
+							
+							
 
 						</div>
 						<div class="col-md-4">
@@ -126,10 +141,19 @@
 										id="checkValor" onclick="seleccionarPrecio()">
 								</div>
 							</div>
+							
+							<div class="input-group mb-3">
 
-							<input id="txtCobrarValor" name="txtCobrarValor"
-								class="form-control" disabled />
-							<p id="listaPrecioValor"></p>
+								<span class="input-group-text">$</span> 
+								<select
+									id="txtCobrarValor" name="txtCobrarValor" class="form-select"
+									>
+								</select>
+								<br>
+								<p class="text-primary" style="display: block ruby;font-size: 13px;" id="listaPrecioValor"></p>
+							</div>
+							
+
 
 						</div>
 						<!-- valdar con javascript q si tocas uno el otro descheckeee ya que no encontre la forma de hacerlo con boostrap -->
@@ -138,31 +162,27 @@
 							<div class="col-md-4">
 								<label for="txtDescuento" class="form-label">Descuento</label> <input
 									id="txtDescuento" name="txtDescuento" type="number"
-									class="form-control" required  value="0"/>
-								<div class="invalid-feedback">Descripcion es requerida</div>
+									class="form-control" />
 							</div>
 
 							<div class="col-md-2">
 								<label for="txtMontoDescuento" class="form-label">M
 									Descuento</label> <input id="txtMontoDescuento"
 									name="txtMontoDescuento" type="number" class="form-control"
-									disabled required />
-								<div class="invalid-feedback">Descripcion es requerida</div>
+									disabled  />
 							</div>
 
 							<div class="col-md-4">
 								<label for="txtSeguro" class="form-label">Seguro</label> <input
 									id="txtSeguro" name="txtSeguro" type="number"
-									class="form-control" required  />
-								<div class="invalid-feedback">Descripcion es requerida</div>
+									class="form-control"   />
 							</div>
 
 
 							<div class="col-md-2">
 								<label for="txtMontoSeguro" class="form-label">M Seguro</label>
 								<input id="txtMontoSeguro" name="txtMontoSeguro" type="number"
-									class="form-control" required disabled value="0" />
-								<div class="invalid-feedback">Descripcion es requerida</div>
+									class="form-control"  disabled value="0" />
 							</div>
 						</div>
 

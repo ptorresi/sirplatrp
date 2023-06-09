@@ -135,11 +135,15 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 				
 				Double valorRef = Double.parseDouble(req.getParameter("val"));
 				String valorMagnitud = req.getParameter("mgn");
+				String idEmp = req.getParameter("iEm");
+				Boolean esFrg = req.getParameter("frg").equals("1")?true:false;
+				
+				
 				
 				List<BeanPrecio>precios = new ArrayList<BeanPrecio>();
 				ListaPrecioDAO lpD = new ListaPrecioDAO();
 				
-				precios = lpD.preciosDisponibles(usuarioLogin, true, valorRef, valorMagnitud);
+				precios = lpD.preciosDisponibles(idEmp, true, valorRef, valorMagnitud, esFrg);
 				
 				Gson gsonPrecioActivo=new Gson();	
 				resp.setContentType("application/json");
