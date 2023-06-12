@@ -21,6 +21,9 @@
 	
 <link href='https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css'
 	rel='stylesheet'>
+	<link rel="stylesheet" href="https://cdn.datatables.net/1.11.4/css/jquery.dataTables.min.css">
+	<!-- Link para el DataTable Responsive -->
+	<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css">
 
 <title>Nuevo Servicio</title>
 </head>
@@ -35,7 +38,8 @@
 		value=<jsp:getProperty name="usuariologin" property="userName"></jsp:getProperty>>
 		
 		<input hidden="true" name="listaClientes" id="listaClientes">
-		
+		<input hidden="true" name="listaServDet" id="listaServDet">
+		<input hidden="true" name="tipoABM" id="tipoABM">
 		
 		<h5 class="modal-title" id="modalFichaChoferesTitle">Nuevo
 			Servicio</h5>
@@ -58,8 +62,14 @@
 			</div>
 			<div class="d-grid" style="justify-content: center;">
 				<div class="">
-					<p class="destinoParrafo">Destino: Julian Ariel Colli</p>
-					<p class="origenParrafo">Origen: Pablo Torresi</p>
+				<div>
+				<strong> Destino: </strong>
+					<p id="nsDestino" class="destinoParrafo"></p>
+					</div>
+					<div>
+					<strong> Origen: </strong>
+					<p id="nsOrigen" class="origenParrafo"></p>
+				</div>
 				</div>
 			</div>
 
@@ -71,7 +81,7 @@
 
 					<p id="diaHoy"></p>
 					<p class="btn" title="Detalles Servicio" data-bs-toggle="modal"
-						data-bs-placement="top" data-bs-target="#modalServicioDetalle">
+						data-bs-placement="top" data-bs-target="#modalServicioDetalle" onclick="btnNuevoServiceModal()">
 						<i class='bx bxs-plus-circle'></i>
 					</p>
 					<p class=" btn" data-bs-toggle="modal" data-bs-placement="top"
@@ -89,7 +99,7 @@
 
 		<div class="row">
 		
-			<table id="nuevoServicio" class="display" style="width: 100%">
+			<table id="DetalleService" class="display" style="width: 100%">
 				<thead>
 					<tr>
 						<th data-priority="1">#</th>
@@ -103,14 +113,32 @@
 	
 					</tr>
 				</thead>
-				<tbody>
-					<!-- Para que ande en vscode comentar -->
-					<c:forEach var="choferes" items="${listaChoferes}"
-						varStatus="orderCho">
-						<tr>
-								</tr>
-	
-					</c:forEach>
+				<tbody id="tbodyDetalle">
+						<tr >
+					    </tr>
+					    <c:choose>
+					    	<c:when test="${param.tipoABM=='A'}">
+					    	
+					    	
+					    	</c:when>
+					    	<c:when test="${param.tipoABM=='M'}">
+					    		<c:forEach var="servDet" items="${listaServDet}" varStatus="orderServDet">
+					    			<tr>
+					    				<td data-priority="1">${orderServDet.count}</td>
+					    				<td hidden=true id="idServicioDet_${orderServDet.count}">${servDet.idServicioDetalle}</td>
+					    				<td>${servDet.cantidad}</td>
+					    				<td>${servDet.bultos}</td>
+					    				<td>${servDet.descripcion}</td>
+					    				<td>${servDet.magnitud}</td>
+					    				<td>${servDet.precio}</td>
+					    				<td>botones</td>
+					    			</tr>
+					    
+					   			</c:forEach>
+					    			
+					    	</c:when>					    
+					    </c:choose>	
+					    					    
 				</tbody>
 			</table>
 		
@@ -121,18 +149,23 @@
 
 
 
-		
+
 		<div class="modal-footer">
-			<div>
-				<label for="txtTotal" class="form-label">Total del Servicio</label>
-				<input id="txtTotalServicio" name="txtTotalServicio"
-					class="form-control" disabled value="0" />
-			</div>
-			<div style="margin-top: auto;">
-				<button type="submit" id="submitChoferAlta" class="btn btn-primary">Guardar</button>
-			</div>
+				<div>
+				<br>
+					<label for="txtTotal" class="form-label">Total del Servicio</label>
+					<input id="txtTotalServicio" name="txtTotalServicio"
+						class="form-control" disabled value="0" /> <label
+						for="txtTotalBultos" class="form-label">Cantidad Bultos</label> <input
+						id="txtTotalBultos" name="txtTotalBultos" class="form-control"
+						disabled value="0" />
+				</div>
+				<div style="margin-top: auto;">
+					<button type="submit" id="submitChoferAlta" class="btn btn-primary">Guardar</button>
+				</div>
 		</div>
-		
+
+	</div>	
 		<script type="application/javascript"
 	      src="./js/funcionservicio.js"></script>
 		<script
@@ -151,14 +184,7 @@
 
 		<script>
 		$(document).ready(function() {
-		    var table = $('#nuevoServicio').DataTable( {
-		        responsive: true,
-		        searching: false,
-		        paging: false,
-		        language: {
-		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
-		        }
-		    } );
+		   
 	
 		 var table = $('#clientesDatatable').DataTable( {
 		        responsive: true,
@@ -175,11 +201,15 @@
 		  document.getElementById("diaHoy").innerText = formatoComoQuiero;
 
 </script>
+ <script
+      src="https://kit.fontawesome.com/bd12a30214.js"
+      crossorigin="anonymous"
+    ></script>
 		<jsp:include page="/WEB-INF/modales/modalBuscarClienteDestino.jsp"></jsp:include>
 		<jsp:include page="/WEB-INF/modales/modalCrearNota.jsp"></jsp:include>
 		<jsp:include page="/WEB-INF/modales/modalServicioDet.jsp"></jsp:include>
 
-	</div>
+	
 
 </body>
 

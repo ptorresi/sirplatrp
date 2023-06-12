@@ -12,24 +12,37 @@
 				<button type="button" class="btn-close" data-bs-dismiss="modal"
 					aria-label="Close"></button>
 			</div>
+			
 			<div class="modal-body">
+			
 				<input hidden="true" name="tipoBusqueda" id="tipoBusqueda">
-				<table id="clientesDatatable" class="display" style="width: 100%">
+				<table id="clientesDatatable" style="width: 100%">
 					<thead>
 						<tr>
 							<th data-priority="1">#</th>
-							<th class="visually-hidden">idServicio</th>
+							<th hidden=true data-priority="6">idServicio</th>
 							<th data-priority="1">Nombre</th>
 							<th data-priority="1">Telefono</th>
 							<th data-priority="1">Domicilio</th>
-							<th data-priority="3">Tipo Doc</th>
 							<th data-priority="2">Nro Doc</th>
-							<th data-priority="5">Acciones</th>
+							
 
 						</tr>
 					</thead>
 					<tbody>
-						<!-- Para que ande en vscode comentar -->
+        	<c:forEach var="cliente" items="${clientes}" varStatus="orderCli">
+        	
+        	<tr>
+        			<td>${orderCli.count}</td>
+        			<td hidden=true class="visually-hidden" id="mbcdidCliente_${orderCli.count}" >${cliente.idCliente}</td>
+        			<td id="mbcdnombreCliente_${orderCli.count}"><a id="mbcdselectCliente_${orderCli.count}" onclick="seleccionCliente(${orderCli.count})" href=# data-bs-dismiss="modal">${cliente.nombre} ${cliente.apellido}</a> </td>
+					<td id="mbcdtelefono_${orderCli.count}">${cliente.telefono}</td>
+					<td id="mbcddomicilio_${orderCli.count}">${cliente.calle} ${cliente.numero} ${'-'} ${cliente.localidad} ${'-'} ${cliente.provincia}</td>        			
+        			<td id="mbcddocumento_${orderCli.count}"> ${cliente.tipoDoc} ${'-'} ${cliente.documento} </td>
+        			
+        		</tr>
+        	
+        	</c:forEach>
 						
 					</tbody>
 				</table>				
