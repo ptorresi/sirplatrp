@@ -288,6 +288,7 @@ const btnNuevoServiceModal = () =>{
 	let txtMontoSeguro = document.getElementById("txtMontoSeguro").value=""
 	let txtCobrarValor = document.getElementById("txtCobrarValor").value=""
 	let txtTotal = document.getElementById("txtTotal").value=""
+	ocultarModificacion()
 }
 
 const accederAcamposParaGuardar = () => {
@@ -476,6 +477,19 @@ const calcTot = () =>{
 
 }
 
+const ocultarModificacion = () =>{
+	let modificarListaPrecioDetalle = document.getElementById("modificarListaPrecioDetalle")
+	modificarListaPrecioDetalle.style.display = "none"
+		let submitDetalleService = document.getElementById("submitDetalleService")
+		submitDetalleService.style.display = "block";
+}
+
+const ocultarSubmit = () =>{
+	let modificarListaPrecioDetalle = document.getElementById("modificarListaPrecioDetalle")
+	modificarListaPrecioDetalle.style.display = "block"
+		let submitDetalleService = document.getElementById("submitDetalleService")
+		submitDetalleService.style.display = "none";
+}
 const guardarEnMemoriaService = () => {
 
 	let submitDetalleService = document.getElementById("submitDetalleService")
@@ -503,9 +517,58 @@ const borrarServiceMem = (btn) =>{
 
 }
 
-const modServiceMem = (btn) =>{
+const mostrarEdicionDetalle = (idd) =>{
+	let indice = idd.id.split("_");  //boton recibio btneditar_34 obtengo el 34
+	
+	let txtAlto = document.getElementById("txtAlto").value=""
+	let txtAncho = document.getElementById("txtAncho").value=""
+	let txtLargo = document.getElementById("txtLargo").value=""
+	let txtVDeclarado = document.getElementById("txtVDeclarado").value=""
+	let txtCobrarPeso = document.getElementById("txtCobrarPeso").value=""
+	let txtPeso = document.getElementById("txtPeso").value=""
+	let txtCobrarVol = document.getElementById("txtCobrarVol").value=""
+	let txtDescuento = document.getElementById("txtDescuento").value=""
+	let txtMontoDescuento = document.getElementById("txtMontoDescuento").value=""
+	let txtSeguro = document.getElementById("txtSeguro").value=""
+	let txtMontoSeguro = document.getElementById("txtMontoSeguro").value=""
+	let txtCobrarValor = document.getElementById("txtCobrarValor").value=""
+	let txtTotal = document.getElementById("txtTotal").value=""
 	
 	
+	
+	
+		
+	let txtCantidad = document.getElementById("txtCantidad");
+	txtCantidad.value = document.getElementById("cantidad_" + indice[1]).innerText;
+	
+	let txtCantidadBultos = document.getElementById("txtCantidadBultos")
+	txtCantidadBultos.value = document.getElementById("cantidadBultos_" + indice[1]).innerText;
+	
+	let txtDescripcionEnvio = document.getElementById("txtDescripcionEnvio")
+	txtDescripcionEnvio.value = document.getElementById("nroBien_" + indice[1]).innerText;
+	
+	let txtVolumen = document.getElementById("txtVolumen")
+	txtVolumen.value = document.getElementById("volumen_" + indice[1]).innerText;
+
+	
+	let txtPatente = document.getElementById("txtPatente")
+	
+	txtPatente.value = document.getElementById("patente_" + indice[1]).innerText;
+
+	
+	let txtTara = document.getElementById("txtTara")
+	txtTara.value = document.getElementById("tara_" + indice[1]).innerText;
+
+	
+	let txtCargaMax = document.getElementById("txtCargaMax")
+	txtCargaMax.value = document.getElementById("cargaMax_" + indice[1]).innerText;
+
+    let idMovil = document.getElementById("idCamion")
+    idMovil.value=  document.getElementById("idMovil_" + indice[1]).innerText;
+	
+	
+	
+	ocultarSubmit()
 }
 
 // Obtén el elemento que deseas eliminar del DOM
