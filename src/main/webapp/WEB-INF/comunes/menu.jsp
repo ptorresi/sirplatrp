@@ -49,7 +49,7 @@
 							Usuario
 							 </a>
 						<ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-							<li><a class="dropdown-item" href="#">Configuracion</a></li>
+							<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletConfiguracion?accion=LISTARCONFIGURACION&usuario=<%= usuariologin.getIdUsuario()%>">Configuracion</a></li>
 							<li><a class="dropdown-item" href="#">Salir</a></li>							
 						</ul></li>
 				</ul>

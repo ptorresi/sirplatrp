@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
     
-    <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <fmt:setLocale value="es_AR" />
 
@@ -27,7 +27,7 @@
       crossorigin="anonymous"
     ></script>
     
-    <tittle> Lista de Configuraciones </tittle>
+    <title> Lista de Configuraciones</title>
 
 </head>
 <body>
@@ -37,14 +37,113 @@
 	<div class="container">
 		<div class="header">
 			<span>Listado de Configuraciones</span>
-			<button id="btnNuevaConfiguracion" data-bs-toggle="#modalConfig">Nueva Configuracion</button>
+			<button id="btnNuevaConfiguracion" data-bs-toggle="modal" data-bs-target="#modalConfig">Nueva Configuracion</button>
 			<%
-			
+			if(request.getAttribute("tieneerror")=="si"){
 			
 			%>
+			<div class="alert alert-danger alert-dismissible fade show" role="alert">
+			  <strong><%= request.getAttribute("mensajeerror") %></strong> 
+			  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+			</div>
 			
+			<%} %>
 		</div>
+		<table id="lstConfiguraciones" class="display" style="width:100%">
+			<thead>
+				<tr>
+					<th data-priority="1">#</th>
+					<th hidden=true>idConfiguracion</th>
+					<th data-priority="1">Ubicacion</th>
+					<th data-priority="1">Nombre</th>
+					<th data-priority="1">Valor</th>
+					<th data-priority="2">Descripcion</th>
+					<th data-priority="2">Codigo</th>
+					<th data-priority="1">Opciones</th>
+				</tr>
+			</thead>
+			<tbody>
+				
+			
+			</tbody>
+		
+		</table>
+		
+		
+		
 	</div>
+	
+	<jsp:include page="/WEB-INF/modales/modalConfig.jsp"></jsp:include>
+	
+	<jsp:include page="/WEB-INF/modales/modalConfirmacionBorrar.jsp"></jsp:include>
+	
+	<!-- BootsTrap -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+<!-- Vinculo al jQuery -->
+		<script src="https://code.jquery.com/jquery-3.5.1.js"> </script>
+		
+		<!-- Vinculo de jquery DAtatables -->
+		<script src="https://cdn.datatables.net/1.11.4/js/jquery.dataTables.min.js"></script>
+		
+		<!-- Vinculo de responsive Datatables -->
+		<script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
+		
+		<!-- Inicializacion DataTable -->
+		
+		<script >
+		$(document).ready(function() {
+		    var table = $('#lstConfiguraciones').DataTable( {
+		        responsive: true,
+		        language: { url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
+		        	},
+		        ajax: { 
+		        	url:'/sirpla-transporte/sirplaTransporteServletConfiguracion?accion=ARMARLISTA' ,
+		        	dataSrc:''
+		        },
+		        columns: [
+		        	{
+		        		data:null,
+		        		"render": function(){return contFila++}
+		        	}, 
+		        	{ data: 'idConfiguracion', visible:false},
+		        	{ data: 'codUbicacion'},
+		        	{ data: 'nombreConfiguracion'},
+		        	{ data: 'valorConfigurable'},
+		        	{ data: 'descripcion'},
+		        	{ data: 'codigoConfiguracion'},
+		        	{
+		        		data:null,
+		        		"defaultContent": "<button type='button' class='btn btn-light' data-bs-toggle='modal' "
+							+ "data-bs-placement='top' data-bs-target='#modalConfig'"  
+							+ "title='Editar' id='btnEditarConfig' name='btnEditarConfig'" 
+							+ "><i class='fa-solid fa-pen-to-square'></i></button>" 
+							+ "<button type='button' class='btn btn-light' data-bs-toggle='modal' "
+							+ "data-bs-placement='top' data-bs-target='#modalBorrar' title='Borrar Configuracion' "
+							+ "id='btnBorrarConfig' name='btnBorrarConfig'"
+							+ "><i class='fa-solid fa-trash-can'></i></button>"
+		        	}
+		        ]
+		    } );
+		    $('#lstConfiguraciones tbody').on('click', 'button', function (e) {
+		    	var data = table.row($(this).parents('tr')).data();
+		    	switch(e.currentTarget.id){
+		    	case 'btnEditarConfig':
+		    		mostrarConfiguracion(data['idConfiguracion'], <%= usuariologin.getIdUsuario()%>);
+		    		break;
+		    	case 'btnBorrarConfig':
+		    		mostrarFuncionAEliminar(data,<%= usuariologin.getIdUsuario()%>);
+		    		break;
+		    	 
+		    	}
+		    	
+		    	
+		        
+		    });
+		});
+		</script>
+		<script src="./js/funcionesconfiguracion.js"></script>
+	
 </body>
 
 </html>

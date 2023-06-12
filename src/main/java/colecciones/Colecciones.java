@@ -195,6 +195,7 @@ public class Colecciones implements Serializable {
 	    public static final String CODIGO_CONFIGURACION = "codigoconfiguracion";
 	    public static final String ID_EMPRESA = "idempresa";
 	    public static final String ID_UBICACION="idubicacion";
+	    public static final String CODIGO_UBICACION = "cod_ubicacion";
 	}
 	
 	

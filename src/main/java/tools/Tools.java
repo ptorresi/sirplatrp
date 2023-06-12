@@ -1,5 +1,7 @@
 package tools;
 
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
@@ -7,6 +9,10 @@ import java.time.format.TextStyle;
 import java.util.Date;
 import java.util.Locale;
 import java.util.UUID;
+
+import javax.servlet.http.HttpServletResponse;
+
+import com.google.gson.Gson;
 
 public class Tools {
 	public static String newId() {
@@ -53,5 +59,20 @@ public class Tools {
         String tresLetrasMes = nombreMes.substring(0, 3);
         
         return tresLetrasMes;
+	}
+	
+	public static void JsonGenerator (HttpServletResponse res, Object fuente) throws IOException {
+		Gson gson=new Gson();
+		String fuenteJson = gson.toJson(fuente);
+		PrintWriter print;
+		
+		print=res.getWriter();
+		
+		res.setContentType("application/json");
+		res.setCharacterEncoding("UTF-8");
+		print.write(fuenteJson);
+		print.close();
+		
+		
 	}
 }

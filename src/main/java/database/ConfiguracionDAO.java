@@ -65,9 +65,10 @@ public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
 		        		Colecciones.configuracion.VALOR_CONFIGURABLE + ", " +
 		        		Colecciones.configuracion.DESCRIPCION + ", " +
 		        		Colecciones.configuracion.CODIGO_CONFIGURACION + ", " +
-		        		Colecciones.configuracion.ID_EMPRESA + ", " + 
-		        		Colecciones.configuracion.ID_UBICACION + ") " +
-		        		"VALUES (?, ?, ?, ?, ?, ?, ?)";
+		        		Colecciones.configuracion.ID_EMPRESA + ", " +
+		        		Colecciones.configuracion.ID_UBICACION + ", " +
+		        		Colecciones.configuracion.CODIGO_UBICACION + ") " +
+		        		"VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 	
 	public static final String SQL_UPDATE =
 	        "UPDATE " + Colecciones.configuracion.NOMBRE_TABLA + " SET " +
@@ -76,7 +77,8 @@ public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
 	        		Colecciones.configuracion.DESCRIPCION + " = ?, " +
 	        		Colecciones.configuracion.CODIGO_CONFIGURACION + " = ?, " +
 	        		Colecciones.configuracion.ID_EMPRESA + " = ?, " +
-	        		Colecciones.configuracion.ID_UBICACION + " = ? " +
+	        		Colecciones.configuracion.ID_UBICACION + " = ?, " +
+	        		Colecciones.configuracion.CODIGO_UBICACION + " = ? " +
 	        		"WHERE " + Colecciones.configuracion.ID_CONFIGURACION + " = ?";
 	
 	public static final String SQL_DELETE =
@@ -108,6 +110,7 @@ public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
 		        ps.setDouble(5, resultado.getCodigoConfiguracion());
 		        ps.setString(6, resultado.getIdEmpresa());
 		        ps.setString(7, resultado.getIdUbicacion());
+		        ps.setString(8, resultado.getCodUbicacion());
 		        int filasAfectadas = ps.executeUpdate();
 
 		        if (filasAfectadas > 0) {
@@ -147,7 +150,8 @@ public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
 	        ps.setDouble(4, resultado.getCodigoConfiguracion());
 	        ps.setString(5, resultado.getIdEmpresa());
 	        ps.setString(6, resultado.getIdUbicacion());
-			ps.setString(7, resultado.getIdConfiguracion());
+	        ps.setString(7, resultado.getCodUbicacion());
+			ps.setString(8, resultado.getIdConfiguracion());
 			
 			int filasAfectadas = ps.executeUpdate();
 			
@@ -287,6 +291,7 @@ public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
 		configuracion.setCodigoConfiguracion(rs.getDouble(Colecciones.configuracion.CODIGO_CONFIGURACION));
 		configuracion.setIdEmpresa(rs.getString(Colecciones.configuracion.ID_EMPRESA));
 		configuracion.setIdUbicacion(rs.getString(Colecciones.configuracion.ID_UBICACION));
+		configuracion.setCodUbicacion(rs.getString(Colecciones.configuracion.CODIGO_UBICACION));
 		
 	}
 	//**********

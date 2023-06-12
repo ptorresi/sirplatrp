@@ -1,18 +1,29 @@
 package servicios;
 
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.io.Serializable;
 import java.sql.Date;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.servlet.ServletException;
+import javax.servlet.http.*;
 
 import org.apache.log4j.Logger;
 
+import com.google.gson.Gson;
+
 import colecciones.Colecciones;
 import database.ConfiguracionDAO;
+import database.UsuarioDAO;
+import entities.Cliente;
 import entities.Configuracion;
 import entities.Usuario;
 import tools.Tools;
-import web.sirplaTransporteServletClientes;
+
 
 public class ServicioConfiguracion implements Serializable {
 /**
@@ -140,5 +151,82 @@ public class ServicioConfiguracion implements Serializable {
 		return u.getUbicacion().getCodUbicacion();
 		
 	}
+
+	@SuppressWarnings("unchecked")
+	public static void cargarListaConfiguracionConError(HttpServletRequest req, HttpServletResponse res, String msg) {
+		HttpSession session = req.getSession();
+		
+		req.setAttribute("tieneError", "si");
+		req.setAttribute("mensajeError", msg);
+		Configuracion conf = new Configuracion();
+		ConfiguracionDAO confDAO = new ConfiguracionDAO();
+		
+		try {		
+			List<Configuracion> configuraciones = new ArrayList<Configuracion>();
+			configuraciones = (List<Configuracion>) confDAO.Listar(ServicioLogin.usuarioLogineado(req, res));
+			
+			req.setAttribute("listaConfiguraciones", configuraciones);
+			
+			req.getRequestDispatcher("clientes.jsp").forward(req, res);
+		} catch (ServletException | IOException | SQLException e) {
+			log.error("Error al intentar mostrar el error en la lista de configuraciones " + e.getMessage() + " " + e.getCause());
+			
+			
+		}
+		
+	}
+	
+	public static void mostrarListaConfiguracion(HttpServletRequest req, HttpServletResponse res, Usuario usuario) {
+		
+		HttpSession session = req.getSession();
+		session.setAttribute("usuariologin", usuario);
+		
+		try {
+			
+		
+			req.getRequestDispatcher("configuracion.jsp").forward(req, res);
+		} catch (ServletException e) {
+			log.error("Error al intentar mostrar la lista de configuraciones "
+					+ e.getMessage() + " - " + e.getCause());
+			
+		} catch (IOException e) {
+			log.error("Error al intentar mostrar la lista de configuraciones "
+					+ e.getMessage() + " - " + e.getCause());
+		
+		}
+		
+	}
+	
+	
+	@SuppressWarnings("unchecked")
+	public static void armarListaConfiguracion(HttpServletRequest req, HttpServletResponse res, Usuario usuarioLogin2) {
+		List<Configuracion> configuraciones = new ArrayList<Configuracion>();
+		ConfiguracionDAO cD = new ConfiguracionDAO();
+		
+		UsuarioDAO uD = new UsuarioDAO();
+		
+		try {
+		
+			configuraciones=(List<Configuracion>) cD.Listar(usuarioLogin2);
+			
+			if(configuraciones!=null) {
+				Tools.JsonGenerator(res, configuraciones);
+				
+			}
+			
+			
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			log.error("Error al generar el json para la lista de configuraciones " + e.getMessage() + " " + e.getCause());
+			e.printStackTrace();
+		} catch (IOException e) {
+			log.error("Error al generar el json para la lista de configuraciones " + e.getMessage() + " " + e.getCause());
+			e.printStackTrace();
+		}
+		
+		log.info("Se genero el Json con la lista de configuraciones");
+		
+	}
+	
 	
 }

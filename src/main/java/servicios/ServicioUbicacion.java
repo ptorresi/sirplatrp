@@ -233,4 +233,24 @@ public class ServicioUbicacion implements Serializable {
 		return retorno;
 	}
 
+	public static void generarListaDeUbicaciones(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		List<Ubicacion>ubicaciones = new ArrayList<Ubicacion>();
+		UbicacionDAO uD = new UbicacionDAO();
+		
+		try {
+			ubicaciones = (List<Ubicacion>) uD.Listar(usuarioLogin);
+			
+			if(ubicaciones!=null) {
+				Tools.JsonGenerator(resp, ubicaciones);
+			}
+			
+		} catch (SQLException e) {
+			log.error("Error al generar la lista de Ubicaciones " + e.getMessage() + " " + e.getCause());
+		} catch (IOException e) {
+			log.error("Error al generar el Json de la lista de Ubicaciones " + e.getMessage() + " " + e.getCause());
+			
+		}
+		
+	}
+
 }

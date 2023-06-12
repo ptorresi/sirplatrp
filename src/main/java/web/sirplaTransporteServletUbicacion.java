@@ -55,9 +55,14 @@ public class sirplaTransporteServletUbicacion extends HttpServlet implements Ser
 				break;
 			
 			case"BORRARUBI":
-					String idClienteBaja = req.getParameter("id");
-			ServicioUbicacion.borrarDatoUbicacion(req, resp, usuarioLogin, idClienteBaja);
-			break;
+				String idClienteBaja = req.getParameter("id");
+				ServicioUbicacion.borrarDatoUbicacion(req, resp, usuarioLogin, idClienteBaja);
+				break;
+			
+			case "GENERARLISTA":
+				ServicioUbicacion.generarListaDeUbicaciones(req, resp, usuarioLogin);
+				break;
+			
 			}
 		}
 	}

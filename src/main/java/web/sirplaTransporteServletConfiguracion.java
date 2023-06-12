@@ -13,6 +13,7 @@ import javax.servlet.http.HttpServletResponse;
 import org.apache.log4j.Logger;
 
 import entities.Usuario;
+import servicios.ServicioConfiguracion;
 import servicios.ServicioLogin;
 
 @WebServlet("/sirplaTransporteServletConfiguracion")
@@ -33,7 +34,26 @@ public class sirplaTransporteServletConfiguracion extends HttpServlet implements
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		// TODO Auto-generated method stub
-		super.doGet(req, resp);
+		String accion = req.getParameter("accion");
+		Usuario usuarioLogin = new Usuario();
+		
+		try {
+			usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
+		} catch (SQLException e) {
+			log.error("Error al cargar la clase de usuarios" + e.getMessage() + " " + e.getCause());
+		}
+		
+		if(accion!=null) {
+			switch(accion) {
+			case "LISTARCONFIGURACION":
+				ServicioConfiguracion.mostrarListaConfiguracion(req,resp,usuarioLogin);
+				break;
+			case "ARMARLISTA":
+				
+				ServicioConfiguracion.armarListaConfiguracion(req, resp, usuarioLogin);
+			}
+			
+		}
 	}
 	
 	@Override
