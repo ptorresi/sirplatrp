@@ -21,8 +21,10 @@ import com.google.gson.Gson;
 import colecciones.Colecciones;
 import colecciones.Colecciones.Clientes;
 import database.ClienteDAO;
+import database.EmpresaDAO;
 import database.UsuarioDAO;
 import entities.Cliente;
+import entities.Empresa;
 import entities.Usuario;
 import entities.beans.BeanCliente;
 import entities.beans.BeanClienteSearch;
@@ -56,8 +58,16 @@ public class ServicioCliente implements Serializable {
 	}
 	
 	public static void mostrarListaClienteServerSide(HttpServletRequest req, HttpServletResponse res, Usuario usuario) {
+		
+		Empresa empresa = new Empresa();
+		EmpresaDAO eD = new EmpresaDAO();
+				
+		empresa.setIdEmpresa(usuario.getEmpresa().getIdEmpresa());
+		empresa=eD.cargarClase(empresa.getIdEmpresa(), Colecciones.Empresas.ID);
+		
 		HttpSession session = req.getSession();
 		session.setAttribute("usuariologin", usuario);
+		session.setAttribute("empresaUsuario", empresa );
 		try {
 			req.getRequestDispatcher("clientesvista.jsp").forward(req, res);
 		} catch (ServletException | IOException e) {

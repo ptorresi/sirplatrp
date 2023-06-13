@@ -30,6 +30,7 @@
 
 <body>
 	<jsp:include page="/WEB-INF/comunes/menu.jsp"></jsp:include>
+						<input type="hidden" id="tipoAbm"/>
 	<div class="container">
 		<input hidden="true" name="idUser" id="idUser"
 		value=<jsp:getProperty name="usuariologin" property="idUsuario"></jsp:getProperty>>

@@ -12,6 +12,7 @@
 				<form id="frmFichaListaPrecioDet"
 					
 					method="post">
+					<input type="hidden" id="tipoAbm"/>
 					<div class="row">
 						<div class="col-md-12">
 							<label for="txtDescripcionEnvio" class="form-label">Descripcion
