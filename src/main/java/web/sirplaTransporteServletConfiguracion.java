@@ -51,6 +51,10 @@ public class sirplaTransporteServletConfiguracion extends HttpServlet implements
 			case "ARMARLISTA":
 				
 				ServicioConfiguracion.armarListaConfiguracion(req, resp, usuarioLogin);
+				break;
+				
+			
+				
 			}
 			
 		}
@@ -63,17 +67,30 @@ public class sirplaTransporteServletConfiguracion extends HttpServlet implements
 		
 		try {
 			usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
+			ServicioConfiguracion.mostrarListaConfiguracion(req,resp,usuarioLogin);
 		} catch (SQLException e) {
 			log.error("Error al cargar la clase de usuarios" + e.getMessage() + " " + e.getCause());
+			ServicioConfiguracion.mostrarListaConfiguracionConError(req,resp,usuarioLogin,"Error al generar la lista de configuraciones");
 		}
 		
 		if(accion!=null) {
 			switch(accion) {
-			case "NUEVOSERVICIO":
+			case "ALTACONFIGURACION":
+				try {
+					ServicioConfiguracion.agregarConfiguracion(req, req, usuarioLogin);
+				} catch (IOException | SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+					log.error("Error al intentar dar de alta una configuracion" + e.getMessage() + " " + e.getCause());
+				}
+				
 				break;
-			case "NUEVODESPACHO":
+			case "MODIFICARCONFIGURACION":
+				break;
+			case "BORRARMODIFICACION":
 				break;
 			}
+			
 		}
 		
 		

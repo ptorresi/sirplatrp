@@ -1,6 +1,8 @@
 package servicios;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.io.Serializable;
 import java.sql.Date;
@@ -18,9 +20,11 @@ import com.google.gson.Gson;
 
 import colecciones.Colecciones;
 import database.ConfiguracionDAO;
+import database.UbicacionDAO;
 import database.UsuarioDAO;
 import entities.Cliente;
 import entities.Configuracion;
+import entities.Ubicacion;
 import entities.Usuario;
 import tools.Tools;
 
@@ -197,6 +201,29 @@ public class ServicioConfiguracion implements Serializable {
 		
 	}
 	
+public static void mostrarListaConfiguracionConError(HttpServletRequest req, HttpServletResponse res, Usuario usuario, String msg) {
+		
+		HttpSession session = req.getSession();
+		session.setAttribute("usuariologin", usuario);
+		
+		req.setAttribute("tieneerror", "si");
+		req.setAttribute("mensajeerror", msg);
+		
+		try {
+			
+			req.getRequestDispatcher("configuracion.jsp").forward(req, res);
+		} catch (ServletException e) {
+			log.error("Error al intentar mostrar la lista de configuraciones "
+					+ e.getMessage() + " - " + e.getCause());
+			
+		} catch (IOException e) {
+			log.error("Error al intentar mostrar la lista de configuraciones "
+					+ e.getMessage() + " - " + e.getCause());
+		
+		}
+		
+	}
+	
 	
 	@SuppressWarnings("unchecked")
 	public static void armarListaConfiguracion(HttpServletRequest req, HttpServletResponse res, Usuario usuarioLogin2) {
@@ -227,6 +254,31 @@ public class ServicioConfiguracion implements Serializable {
 		log.info("Se genero el Json con la lista de configuraciones");
 		
 	}
+	
+	public static void agregarConfiguracion(HttpServletRequest req, HttpServletRequest res, Usuario usuarioLogin) throws IOException, SQLException {
+		Configuracion config = new Configuracion();
+		String jsonConf = "";
+		ConfiguracionDAO cfDAO = new ConfiguracionDAO();
+		
+		BufferedReader brConfiguracion = new BufferedReader(new InputStreamReader(req.getInputStream()));
+		if(brConfiguracion!=null) {
+			jsonConf=brConfiguracion.readLine();
+			config = new Gson().fromJson(jsonConf, Configuracion.class);
+		}
+		
+		
+		config = (Configuracion) cfDAO.AgregarDatos(config, usuarioLogin);
+		
+		
+	}
+
+
+	
+
+
+	
+
+
 	
 	
 }
