@@ -316,8 +316,6 @@ const accederAcamposParaGuardar = () => {
 	let txtCantidadBultos = document.getElementById("txtCantidadBultos").value
 	let txtDescripcionEnvio = document.getElementById("txtDescripcionEnvio").value
 
-
-
 	//	let carro = {
 	// "color": "rojo",
 	// "typo": "cabrio",
