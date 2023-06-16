@@ -2,10 +2,17 @@
  * FUNCIONES RELACIONADAS CON LOS SERVICIOS
  */
 
+var contFila = 1
 var memorias = [];
 var montoParaCalculo = 0;
+let idListaSelectPeso;
+let idListaSelectValor;
+let idListaSelectVolumen;
+var mnuIdUser = document.getElementById('idUser').value;
 const idEmpresa = document.getElementById('mnuidEmpresa').value;
-let txtPrecioPeso = document
+var idListaSeleccionada = ""
+//let txtPrecioPeso = document
+
 function BuscarClienteServicio(btn) {
 
 	let tipobusqueda = document.getElementById('tipoBusqueda');
@@ -92,7 +99,8 @@ const calcPrecio = async () => {
 			let i = 0;
 			var datoNombreListaPeso = [];
 			var datoFechaListaPeso = [];
-
+			var datoIdListaPeso = [];
+			
 			txtCobrarPeso.length = 0;
 			data.forEach(item => {
 				const optionElement = document.createElement('option');
@@ -101,8 +109,11 @@ const calcPrecio = async () => {
 
 				datoNombreListaPeso.push(item.nombreLista);
 				datoFechaListaPeso.push(item.fechaCreacion);
+				datoIdListaPeso.push(item.idlistaPrecioDet);
+				
 				console.log(datoNombreListaPeso);
 				console.log(datoFechaListaPeso);
+				console.log(datoIdListaPeso);
 				txtCobrarPeso.appendChild(optionElement);
 
 			}
@@ -114,15 +125,15 @@ const calcPrecio = async () => {
 			descripcionListaPeso.innerText = "Lista: " + datoNombreListaPeso[txtCobrarPeso.selectedIndex] + " -  Fecha: " + datoFechaListaPeso[txtCobrarPeso.selectedIndex];
 
 			if (datoNombreListaPeso.length == 0) {
-				descripcionListaPeso.innerText = "No hay listas de precio con estos datos "
-				const optionElementcero = document.createElement('option');
-				optionElementcero.text = 0
-				txtCobrarPeso.appendChild(optionElementcero);
+				ponerDescripcionBlanca(descripcionListaPeso, txtCobrarPeso);
 
 			}
 			txtCobrarPeso.addEventListener('change',
 				function() {
+					idListaSelectPrecio = datoIdListaPeso[txtCobrarPeso.selectedIndex];
+					
 					if (document.getElementById('checkPeso').checked) {
+						idListaSeleccionada = idListaSelectPrecio;
 						txtTotal.value = txtCobrarPeso.options[txtCobrarPeso.selectedIndex].text
 					}
 					descripcionListaPeso.innerText = "Lista: " + datoNombreListaPeso[txtCobrarPeso.selectedIndex] + " -  Fecha: " + datoFechaListaPeso[txtCobrarPeso.selectedIndex];
@@ -146,6 +157,7 @@ const calcPrecio = async () => {
 			let i = 0;
 			var datoNombreListaVol = [];
 			var datoFechaListaVol = [];
+			var datoIdListaVol = [];
 
 			txtCobrarVol.length = 0;
 			data.forEach(item => {
@@ -155,6 +167,7 @@ const calcPrecio = async () => {
 
 				datoNombreListaVol.push(item.nombreLista);
 				datoFechaListaVol.push(item.fechaCreacion);
+				datoIdListaVol.push(item.idlistaPrecioDet)
 				console.log(datoNombreListaVol);
 				console.log(datoFechaListaVol);
 				txtCobrarVol.appendChild(optionElement);
@@ -168,14 +181,13 @@ const calcPrecio = async () => {
 			listaPrecioVol.innerText = "Lista: " + datoNombreListaVol[txtCobrarVol.selectedIndex] + " -  Fecha: " + datoFechaListaVol[txtCobrarVol.selectedIndex];
 
 			if (datoNombreListaVol.length == 0) {
-				listaPrecioVol.innerText = "No hay listas de precio con estos datos ";
-				const optionElementcero = document.createElement('option');
-				optionElementcero.text = 0
-				txtCobrarVol.appendChild(optionElementcero);
+				ponerDescripcionBlanca(listaPrecioVol,txtCobrarVol)
 			}
-			txtCobrarPeso.addEventListener('change',
+			txtCobrarVolumen.addEventListener('change',
 				function() {
+					idListaSelectVolumen = datoIdListaVol[txtCobrarVol.selectedIndex];
 					if (document.getElementById('checkPeso').checked) {
+						idListaSeleccionada=idListaSelectVolumen;
 						txtTotal.value = txtCobrarVol.options[txtCobrarVol.selectedIndex].text
 					}
 					listaPrecioVol.innerText = "Lista: " + datoNombreListaVol[txtCobrarVol.selectedIndex] + " -  Fecha: " + datoFechaListaVol[txtCobrarVol.selectedIndex];
@@ -197,6 +209,7 @@ const calcPrecio = async () => {
 			let i = 0;
 			var datoNombreListaVal = [];
 			var datoFechaListaVal = [];
+			var datoIdListaVal = [];
 
 			txtCobrarValor.length = 0;
 			data.forEach(item => {
@@ -206,6 +219,7 @@ const calcPrecio = async () => {
 
 				datoNombreListaVal.push(item.nombreLista);
 				datoFechaListaVal.push(item.fechaCreacion);
+				datoIdListaVal.push(item.idlistaPrecioDet)
 				console.log(datoNombreListaVal);
 				console.log(datoFechaListaVal);
 				txtCobrarValor.appendChild(optionElement);
@@ -218,15 +232,14 @@ const calcPrecio = async () => {
 			);
 			listaPrecioValor.innerText = "Lista: " + datoNombreListaVal[txtCobrarValor.selectedIndex] + " -  Fecha: " + datoFechaListaVal[txtCobrarValor.selectedIndex];
 			if (datoNombreListaVal.length == 0) {
-				listaPrecioValor.innerText = "No hay listas de precio con estos datos ";
-				const optionElementcero = document.createElement('option');
-				optionElementcero.text = 0
-				txtCobrarValor.appendChild(optionElementcero);
+				ponerDescripcionBlanca(listaPrecioValor,txtCobrarValor);
 			}
 
 			txtCobrarValor.addEventListener('change',
 				function() {
+					idListaSelectValor = datoIdListaValor[txtCobrarVol.selectedIndex];
 					if (document.getElementById('checkPeso').checked) {
+						idListaSeleccionada=idListaSelectValor;
 						txtTotal.value = txtCobrarValor.options[txtCobrarValor.selectedIndex].text
 					}
 					listaPrecioValor.innerText = "Lista: " + datoNombreListaVal[txtCobrarValor.selectedIndex] + " -  Fecha: " + datoFechaListaVal[txtCobrarValor.selectedIndex];
@@ -242,6 +255,12 @@ const calcPrecio = async () => {
 }
 
 
+function ponerDescripcionBlanca(campo, lista){
+	campo.innerText = "No hay listas de precio con estos datos ";
+	const optionElementcero = document.createElement('option');
+	optionElementcero.text = 0
+	lista.appendChild(optionElementcero);
+}
 
 
 
@@ -260,6 +279,7 @@ function seleccionarPrecio() {
 			})
 
 		tm = "Peso"
+		idListaSeleccionada=idListaSelectPeso
 		console.log(tm)
 	}
 	if (document.getElementById('checkVolumen').checked) {
@@ -272,6 +292,7 @@ function seleccionarPrecio() {
 			})
 
 		tm = "Volumen"
+		idListaSeleccionada=idListaSelectVolumen;
 	}
 	if (document.getElementById('checkValor').checked) {
 		montoParaCalculo = txtCobrarValor.options[txtCobrarValor.selectedIndex].text
@@ -282,6 +303,7 @@ function seleccionarPrecio() {
 				txtCobrarValor.options[txtCobrarValor.selectedIndex].text
 			})
 		tm = "Valor"
+		idListaSeleccionada = idListaSelectValor;
 
 	}
 
@@ -315,7 +337,17 @@ const accederAcamposParaGuardar = () => {
 	let txtCantidad = document.getElementById("txtCantidad").value
 	let txtCantidadBultos = document.getElementById("txtCantidadBultos").value
 	let txtDescripcionEnvio = document.getElementById("txtDescripcionEnvio").value
-
+	let txtVDeclarado = document.getElementById("txtVDeclarado").value;
+	let txtAlto = document.getElementById("txtAlto").value;
+	let txtAncho = document.getElementById("txtAncho").value;
+	let txtLargo = document.getElementById("txtLargo").value;
+	let txtPeso = document.getElementById("txtPeso").value;
+	let txtVolumen = document.getElementById("txtVolumen").value;
+	let txtSeguro = document.getElementById('txtSeguro').value;
+	let txtMontoSeguro = document.getElementById('txtMontoSeguro').value;
+	let txtDescuento =  document.getElementById('txtDescuento').value;
+	let txtMontoDescuento =  document.getElementById('txtMontoDescuento').value;
+	
 	//	let carro = {
 	// "color": "rojo",
 	// "typo": "cabrio",
@@ -325,7 +357,24 @@ const accederAcamposParaGuardar = () => {
 	//carros.push(carro);
 
 	let memoria = {
+		"idServDet":'',
+		"idServicio":'',
+		"lineaDetalle":0,
 		"cantidad": txtCantidad,
+		"descripcionenvio":'',
+		"valorDeclarado": txtVDeclarado,
+		"peso": txtPeso,
+		"largo": txtLargo,
+		"ancho": txtAncho,
+		"alto": txtAlto,
+		"volumen": txtVolumen,
+		"idListaPrecio": idListaSeleccionada,
+		"precioEnvio":montoParaCalculo,
+		"porcentajeSeguro": txtSeguro,
+		"montoSeguro": txtMontoSeguro,
+		"porcentajeDto": txtDescuento,
+		"montoDescuento": txtMontoDescuento,
+		"empresa": idEmpresa,
 		"bultos": Number(txtCantidadBultos),
 		"descripcion": txtDescripcionEnvio,
 		"total": Number(txtTotal.value),
@@ -581,5 +630,43 @@ const calcularTotales = () => {
 	document.getElementById("txtTotalBultos").value = memorias.reduce((acumulador, producto) => acumulador + producto.bultos, 0);
 
 }
+
+let submitNuevoServicio = document.getElementById('submitNuevoServicio');
+
+function altaNuevoServicio(){
+	
+	let NuevoServ = new Object();
+	let nroServicioAux = "000252";
+	
+	
+//	NuevoServ.idservicio =  ,
+//	NuevoServ.numeroservicio = nroServicioAux,
+//	NuevoServ.idclienteremite = ,
+//	NuevoServ.nombreclienteremite = ,
+//	NuevoServ.apellidoclienteremite= ,
+//	NuevoServ.domicilioclienteremite= ,
+//	NuevoServ.emailclienteremite= ,
+//	NuevoSer.telefonoclienteremite= ,
+//	NuevoSer.idubicacionclienteremite= ,
+//	NuevoServ.idclientedestino = ,
+//	NuevoServ.nombreclientedestino = ,
+//	NuevoServ.apellidoclientedestino = ,
+//	NuevoServ.domicilioclientedestino = , 
+//	NuevoServ.emailclientedestino = , 
+//	NuevoServ.telefonoclientedestino = , 
+//	NuevoServ.idubicaciondestino = ,
+//	NuevoServ.sefracciona = ,
+//	NuevoServ.estadodespacho = ,
+//	NuevoServ.estadocobro = , 
+//	NuevoServ.nota=,
+//	NuevoServ.username=,
+//	NuevoServ.idempresa= ,
+//	NuevoServ.detalle = memorias; 
+	
+	
+}
+
+submitNuevoServicio.addEventListener('click', altaNuevoServicio());
+
 
 

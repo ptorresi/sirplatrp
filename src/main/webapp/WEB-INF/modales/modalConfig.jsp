@@ -9,6 +9,8 @@
             <form id="frmmodalFichaConfiguracion"  method="post">
                 <input type="hidden" name="tipoABM" id="tipoABM">
                 <input type="hidden" name="idConfiguracion" id="idConfiguracionModalDet">
+                <input type="hidden" name="idEmpresa" id="idEmpresa">
+                
                 <div class="row">
                 	<p id="ModConfTextRef"></p>
                 </div>
@@ -100,7 +102,7 @@
           
           <button type="submit" class="btn btn-primary" id="submitFichaConfiguracion" > Guardar </button>
           
-    	   <button type="submit" class="btn btn-primary" id="modificarFichaConfiguracion" onclick="enviarModificacionDetalle(this)"> Modificar </button>
+    	   <button type="submit" class="btn btn-primary" id="modificarFichaConfiguracion"> Modificar </button>
         
         	
         

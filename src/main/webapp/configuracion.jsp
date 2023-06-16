@@ -17,6 +17,8 @@
 	<link rel="stylesheet" href="https://cdn.datatables.net/1.11.4/css/jquery.dataTables.min.css">
 	<!-- Link para el DataTable Responsive -->
 	<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css">
+	<!-- Propio -->
+	<link rel="stylesheet" href="/css/validacionesSirpla.css">
 	<!-- Bean de Usuario -->
 	<jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>	
 	<!-- BootsTrap -->

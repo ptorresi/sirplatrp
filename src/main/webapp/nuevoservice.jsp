@@ -162,11 +162,18 @@
 						disabled value="0" />
 				</div>
 				<div style="margin-top: auto;">
-					<button type="submit" id="submitChoferAlta" class="btn btn-primary">Guardar</button>
+					<button type="submit" id="submitNuevoServicio" class="btn btn-primary">Guardar</button>
 				</div>
 		</div>
 
 	</div>	
+	
+	<jsp:include page="/WEB-INF/modales/modalBuscarClienteDestino.jsp"></jsp:include>
+	<jsp:include page="/WEB-INF/modales/modalCrearNota.jsp"></jsp:include>
+	<jsp:include page="/WEB-INF/modales/modalServicioDet.jsp"></jsp:include>
+	
+	
+	
 		<script type="application/javascript"
 	      src="./js/funcionservicio.js"></script>
 		<script
@@ -183,17 +190,38 @@
 		<script
 			src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
 
-		<script>
+		<script >
 		$(document).ready(function() {
+		    var table = $('#clientesDatatable').DataTable( {
+		    	responsive: true,
+		    	
+				language: { url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
+				        },
+		        ajax: {
+					url:'/sirpla-transporte/sirplaTransporteServletClientes?accion=BUSCARCLIENTESERVICE&uId=' + mnuIdUser + '&srh=',
+					dataSrc:''
+					       
+		        },
+		        columns: [
+					{
+						data: null,
+						"render": function() { return contFila++ }
+					},
+					{ data: 'idCliente', visible: false },
+					{ data: 'nombre',
+						"render": function ( data, type, row, meta ) {
+					      return '<a href="#" id="nombreCliente">'+ data + '</a>';
+				    } },
+					{ data: 'telefono' },
+					{ data: 'domicilio' },
+					{ data: 'documento' },
+					
+				]
+		    	
+		    });
+		    
 		   
-	
-		 var table = $('#clientesDatatable').DataTable( {
-		        responsive: true,
-		        language: {
-		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
-		        }
-		    } )
-		});		
+		});
 		</script>
 
 		<script type="text/javascript">
@@ -206,10 +234,7 @@
       src="https://kit.fontawesome.com/bd12a30214.js"
       crossorigin="anonymous"
     ></script>
-		<jsp:include page="/WEB-INF/modales/modalBuscarClienteDestino.jsp"></jsp:include>
-		<jsp:include page="/WEB-INF/modales/modalCrearNota.jsp"></jsp:include>
-		<jsp:include page="/WEB-INF/modales/modalServicioDet.jsp"></jsp:include>
-
+		
 	
 
 </body>

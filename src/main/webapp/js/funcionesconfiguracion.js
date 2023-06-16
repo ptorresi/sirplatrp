@@ -4,31 +4,48 @@
 var mnuIdUser = document.getElementById('idUser').value;
 var contFila = 1;
 let cmbModConfUbicacion = document.getElementById('cmbModConfUbicacion');
+let cmbModConfComprobante = document.getElementById('cmbModConfComprobante');
+
+let helperCmbUbicacion = document.getElementById('helperModConfUbicacion');
+let helperCmbComprobante = document.getElementById('helperModConfComprobante');
+let helperComponente1 = document.getElementById('helperTxtModalConfiguracionComponente1');
+let helperComponente2 = document.getElementById('helperTxtModalConfiguracionComponente2');
+let helperComponente3 = document.getElementById('helperTxtModalConfiguracionComponente3');
+let helperSemilla=document.getElementById('helpertxtModalConfiguracionSemilla');
+	
+
 let btnNuevaConfiguracion = document.getElementById('btnNuevaConfiguracion');
 let tipoABM = document.getElementById('tipoABM');
 var campoConfirmacion = document.getElementById('campoConfirmacion')
 var submitBorrar = document.getElementById("submitBorrar")
 var configObject;
 var codUbicacion;
+var 
 var codMes;
-
+let btnSubmit = document.getElementById("submitFichaConfiguracion");
+let btnModificarUbicacion = document.getElementById("modificarFichaConfiguracion");
 let zero='0';	
 
 
 function ocultarBtnEnviar (){
-	let btnSubmit = document.getElementById("submitFichaConfiguracion");
-    let btnModificarUbicacion = document.getElementById("modificarFichaConfiguracion");
 	btnSubmit.style.display = "none";
 	btnModificarUbicacion.style.display = "block";
 }
 
 function ocultarBtnModificar (){
-	let btnSubmit = document.getElementById("submitFichaConfiguracion");
-    let btnModificarUbicacion = document.getElementById("modificarFichaConfiguracion");
 	btnSubmit.style.display = "block";
 	btnModificarUbicacion.style.display = "none";
 }
 
+function ocultarHelperComboUbicacion(){
+	helperCmbUbicacion.style.display="none";
+}
+
+function mostrarHelperComboUbicacion(){
+	helperCmbUbicacion.style.fontSize="10";
+	helperCmbUbicacion.style.fontcolor="red";
+	helperCmbUbicacion.style.display="block";
+}
 
 btnNuevaConfiguracion.addEventListener('click', async (e)=>{
 	tipoABM = "A";
@@ -38,12 +55,18 @@ btnNuevaConfiguracion.addEventListener('click', async (e)=>{
 	const resultado= await fetch('/sirpla-transporte/sirplaTransporteServletUbicacion?accion=GENERARLISTA&usuario=' + mnuIdUser);
 	
 	const ubicaciones = await resultado.json();
+	ocultarHelperComboUbicacion();
 	
 	if (ubicaciones!=null){
+		
+//		let datoAux = new Object;
+//		datoAux.nombreUbicacion="Selecciona una Ubicacion";
+//		datoAux.codUbicacion="selected";
+//		
+//		armarComboUbicacion(datoAux,cmbModConfUbicacion);
+		
 		ubicaciones.forEach (element => (armarComboUbicacion(element,cmbModConfUbicacion)));
 			
-		
-		
 	}
 })
 
@@ -272,4 +295,40 @@ function pruebaMascara(){
  * 
  * =============
  */
+
+
+btnSubmit.addEventListener('click', (e)=>{
+
+	if (seGraba()){
+		configObject.nombreConfiguracion = cmbModConfComprobante.value;
+		configObject.valorConfigurable = document.getElementById('txtPruebaMascara').value;
+		
+		switch(cmbModConfComprobante.value){
+			case 'NUEVOSERVICIO':
+				configObject.descripcion = 'Mascara de la Numeracion de Servicios';
+			break;
+			case 'ORDENDESPACHO':
+				configObject.descripcion = 'Mascara de la Numeracion de Orden de Despacho';
+			break
+		}
+		configObject.codigoConfiguracion = document.getElementById('txtModalConfiguracionSemilla').value;
+		configObject.idEmpresa= document.getElementById('idEmpresa');
+		configObject.idUbicacion=
+		configObject.codUbicacion=		
+		
+		//Aqui genero el Json para grabar los datos
+	}
+})
+
+function seGraba(){
+	let retorno = true;
+	
+	if(cmbModConfUbicacion.text == 'selected'){
+		mostrarHelperComboUbicacion();
+		retorno=false;
+		
+	}
+	
+	return retorno;
+}
 

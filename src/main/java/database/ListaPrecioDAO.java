@@ -110,7 +110,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 //		and listapreciodet.esFragil = 1
 		
 		
-		private static final String SQL_TRAER_PRECIO = "SELECT " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.FECHA_DE_CREACION + " , " 
+		private static final String SQL_TRAER_PRECIO = "SELECT " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID + " , " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.FECHA_DE_CREACION + " , " 
 				+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.NOMBRE_LISTA + " , " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." +  Colecciones.listaPreciosDetalle.PRECIO_FINAL 
 				+ " FROM "
 				+ Colecciones.listaPrecios.NOMBRE_TABLA + " INNER JOIN " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA 

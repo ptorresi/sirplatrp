@@ -76,31 +76,31 @@ public class ServicioServicio implements Serializable {
 
 
 
-	public static void generarJsonListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
-			String idListaPrecio, Boolean activa, Double cantidad ,String magnitud) {
-		
-		List<BeanPrecio> listaPrecio = new ArrayList<BeanPrecio>();
-		ListaPrecioDAO lpD = new ListaPrecioDAO();
-		PrintWriter printWriter;
-		
-		try {
-			listaPrecio = lpD.preciosDisponibles(usuarioLogin, activa, cantidad, magnitud);
-			
-			Gson gson = new Gson();
-			String detalleJson = gson.toJson(listaPrecio);
-			
-			printWriter = resp.getWriter();  //Inicializo un objeto Writer
-			resp.setContentType("application/json");
-			resp.setCharacterEncoding("UTF-8");
-			printWriter.write(detalleJson);
-			printWriter.close();
-		
-		
-		} catch (IOException e) {
-			log.error("Error al generar json de precios" + e.getMessage() + " " + e.getCause());
-			
-		}
-	}
+//	public static void generarJsonListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
+//			String idListaPrecio, Boolean activa, Double cantidad ,String magnitud) {
+//		
+//		List<BeanPrecio> listaPrecio = new ArrayList<BeanPrecio>();
+//		ListaPrecioDAO lpD = new ListaPrecioDAO();
+//		PrintWriter printWriter;
+//		
+//		try {
+//			listaPrecio = lpD.preciosDisponibles(usuarioLogin.getEmpresa().getIdEmpresa(), activa, cantidad, magnitud);
+//			
+//			Gson gson = new Gson();
+//			String detalleJson = gson.toJson(listaPrecio);
+//			
+//			printWriter = resp.getWriter();  //Inicializo un objeto Writer
+//			resp.setContentType("application/json");
+//			resp.setCharacterEncoding("UTF-8");
+//			printWriter.write(detalleJson);
+//			printWriter.close();
+//		
+//		
+//		} catch (IOException e) {
+//			log.error("Error al generar json de precios" + e.getMessage() + " " + e.getCause());
+//			
+//		}
+//	}
 
 private static Servicio AsignarDatosServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 	// TODO Auto-generated method stub
@@ -119,7 +119,7 @@ public static void nuevoServicio(HttpServletRequest req, HttpServletResponse res
 	List<Cliente>Clientes = new ArrayList<Cliente>();
 	ClienteDAO cDAO = new ClienteDAO();
 	
-	Clientes=(List<Cliente>) cDAO.Listar(usuarioLogin);
+	//Clientes=(List<Cliente>) cDAO.Listar(usuarioLogin);
 	
 	HttpSession session = req.getSession();
 	session.setAttribute("usuario", usuarioLogin);
