@@ -72,7 +72,17 @@
                 <th data-priority="2">Tipo Doc.</th>
                 <th data-priority="2">Nro. Doc.</th>
                 <th data-priority="5">TipoCliente</th>
+                <th hidden=true>Apellido</th>
+                <th hidden=true>Calle</th>
+                <th hidden=true>Numero</th>
+                <th hidden=true>Piso</th>
+                <th hidden=true>Dto</th>
+                <th hidden=true>CodPost</th>
+                <th hidden=true>Localidad</th>
+                <th hidden=true>Provincia</th>
+                <th hidden=true>Pais</th>
                 <th data-priority="5">Opciones</th>
+                
             </tr>
         </thead>
         <tbody>
@@ -129,8 +139,16 @@
 					{ data: 'tipoDoc' },
 					{ data: 'documento' },
 					{ data: 'tipoCliente' },
-					{
-						data: null,
+					{ data:	'apellido', visible: false},
+					{ data:	'calle', visible: false},
+					{ data:	'numero', visible: false},
+					{ data:	'piso', visible: false},
+					{ data:	'dto', visible: false},
+					{ data:	'codPost', visible: false},
+					{ data:	'localidad', visible: false},
+					{ data:	'provincia', visible: false},
+					{ data:	'pais', visible: false},
+					{ data: null,
 						"defaultContent": "<button type='button' class='btn btn-light' data-bs-toggle='modal' "
 											+ "data-bs-placement='top' data-bs-target='#modalCliente'"  
 											+ "title='Editar' id='btnEditarCliente' name='btnEditarCliente'" 

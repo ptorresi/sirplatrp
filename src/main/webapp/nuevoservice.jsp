@@ -213,14 +213,35 @@
 					      return '<a href="#" id="nombreCliente">'+ data + '</a>';
 				    } },
 					{ data: 'telefono' },
+					{ data: 'email' },
 					{ data: 'domicilio' },
+					{ data: 'tipoDoc' },
 					{ data: 'documento' },
+					{ data: 'tipoCliente', visible: false},
+					{ data:	'apellido', visible: false},
+					{ data:	'calle', visible: false},
+					{ data:	'numero', visible: false},
+					{ data:	'piso', visible: false},
+					{ data:	'dto', visible: false},
+					{ data:	'codPost', visible: false},
+					{ data:	'localidad', visible: false},
+					{ data:	'provincia', visible: false},
+					{ data:	'pais', visible: false},
+
+					
 					
 				]
 		    	
 		    });
 		    
-		   
+		   $('#clientesDatatable').on('click', 'a', function(e){
+			   var data = table.row($(this).parents('tr')).data();
+			   switch(e.currentTarget.id){
+			   case 'nombreCliente':				   
+				   seleccionCliente(data);
+				   break;
+			   }
+		   })
 		});
 		</script>
 

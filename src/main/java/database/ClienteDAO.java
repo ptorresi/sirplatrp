@@ -66,7 +66,10 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		private static final String SQL_SEARCH = "SELECT " + Colecciones.Clientes.ID + " , CONCAT( " + Colecciones.Clientes.NOMBRE + " , ' ' ," + Colecciones.Clientes.APELLIDO + " ) AS Nombre ,"
 												+ Colecciones.Clientes.TELEFONO + " , " + Colecciones.Clientes.EMAIL + " , CONCAT( " 
 												+ Colecciones.Clientes.CALLE + " , ' ' ," + Colecciones.Clientes.NUMERO + " , ' ' , " + Colecciones.Clientes.PISO + " , ' ' , " + Colecciones.Clientes.DEPARTAMENTO 
-												+ " ) as Direccion , " + Colecciones.Clientes.TIPO_DOCUMENTO + ", " + Colecciones.Clientes.DOCUMENTO + " , " + Colecciones.Clientes.TIPO_CLIENTE + " FROM "
+												+ " ) as Direccion , " + Colecciones.Clientes.TIPO_DOCUMENTO + ", " + Colecciones.Clientes.DOCUMENTO + " , " + Colecciones.Clientes.TIPO_CLIENTE + " , " +   Colecciones.Clientes.APELLIDO + " , "
+												+ Colecciones.Clientes.CALLE + " , " + Colecciones.Clientes.NUMERO + " , " + Colecciones.Clientes.PISO + " , " + Colecciones.Clientes.DEPARTAMENTO + " , " + Colecciones.Clientes.CODIGO_POSTAL
+												+ " , " + Colecciones.Clientes.LOCALIDAD + " , " + Colecciones.Clientes.PROVINCIA + " , " + Colecciones.Clientes.PAIS
+												+ " FROM "
 												+ Colecciones.Clientes.NOMBRE_TABLA 
 												+ " WHERE ( "
 												+ Colecciones.Clientes.NOMBRE + " LIKE ? OR "
@@ -77,6 +80,9 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 												+ Colecciones.Clientes.NUMERO + " LIKE ? OR " 
 												+ Colecciones.Clientes.PISO + " LIKE ? OR "
 												+ Colecciones.Clientes.DEPARTAMENTO + " LIKE ? OR "
+												+ Colecciones.Clientes.LOCALIDAD + " LIKE ? OR "
+												+ Colecciones.Clientes.PROVINCIA + " LIKE ? OR "
+												+ Colecciones.Clientes.CODIGO_POSTAL + " LIKE ? OR "
 												+ Colecciones.Clientes.TIPO_DOCUMENTO + " LIKE ? OR "
 												+ Colecciones.Clientes.DOCUMENTO + " LIKE ? OR "
 												+ Colecciones.Clientes.TIPO_CLIENTE + " LIKE ? ) AND "
@@ -653,24 +659,33 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
         try {
         	cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 			ps = cnn.prepareStatement(SQL_SEARCH);
-			for (int i = 0; i < 11; i++) {
+			for (int i = 0; i < 14; i++) {
 				ps.setString(i+1, "%" + valorBusqueda + "%");
 			}
-			ps.setString(12, idEmpresa);
+			ps.setString(15, idEmpresa);
 			
 			resultSet = ps.executeQuery();
 			
 			while(resultSet.next()) {
 				cliente = new BeanClienteSearch();
 				cliente.setIdCliente(resultSet.getString(Colecciones.Clientes.ID));
-				cliente.setNombre(resultSet.getString(Colecciones.Clientes.NOMBRE));
-			    
+				cliente.setNombre(resultSet.getString(Colecciones.Clientes.NOMBRE));			    
 			    cliente.setTelefono(resultSet.getString(Colecciones.Clientes.TELEFONO));
 			    cliente.setEmail(resultSet.getString(Colecciones.Clientes.EMAIL));
 			    cliente.setDomicilio(resultSet.getString("Direccion"));
 			    cliente.setTipoDoc(resultSet.getString(Colecciones.Clientes.TIPO_DOCUMENTO));
 			    cliente.setDocumento(resultSet.getString(Colecciones.Clientes.DOCUMENTO));
 			    cliente.setTipoCliente(resultSet.getString(Colecciones.Clientes.TIPO_CLIENTE));
+			    cliente.setApellido(resultSet.getString(Colecciones.Clientes.APELLIDO));
+			    cliente.setCalle(resultSet.getString(Colecciones.Clientes.CALLE));
+			    cliente.setNumero(resultSet.getString(Colecciones.Clientes.NUMERO));
+			    cliente.setPiso(resultSet.getString(Colecciones.Clientes.PISO));
+			    cliente.setDto(resultSet.getString(Colecciones.Clientes.DEPARTAMENTO));
+			    cliente.setCodPost(resultSet.getString(Colecciones.Clientes.CODIGO_POSTAL));
+			    cliente.setLocalidad(resultSet.getString(Colecciones.Clientes.LOCALIDAD));
+			    cliente.setProvincia(resultSet.getString(Colecciones.Clientes.PROVINCIA));
+			    cliente.setPais(resultSet.getString(Colecciones.Clientes.PAIS));
+			   
 			    clientesBusqueda.add(cliente);
 				
 			}

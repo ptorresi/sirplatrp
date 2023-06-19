@@ -22,10 +22,20 @@
 							<th hidden=true data-priority="6">idCliente</th>
 							<th data-priority="1">Nombre</th>
 							<th data-priority="1">Telefono</th>
-							<th data-priority="1">Domicilio</th>
-							<th data-priority="2">Nro Doc</th>
-							
-
+							<th data-priority="1">Email</th>
+                			<th data-priority="3">Domicilio</th>
+                			<th data-priority="2">Tipo Doc.</th>
+                			<th data-priority="2">Nro. Doc.</th>
+                			<th hidden=true>TipoCliente</th>
+                			<th hidden=true>Apellido</th>
+                			<th hidden=true>Calle</th>
+                			<th hidden=true>Numero</th>
+                			<th hidden=true>Piso</th>
+                			<th hidden=true>Dto</th>
+                			<th hidden=true>CodPost</th>
+                			<th hidden=true>Localidad</th>
+                			<th hidden=true>Provincia</th>
+                			<th hidden=true>Pais</th>
 						</tr>
 					</thead>
 					<tbody>

@@ -28,12 +28,22 @@ public class BeanClienteSearch implements Serializable {
 	private String tipoDoc;
 	private String documento;
 	private String tipoCliente;
+	private String apellido;
+	private String calle;
+	private String numero;
+	private String piso;
+	private String dto;
+	private String codPost;
+	private String localidad;
+	private String provincia;
+	private String pais;
 	
 	public BeanClienteSearch() {
 	}
 
 	public BeanClienteSearch(String idCliente, String nombre, String telefono, String email, String domicilio,
-			String tipoDoc, String documento, String tipoCliente) {
+			String tipoDoc, String documento, String tipoCliente, String apellido, String calle, String numero,
+			String piso, String dto, String codPost, String localidad, String provincia, String pais) {
 		this.idCliente = idCliente;
 		this.nombre = nombre;
 		this.telefono = telefono;
@@ -42,6 +52,15 @@ public class BeanClienteSearch implements Serializable {
 		this.tipoDoc = tipoDoc;
 		this.documento = documento;
 		this.tipoCliente = tipoCliente;
+		this.apellido = apellido;
+		this.calle = calle;
+		this.numero = numero;
+		this.piso = piso;
+		this.dto = dto;
+		this.codPost = codPost;
+		this.localidad = localidad;
+		this.provincia = provincia;
+		this.pais = pais;
 	}
 
 	public String getIdCliente() {
@@ -108,11 +127,85 @@ public class BeanClienteSearch implements Serializable {
 		this.tipoCliente = tipoCliente;
 	}
 
+	public String getApellido() {
+		return apellido;
+	}
+
+	public void setApellido(String apellido) {
+		this.apellido = apellido;
+	}
+
+	public String getCalle() {
+		return calle;
+	}
+
+	public void setCalle(String calle) {
+		this.calle = calle;
+	}
+
+	public String getNumero() {
+		return numero;
+	}
+
+	public void setNumero(String numero) {
+		this.numero = numero;
+	}
+
+	public String getPiso() {
+		return piso;
+	}
+
+	public void setPiso(String piso) {
+		this.piso = piso;
+	}
+
+	public String getDto() {
+		return dto;
+	}
+
+	public void setDto(String dto) {
+		this.dto = dto;
+	}
+
+	public String getCodPost() {
+		return codPost;
+	}
+
+	public void setCodPost(String codPost) {
+		this.codPost = codPost;
+	}
+
+	public String getLocalidad() {
+		return localidad;
+	}
+
+	public void setLocalidad(String localidad) {
+		this.localidad = localidad;
+	}
+
+	public String getProvincia() {
+		return provincia;
+	}
+
+	public void setProvincia(String provincia) {
+		this.provincia = provincia;
+	}
+
+	public String getPais() {
+		return pais;
+	}
+
+	public void setPais(String pais) {
+		this.pais = pais;
+	}
+
 	@Override
 	public String toString() {
 		return "BeanClienteSearch [idCliente=" + idCliente + ", nombre=" + nombre + ", telefono=" + telefono
 				+ ", email=" + email + ", domicilio=" + domicilio + ", tipoDoc=" + tipoDoc + ", documento=" + documento
-				+ ", tipoCliente=" + tipoCliente + "]";
+				+ ", tipoCliente=" + tipoCliente + ", apellido=" + apellido + ", calle=" + calle + ", numero=" + numero
+				+ ", piso=" + piso + ", dto=" + dto + ", codPost=" + codPost + ", localidad=" + localidad
+				+ ", provincia=" + provincia + ", pais=" + pais + "]";
 	}
 
 	

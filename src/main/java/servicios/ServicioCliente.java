@@ -412,6 +412,9 @@ public class ServicioCliente implements Serializable {
 				resp.setContentType("application/json");
 				resp.setCharacterEncoding("UTF-8");
 				printWriter.write(clientesJson);
+				
+				log.debug(clientesJson.toString());
+				
 				printWriter.close();
 			}
 		} catch (IOException e) {

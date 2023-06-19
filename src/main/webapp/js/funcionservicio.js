@@ -10,7 +10,9 @@ let idListaSelectValor;
 let idListaSelectVolumen;
 var mnuIdUser = document.getElementById('idUser').value;
 const idEmpresa = document.getElementById('mnuidEmpresa').value;
-var idListaSeleccionada = ""
+var idListaSeleccionada = "";
+var objOrigen = new Object();
+var objDestino = new Object();
 //let txtPrecioPeso = document
 
 function BuscarClienteServicio(btn) {
@@ -29,20 +31,41 @@ function BuscarClienteServicio(btn) {
 
 }
 
-function seleccionCliente(id) {
+function seleccionCliente(data) {
+	
+	console.log(data);
+	
 	let tipoBusqueda = document.getElementById('tipoBusqueda').value;
 
-	let nombre = document.getElementById('mbcdnombreCliente_' + id).innerText;
-	console.log(nombre);
-	let domicilio = document.getElementById('mbcddomicilio_' + id).innerText;
-	let telefono = document.getElementById('mbcdtelefono_' + id).innerText;
-	let documento = document.getElementById('mbcddocumento_' + id).innerText;
+//	let nombre = document.getElementById('mbcdnombreCliente_' + id).innerText;
+//	console.log(nombre);
+//	let domicilio = document.getElementById('mbcddomicilio_' + id).innerText;
+//	let telefono = document.getElementById('mbcdtelefono_' + id).innerText;
+//	let documento = document.getElementById('mbcddocumento_' + id).innerText;
 
 
 	switch (tipoBusqueda) {
 		case "D":
 			let destino = document.getElementById('nsDestino');
-			destino.innerText = nombre + ' ' + domicilio + ' ' + "Telefono: " + telefono + ' ' + documento;
+			
+			objDestino.idCliente=data['idCliente'];
+			objDestino.nombre=data['nombre'];
+			objDestino.telefono=data['telefono'];
+			objDestino.email=data['email'];
+			objDestino.tipoDoc=data['tipoDoc'];
+			objDestino.nroDoc=data['nroDoc'];
+			objDestino.tipoCliente=data['tipoCliente'];
+			objDestino.apellido = data['apellido'];
+			objDestino.calle = data['calle'];
+			objDestino.numero = data['numero'];
+			objDestino.piso = data['piso'];
+			objDestino.dto = data['dto'];
+			objDestino.codPost = data['codPost'];
+			objDestino.localidad = data['localidad'];
+			objDestino.provincia = data['provincia'];
+			objDestino.pais = data['pais'];
+			
+			destino.innerText = objDestino.nombre + ' ' + objDestino.domicilio + ' ' + "Telefono: " + objDestino.telefono + ' ' + objDestino.documento;
 			break;
 		case "O":
 			let origen = document.getElementById('nsOrigen');
@@ -666,7 +689,9 @@ function altaNuevoServicio(){
 	
 }
 
+
 submitNuevoServicio.addEventListener('click', altaNuevoServicio());
+
 
 
 
