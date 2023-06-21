@@ -36,6 +36,8 @@
                 			<th hidden=true>Localidad</th>
                 			<th hidden=true>Provincia</th>
                 			<th hidden=true>Pais</th>
+                			<th hidden=true>Ubicacion</th>
+                			<th hidden=true>Usuario</th>
 						</tr>
 					</thead>
 					<tbody>

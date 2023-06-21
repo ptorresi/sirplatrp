@@ -37,13 +37,16 @@ public class BeanClienteSearch implements Serializable {
 	private String localidad;
 	private String provincia;
 	private String pais;
+	private String ubicacion;
+	private String usuario;
 	
 	public BeanClienteSearch() {
 	}
 
 	public BeanClienteSearch(String idCliente, String nombre, String telefono, String email, String domicilio,
 			String tipoDoc, String documento, String tipoCliente, String apellido, String calle, String numero,
-			String piso, String dto, String codPost, String localidad, String provincia, String pais) {
+			String piso, String dto, String codPost, String localidad, String provincia, String pais, String ubicacion,
+			String usuario) {
 		this.idCliente = idCliente;
 		this.nombre = nombre;
 		this.telefono = telefono;
@@ -61,6 +64,8 @@ public class BeanClienteSearch implements Serializable {
 		this.localidad = localidad;
 		this.provincia = provincia;
 		this.pais = pais;
+		this.ubicacion = ubicacion;
+		this.usuario = usuario;
 	}
 
 	public String getIdCliente() {
@@ -199,13 +204,30 @@ public class BeanClienteSearch implements Serializable {
 		this.pais = pais;
 	}
 
+	public String getUbicacion() {
+		return ubicacion;
+	}
+
+	public void setUbicacion(String ubicacion) {
+		this.ubicacion = ubicacion;
+	}
+
+	public String getUsuario() {
+		return usuario;
+	}
+
+	public void setUsuario(String usuario) {
+		this.usuario = usuario;
+	}
+
 	@Override
 	public String toString() {
 		return "BeanClienteSearch [idCliente=" + idCliente + ", nombre=" + nombre + ", telefono=" + telefono
 				+ ", email=" + email + ", domicilio=" + domicilio + ", tipoDoc=" + tipoDoc + ", documento=" + documento
 				+ ", tipoCliente=" + tipoCliente + ", apellido=" + apellido + ", calle=" + calle + ", numero=" + numero
 				+ ", piso=" + piso + ", dto=" + dto + ", codPost=" + codPost + ", localidad=" + localidad
-				+ ", provincia=" + provincia + ", pais=" + pais + "]";
+				+ ", provincia=" + provincia + ", pais=" + pais + ", ubicacion=" + ubicacion + ", usuario=" + usuario
+				+ "]";
 	}
 
 	

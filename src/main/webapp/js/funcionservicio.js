@@ -31,6 +31,29 @@ function BuscarClienteServicio(btn) {
 
 }
 
+
+function cargarDataClientes(obj,data){
+	obj.idCliente=data['idCliente'];
+	obj.nombre=data['nombre'];
+	obj.telefono=data['telefono'];
+	obj.email=data['email'];
+	obj.tipoDoc=data['tipoDoc'];
+	obj.nroDoc=data['documento'];
+	obj.tipoCliente=data['tipoCliente'];
+	obj.apellido = data['apellido'];
+	obj.calle = data['calle'];
+	obj.numero = data['numero'];
+	obj.piso = data['piso'];
+	obj.dto = data['dto'];
+	obj.codPost = data['codPost'];
+	obj.localidad = data['localidad'];
+	obj.provincia = data['provincia'];
+	obj.pais = data['pais'];
+	obj.ubicacion = data['ubicacion'];
+	obj.usuario = data['usuario'];
+}
+
+
 function seleccionCliente(data) {
 	
 	console.log(data);
@@ -47,35 +70,24 @@ function seleccionCliente(data) {
 	switch (tipoBusqueda) {
 		case "D":
 			let destino = document.getElementById('nsDestino');
-			
-			objDestino.idCliente=data['idCliente'];
-			objDestino.nombre=data['nombre'];
-			objDestino.telefono=data['telefono'];
-			objDestino.email=data['email'];
-			objDestino.tipoDoc=data['tipoDoc'];
-			objDestino.nroDoc=data['nroDoc'];
-			objDestino.tipoCliente=data['tipoCliente'];
-			objDestino.apellido = data['apellido'];
-			objDestino.calle = data['calle'];
-			objDestino.numero = data['numero'];
-			objDestino.piso = data['piso'];
-			objDestino.dto = data['dto'];
-			objDestino.codPost = data['codPost'];
-			objDestino.localidad = data['localidad'];
-			objDestino.provincia = data['provincia'];
-			objDestino.pais = data['pais'];
-			
-			destino.innerText = objDestino.nombre + ' ' + objDestino.domicilio + ' ' + "Telefono: " + objDestino.telefono + ' ' + objDestino.documento;
+			cargarDataClientes(objDestino,data);		
+
+			destino.innerText = objDestino.nombre + ' ' + data['domicilio'] + ' - ' + objDestino.localidad + ' - '  
+			+ objDestino.provincia + ' ' + "Telefono: " + objDestino.telefono + ' ' + objDestino.tipoDoc + ' ' + objDestino.nroDoc;
 			break;
 		case "O":
 			let origen = document.getElementById('nsOrigen');
-			origen.innerText = nombre + ' ' + domicilio + ' ' + "Telefono: " + telefono + ' ' + documento;
+			cargarDataClientes(objOrigen, data);
+			origen.innerText = objOrigen.nombre + ' ' + data['domicilio'] + ' - ' + objOrigen.localidad + ' - '
+			 + objOrigen.provincia + ' ' + "Telefono: " + objOrigen.telefono + ' ' + objOrigen.tipoDoc + ' ' + objOrigen.nroDoc;
 			break;
 
 	}
 
 
 }
+
+
 
 
 
@@ -663,28 +675,28 @@ function altaNuevoServicio(){
 	
 	
 //	NuevoServ.idservicio =  ,
-//	NuevoServ.numeroservicio = nroServicioAux,
-//	NuevoServ.idclienteremite = ,
-//	NuevoServ.nombreclienteremite = ,
-//	NuevoServ.apellidoclienteremite= ,
-//	NuevoServ.domicilioclienteremite= ,
-//	NuevoServ.emailclienteremite= ,
-//	NuevoSer.telefonoclienteremite= ,
-//	NuevoSer.idubicacionclienteremite= ,
-//	NuevoServ.idclientedestino = ,
-//	NuevoServ.nombreclientedestino = ,
-//	NuevoServ.apellidoclientedestino = ,
-//	NuevoServ.domicilioclientedestino = , 
-//	NuevoServ.emailclientedestino = , 
-//	NuevoServ.telefonoclientedestino = , 
-//	NuevoServ.idubicaciondestino = ,
-//	NuevoServ.sefracciona = ,
-//	NuevoServ.estadodespacho = ,
-//	NuevoServ.estadocobro = , 
-//	NuevoServ.nota=,
-//	NuevoServ.username=,
-//	NuevoServ.idempresa= ,
-//	NuevoServ.detalle = memorias; 
+	NuevoServ.numeroservicio = nroServicioAux,
+	NuevoServ.idclienteremite = objOrigen.idCliente,
+	NuevoServ.nombreclienteremite = objOrigen.nombre,
+	NuevoServ.apellidoclienteremite= objOrigen.apellido,
+	NuevoServ.domicilioclienteremite= objOrigen.calle + ' ' + objOrigen.numero + ' ' + objOrigen.piso + objOrigen.dto + ' - ' + objOrigen.localidad + ' - ' + objOrigen.provincia + ' - ' + objOrigen.pais ,
+	NuevoServ.emailclienteremite= objOrigen.email,
+	NuevoSer.telefonoclienteremite= objOrigen.telefono,
+	NuevoSer.idubicacionclienteremite= objOrigen.ubicacion ,
+	NuevoServ.idclientedestino = objDestino.idCliente ,
+	NuevoServ.nombreclientedestino = objDestino.nombre ,
+	NuevoServ.apellidoclientedestino = objDestino.apellido ,
+	NuevoServ.domicilioclientedestino = objDestino.calle + ' ' + objDestino.numero + ' ' + objDestino.piso + objDestino.dto + ' - ' + objDestino.localidad + ' - ' + objDestino.provincia + ' - ' + objDestino.pais , 
+	NuevoServ.emailclientedestino = objDestino.email, 
+	NuevoServ.telefonoclientedestino = objDestino.telefono, 
+	NuevoServ.idubicaciondestino = objDestino.ubicacion ,
+	NuevoServ.sefracciona = document.getElementById("chkSeFracciona").checked ? 1 : 0,
+	NuevoServ.estadodespacho = "0",
+	NuevoServ.estadocobro = "0" , 
+	NuevoServ.nota="sss",
+	NuevoServ.username=mnuIdUser,
+	NuevoServ.idempresa=idEmpresa ,
+	NuevoServ.detalle = memorias; 
 	
 	
 }

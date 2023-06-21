@@ -68,7 +68,7 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 												+ Colecciones.Clientes.CALLE + " , ' ' ," + Colecciones.Clientes.NUMERO + " , ' ' , " + Colecciones.Clientes.PISO + " , ' ' , " + Colecciones.Clientes.DEPARTAMENTO 
 												+ " ) as Direccion , " + Colecciones.Clientes.TIPO_DOCUMENTO + ", " + Colecciones.Clientes.DOCUMENTO + " , " + Colecciones.Clientes.TIPO_CLIENTE + " , " +   Colecciones.Clientes.APELLIDO + " , "
 												+ Colecciones.Clientes.CALLE + " , " + Colecciones.Clientes.NUMERO + " , " + Colecciones.Clientes.PISO + " , " + Colecciones.Clientes.DEPARTAMENTO + " , " + Colecciones.Clientes.CODIGO_POSTAL
-												+ " , " + Colecciones.Clientes.LOCALIDAD + " , " + Colecciones.Clientes.PROVINCIA + " , " + Colecciones.Clientes.PAIS
+												+ " , " + Colecciones.Clientes.LOCALIDAD + " , " + Colecciones.Clientes.PROVINCIA + " , " + Colecciones.Clientes.PAIS + " , " + Colecciones.Clientes.UBICACION + " , " + Colecciones.Clientes.USUARIO
 												+ " FROM "
 												+ Colecciones.Clientes.NOMBRE_TABLA 
 												+ " WHERE ( "
@@ -685,6 +685,8 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 			    cliente.setLocalidad(resultSet.getString(Colecciones.Clientes.LOCALIDAD));
 			    cliente.setProvincia(resultSet.getString(Colecciones.Clientes.PROVINCIA));
 			    cliente.setPais(resultSet.getString(Colecciones.Clientes.PAIS));
+			    cliente.setUbicacion(resultSet.getString(Colecciones.Clientes.UBICACION));
+			    cliente.setUsuario(resultSet.getString(Colecciones.Clientes.USUARIO));
 			   
 			    clientesBusqueda.add(cliente);
 				

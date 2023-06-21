@@ -210,7 +210,7 @@
 					{ data: 'idCliente', visible: false },
 					{ data: 'nombre',
 						"render": function ( data, type, row, meta ) {
-					      return '<a href="#" id="nombreCliente">'+ data + '</a>';
+					      return '<a href="#" id="nombreCliente" data-bs-dismiss="modal">'+ data + '</a>';
 				    } },
 					{ data: 'telefono' },
 					{ data: 'email' },
@@ -227,7 +227,8 @@
 					{ data:	'localidad', visible: false},
 					{ data:	'provincia', visible: false},
 					{ data:	'pais', visible: false},
-
+					{ data: 'ubicacion', visible: false},
+					{ data: 'usuario', visible: false},
 					
 					
 				]

@@ -199,6 +199,7 @@ public class ServicioCliente implements Serializable {
 			cli.setCondicionIva(request.getParameter("condicionAfip"));
 			cli.setTipoCliente(request.getParameter("tipoCliente"));
 			
+			
 			if(request.getParameter("tdp").equals("CUIT")) {
 				cli.setNombreFantasia(request.getParameter("txtNombre"));
 			}
