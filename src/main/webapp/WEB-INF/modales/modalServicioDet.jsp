@@ -161,7 +161,7 @@
 						<!-- valdar con javascript q si tocas uno el otro descheckeee ya que no encontre la forma de hacerlo con boostrap -->
 						<!-- tambien esto de lista de precio, cuando se agregue javascript agregarle cual es la lista llamada -->
 						<div class="row">
-							<div class="col-md-4">
+							<div class="col-md-2">
 								<label for="txtDescuento" class="form-label">Descuento</label> <input
 									id="txtDescuento" name="txtDescuento" type="number"
 									class="form-control" />
@@ -174,7 +174,7 @@
 									disabled  />
 							</div>
 
-							<div class="col-md-4">
+							<div class="col-md-2">
 								<label for="txtSeguro" class="form-label">Seguro</label> <input
 									id="txtSeguro" name="txtSeguro" type="number"
 									class="form-control"   />
@@ -184,6 +184,19 @@
 							<div class="col-md-2">
 								<label for="txtMontoSeguro" class="form-label">M Seguro</label>
 								<input id="txtMontoSeguro" name="txtMontoSeguro" type="number"
+									class="form-control"  disabled value="0" />
+							</div>
+							
+							<div class="col-md-2">
+								<label for="txtIva" class="form-label">Iva</label> <input
+									id="txtIva" name="txtIva" type="number"
+									class="form-control"   />
+							</div>
+
+
+							<div class="col-md-2">
+								<label for="txtMontoIva" class="form-label">M Iva</label>
+								<input id="txtMontoIva" name="txtMontoIva" type="number"
 									class="form-control"  disabled value="0" />
 							</div>
 						</div>

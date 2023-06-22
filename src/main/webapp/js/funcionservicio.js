@@ -218,7 +218,7 @@ const calcPrecio = async () => {
 			if (datoNombreListaVol.length == 0) {
 				ponerDescripcionBlanca(listaPrecioVol,txtCobrarVol)
 			}
-			txtCobrarVolumen.addEventListener('change',
+			txtCobrarVol.addEventListener('change',
 				function() {
 					idListaSelectVolumen = datoIdListaVol[txtCobrarVol.selectedIndex];
 					if (document.getElementById('checkPeso').checked) {
@@ -364,6 +364,8 @@ const btnNuevoServiceModal = () => {
 	let txtMontoSeguro = document.getElementById("txtMontoSeguro").value = ""
 	let txtCobrarValor = document.getElementById("txtCobrarValor").value = ""
 	let txtTotal = document.getElementById("txtTotal").value = ""
+	let txtIva = document.getElementById("txtIva").value=""
+	let txtMontoIva = document.getElementById("txtMontoIva").value=""
 	ocultarModificacion()
 }
 
@@ -540,12 +542,15 @@ const calcTot = () => {
 	let txtSeguro = document.getElementById("txtSeguro").value
 	let txtMontoSeguro = document.getElementById("txtMontoSeguro")
 	let txtCantidadBultos = document.getElementById("txtCantidadBultos").value
+	let txtIva = document.getElementById("txtIva").value
+	let txtMontoIva = document.getElementById("txtMontoIva")
 	// 2000 20% 1.5%
 	// 2000 - 2000 - (2000/(1+(20/100))) + (2000 *(1+(1.5/100)))
 	// 2000 = 2000 - (2000/1.20) + (2000*1.015)
 
 	let cuentaDesc = (montoParaCalculo * txtDescuento / 100)
 	let cuentaSeg = (montoParaCalculo * txtSeguro / 100)
+	let cuentaIva = (montoParaCalculo * txtIva / 100)
 	console.log(cuentaDesc)
 	//let restoDesc = montoParaCalculo - cuentaDesc
 	console.log(cuentaSeg)
@@ -553,7 +558,8 @@ const calcTot = () => {
 
 	txtMontoSeguro.value = cuentaSeg
 	txtMontoDescuento.value = cuentaDesc
-	txtTotal.value = (montoParaCalculo - cuentaDesc + cuentaSeg) * txtCantidadBultos
+	txtMontoIva.value=cuentaIva
+	txtTotal.value = (montoParaCalculo - cuentaDesc + cuentaSeg + cuentaIva) * txtCantidadBultos
 
 
 	//let cuentaSeguro = (txtTotal.value / 100 * txtSeguro)
@@ -562,6 +568,28 @@ const calcTot = () => {
 	//console.log(restoSeguro)
 
 
+
+}
+
+const calcularTotalPantalla = () => {
+	let montoParaCalculoPantalla = document.getElementById("txtTotalServicio").value
+	let txtTotalCobrar = document.getElementById("txtTotalCobrar")
+	let txtDescuento = document.getElementById("txtDescuentoPantalla").value
+	let txtMontoDescuento = document.getElementById("txtMontoDescuentoPantalla")
+	let txtSeguro = document.getElementById("txtSeguroPantalla").value
+	let txtMontoSeguro = document.getElementById("txtMontoSeguroPantalla")
+	let txtIva = document.getElementById("txtIvaPantalla").value
+	let txtMontoIva = document.getElementById("txtMontoIvaPantalla")
+	//t3 llamo q se corto
+	let cuentaDesc = (montoParaCalculoPantalla * txtDescuento / 100)
+	let cuentaSeg = (montoParaCalculoPantalla * txtSeguro / 100)
+	let cuentaIva = (montoParaCalculoPantalla * txtIva / 100)
+	
+	txtMontoSeguro.value = cuentaSeg.toFixed(2)
+	txtMontoDescuento.value = cuentaDesc.toFixed(2)
+	txtMontoIva.value=cuentaIva.toFixed(2)
+	let finalTotal = (montoParaCalculoPantalla - cuentaDesc + cuentaSeg + cuentaIva)
+	txtTotalCobrar.value = finalTotal.toFixed(2)
 
 }
 
@@ -586,6 +614,14 @@ const guardarEnMemoriaService = () => {
 	calcularTotales()
 }
 
+function forzarDosDecimales(inputBox){
+	const componente = document.getElementById(inputBox.id);
+    const valor = parseFloat(componente.value);
+    const roundedValue = valor.toFixed(2);
+    componente.value = roundedValue;
+  	
+}
+
 const borrarServiceMem = (btn) => {
 
 	let nameBtn = btn.id;
@@ -605,59 +641,6 @@ const borrarServiceMem = (btn) => {
 
 }
 
-const mostrarEdicionDetalle = (idd) => {
-	let indice = idd.id.split("_");  //boton recibio btneditar_34 obtengo el 34
-
-	let txtAlto = document.getElementById("txtAlto").value = ""
-	let txtAncho = document.getElementById("txtAncho").value = ""
-	let txtLargo = document.getElementById("txtLargo").value = ""
-	let txtVDeclarado = document.getElementById("txtVDeclarado").value = ""
-	let txtCobrarPeso = document.getElementById("txtCobrarPeso").value = ""
-	let txtPeso = document.getElementById("txtPeso").value = ""
-	let txtCobrarVol = document.getElementById("txtCobrarVol").value = ""
-	let txtDescuento = document.getElementById("txtDescuento").value = ""
-	let txtMontoDescuento = document.getElementById("txtMontoDescuento").value = ""
-	let txtSeguro = document.getElementById("txtSeguro").value = ""
-	let txtMontoSeguro = document.getElementById("txtMontoSeguro").value = ""
-	let txtCobrarValor = document.getElementById("txtCobrarValor").value = ""
-	let txtTotal = document.getElementById("txtTotal").value = ""
-
-
-
-
-
-	let txtCantidad = document.getElementById("txtCantidad");
-	txtCantidad.value = document.getElementById("cantidad_" + indice[1]).innerText;
-
-	let txtCantidadBultos = document.getElementById("txtCantidadBultos")
-	txtCantidadBultos.value = document.getElementById("cantidadBultos_" + indice[1]).innerText;
-
-	let txtDescripcionEnvio = document.getElementById("txtDescripcionEnvio")
-	txtDescripcionEnvio.value = document.getElementById("nroBien_" + indice[1]).innerText;
-
-	let txtVolumen = document.getElementById("txtVolumen")
-	txtVolumen.value = document.getElementById("volumen_" + indice[1]).innerText;
-
-
-	let txtPatente = document.getElementById("txtPatente")
-
-	txtPatente.value = document.getElementById("patente_" + indice[1]).innerText;
-
-
-	let txtTara = document.getElementById("txtTara")
-	txtTara.value = document.getElementById("tara_" + indice[1]).innerText;
-
-
-	let txtCargaMax = document.getElementById("txtCargaMax")
-	txtCargaMax.value = document.getElementById("cargaMax_" + indice[1]).innerText;
-
-	let idMovil = document.getElementById("idCamion")
-	idMovil.value = document.getElementById("idMovil_" + indice[1]).innerText;
-
-
-
-	ocultarSubmit()
-}
 
 // Obtén el elemento que deseas eliminar del DOM
 const calcularTotales = () => {
