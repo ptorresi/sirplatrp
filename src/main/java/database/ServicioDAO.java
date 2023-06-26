@@ -100,10 +100,17 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.servicio.NOTA + " , "
 				+ Colecciones.servicio.NOMBRECLIENTEREMITE + " , "
 				+ Colecciones.servicio.IDEMPRESA + " , "
-				+ Colecciones.servicio.USERNAME +  
-				
-				//poner un signo de pregunta x cada coleccion. no contar insert into
-				" ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+				+ Colecciones.servicio.USERNAME +  " , "
+				+ Colecciones.servicio.PORCENTAJE_DESCUENTO + " , "
+				+ Colecciones.servicio.MONTO_DESCUENTO + " , "
+				+ Colecciones.servicio.PORCENTAJE_IVA + " , "
+				+ Colecciones.servicio.MONTO_IVA + " , "
+				+ Colecciones.servicio.PORCENTAJE_SEGURO + " , "
+				+ Colecciones.servicio.MONTO_SEGURO + " , "
+				+ Colecciones.servicio.MONTO_SERVICIO + " , "
+				+ Colecciones.servicio.CANTIDAD_BULTOS + " , "
+				+ Colecciones.servicio.MONTO_TOTAL +
+				" ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 		
 //EL UPDATE Y DELETE TODAVIA NO LO TOQUE, ME ESTOY CENTRANDO AHORA EN EL ALTA.
 		private static final String SQL_UPDATE = 
@@ -127,7 +134,16 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.servicio.NOTA +" = ? , "
 				+ Colecciones.servicio.NOMBRECLIENTEREMITE +" = ? , "
 				+ Colecciones.servicio.IDEMPRESA +" = ? , " //no estoy seguro q se pueda cambiar, es un id
-				+ Colecciones.servicio.USERNAME + " = ?  "
+				+ Colecciones.servicio.USERNAME + " = ? , "
+				+ Colecciones.servicio.PORCENTAJE_DESCUENTO + " = ? , "
+				+ Colecciones.servicio.MONTO_DESCUENTO + " = ? , "
+				+ Colecciones.servicio.PORCENTAJE_IVA + " = ? , "
+				+ Colecciones.servicio.MONTO_IVA + " = ? , "
+				+ Colecciones.servicio.PORCENTAJE_SEGURO + " = ? , "
+				+ Colecciones.servicio.MONTO_SEGURO + " = ? , "
+				+ Colecciones.servicio.MONTO_SERVICIO + " = ? , "
+				+ Colecciones.servicio.CANTIDAD_BULTOS + " = ? , "
+				+ Colecciones.servicio.MONTO_TOTAL + " = ? "
 				+ " WHERE " + Colecciones.servicio.ID + " = ?";
 		
 		private static final String SQL_DELETE = 
@@ -172,6 +188,17 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			ps.setString(20, servicio.getOrigen().getNombre()); 			
 			ps.setString(21, usuario.getEmpresa().getIdEmpresa());
 			ps.setString(22, usuario.getUserName());
+			ps.setDouble(23, servicio.getAlicDescuento());
+			ps.setDouble(24, servicio.getMontoDescuento());
+			ps.setDouble(25, servicio.getAlicIva());
+			ps.setDouble(26, servicio.getMontoIva());
+			ps.setDouble(27, servicio.getAlicSeguro());
+			ps.setDouble(28, servicio.getMontoSeguro());
+			ps.setDouble(29, servicio.getMontoServicio());
+			ps.setInt(30, servicio.getCantidadBultos());
+			ps.setDouble(31, servicio.getMontoTotal());
+
+			
 			
 			registrosAfectados = ps.executeUpdate();
 			
@@ -212,29 +239,39 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			auxId = Tools.newId();
 
 			ps = cnn.prepareStatement(SQL_UPDATE);
-			ps.setString(1, auxId);
-			ps.setString(2, servicio.getNroservicio());
-			ps.setString(3, servicio.getOrigen().getIdCliente());
-			ps.setString(4, servicio.getOrigen().getApellido()); 
-			ps.setString(5, servicio.getOrigen().getCalle() + " " + servicio.getOrigen().getNumero() + " " + servicio.getOrigen().getDto() + " " + servicio.getOrigen().getPiso() + " " + servicio.getOrigen().getCodPost() + " " + servicio.getOrigen().getLocalidad() + " " + servicio.getOrigen().getProvincia() );
-			ps.setString(6, servicio.getOrigen().getEmail()); 
-			ps.setString(7, servicio.getOrigen().getTelefono());
-			ps.setString(8, servicio.getOrigen().getUsuario().getUbicacion().getIdUbicacion());
-			ps.setString(9, servicio.getDestino().getIdCliente());
-			ps.setString(10, servicio.getDestino().getNombre());
-			ps.setString(11, servicio.getDestino().getApellido());
-			ps.setString(12, servicio.getDestino().getCalle() + " " + servicio.getDestino().getNumero() + " " + servicio.getDestino().getDto() + " " + servicio.getDestino().getPiso() + " " + servicio.getDestino().getCodPost() + " " + servicio.getDestino().getLocalidad() + " " + servicio.getDestino().getProvincia()); 
-			ps.setString(13, servicio.getDestino().getEmail());
-			ps.setString(14, servicio.getDestino().getTelefono());
-			ps.setString(15, servicio.getDestino().getUsuario().getUbicacion().getIdUbicacion());
-			ps.setBoolean(16, servicio.getSeFracciona());
-			ps.setString(17, servicio.getEstadoDespacho());
-			ps.setString(18, servicio.getEstadoCobro());
-			ps.setString(19, servicio.getNota());
-			ps.setString(20, servicio.getOrigen().getNombre()); 			
-			ps.setString(21, usuario.getEmpresa().getIdEmpresa());
-			ps.setString(22, usuario.getUserName());
-//			
+			
+			ps.setString(1, servicio.getNroservicio());
+			ps.setString(2, servicio.getOrigen().getIdCliente());
+			ps.setString(3, servicio.getOrigen().getApellido()); 
+			ps.setString(4, servicio.getOrigen().getCalle() + " " + servicio.getOrigen().getNumero() + " " + servicio.getOrigen().getDto() + " " + servicio.getOrigen().getPiso() + " " + servicio.getOrigen().getCodPost() + " " + servicio.getOrigen().getLocalidad() + " " + servicio.getOrigen().getProvincia() );
+			ps.setString(5, servicio.getOrigen().getEmail()); 
+			ps.setString(6, servicio.getOrigen().getTelefono());
+			ps.setString(7, servicio.getOrigen().getUsuario().getUbicacion().getIdUbicacion());
+			ps.setString(8, servicio.getDestino().getIdCliente());
+			ps.setString(9, servicio.getDestino().getNombre());
+			ps.setString(10, servicio.getDestino().getApellido());
+			ps.setString(11, servicio.getDestino().getCalle() + " " + servicio.getDestino().getNumero() + " " + servicio.getDestino().getDto() + " " + servicio.getDestino().getPiso() + " " + servicio.getDestino().getCodPost() + " " + servicio.getDestino().getLocalidad() + " " + servicio.getDestino().getProvincia()); 
+			ps.setString(12, servicio.getDestino().getEmail());
+			ps.setString(13, servicio.getDestino().getTelefono());
+			ps.setString(14, servicio.getDestino().getUsuario().getUbicacion().getIdUbicacion());
+			ps.setBoolean(15, servicio.getSeFracciona());
+			ps.setString(16, servicio.getEstadoDespacho());
+			ps.setString(17, servicio.getEstadoCobro());
+			ps.setString(18, servicio.getNota());
+			ps.setString(19, servicio.getOrigen().getNombre()); 			
+			ps.setString(20, usuario.getEmpresa().getIdEmpresa());
+			ps.setString(21, usuario.getUserName());
+			ps.setDouble(22, servicio.getAlicDescuento());
+			ps.setDouble(23, servicio.getMontoDescuento());
+			ps.setDouble(24, servicio.getAlicIva());
+			ps.setDouble(25, servicio.getMontoIva());
+			ps.setDouble(26, servicio.getAlicSeguro());
+			ps.setDouble(27, servicio.getMontoSeguro());
+			ps.setDouble(28, servicio.getMontoServicio());
+			ps.setInt(29, servicio.getCantidadBultos());
+			ps.setDouble(30, servicio.getMontoTotal());
+			ps.setString(31, servicio.getIdServicio());
+
 			registrosAfectados = ps.executeUpdate();
 			
 			retorno=registrosAfectados>0?true:false;
@@ -394,6 +431,48 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			
 		}
 
+		
+		public List<Servicio> Listar(Usuario usuario, String estadoDespacho) throws SQLException {
+			List<Servicio> listaServicio = new ArrayList<Servicio>();
+			Connection cnn = null;
+			PreparedStatement ps = null;
+			ResultSet rs = null;
+			Servicio servicio = null;
+//			
+			try {
+//				
+				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+//				
+				ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_IDEMPRESA + " AND " + BY_ESTADODESPACHO);
+				ps.setString(1, usuario.getEmpresa().getIdEmpresa());
+				ps.setString(2, estadoDespacho);
+				rs=ps.executeQuery();
+				while(rs.next()) {
+					servicio=new Servicio();
+					CargarDatos(servicio,rs,usuario);
+					listaServicio.add(servicio);
+				}
+			} catch(Exception e) {
+				log.error("Error al generar la lista de servicio - " + e.getMessage() 
+				+ e.getCause());
+				listaServicio = null ;
+//				
+			}finally{
+				Conex.close(rs);
+				Conex.close(ps);
+				if(connTrans == null) {
+					Conex.close(cnn);
+				}
+			}
+		
+//			
+//			log.debug("Se genero la lista de choferes " + listaChoferes);
+			
+			return listaServicio;
+			
+		}
+		
+		
 		private void CargarDatos(Servicio servicio, ResultSet rs, Usuario usuario) throws SQLException {
 			
 			
@@ -419,8 +498,16 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			servicio.setEstadoCobro(rs.getString(Colecciones.servicio.ESTADOCOBRO));
 			servicio.setNota(rs.getString(Colecciones.servicio.NOTA));
 			servicio.setSeFracciona(rs.getBoolean(Colecciones.servicio.SEFRACCIONA));
-			
-			
+			servicio.setAlicDescuento(rs.getDouble(Colecciones.servicio.PORCENTAJE_DESCUENTO));
+			servicio.setMontoDescuento(rs.getDouble(Colecciones.servicio.MONTO_DESCUENTO));
+			servicio.setAlicIva(rs.getDouble(Colecciones.servicio.PORCENTAJE_IVA));
+			servicio.setMontoIva(rs.getDouble(Colecciones.servicio.MONTO_IVA));
+			servicio.setAlicSeguro(rs.getDouble(Colecciones.servicio.PORCENTAJE_SEGURO));
+			servicio.setMontoSeguro(rs.getDouble(Colecciones.servicio.MONTO_SEGURO));
+			servicio.setMontoServicio(rs.getDouble(Colecciones.servicio.MONTO_SERVICIO));
+			servicio.setCantidadBultos(rs.getInt(Colecciones.servicio.CANTIDAD_BULTOS));
+			servicio.setMontoTotal(rs.getDouble(Colecciones.servicio.MONTO_TOTAL));
+
 		}
 
 		

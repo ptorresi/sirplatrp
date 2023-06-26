@@ -15,17 +15,17 @@
 			<div class="modal-body">
 			
 				<input hidden="true" name="tipoBusqueda" id="tipoBusqueda">
-				<table id="clientesDatatable" style="width: 100%">
+				<table id="clientesDatatable" class="display" style="width: 100%">
 					<thead>
 						<tr>
 							<th data-priority="1">#</th>
 							<th hidden=true data-priority="6">idCliente</th>
 							<th data-priority="1">Nombre</th>
-							<th data-priority="1">Telefono</th>
-							<th data-priority="1">Email</th>
-                			<th data-priority="3">Domicilio</th>
-                			<th data-priority="2">Tipo Doc.</th>
-                			<th data-priority="2">Nro. Doc.</th>
+							<th data-priority="4"class="respon">Telefono</th>
+							<th data-priority="4"class="respon">Email</th>
+                			<th data-priority="1" >Domicilio</th>
+                			<th data-priority="4" class="respon">Tipo Doc.</th>
+                			<th data-priority="4" class="respon">Nro. Doc.</th>
                 			<th hidden=true>TipoCliente</th>
                 			<th hidden=true>Apellido</th>
                 			<th hidden=true>Calle</th>

@@ -22,10 +22,10 @@
         <thead>
             <tr>
                 <th data-priority="1">#</th>
-                <th class="visually-hidden">idServicio</th>
+                <th hidden="true" >idServicio</th>
                 <th data-priority="1">Numero de Servicio</th>
                 <th data-priority="1">Origen</th>
-                <th data-priority="1">Desino</th>
+                <th data-priority="1">Destino</th>
                  <th data-priority="2">Valor D</th>
                  <th data-priority="5">Seguro</th>
                  <th data-priority="2">Precio</th>
@@ -35,32 +35,25 @@
         </thead>
         <tbody>
         <!-- Para que ande en vscode comentar -->
-        	 <c:forEach var="choferes" items="${listaChoferes}" varStatus="orderCho">
+        	 <c:forEach var="serv" items="${listaServicio}" varStatus="orderServ">
         		<tr>
-        			<td>${orderCho.count}</td>
-        			<td class="visually-hidden" id="idChofer_${orderCho.count}">${choferes.idChoferes}</td>
-        			 <td id="calle_${orderCho.count}" class="visually-hidden">${choferes.calle}</td>
-        			 <td id="numero_${orderCho.count}" class="visually-hidden">${choferes.numero}</td>
-        			 <td id="piso_${orderCho.count}" class="visually-hidden">${choferes.piso}</td>
-        			 <td id="dto_${orderCho.count}" class="visually-hidden">${choferes.dto}</td>
-        			 <td id="codPost_${orderCho.count}" class="visually-hidden">${choferes.codPost}</td>
-        			 <td id="provincia_${orderCho.count}" class="visually-hidden">${choferes.provincia}</td>
-        			 <td id="localidad_${orderCho.count}" class="visually-hidden">${choferes.localidad}</td>
-        			 <td id="pais_${orderCho.count}" class="visually-hidden">${choferes.pais}</td>
-        			<td id="nombre_${orderCho.count}">${choferes.nombre}</td>
-				     <td id="apellido_${orderCho.count}">${choferes.apellido}</td>
-					<td id="nroRegistro_${orderCho.count}">${choferes.nroRegistro}</td>
-					<td id="categoria_${orderCho.count}">${choferes.categoria}</td>
-					<td id="vencimiento_${orderCho.count}">${choferes.vencimiento}</td>
-										<td id="vencimiento_${orderCho.count}">${choferes.vencimiento}</td>
+        			<td>${orderServ.count}</td>
+        			<td hidden="true" id="idServicio_${orderServ.count}">${serv.idservicio}</td>
+        			<td id="numeroServicio_${orderServ.count}">${serv.numeroservicio}</td>
+        			  <td id="origen_${orderServ.count}">${serv.nombreclienteremite} + ${serv.apellidoclienteremite}</td>
+        			   <td id="destino_${orderServ.count}">${serv.nombreclientedestino} + ${serv.apellidoclientedestino}</td>
+        			   <td id="valorDeclarado_${orderServ.count}">${serv.nombreclientedestino}</td>
+           			   <td id="seguro_${orderServ.count}">${serv.nombreclientedestino}</td>
+        			   <td id="precio_${orderServ.count}">${serv.nombreclientedestino}</td>
+        			  
 					<td>
 						<button type="button" class="btn btn-light" data-bs-toggle="modal" 
         					data-bs-placement="top" data-bs-target="#modalChofer"  title="Editar Chofer"
-        					id="btnEditarChofer_${orderCho.count}" name="btnEditarChofer"
+        					id="btnEditarChofer_${orderServ.count}" name="btnEditarChofer"
         					onclick="detectarChofer(this)"><i class="fa-solid fa-pen-to-square"></i></button>
         				<a type="button" class="btn btn-light" 
-        					href="${pageContext.request.contextPath}/sirplaTransporteServletChofer?accion=BAJACHOFER&&usuario=<%= usuariologin.getIdUsuario()%>&id=${choferes.idChoferes}"
-        					id="btnBorrarCliente_${orderCho.count}" 
+        					href="${pageContext.request.contextPath}/sirplaTransporteServletChofer?accion=BAJACHOFER&&usuario=<%= usuariologin.getIdUsuario()%>&id=${serv.idChoferes}"
+        					id="btnBorrarCliente_${orderServ.count}" 
         					data-bs-placement="top" title="Borrar"><i class="fa-solid fa-trash-can"></i></a>
         				
                     </td>

@@ -23,15 +23,7 @@ import database.ListaPrecioDetalleDAO;
 import database.MovilesDAO;
 import database.ServicioDAO;
 import database.UbicacionDAO;
-import entities.Cliente;
-import entities.ListaPrecio;
-import entities.ListaPrecioDetalle;
-import entities.Movil;
-import entities.Servicio;
-import entities.Ubicacion;
-import entities.Usuario;
-import entities.beans.BeanCamion;
-import entities.beans.BeanPrecio;
+import entities.*;
 
 public class ServicioServicio implements Serializable {
 
@@ -44,9 +36,15 @@ public class ServicioServicio implements Serializable {
 	}
 
 	public static void mostrarListaServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		
+		ServicioDAO sD = new ServicioDAO();
+		
+		
 		HttpSession session = req.getSession();
 		session.setAttribute("usuario", usuarioLogin);
-		req.setAttribute("listaServicio", cargarListaServicio(usuarioLogin)) ;
+		
+			req.setAttribute("listaServicio", cargarListaServicio(usuarioLogin, "P")) ;
+		
 		
 		try {
 			req.getRequestDispatcher("servicio.jsp").forward(req, resp);
@@ -60,17 +58,18 @@ public class ServicioServicio implements Serializable {
 		
 	}
 
-	@SuppressWarnings("unchecked")
-	private static Object cargarListaServicio(Usuario usuarioLogin) {
+//	@SuppressWarnings("unchecked")
+	private static Object cargarListaServicio(Usuario usuarioLogin, String estado) {
 		ServicioDAO sD = new ServicioDAO();
 		List<Servicio> servicios = new ArrayList<Servicio>();
 		
-		try {
-			servicios = (List<Servicio>) sD.Listar(usuarioLogin);
+//		
+	try {
+			servicios = (List<Servicio>) sD.Listar(usuarioLogin,estado);
 		} catch (SQLException e) {
 			log.error("Error al generar la lista de servicios " + e.getMessage() + " " + e.getCause());
 			
-		}
+	}
 		return servicios;
 	}
 
