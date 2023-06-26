@@ -385,3 +385,6 @@ function seGraba(){
 	return retorno;
 }
 
+function mostrarConfiguracion(idConfiguracion, idUsuario){
+	
+}
