@@ -47,18 +47,18 @@
 							<div class="invalid-feedback">Peso es requreida</div>
 						</div>
 						<div class="col-md-2">
-							<label for="txtLargo" class="form-label">Largo (cm)</label> <input
+							<label for="txtLargo" class="form-label">Largo (M)</label> <input
 								id="txtLargo" name="txtLargo" type="number" class="form-control" />
 
 						</div>
 						<div class="col-md-2">
-							<label for="txtAncho" class="form-label">Ancho (cm)</label> <input
+							<label for="txtAncho" class="form-label">Ancho (M)</label> <input
 								id="txtAncho" name="txtAncho" type="number" class="form-control" />
 
 						</div>
 
 						<div class="col-md-2">
-							<label for="txtAlto" class="form-label">Alto (cm)</label> <input
+							<label for="txtAlto" class="form-label">Alto (M)</label> <input
 								id="txtAlto" name="txtAlto" type="number" step=".01"
 								class="form-control" />
 

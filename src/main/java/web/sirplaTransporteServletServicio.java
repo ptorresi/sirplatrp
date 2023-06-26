@@ -60,9 +60,7 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 				String idCamion = req.getParameter("id");
 				ServicioCamion.borrarDatoCamion(req, resp, usuarioLogin,idCamion );	
 				}
-			if(accion.equals("ALTASERVICIO")) {
-				ServicioServicio.mostrarAltaServicio(req,resp,usuarioLogin);
-			} 
+			
 			
 			if(accion.equals("NUEVOSERVICIO")) {
 				ServicioServicio.nuevoServicio(req,resp,usuarioLogin);
@@ -92,7 +90,9 @@ protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws S
 		
 		
 		if(accion!=null) {
-			
+			if(accion.equals("ALTASERVICIO")) {
+				ServicioServicio.mostrarAltaServicio(req,resp,usuarioLogin);
+			} 
 		
 		}
 		

@@ -80,6 +80,19 @@ public class Colecciones implements Serializable {
 		public static final String NOTA = "nota";
 		public static final String USERNAME = "username";
 		public static final String IDEMPRESA = "idempresa";
+		public static final String PORCENTAJE_DESCUENTO = "alicdescuento";
+		public static final String MONTO_DESCUENTO = "montodescuento";
+		public static final String PORCENTAJE_SEGURO = "alicseguro";
+		public static final String MONTO_SEGURO = "montoseguro";
+		public static final String PORCENTAJE_IVA = "aliciva";
+		public static final String MONTO_IVA = "montoiva";
+		public static final String MONTO_SERVICIO = "montoservicio";
+		public static final String CANTIDAD_BULTOS = "cantbultos";
+		public static final String MONTO_TOTAL = "montototal";
+
+
+		
+
 	}
 	
 	public static class servicioDet{

@@ -664,8 +664,8 @@ function altaNuevoServicio(){
 	NuevoServ.apellidoclienteremite= objOrigen.apellido,
 	NuevoServ.domicilioclienteremite= objOrigen.calle + ' ' + objOrigen.numero + ' ' + objOrigen.piso + objOrigen.dto + ' - ' + objOrigen.localidad + ' - ' + objOrigen.provincia + ' - ' + objOrigen.pais ,
 	NuevoServ.emailclienteremite= objOrigen.email,
-	NuevoSer.telefonoclienteremite= objOrigen.telefono,
-	NuevoSer.idubicacionclienteremite= objOrigen.ubicacion ,
+	NuevoServ.telefonoclienteremite= objOrigen.telefono,
+	NuevoServ.idubicacionclienteremite= objOrigen.ubicacion ,
 	NuevoServ.idclientedestino = objDestino.idCliente ,
 	NuevoServ.nombreclientedestino = objDestino.nombre ,
 	NuevoServ.apellidoclientedestino = objDestino.apellido ,
@@ -680,6 +680,25 @@ function altaNuevoServicio(){
 	NuevoServ.username=mnuIdUser,
 	NuevoServ.idempresa=idEmpresa ,
 	NuevoServ.detalle = memorias; 
+	
+	
+	
+	fetch('/sirpla-transporte/sirplaTransporteServletServicio?accion=ALTASERVICIO', {
+		method: 'POST',
+		headers: {
+			'Accept': 'application/json',
+			'Content-type': 'application/json'
+		},
+		body: JSON.stringify(NuevoServ)
+	})
+	.then((response) => response.json())
+		.then((dato) => {
+			if (dato) {
+				setTimeout(function() {
+					window.location.href = "/sirpla-transporte/sirplaTransporteServletServicio?accion=LISTARSERVICIOS&usuario=1"
+				}, 2000)
+			}
+		})
 	
 	
 }

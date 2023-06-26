@@ -12,7 +12,10 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="ISO-8859-1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <link
 	href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
 	rel="stylesheet"
@@ -26,6 +29,28 @@
 	<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css">
 
 <title>Nuevo Servicio</title>
+<style>
+  /* Estilos base de la tabla */
+  table {
+    width: 100%;
+  }
+  
+  table td, table th {
+    padding: 8px;
+  }
+
+  /* Estilos específicos para pantallas pequeñas */
+  @media (max-width: 600px) {
+    table {
+      display: block;
+      overflow-x: auto;
+    }
+    .centradoResponsive{
+    margin: auto;
+    }
+   
+</style>
+
 </head>
 
 <body>
@@ -100,13 +125,13 @@
 
 		<div class="row">
 		
-			<table id="DetalleService" class="display" style="width: 100%">
+			<table id="DetalleService" >
 				<thead>
 					<tr>
 						<th data-priority="1">#</th>
 						<th class="visually-hidden">idServicio</th>
 						<th data-priority="1">Cantidad</th>
-						<th data-priority="1">Cantidad Bultos</th>
+						<th data-priority="1">CantBultos</th>
 						<th data-priority="1">Descripcion</th>
 						<th data-priority="3">Magnitud</th>
 						<th data-priority="2">Precio</th>
@@ -191,7 +216,7 @@
 									class="form-control"  disabled value="0"  step="0.01"/>
 							</div>
 						</div>
-						<div>
+						<div class="centradoResponsive">
 				<br>
 					<label for="txtTotal" class="form-label">Total del Servicio</label>
 					<input id="txtTotalServicio" name="txtTotalServicio"
@@ -256,11 +281,11 @@
 						"render": function ( data, type, row, meta ) {
 					      return '<a href="#" id="nombreCliente" data-bs-dismiss="modal">'+ data + '</a>';
 				    } },
-					{ data: 'telefono' },
-					{ data: 'email' },
+					{ data: 'telefono',className: 'respon'},
+					{ data: 'email',className: 'respon'},
 					{ data: 'domicilio' },
-					{ data: 'tipoDoc' },
-					{ data: 'documento' },
+					{ data: 'tipoDoc',className: 'respon'},
+					{ data: 'documento',className:'respon'},
 					{ data: 'tipoCliente', visible: false},
 					{ data:	'apellido', visible: false},
 					{ data:	'calle', visible: false},
