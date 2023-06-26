@@ -73,6 +73,6 @@ public class Tools {
 		print.write(fuenteJson);
 		print.close();
 		
-		
+		//[{"idConfiguracion":"0001","nombreConfiguracion":"NUEVOSERVICIO","valorConfigurable":"@M-@7-@U","descripcion":"Mascara de la numeracion del servicio","codigoConfiguracion":5.0,"idEmpresa":"0001","idUbicacion":"0001","codUbicacion":"BUE"}]
 	}
 }

@@ -2,7 +2,9 @@
  * 
  */
 var mnuIdUser = document.getElementById('idUser').value;
-var contFila = 1;
+
+
+var contFilaConf = 1;
 let cmbModConfUbicacion = document.getElementById('cmbModConfUbicacion');
 let cmbModConfComprobante = document.getElementById('cmbModConfComprobante');
 
@@ -13,18 +15,31 @@ let helperComponente2 = document.getElementById('helperTxtModalConfiguracionComp
 let helperComponente3 = document.getElementById('helperTxtModalConfiguracionComponente3');
 let helperSemilla=document.getElementById('helpertxtModalConfiguracionSemilla');
 	
+let txtComponente1 = document.getElementById('txtModalConfiguracionComponente1');
+let txtComponente2 = document.getElementById('txtModalConfiguracionComponente2');
+let txtComponente3 = document.getElementById('txtModalConfiguracionComponente3');
+let txtSemilla = document.getElementById('txtModalConfiguracionSemilla');
+
+let txtPruebaMascara = document.getElementById('txtPruebaMascara');
+let txtPruebaNumero = document.getElementById('txtPruebaMascaraValor');
+let modConfValorConfigurable = document.getElementById('modConfValorConfigurable');
+
 
 let btnNuevaConfiguracion = document.getElementById('btnNuevaConfiguracion');
 let tipoABM = document.getElementById('tipoABM');
 var campoConfirmacion = document.getElementById('campoConfirmacion')
 var submitBorrar = document.getElementById("submitBorrar")
-var configObject;
+var configObject = new Object();
 var codUbicacion;
-var 
+ 
 var codMes;
 let btnSubmit = document.getElementById("submitFichaConfiguracion");
 let btnModificarUbicacion = document.getElementById("modificarFichaConfiguracion");
 let zero='0';	
+
+let indiCmbUbi=0;
+let indiCmbDocu=0;
+
 
 
 function ocultarBtnEnviar (){
@@ -37,14 +52,14 @@ function ocultarBtnModificar (){
 	btnModificarUbicacion.style.display = "none";
 }
 
-function ocultarHelperComboUbicacion(){
-	helperCmbUbicacion.style.display="none";
+
+function mostrarHelpers(helper){
+
+	helper.style.display="block";
 }
 
-function mostrarHelperComboUbicacion(){
-	helperCmbUbicacion.style.fontSize="10";
-	helperCmbUbicacion.style.fontcolor="red";
-	helperCmbUbicacion.style.display="block";
+function ocultarHelpers(helper){
+	helper.style.display="none";
 }
 
 btnNuevaConfiguracion.addEventListener('click', async (e)=>{
@@ -55,16 +70,14 @@ btnNuevaConfiguracion.addEventListener('click', async (e)=>{
 	const resultado= await fetch('/sirpla-transporte/sirplaTransporteServletUbicacion?accion=GENERARLISTA&usuario=' + mnuIdUser);
 	
 	const ubicaciones = await resultado.json();
-	ocultarHelperComboUbicacion();
+	ocultarHelpers(helperCmbUbicacion);
+	ocultarHelpers(helperCmbComprobante);
+	ocultarHelpers(helperComponente1);
+	ocultarHelpers(helperComponente2);
+	ocultarHelpers(helperComponente3);
+	ocultarHelpers(helperSemilla);
 	
 	if (ubicaciones!=null){
-		
-//		let datoAux = new Object;
-//		datoAux.nombreUbicacion="Selecciona una Ubicacion";
-//		datoAux.codUbicacion="selected";
-//		
-//		armarComboUbicacion(datoAux,cmbModConfUbicacion);
-		
 		ubicaciones.forEach (element => (armarComboUbicacion(element,cmbModConfUbicacion)));
 			
 	}
@@ -278,10 +291,8 @@ function pruebaMascara(){
 	let componente2 = document.getElementById('txtModalConfiguracionComponente2').value;
 	let componente3 = document.getElementById('txtModalConfiguracionComponente3').value;
 	
-	let txtPruebaMascara = document.getElementById('txtPruebaMascara');
-	let txtPruebaNumero = document.getElementById('txtPruebaMascaraValor');
-	
 	txtPruebaMascara.value = (componente1!=''?componente1 + '-':'') + (componente2!=''?componente2 + '-':'') + (componente3!=''?componente3:'');
+	modConfValorConfigurable.value = (componente1!=''?componente1 + '-':'') + (componente2!=''?componente2 + '-':'') + (componente3!=''?componente3:'');
 	txtPruebaNumero.value = armarCodigo();
 	
 }
@@ -297,37 +308,79 @@ function pruebaMascara(){
  */
 
 
-btnSubmit.addEventListener('click', (e)=>{
+cmbModConfUbicacion.addEventListener('change', (e)=>{
+	if(cmbModConfUbicacion.selectedIndex!=0){
+		ocultarHelpers(helperCmbUbicacion);
+	}
+})
 
+cmbModConfComprobante.addEventListener('change', (e)=>{
+	if(cmbModConfComprobante.selectedIndex!=0){
+		ocultarHelpers(helperCmbComprobante);
+	}
+})
+
+txtComponente1.addEventListener('change',(e)=>{
+	ocultarHelpers(helperComponente1);
+})
+
+txtComponente2.addEventListener('change',(e)=>{
+	ocultarHelpers(helperComponente2);
+})
+
+txtComponente3.addEventListener('change',(e)=>{
+	ocultarHelpers(helperComponente3);
+})
+
+txtSemilla.addEventListener('change',(e)=>{
+	ocultarHelpers(helperSemilla);
+})
+
+btnSubmit.addEventListener('click', (e)=>{
+	
+	e.preventDefault();
 	if (seGraba()){
-		configObject.nombreConfiguracion = cmbModConfComprobante.value;
-		configObject.valorConfigurable = document.getElementById('txtPruebaMascara').value;
 		
-		switch(cmbModConfComprobante.value){
-			case 'NUEVOSERVICIO':
-				configObject.descripcion = 'Mascara de la Numeracion de Servicios';
-			break;
-			case 'ORDENDESPACHO':
-				configObject.descripcion = 'Mascara de la Numeracion de Orden de Despacho';
-			break
-		}
-		configObject.codigoConfiguracion = document.getElementById('txtModalConfiguracionSemilla').value;
-		configObject.idEmpresa= document.getElementById('idEmpresa');
-		configObject.idUbicacion=
-		configObject.codUbicacion=		
-		
-		//Aqui genero el Json para grabar los datos
+		document.getElementById('frmmodalFichaConfiguracion').submit();
+//		
 	}
 })
 
 function seGraba(){
 	let retorno = true;
+	indiCmbUbi = document.getElementById('cmbModConfUbicacion').selectedIndex;
+	indiCmbDocu = document.getElementById('cmbModConfComprobante').selectedIndex;
 	
-	if(cmbModConfUbicacion.text == 'selected'){
-		mostrarHelperComboUbicacion();
-		retorno=false;
-		
+	if(indiCmbUbi == 0){
+		mostrarHelpers(helperCmbUbicacion);
+		return false;		
 	}
+	
+	if(indiCmbDocu == 0){
+		mostrarHelpers(helperCmbComprobante);
+		return false;
+	}
+	
+	if(txtComponente1.value==""){
+		mostrarHelpers(helperComponente1);
+		return false;
+	}
+	
+	if(txtComponente2.value==""){
+		mostrarHelpers(helperComponente2);
+		return false;
+	}
+	
+	if(txtComponente3.value==""){
+		mostrarHelpers(helperComponente3);
+		return false;
+	}
+	
+	if(txtSemilla.value==""){
+		mostrarHelpers(helperSemilla);
+		return false;
+	}
+	
 	
 	return retorno;
 }

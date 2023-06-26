@@ -18,7 +18,7 @@
 	<!-- Link para el DataTable Responsive -->
 	<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css">
 	<!-- Propio -->
-	<link rel="stylesheet" href="/css/validacionesSirpla.css">
+	<link rel="stylesheet" href="./css/validacionesSirpla.css">
 	<!-- Bean de Usuario -->
 	<jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>	
 	<!-- BootsTrap -->
@@ -61,7 +61,10 @@
 					<th data-priority="1">Valor</th>
 					<th data-priority="2">Descripcion</th>
 					<th data-priority="2">Codigo</th>
+					<th hidden=true>idEmpresa</th>
+					<th hidden=true>idUbicacion</th>
 					<th data-priority="1">Opciones</th>
+					
 				</tr>
 			</thead>
 			<tbody>
@@ -106,7 +109,7 @@
 		        columns: [
 		        	{
 		        		data:null,
-		        		"render": function(){return contFila++}
+		        		"render": function(){return contFilaConf ++}
 		        	}, 
 		        	{ data: 'idConfiguracion', visible:false},
 		        	{ data: 'codUbicacion'},
@@ -114,6 +117,8 @@
 		        	{ data: 'valorConfigurable'},
 		        	{ data: 'descripcion'},
 		        	{ data: 'codigoConfiguracion'},
+		        	{ data: 'idUbicacion', visible:false},
+		        	{ data: 'idEmpresa', visible:false},
 		        	{
 		        		data:null,
 		        		"defaultContent": "<button type='button' class='btn btn-light' data-bs-toggle='modal' "

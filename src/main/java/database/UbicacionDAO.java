@@ -275,6 +275,35 @@ public class UbicacionDAO extends FuncionesConex implements Serializable {
 		return ubicacion ;
 	}
 	
+	
+	public Ubicacion CargarClaseByCodigo (String codigoUbicacion, String idEmpresa) throws SQLException {
+		Ubicacion ubicacion = new Ubicacion();
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		
+		cnn=this.connTrans!=null? connTrans:Conex.getConnection(false);
+		
+		ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_CODIGO+ " AND " + BY_EMPRESA);
+		ps.setString(1, codigoUbicacion);
+		ps.setString(2, idEmpresa);
+		rs=ps.executeQuery();
+		while(rs.next()){
+			ubicacion = new Ubicacion();
+			CargarDatos(ubicacion,rs);
+			
+		}
+		
+		Conex.close(rs);
+		Conex.close(ps);
+		if(connTrans == null) {
+			Conex.close(cnn);
+		}
+		
+		return ubicacion ;
+	}
+	
+	
 	@Override
 	public List<?> Listar(Usuario usuario) throws SQLException {
 		List<Ubicacion> listaUbicaciones = new ArrayList<Ubicacion>();

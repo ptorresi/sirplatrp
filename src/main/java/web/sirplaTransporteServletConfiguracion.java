@@ -49,7 +49,6 @@ public class sirplaTransporteServletConfiguracion extends HttpServlet implements
 				ServicioConfiguracion.mostrarListaConfiguracion(req,resp,usuarioLogin);
 				break;
 			case "ARMARLISTA":
-				
 				ServicioConfiguracion.armarListaConfiguracion(req, resp, usuarioLogin);
 				break;
 				
@@ -75,7 +74,7 @@ public class sirplaTransporteServletConfiguracion extends HttpServlet implements
 		
 		if(accion!=null) {
 			switch(accion) {
-			case "ALTACONFIGURACION":
+			case "ALTACONFIGDOCUM":
 				try {
 					ServicioConfiguracion.agregarConfiguracion(req, req, usuarioLogin);
 				} catch (IOException | SQLException e) {

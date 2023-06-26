@@ -58,6 +58,7 @@ public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
 	
 	private static final String BY_UBICACION = Colecciones.configuracion.ID_UBICACION + " = ? ";
 	
+	
 	public static final String SQL_INSERT =
 		        "INSERT INTO " + Colecciones.configuracion.NOMBRE_TABLA + " (" +
 		        		Colecciones.configuracion.ID_CONFIGURACION + ", " +

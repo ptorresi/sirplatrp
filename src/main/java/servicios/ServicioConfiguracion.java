@@ -226,15 +226,13 @@ public static void mostrarListaConfiguracionConError(HttpServletRequest req, Htt
 	
 	
 	@SuppressWarnings("unchecked")
-	public static void armarListaConfiguracion(HttpServletRequest req, HttpServletResponse res, Usuario usuarioLogin2) {
+	public static void armarListaConfiguracion(HttpServletRequest req, HttpServletResponse res, Usuario usr) {
 		List<Configuracion> configuraciones = new ArrayList<Configuracion>();
 		ConfiguracionDAO cD = new ConfiguracionDAO();
 		
-		UsuarioDAO uD = new UsuarioDAO();
-		
 		try {
-		
-			configuraciones=(List<Configuracion>) cD.Listar(usuarioLogin2);
+			
+			configuraciones=(List<Configuracion>) cD.Listar(usr);
 			
 			if(configuraciones!=null) {
 				Tools.JsonGenerator(res, configuraciones);
@@ -257,19 +255,40 @@ public static void mostrarListaConfiguracionConError(HttpServletRequest req, Htt
 	
 	public static void agregarConfiguracion(HttpServletRequest req, HttpServletRequest res, Usuario usuarioLogin) throws IOException, SQLException {
 		Configuracion config = new Configuracion();
-		String jsonConf = "";
-		ConfiguracionDAO cfDAO = new ConfiguracionDAO();
+		ConfiguracionDAO cfgD = new ConfiguracionDAO();
 		
-		BufferedReader brConfiguracion = new BufferedReader(new InputStreamReader(req.getInputStream()));
-		if(brConfiguracion!=null) {
-			jsonConf=brConfiguracion.readLine();
-			config = new Gson().fromJson(jsonConf, Configuracion.class);
+		Ubicacion ubi = new Ubicacion();
+		UbicacionDAO uD = new UbicacionDAO();
+		
+		
+		config.setCodigoConfiguracion( Double.parseDouble(req.getParameter("txtModalConfiguracionSemilla")));
+		config.setCodUbicacion(req.getParameter("cmbModConfUbicacion"));		
+		config.setNombreConfiguracion(req.getParameter("cmbModConfComprobante"));
+		
+		switch(req.getParameter("cmbModConfComprobante")) {
+		case "NUEVOSERVICIO":
+			config.setDescripcion("Mascara de Numeracion del servicio");
+			
+			break;
+		case "ORDENDESPACHO":
+			config.setDescripcion("Mascara de Numeracion del despacho");
+			
+			break;
 		}
+		config.setIdEmpresa(usuarioLogin.getEmpresa().getIdEmpresa());
 		
+		ubi=uD.CargarClaseByCodigo(req.getParameter("cmbModConfUbicacion"), usuarioLogin.getEmpresa().getIdEmpresa());
+		config.setIdUbicacion(ubi.getIdUbicacion());
 		
-		config = (Configuracion) cfDAO.AgregarDatos(config, usuarioLogin);
+		config.setValorConfigurable(req.getParameter("modConfValorConfigurable"));
+		log.debug(req.getParameter("modConfValorConfigurable"));
 		
+		//cfgD.AgregarDatos(config, usuarioLogin);
+		config = (Configuracion) cfgD.AgregarDatos(config, usuarioLogin);
 		
+		if(!config.getIdConfiguracion().equals("")) {
+			
+		}
 	}
 
 

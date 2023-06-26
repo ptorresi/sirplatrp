@@ -6,11 +6,12 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-            <form id="frmmodalFichaConfiguracion"  method="post">
+            <form id="frmmodalFichaConfiguracion" 
+              action="${pageContext.request.contextPath}/sirplaTransporteServletConfiguracion?accion=ALTACONFIGDOCUM" method="post">
                 <input type="hidden" name="tipoABM" id="tipoABM">
                 <input type="hidden" name="idConfiguracion" id="idConfiguracionModalDet">
-                <input type="hidden" name="idEmpresa" id="idEmpresa">
-                
+                <input type="hidden" name="modConfIdEmpresa" id="modConfidEmpresa">
+                <input type="hidden" name="modConfValorConfigurable" id="modConfValorConfigurable">
                 <div class="row">
                 	<p id="ModConfTextRef"></p>
                 </div>
@@ -21,7 +22,7 @@
 							  <option selected>Seleccione una Ubicacion</option>
 						  </select>
 						  <p class="helper" id="helperModConfUbicacion">
-	                		La Ubicacion es un campo requerido
+	                		* La Ubicacion es un campo requerido
 	                	</p>
 	                 </div>
 	                <div class="col-md-6">
@@ -32,7 +33,7 @@
 							  <option value="ORDENDESPACHO">Orden Despacho</option>
 						  </select>
 						  <p class="helper" id="helperModConfComprobante">
-	                		El Comprobante es requerido
+	                		* El Comprobante es requerido
 	                	</p>
 	                </div>
                 </div>
@@ -47,28 +48,28 @@
                 <div class="row">
                 	<div class="col-md-3">
 	                	<label for="txtModalConfiguracionComponente1" class="form-label">Componente 1:</label>
-	                	<input id="txtModalConfiguracionComponente1" name="txtModalConfiguracionComponente1" maxlength="5" type="text" class="form-control" required />
+	                	<input id="txtModalConfiguracionComponente1" name="txtModalConfiguracionComponente1" maxlength="5" type="text" class="form-control"  />
 	                	<p class="helper" id="helperTxtModalConfiguracionComponente1">
 	                		El Componente 1 es un campo requerido
 	                	</p>
 	                </div>
 	                <div class="col-md-3">
 	                	<label for="txtModalConfiguracionComponente2" class="form-label">Componente 2:</label>
-	                	<input id="txtModalConfiguracionComponente2" name="txtModalConfiguracionComponente2" maxlength="5" type="text" class="form-control" required />
+	                	<input id="txtModalConfiguracionComponente2" name="txtModalConfiguracionComponente2" maxlength="5" type="text" class="form-control"  />
 	                	<p class="helper" id="helperTxtModalConfiguracionComponente2">
 	                		El Componente 2 es un campo requerido
 	                	</p>
 	                </div>
 	                <div class="col-md-3">
 	                	<label for="txtModalConfiguracionComponente3" class="form-label">Componente 3:</label>
-	                	<input id="txtModalConfiguracionComponente3" name="txtModalConfiguracionComponente3" maxlength="5" type="text" class="form-control" required />
+	                	<input id="txtModalConfiguracionComponente3" name="txtModalConfiguracionComponente3" maxlength="5" type="text" class="form-control"  />
 	                	<p class="helper" id="helperTxtModalConfiguracionComponente3">
 	                		El Componente 3 es un campo requerido
 	                	</p>
 	                </div>
 	                 <div class="col-md-3">
 	                	<label for="txtModalConfiguracionSemilla" class="form-label">Semilla:</label>
-	                	<input id="txtModalConfiguracionSemilla" name="txtModalConfiguracionSemilla"  type="number" value="0" class="form-control" required />
+	                	<input id="txtModalConfiguracionSemilla" name="txtModalConfiguracionSemilla"  type="number" value="0" class="form-control"  />
 	                	<p class="helper" id="helpertxtModalConfiguracionSemilla">
 	                		La semilla es un campo requerido
 	                	</p>
@@ -108,7 +109,7 @@
         
         </div>            
                               
-            </form>
+    </form>
           
         </div>
         
