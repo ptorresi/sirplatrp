@@ -676,7 +676,7 @@ async function altaNuevoServicio(){
 	NuevoServ.emailclientedestino = objDestino.email, 
 	NuevoServ.telefonoclientedestino = objDestino.telefono, 
 	NuevoServ.idubicaciondestino = objDestino.ubicacion ,
-	NuevoServ.seFracciona = document.getElementById("chkSeFracciona").checked ? 1 : 0,
+//	NuevoServ.seFracciona = document.getElementById("chkSeFracciona").checked ? 1 : 0,
 	NuevoServ.estadoDespacho = "0",
 	NuevoServ.estadoCobro = "0" , 
 	NuevoServ.nota="sss",

@@ -80,15 +80,6 @@ public class Tools {
 	}
 	
 	@SuppressWarnings("unchecked")
-	public static <T> Object JsonReciber (HttpServletRequest req, Object destino) throws IOException {
-		Object objetoJson = new Object();
-		String jsonCadena = "";
-		BufferedReader br = new BufferedReader(new InputStreamReader(req.getInputStream()));
-		if(br!=null) {
-			jsonCadena = br.readLine();
-			objetoJson = new Gson().fromJson(jsonCadena, (Class<T>) destino);
-		}
-		
-		return objetoJson;
-	}
-}
+	public static <T> T JsonReciber(String jsonCadena, Class<T> destino) throws IOException {
+	    return new Gson().fromJson(jsonCadena, destino);
+	}}

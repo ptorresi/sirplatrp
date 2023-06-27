@@ -63,7 +63,6 @@
 		<input hidden="true" name="userName" id="userName"
 		value=<jsp:getProperty name="usuariologin" property="userName"></jsp:getProperty>>
 		
-		<form id="formaServicio" method="POST" action="${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=ALTASERVICIO">
 		
 			<input hidden="true" name="listaClientes" id="listaClientes">
 			<input hidden="true" name="listaServDet" id="listaServDet">
@@ -233,11 +232,10 @@
 							<button onclick="calcularTotalPantalla()">Calcular</button>
 					</div>
 					<div style="margin-top: auto;">
-						<button type="submit" id="submitNuevoServicio" name="submitNuevoServicio" class="btn btn-primary"						>Guardar</button>
+						<button type="button" onclick="altaNuevoServicio()" id="submitNuevoServicio" name="submitNuevoServicio" class="btn btn-primary"						>Guardar</button>
 					</div>
 			</div>
 
-	</form>
 
 	</div>	
 	

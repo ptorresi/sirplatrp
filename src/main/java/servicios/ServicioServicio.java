@@ -1,5 +1,6 @@
 package servicios;
 
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.Serializable;
@@ -60,31 +61,23 @@ public class ServicioServicio implements Serializable {
 	}
 	
 	public static void altaNuevoServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
-		
-		BeanServicio bServicio = new BeanServicio();
-		Servicio servicio = new Servicio();
-		ServicioDet servDet = new ServicioDet();
-		Bulto bulto = new Bulto();
-		
-		ServicioDAO sD = new ServicioDAO();
-		BultoDAO bD = new BultoDAO();		
-		
-		String detalles = req.getParameter("DetalleService");
-		
-		
-		log.debug(detalles.toString());
-		
-//		try {
-//			bServicio = (BeanServicio) Tools.JsonReciber(req, bServicio);
-//			
-//			log.debug(bServicio.toString());
-//		} catch (IOException e) {
-//			// TODO Auto-generated catch block
-//			e.printStackTrace();
-//		}
-		
-		
+	    BeanServicio bServicio = new BeanServicio();
+
+	    try {
+	        StringBuilder jsonCadena = new StringBuilder();
+	        BufferedReader reader = req.getReader();
+	        String line;
+	        while ((line = reader.readLine()) != null) {
+	            jsonCadena.append(line);
+	        }
+
+	        bServicio = Tools.JsonReciber(jsonCadena.toString(), BeanServicio.class);
+	        log.debug(bServicio.toString());
+	    } catch (IOException e) {
+	        e.printStackTrace();
+	    }
 	}
+
 
 //	@SuppressWarnings("unchecked")
 	
