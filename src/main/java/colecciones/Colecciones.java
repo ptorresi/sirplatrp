@@ -59,14 +59,14 @@ public class Colecciones implements Serializable {
 	public static class servicio{
 		public static final String NOMBRE_TABLA ="servicio";
 		public static final String ID ="idservicio";
-		public static final String NROSERVICIO ="numeroservicio";
+		public static final String NROSERVICIO ="nroservicio";
 		public static final String IDCLIENTEREMITE = "idclienteremite";
 		public static final String NOMBRECLIENTEREMITE ="nombreclienteremite";
 		public static final String APELLIDOCLIENTEREMITE ="apellidoclienteremite";
 		public static final String DOMICILIOCLIENTEREMITE ="domicilioclienteremite";
 		public static final String EMAILCLIENTEREMITE ="emailclienteremite";
 		public static final String TELEFONOCLIENTEREMITE="telefonoclienteremite";
-		public static final String IDUBICACIONCLIENTEREMITE="idubicacionclienteremite";
+		public static final String IDUBICACIONCLIENTEREMITE="idubicacionremitente";
 		public static final String IDCLIENTEDESTINO = "idclientedestino";
 		public static final String NOMBRECLIENTEDESTINO = "nombreclientedestino";
 		public static final String APELLIDOCLIENTEDESTINO = "apellidoclientedestino";
@@ -211,6 +211,18 @@ public class Colecciones implements Serializable {
 	    public static final String CODIGO_UBICACION = "cod_ubicacion";
 	}
 	
+	
+	public static class bultos{
+		public static final String NOMBRE_TABLA = "bultos";
+		
+		public static final String ID = "idbultos"; 
+		public static final String ID_SERVICIO = "idservicio"; 
+		public static final String ID_SERVDET = "idservdet"; 
+		public static final String ID_ORDEN_CARGA = "idordencarga"; 
+		public static final String ID_ORDEN_CARGA_DET="idordencargadet"; 
+		public static final String ID_EMPRESA="idempresa"; 
+		public static final String ID_UBICACION="idubicacion";
+	}
 	
 	public static final Integer TIPOPERMISO_ADMINISTRADOR = 1;
 	public static final Integer TIPOPERMISO_SUPERUSUARIO = 2;

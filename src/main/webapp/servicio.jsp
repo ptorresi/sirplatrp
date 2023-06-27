@@ -32,6 +32,9 @@
       src="https://kit.fontawesome.com/bd12a30214.js"
       crossorigin="anonymous">
     </script>
+    <script>
+    	var contFilaServ=1;
+    </script>
 <title>Lista de Precios</title>
 </head>
 <body>
@@ -42,7 +45,7 @@
 			<br>
 			<div
 				style="display: flex; justify-content: end; margin-bottom: -62px;">
-				<a class="btn btn-primary"
+				<a class="btn btn-primary" id="llamadorNuevoServicio" name="llamadorNuevoServicio"
 					href="${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=NUEVOSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>">Nuevo Servicio</a>
 			</div>
 			<div class="m-4">
@@ -101,9 +104,42 @@
 		        responsive: true,
 		        language: {
 		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
-		        }
+		        }, 
+		        ajax: {
+		        	url:'/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARLISTASERVPENDIENTE&uId=' + <%= usuariologin.getIdUsuario()%> ,
+		        	dataSrc:''		
+		        },
+		        columns:[
+		        	{
+		        		data:null,
+		        		"render": function(){return contFilaServ++}
+		        	},
+		        	{ data: 'idServicio', visible:false},
+		        	{ data: 'nroservicio'},
+		        	{ data: 'idclienteremite', visible:false},
+		        	{ data: 'origen'},
+		        	{ data: 'idclientedestino', visible:false},
+		        	{ data: 'destino'},
+		        	{ data: 'montoServicio'},
+		        	{ data: 'montoSeguro'},
+		        	{ data: 'montoTotal'},
+		        	{
+		        		data:null,
+		        		"defaultContent": "<button type='button' class='btn btn-light' "
+							+ "data-bs-placement='top' data-bs-target='#'"  
+							+ "title='Editar' id='btnEditarServicio' name='btnEditarServicio'" 
+							+ "><i class='fa-solid fa-pen-to-square'></i></button>" 
+							+ "<button type='button' class='btn btn-light'  "
+							+ "data-bs-placement='top' data-bs-target='#' title='Borrar Configuracion' "
+							+ "id='btnBorrarServ' name='btnBorrarServ'"
+							+ "><i class='fa-solid fa-trash-can'></i></button>"
+		        	
+		        	}
+		        ]
 		    } )
 		});
+		
+		
 		
 	</script>
 </body>

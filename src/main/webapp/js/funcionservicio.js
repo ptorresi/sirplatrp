@@ -3,6 +3,7 @@
  */
 
 var contFila = 1
+var contFilaServ=1
 var memorias = [];
 var montoParaCalculo = 0;
 let idListaSelectPeso;
@@ -649,16 +650,18 @@ const calcularTotales = () => {
 
 }
 
-let submitNuevoServicio = document.getElementById('submitNuevoServicio');
 
-function altaNuevoServicio(){
+
+
+
+async function altaNuevoServicio(){
 	
 	let NuevoServ = new Object();
 	let nroServicioAux = "000252";
 	
 	
 //	NuevoServ.idservicio =  ,
-	NuevoServ.numeroservicio = nroServicioAux,
+	NuevoServ.nroservicio = nroServicioAux,
 	NuevoServ.idclienteremite = objOrigen.idCliente,
 	NuevoServ.nombreclienteremite = objOrigen.nombre,
 	NuevoServ.apellidoclienteremite= objOrigen.apellido,
@@ -673,17 +676,26 @@ function altaNuevoServicio(){
 	NuevoServ.emailclientedestino = objDestino.email, 
 	NuevoServ.telefonoclientedestino = objDestino.telefono, 
 	NuevoServ.idubicaciondestino = objDestino.ubicacion ,
-	NuevoServ.sefracciona = document.getElementById("chkSeFracciona").checked ? 1 : 0,
-	NuevoServ.estadodespacho = "0",
-	NuevoServ.estadocobro = "0" , 
+	NuevoServ.seFracciona = document.getElementById("chkSeFracciona").checked ? 1 : 0,
+	NuevoServ.estadoDespacho = "0",
+	NuevoServ.estadoCobro = "0" , 
 	NuevoServ.nota="sss",
-	NuevoServ.username=mnuIdUser,
+	NuevoServ.iduser=mnuIdUser,
 	NuevoServ.idempresa=idEmpresa ,
+	NuevoServ.alicDescuento = document.getElementById('txtDescuentoPantalla').value,
+	NuevoServ.montoDescuento = document.getElementById('txtMontoDescuentoPantalla').value,
+	NuevoServ.alicSeguro = document.getElementById('txtSeguroPantalla').value,
+	NuevoServ.montoSeguro = document.getElementById('txtMontoSeguroPantalla').value,
+	NuevoServ.alicIva = document.getElementById('txtIvaPantalla').value,
+	NuevoServ.montoIva = document.getElementById('txtMontoIvaPantalla').value,
+	NuevoServ.montoServicio = document.getElementById('txtTotalServicio').value,
+	NuevoServ.cantidadBultos = document.getElementById('txtTotalBultos').value,
+	NuevoServ.montoTotal = document.getElementById('txtTotalCobrar').value,
 	NuevoServ.detalle = memorias; 
 	
 	
 	
-	fetch('/sirpla-transporte/sirplaTransporteServletServicio?accion=ALTASERVICIO', {
+	let response = await fetch('/sirpla-transporte/sirplaTransporteServletServicio?accion=ALTASERVICIO', {
 		method: 'POST',
 		headers: {
 			'Accept': 'application/json',
@@ -691,20 +703,19 @@ function altaNuevoServicio(){
 		},
 		body: JSON.stringify(NuevoServ)
 	})
-	.then((response) => response.json())
-		.then((dato) => {
-			if (dato) {
-				setTimeout(function() {
-					window.location.href = "/sirpla-transporte/sirplaTransporteServletServicio?accion=LISTARSERVICIOS&usuario=1"
-				}, 2000)
-			}
-		})
+	
+	let dato = await response.json();
+		if (dato) {
+			setTimeout(function() {
+				window.location.href = "/sirpla-transporte/sirplaTransporteServletServicio?accion=LISTARSERVICIOS&usuario=1"
+			}, 2000)
+		}
+	
 	
 	
 }
 
 
-submitNuevoServicio.addEventListener('click', altaNuevoServicio());
 
 
 

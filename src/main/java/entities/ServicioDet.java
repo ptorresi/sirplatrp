@@ -59,6 +59,9 @@ public class ServicioDet implements Serializable {
 		this.seCobro = seCobro;
 		this.empresa = empresa;
 	}
+	public ServicioDet() {
+		
+	}
 	/**
 	 * @return the idServDet
 	 */

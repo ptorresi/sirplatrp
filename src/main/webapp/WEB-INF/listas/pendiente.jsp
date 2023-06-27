@@ -24,43 +24,19 @@
                 <th data-priority="1">#</th>
                 <th hidden="true" >idServicio</th>
                 <th data-priority="1">Numero de Servicio</th>
+                <th hidden="true">idOrigen</th>
                 <th data-priority="1">Origen</th>
+                <th hidden="true">idDestino</th>
                 <th data-priority="1">Destino</th>
-                 <th data-priority="2">Valor D</th>
-                 <th data-priority="5">Seguro</th>
-                 <th data-priority="2">Precio</th>
+                <th data-priority="3">Precio</th>
+                <th data-priority="5">Seguro</th>
+                <th data-priority="2">Total</th>
 				<th data-priority="1">Acciones</th>
                
          </tr>
         </thead>
         <tbody>
-        <!-- Para que ande en vscode comentar -->
-        	 <c:forEach var="serv" items="${listaServicio}" varStatus="orderServ">
-        		<tr>
-        			<td>${orderServ.count}</td>
-        			<td hidden="true" id="idServicio_${orderServ.count}">${serv.idservicio}</td>
-        			<td id="numeroServicio_${orderServ.count}">${serv.numeroservicio}</td>
-        			  <td id="origen_${orderServ.count}">${serv.nombreclienteremite} + ${serv.apellidoclienteremite}</td>
-        			   <td id="destino_${orderServ.count}">${serv.nombreclientedestino} + ${serv.apellidoclientedestino}</td>
-        			   <td id="valorDeclarado_${orderServ.count}">${serv.nombreclientedestino}</td>
-           			   <td id="seguro_${orderServ.count}">${serv.nombreclientedestino}</td>
-        			   <td id="precio_${orderServ.count}">${serv.nombreclientedestino}</td>
-        			  
-					<td>
-						<button type="button" class="btn btn-light" data-bs-toggle="modal" 
-        					data-bs-placement="top" data-bs-target="#modalChofer"  title="Editar Chofer"
-        					id="btnEditarChofer_${orderServ.count}" name="btnEditarChofer"
-        					onclick="detectarChofer(this)"><i class="fa-solid fa-pen-to-square"></i></button>
-        				<a type="button" class="btn btn-light" 
-        					href="${pageContext.request.contextPath}/sirplaTransporteServletChofer?accion=BAJACHOFER&&usuario=<%= usuariologin.getIdUsuario()%>&id=${serv.idChoferes}"
-        					id="btnBorrarCliente_${orderServ.count}" 
-        					data-bs-placement="top" title="Borrar"><i class="fa-solid fa-trash-can"></i></a>
-        				
-                    </td>
-        			
-        		</tr>
-        	
-        	</c:forEach>
+       
         </tbody>
     </table>
     

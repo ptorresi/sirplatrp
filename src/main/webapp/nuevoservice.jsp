@@ -63,177 +63,181 @@
 		<input hidden="true" name="userName" id="userName"
 		value=<jsp:getProperty name="usuariologin" property="userName"></jsp:getProperty>>
 		
-		<input hidden="true" name="listaClientes" id="listaClientes">
-		<input hidden="true" name="listaServDet" id="listaServDet">
-		<input hidden="true" name="tipoABM" id="tipoABM">
+		<form id="formaServicio" method="POST" action="${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=ALTASERVICIO">
 		
-		<h5 class="modal-title" id="modalFichaChoferesTitle">Nuevo
-			Servicio</h5>
-		<br>
-		<div class="d-grid" style="grid-template-columns: 1fr 1fr 1fr;">
-			<div>
-				<button class="btn btn-primary" data-bs-toggle="modal" id="clientedestino"
-					data-bs-placement="top" data-bs-target="#modalSelectCliente"
-					onclick="BuscarClienteServicio(this)">
-					Destino</button>
-				<button class=" btn btn-primary" data-bs-toggle="modal" id="clienteorigen"
-					data-bs-placement="top" data-bs-target="#modalSelectCliente"
-					onclick="BuscarClienteServicio(this)">
-					Origen</button>
-				<div>
-					<br> <label class="form-check-label" for="chkSeFracciona">
-						Se Fracciona? </label> <input class="form-check-input" type="checkbox"
-						value="" id="chkSeFracciona" name="chkSeFracciona">
-				</div>
-			</div>
-			<div class="d-grid" style="justify-content: center;">
-				<div class="">
-				<div>
-				<strong> Destino: </strong>
-					<p id="nsDestino" class="destinoParrafo"></p>
-					</div>
-					<div>
-					<strong> Origen: </strong>
-					<p id="nsOrigen" class="origenParrafo"></p>
-				</div>
-				</div>
-			</div>
-
-
-			<div class="d-grid" style="justify-content: center;">
-				<div class="">
-					<h6>Numero Servicio:</h6>
-					<h6>(tabla configuracion)</h6>
-
-					<p id="diaHoy"></p>
-					<p class="btn" title="Detalles Servicio" data-bs-toggle="modal"
-						data-bs-placement="top" data-bs-target="#modalServicioDetalle" onclick="btnNuevoServiceModal()">
-						<i class='bx bxs-plus-circle'></i>
-					</p>
-					<p class=" btn" data-bs-toggle="modal" data-bs-placement="top"
-						data-bs-target="#modalNota">
-						<i class="bx bx-notepad"></i>
-					</p>
-				</div>
-			</div>
+			<input hidden="true" name="listaClientes" id="listaClientes">
+			<input hidden="true" name="listaServDet" id="listaServDet">
+			<input hidden="true" name="tipoABM" id="tipoABM">
+			
+			<h5 class="modal-title" id="modalFichaChoferesTitle">Nuevo
+				Servicio</h5>
 			<br>
-		</div>
-		<!-- 					otro datatable que contenga la opcion de agregar detalle del servicio -->
-
-		<!-- 					dsp me faltaria boton de detalle servicio q es como en la maqueta -->
-
-
-		<div class="row">
-		
-			<table id="DetalleService" >
-				<thead>
-					<tr>
-						<th data-priority="1">#</th>
-						<th class="visually-hidden">idServicio</th>
-						<th data-priority="1">Cantidad</th>
-						<th data-priority="1">CantBultos</th>
-						<th data-priority="1">Descripcion</th>
-						<th data-priority="3">Magnitud</th>
-						<th data-priority="2">Precio</th>
-						<th data-priority="5">Acciones</th>
-	
-					</tr>
-				</thead>
-				<tbody id="tbodyDetalle">
-						<tr >
-					    </tr>
-					    <c:choose>
-					    	<c:when test="${param.tipoABM=='A'}">
-					    	
-					    	
-					    	</c:when>
-					    	<c:when test="${param.tipoABM=='M'}">
-					    		<c:forEach var="servDet" items="${listaServDet}" varStatus="orderServDet">
-					    			<tr>
-					    				<td data-priority="1">${orderServDet.count}</td>
-					    				<td hidden=true id="idServicioDet_${orderServDet.count}">${servDet.idServicioDetalle}</td>
-					    				<td>${servDet.cantidad}</td>
-					    				<td>${servDet.bultos}</td>
-					    				<td>${servDet.descripcion}</td>
-					    				<td>${servDet.magnitud}</td>
-					    				<td>${servDet.precio}</td>
-					    				<td>botones</td>
-					    			</tr>
-					    
-					   			</c:forEach>
-					    			
-					    	</c:when>					    
-					    </c:choose>	
-					    					    
-				</tbody>
-			</table>
-		
-		
-		
-		</div>
-
-
-
-
-		<div class="modal-footer">
-				<div class="row">
-							<div class="col-md-2">
-								<label for="txtDescuentoPantalla" class="form-label">Descuento</label> <input
-									id="txtDescuentoPantalla" name="txtDescuentoPantalla" type="number" onblur='forzarDosDecimales(this)'
-									class="form-control"  step="0.01" />
-							</div>
-
-							<div class="col-md-2">
-								<label for="txtMontoDescuentoPantalla" class="form-label">M
-									Descuento</label> <input id="txtMontoDescuentoPantalla"
-									name="txtMontoDescuentoPantalla" type="number" class="form-control"
-									disabled  step="0.01" />
-							</div>
-
-							<div class="col-md-2">
-								<label for="txtSeguroPantalla" class="form-label">Seguro</label> <input
-									id="txtSeguroPantalla" name="txtSeguroPantalla" type="number" onblur='forzarDosDecimales(this)'
-									class="form-control"  step="0.01"  />
-							</div>
-
-
-							<div class="col-md-2">
-								<label for="txtMontoSeguroPantalla" class="form-label">M Seguro</label>
-								<input id="txtMontoSeguroPantalla" name="txtMontoSeguroPantalla" type="number"
-									class="form-control"  disabled value="0"  step="0.01"/>
-							</div>
-							
-							<div class="col-md-2">
-								<label for="txtIvaPantalla" class="form-label">Iva</label> <input
-									id="txtIvaPantalla" name="txtIvaPantalla" type="number" onblur='forzarDosDecimales(this)'
-									class="form-control"  step="0.01"  />
-							</div>
-
-
-							<div class="col-md-2">
-								<label for="txtMontoIvaPantalla" class="form-label">M Iva</label>
-								<input id="txtMontoIvaPantalla" name="txtMontoIvaPantalla" type="number"
-									class="form-control"  disabled value="0"  step="0.01"/>
-							</div>
+			<div class="d-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+				<div>
+					<button class="btn btn-primary" data-bs-toggle="modal" id="clientedestino"
+						data-bs-placement="top" data-bs-target="#modalSelectCliente"
+						onclick="BuscarClienteServicio(this)">
+						Destino</button>
+					<button class=" btn btn-primary" data-bs-toggle="modal" id="clienteorigen"
+						data-bs-placement="top" data-bs-target="#modalSelectCliente"
+						onclick="BuscarClienteServicio(this)">
+						Origen</button>
+					<div>
+						<br> <label class="form-check-label" for="chkSeFracciona">
+							Se Fracciona? </label> <input class="form-check-input" type="checkbox"
+							value="" id="chkSeFracciona" name="chkSeFracciona">
+					</div>
+				</div>
+				<div class="d-grid" style="justify-content: center;">
+					<div class="">
+					<div>
+					<strong> Destino: </strong>
+						<p id="nsDestino" class="destinoParrafo"></p>
 						</div>
-						<div class="centradoResponsive">
+						<div>
+						<strong> Origen: </strong>
+						<p id="nsOrigen" class="origenParrafo"></p>
+					</div>
+					</div>
+				</div>
+	
+	
+				<div class="d-grid" style="justify-content: center;">
+					<div class="">
+						<h6>Numero Servicio:</h6>
+						<h6>(tabla configuracion)</h6>
+	
+						<p id="diaHoy"></p>
+						<p class="btn" title="Detalles Servicio" data-bs-toggle="modal"
+							data-bs-placement="top" data-bs-target="#modalServicioDetalle" onclick="btnNuevoServiceModal()">
+							<i class='bx bxs-plus-circle'></i>
+						</p>
+						<p class=" btn" data-bs-toggle="modal" data-bs-placement="top"
+							data-bs-target="#modalNota">
+							<i class="bx bx-notepad"></i>
+						</p>
+					</div>
+				</div>
 				<br>
-					<label for="txtTotal" class="form-label">Total del Servicio</label>
-					<input id="txtTotalServicio" name="txtTotalServicio"
-						class="form-control" disabled value="0" /> <label
-						for="txtTotalBultos" class="form-label">Cantidad Bultos</label> <input
-						id="txtTotalBultos" name="txtTotalBultos" class="form-control"
-						disabled value="0" />
-						
-						<label for="txtTotalCobrar" class="form-label">Total a cobrar</label>
-					<input id="txtTotalCobrar" name="txtTotalCobrar"
-						class="form-control" disabled value="0" step="0.01" /> 
-						<button onclick="calcularTotalPantalla()">Calcular</button>
-				</div>
-				<div style="margin-top: auto;">
-					<button type="submit" id="submitNuevoServicio" class="btn btn-primary">Guardar</button>
-				</div>
-		</div>
+			</div>
+			<!-- 					otro datatable que contenga la opcion de agregar detalle del servicio -->
+	
+			<!-- 					dsp me faltaria boton de detalle servicio q es como en la maqueta -->
+	
+	
+			<div class="row">
+			
+				<table id="DetalleService" >
+					<thead>
+						<tr>
+							<th data-priority="1">#</th>
+							<th class="visually-hidden">idServicio</th>
+							<th data-priority="1">Cantidad</th>
+							<th data-priority="1">CantBultos</th>
+							<th data-priority="1">Descripcion</th>
+							<th data-priority="3">Magnitud</th>
+							<th data-priority="2">Precio</th>
+							<th data-priority="5">Acciones</th>
+		
+						</tr>
+					</thead>
+					<tbody id="tbodyDetalle">
+							<tr >
+						    </tr>
+						    <c:choose>
+						    	<c:when test="${param.tipoABM=='A'}">
+						    	
+						    	
+						    	</c:when>
+						    	<c:when test="${param.tipoABM=='M'}">
+						    		<c:forEach var="servDet" items="${listaServDet}" varStatus="orderServDet">
+						    			<tr>
+						    				<td data-priority="1">${orderServDet.count}</td>
+						    				<td hidden=true id="idServicioDet_${orderServDet.count}">${servDet.idServicioDetalle}</td>
+						    				<td>${servDet.cantidad}</td>
+						    				<td>${servDet.bultos}</td>
+						    				<td>${servDet.descripcion}</td>
+						    				<td>${servDet.magnitud}</td>
+						    				<td>${servDet.precio}</td>
+						    				<td>botones</td>
+						    			</tr>
+						    
+						   			</c:forEach>
+						    			
+						    	</c:when>					    
+						    </c:choose>	
+						    					    
+					</tbody>
+				</table>
+			
+			
+			
+			</div>
+	
+	
+	
+	
+			<div class="modal-footer">
+					<div class="row">
+								<div class="col-md-2">
+									<label for="txtDescuentoPantalla" class="form-label">Descuento</label> <input
+										id="txtDescuentoPantalla" name="txtDescuentoPantalla" type="number" onblur='forzarDosDecimales(this)'
+										class="form-control"  step="0.01" />
+								</div>
+	
+								<div class="col-md-2">
+									<label for="txtMontoDescuentoPantalla" class="form-label">M
+										Descuento</label> <input id="txtMontoDescuentoPantalla"
+										name="txtMontoDescuentoPantalla" type="number" class="form-control"
+										disabled  step="0.01" />
+								</div>
+	
+								<div class="col-md-2">
+									<label for="txtSeguroPantalla" class="form-label">Seguro</label> <input
+										id="txtSeguroPantalla" name="txtSeguroPantalla" type="number" onblur='forzarDosDecimales(this)'
+										class="form-control"  step="0.01"  />
+								</div>
+	
+	
+								<div class="col-md-2">
+									<label for="txtMontoSeguroPantalla" class="form-label">M Seguro</label>
+									<input id="txtMontoSeguroPantalla" name="txtMontoSeguroPantalla" type="number"
+										class="form-control"  disabled value="0"  step="0.01"/>
+								</div>
+								
+								<div class="col-md-2">
+									<label for="txtIvaPantalla" class="form-label">Iva</label> <input
+										id="txtIvaPantalla" name="txtIvaPantalla" type="number" onblur='forzarDosDecimales(this)'
+										class="form-control"  step="0.01"  />
+								</div>
+	
+	
+								<div class="col-md-2">
+									<label for="txtMontoIvaPantalla" class="form-label">M Iva</label>
+									<input id="txtMontoIvaPantalla" name="txtMontoIvaPantalla" type="number"
+										class="form-control"  disabled value="0"  step="0.01"/>
+								</div>
+							</div>
+							<div class="centradoResponsive">
+					<br>
+						<label for="txtTotal" class="form-label">Total del Servicio</label>
+						<input id="txtTotalServicio" name="txtTotalServicio"
+							class="form-control" disabled value="0" /> <label
+							for="txtTotalBultos" class="form-label">Cantidad Bultos</label> <input
+							id="txtTotalBultos" name="txtTotalBultos" class="form-control"
+							disabled value="0" />
+							
+							<label for="txtTotalCobrar" class="form-label">Total a cobrar</label>
+						<input id="txtTotalCobrar" name="txtTotalCobrar"
+							class="form-control" disabled value="0" step="0.01" /> 
+							<button onclick="calcularTotalPantalla()">Calcular</button>
+					</div>
+					<div style="margin-top: auto;">
+						<button type="submit" id="submitNuevoServicio" name="submitNuevoServicio" class="btn btn-primary"						>Guardar</button>
+					</div>
+			</div>
+
+	</form>
 
 	</div>	
 	

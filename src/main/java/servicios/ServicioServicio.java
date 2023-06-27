@@ -17,18 +17,23 @@ import org.apache.log4j.Logger;
 
 import com.google.gson.Gson;
 
+import database.BultoDAO;
 import database.ClienteDAO;
 import database.ListaPrecioDAO;
 import database.ListaPrecioDetalleDAO;
 import database.MovilesDAO;
 import database.ServicioDAO;
 import database.UbicacionDAO;
+import database.UsuarioDAO;
 import entities.*;
+import entities.beans.BeanServicio;
+import entities.beans.BeanServicioListaPendiente;
+import tools.Tools;
 
 public class ServicioServicio implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	private static final Logger log = Logger.getLogger(ServicioCamion.class);
+	private static final Logger log = Logger.getLogger(ServicioServicio.class);
 
 	
 	public ServicioServicio() {
@@ -43,7 +48,7 @@ public class ServicioServicio implements Serializable {
 		HttpSession session = req.getSession();
 		session.setAttribute("usuario", usuarioLogin);
 		
-			req.setAttribute("listaServicio", cargarListaServicio(usuarioLogin, "P")) ;
+		//req.setAttribute("listaServicio", cargarListaServicio(usuarioLogin, "P")) ;
 		
 		
 		try {
@@ -54,25 +59,35 @@ public class ServicioServicio implements Serializable {
 		}
 	}
 	
-	public static void mostrarAltaServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+	public static void altaNuevoServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		
+		BeanServicio bServicio = new BeanServicio();
+		Servicio servicio = new Servicio();
+		ServicioDet servDet = new ServicioDet();
+		Bulto bulto = new Bulto();
+		
+		ServicioDAO sD = new ServicioDAO();
+		BultoDAO bD = new BultoDAO();		
+		
+		String detalles = req.getParameter("DetalleService");
+		
+		
+		log.debug(detalles.toString());
+		
+//		try {
+//			bServicio = (BeanServicio) Tools.JsonReciber(req, bServicio);
+//			
+//			log.debug(bServicio.toString());
+//		} catch (IOException e) {
+//			// TODO Auto-generated catch block
+//			e.printStackTrace();
+//		}
+		
 		
 	}
 
 //	@SuppressWarnings("unchecked")
-	private static Object cargarListaServicio(Usuario usuarioLogin, String estado) {
-		ServicioDAO sD = new ServicioDAO();
-		List<Servicio> servicios = new ArrayList<Servicio>();
-		
-//		
-	try {
-			servicios = (List<Servicio>) sD.Listar(usuarioLogin,estado);
-		} catch (SQLException e) {
-			log.error("Error al generar la lista de servicios " + e.getMessage() + " " + e.getCause());
-			
-	}
-		return servicios;
-	}
-
+	
 
 
 //	public static void generarJsonListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
@@ -133,6 +148,32 @@ public static void nuevoServicio(HttpServletRequest req, HttpServletResponse res
 	
 	
 }
-	
 
+public static void cargarListaServiciosPendientes(HttpServletRequest req, HttpServletResponse resp,
+	String userId) throws IOException, SQLException {
+	
+	Usuario user = new Usuario();
+	UsuarioDAO uD = new UsuarioDAO();
+	
+	user.setIdUsuario(userId);
+	user = uD.CargarClase(user);
+	
+	
+	ServicioDAO sD = new ServicioDAO();
+	List<BeanServicioListaPendiente> servicios = new ArrayList<BeanServicioListaPendiente>();
+	
+//	
+try {
+		servicios = (List<BeanServicioListaPendiente>) sD.ListarPendientes(user,"P");
+		
+		Tools.JsonGenerator(resp, servicios);
+		
+	} catch (SQLException e) {
+		log.error("Error al generar la lista de servicios " + e.getMessage() + " " + e.getCause());
+		
+	}
+		
+	}
+	
 }
+	

@@ -17,11 +17,13 @@ import entities.Cliente;
 import entities.Movil;
 import entities.Servicio;
 import entities.Usuario;
+import entities.beans.BeanServicio;
+import entities.beans.BeanServicioListaPendiente;
 import tools.Tools;
 
 public class ServicioDAO extends FuncionesConex implements Serializable {
 
-	private static final Logger log = Logger.getLogger(ChoferDAO.class);
+	private static final Logger log = Logger.getLogger(ServicioDAO.class);
 	
 	private static final long serialVersionUID = 1L;
 	//Conexion Transaccional
@@ -48,6 +50,13 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 	 */
 		private static final String SQL_BASE = "SELECT * FROM " + Colecciones.servicio.NOMBRE_TABLA ;
 		private static final String BY_ID = Colecciones.servicio.ID + " = ? ";
+		private static final String SQL_LISTASERVICIOPENDIENTE = "SELECT " + Colecciones.servicio.ID + " , " + Colecciones.servicio.NROSERVICIO + " , "
+				+ Colecciones.servicio.IDCLIENTEREMITE + " , " + Colecciones.servicio.IDCLIENTEDESTINO + " , "
+				+ " concat( " + Colecciones.servicio.NOMBRECLIENTEREMITE + " , ' ', " + Colecciones.servicio.APELLIDOCLIENTEREMITE + " ) as origen , "
+				+ " concat( " + Colecciones.servicio.NOMBRECLIENTEDESTINO + " , ' ', " + Colecciones.servicio.APELLIDOCLIENTEDESTINO + " ) as destino , "
+				+ Colecciones.servicio.MONTO_SERVICIO + " , " + Colecciones.servicio.MONTO_SEGURO + " , " + Colecciones.servicio.MONTO_TOTAL 
+				+ " FROM " + Colecciones.servicio.NOMBRE_TABLA;
+		
 		
 		private static final String BY_IDCLIENTEREMITE = Colecciones.servicio.IDCLIENTEREMITE + " = ? ";
 		private static final String BY_NROSERVICIO = Colecciones.servicio.NROSERVICIO + " = ? ";		
@@ -432,12 +441,12 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 		}
 
 		
-		public List<Servicio> Listar(Usuario usuario, String estadoDespacho) throws SQLException {
-			List<Servicio> listaServicio = new ArrayList<Servicio>();
+		public List<BeanServicio> Listar(Usuario usuario, String estadoDespacho) throws SQLException {
+			List<BeanServicio> listaServicios = new ArrayList<BeanServicio>();
 			Connection cnn = null;
 			PreparedStatement ps = null;
 			ResultSet rs = null;
-			Servicio servicio = null;
+			BeanServicio servicio = null;
 //			
 			try {
 //				
@@ -448,14 +457,14 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				ps.setString(2, estadoDespacho);
 				rs=ps.executeQuery();
 				while(rs.next()) {
-					servicio=new Servicio();
-					CargarDatos(servicio,rs,usuario);
-					listaServicio.add(servicio);
+					servicio=new BeanServicio();
+					CargarDatosBeanServicio(servicio,rs,usuario);
+					listaServicios.add(servicio);
 				}
 			} catch(Exception e) {
 				log.error("Error al generar la lista de servicio - " + e.getMessage() 
 				+ e.getCause());
-				listaServicio = null ;
+				listaServicios = null ;
 //				
 			}finally{
 				Conex.close(rs);
@@ -468,11 +477,99 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 //			
 //			log.debug("Se genero la lista de choferes " + listaChoferes);
 			
-			return listaServicio;
+			return listaServicios;
 			
 		}
 		
+		public List<BeanServicioListaPendiente> ListarPendientes(Usuario usuario, String estadoDespacho) throws SQLException {
+			List<BeanServicioListaPendiente> listaServicios = new ArrayList<BeanServicioListaPendiente>();
+			Connection cnn = null;
+			PreparedStatement ps = null;
+			ResultSet rs = null;
+			BeanServicioListaPendiente servicio = null;
+//			
+			try {
+//				
+				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+//				
+				ps=cnn.prepareStatement(SQL_LISTASERVICIOPENDIENTE + " WHERE " + BY_IDEMPRESA + " AND " + BY_ESTADODESPACHO);
+				ps.setString(1, usuario.getEmpresa().getIdEmpresa());
+				ps.setString(2, estadoDespacho);
+				rs=ps.executeQuery();
+				while(rs.next()) {
+					servicio=new BeanServicioListaPendiente();
+					CargarDatosBeanServicio(servicio,rs,usuario);
+					listaServicios.add(servicio);
+				}
+			} catch(Exception e) {
+				log.error("Error al generar la lista de servicio - " + e.getMessage() 
+				+ e.getCause());
+				listaServicios = null ;
+//				
+			}finally{
+				Conex.close(rs);
+				Conex.close(ps);
+				if(connTrans == null) {
+					Conex.close(cnn);
+				}
+			}
 		
+//			
+//			log.debug("Se genero la lista de choferes " + listaChoferes);
+			
+			return listaServicios;
+			
+		}
+		
+
+		private void CargarDatosBeanServicio(BeanServicioListaPendiente srv, ResultSet rs, Usuario usuario) throws SQLException {
+			srv.setIdServicio(rs.getString(Colecciones.servicio.ID));
+			srv.setNroservicio(rs.getString(Colecciones.servicio.NROSERVICIO));
+			srv.setIdclientedestino(rs.getString(Colecciones.servicio.IDCLIENTEDESTINO));
+			srv.setDestino(rs.getString("destino"));
+			srv.setIdclienteremite(rs.getString(Colecciones.servicio.IDCLIENTEREMITE));
+			srv.setOrigen(rs.getString("origen"));
+			srv.setMontoServicio(rs.getDouble(Colecciones.servicio.MONTO_SERVICIO));
+			srv.setMontoSeguro(rs.getDouble(Colecciones.servicio.MONTO_SEGURO));
+			srv.setMontoTotal(rs.getDouble(Colecciones.servicio.MONTO_TOTAL));
+			
+		}
+
+		private void CargarDatosBeanServicio(BeanServicio serv, ResultSet rs, Usuario usuario) throws SQLException {
+			
+			serv.setIdServicio(rs.getString(Colecciones.servicio.ID));
+			serv.setNroservicio(rs.getString(Colecciones.servicio.NROSERVICIO));
+			serv.setIdclienteremite(rs.getString(Colecciones.servicio.IDCLIENTEREMITE));
+			serv.setNombreclienteremite(rs.getString(Colecciones.servicio.NOMBRECLIENTEREMITE));
+			serv.setApellidoclienteremite(rs.getString(Colecciones.servicio.APELLIDOCLIENTEREMITE));
+			serv.setDomicilioclienteremite(rs.getString(Colecciones.servicio.DOMICILIOCLIENTEREMITE));
+			serv.setEmailclienteremite(rs.getString(Colecciones.servicio.EMAILCLIENTEREMITE));
+			serv.setTelefonoclienteremite(rs.getString(Colecciones.servicio.TELEFONOCLIENTEREMITE));
+			serv.setIdubicacionclienteremite(rs.getString(Colecciones.servicio.IDUBICACIONCLIENTEREMITE));
+			serv.setIdclientedestino(rs.getString(Colecciones.servicio.IDCLIENTEDESTINO));
+			serv.setNombreclientedestino(rs.getString(Colecciones.servicio.NOMBRECLIENTEDESTINO));
+			serv.setApellidoclientedestino(rs.getString(Colecciones.servicio.APELLIDOCLIENTEDESTINO));
+			serv.setDomicilioclientedestino(rs.getString(Colecciones.servicio.DOMICILIOCLIENTEDESTINO));
+			serv.setEmailclientedestino(rs.getString(Colecciones.servicio.EMAILCLIENTEDESTINO));
+			serv.setTelefonoclientedestino(rs.getString(Colecciones.servicio.TELEFONOCLIENTEDESTINO));
+			serv.setIdubicaciondestino(rs.getString(Colecciones.servicio.IDUBICACIONDESTINO));
+			serv.setEstadoDespacho(rs.getString(Colecciones.servicio.ESTADODESPACHO));
+			serv.setEstadoCobro(rs.getString(Colecciones.servicio.ESTADOCOBRO));
+			serv.setNota(rs.getString(Colecciones.servicio.NOTA));
+			serv.setSeFracciona(rs.getBoolean(Colecciones.servicio.SEFRACCIONA));
+			serv.setAlicDescuento(rs.getDouble(Colecciones.servicio.PORCENTAJE_DESCUENTO));
+			serv.setMontoDescuento(rs.getDouble(Colecciones.servicio.MONTO_DESCUENTO));
+			serv.setAlicIva(rs.getDouble(Colecciones.servicio.PORCENTAJE_IVA));
+			serv.setMontoIva(rs.getDouble(Colecciones.servicio.MONTO_IVA));
+			serv.setAlicSeguro(rs.getDouble(Colecciones.servicio.PORCENTAJE_SEGURO));
+			serv.setMontoSeguro(rs.getDouble(Colecciones.servicio.MONTO_SEGURO));
+			serv.setMontoServicio(rs.getDouble(Colecciones.servicio.MONTO_SERVICIO));
+			serv.setCantidadBultos(rs.getInt(Colecciones.servicio.CANTIDAD_BULTOS));
+			serv.setMontoTotal(rs.getDouble(Colecciones.servicio.MONTO_TOTAL));
+
+			
+		}
+
 		private void CargarDatos(Servicio servicio, ResultSet rs, Usuario usuario) throws SQLException {
 			
 			

@@ -1,6 +1,8 @@
 package tools;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -10,6 +12,7 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.UUID;
 
+import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import com.google.gson.Gson;
@@ -74,5 +77,18 @@ public class Tools {
 		print.close();
 		
 		//[{"idConfiguracion":"0001","nombreConfiguracion":"NUEVOSERVICIO","valorConfigurable":"@M-@7-@U","descripcion":"Mascara de la numeracion del servicio","codigoConfiguracion":5.0,"idEmpresa":"0001","idUbicacion":"0001","codUbicacion":"BUE"}]
+	}
+	
+	@SuppressWarnings("unchecked")
+	public static <T> Object JsonReciber (HttpServletRequest req, Object destino) throws IOException {
+		Object objetoJson = new Object();
+		String jsonCadena = "";
+		BufferedReader br = new BufferedReader(new InputStreamReader(req.getInputStream()));
+		if(br!=null) {
+			jsonCadena = br.readLine();
+			objetoJson = new Gson().fromJson(jsonCadena, (Class<T>) destino);
+		}
+		
+		return objetoJson;
 	}
 }

@@ -1,0 +1,121 @@
+package database;
+
+import java.io.Serializable;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.util.List;
+
+import org.apache.log4j.Logger;
+
+import colecciones.Colecciones;
+import entities.Bulto;
+import entities.Servicio;
+import entities.Usuario;
+import tools.Tools;
+
+public class BultoDAO extends FuncionesConex implements Serializable {
+	
+	/**
+	 * 
+	 */
+	
+	private static final Logger log = Logger.getLogger(BultoDAO.class);
+	
+	
+	private static final long serialVersionUID = 1L;
+		//Conexion Transaccional
+		private Connection connTrans;
+		
+		public BultoDAO() {
+			
+		}
+
+		public Connection getConnTrans() {
+			return connTrans;
+		}
+
+		public void setConnTrans(Connection connTrans) {
+			this.connTrans = connTrans;
+		}
+
+		public BultoDAO(Connection connTrans) {
+			this.connTrans = connTrans;
+		}
+		
+	
+	private static final String SQL_INSERT = "INSERT INTO " + Colecciones.bultos.NOMBRE_TABLA + " ( " 
+			+ Colecciones.bultos.ID + " , "
+			+ Colecciones.bultos.ID_EMPRESA + " , "
+			+ Colecciones.bultos.ID_ORDEN_CARGA + " , "
+			+ Colecciones.bultos.ID_ORDEN_CARGA_DET + " , "
+			+ Colecciones.bultos.ID_SERVDET + " , "
+			+ Colecciones.bultos.ID_SERVICIO + " , "
+			+ Colecciones.bultos.ID_UBICACION + " ) VALUES ( ?, ?, ?, ?, ?, ? )";
+	
+	
+
+	@Override
+	public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		Integer registrosAfectados = 0;
+		Bulto bulto = new Bulto();
+		Bulto retorno = null;
+		bulto = (Bulto) o;
+		String auxId="";
+		
+		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		
+		ps=cnn.prepareStatement(SQL_INSERT);
+		auxId = Tools.newId();
+		
+		ps.setString(1, auxId);
+		ps.setString(2, bulto.getIdempresa());
+		ps.setString(3, bulto.getIdordencarga());
+		ps.setString(4, bulto.getIdordencargadet());
+		ps.setString(5, bulto.getIdservdet());
+		ps.setString(6, bulto.getIdservicio());
+		ps.setString(7, bulto.getIdubicacion());
+		
+		registrosAfectados = ps.executeUpdate();
+		
+		if(registrosAfectados>0) {
+			bulto.setIdbultos(auxId);
+			retorno=bulto;
+		}
+		
+		Conex.close(ps);
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+		
+		
+		return retorno;
+	}
+
+	@Override
+	public boolean ModificarDatos(Object o, Usuario usuario) throws SQLException {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public boolean BorrarDatos(Object o, Usuario usuario) throws SQLException {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public Object CargarClase(Object o, Usuario usuario) throws SQLException {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<?> Listar(Usuario usuario) throws SQLException {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

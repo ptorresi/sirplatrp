@@ -15,7 +15,6 @@ import org.apache.log4j.Logger;
 import database.UsuarioDAO;
 import entities.Usuario;
 import servicios.ServicioCamion;
-import servicios.ServicioChofer;
 import servicios.ServicioLogin;
 import servicios.ServicioServicio;
 import servicios.ServicioUbicacion;
@@ -65,6 +64,21 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 			if(accion.equals("NUEVOSERVICIO")) {
 				ServicioServicio.nuevoServicio(req,resp,usuarioLogin);
 			}
+			
+			if(accion.equals("MOSTRARLISTASERVPENDIENTE")) {
+				String userId = req.getParameter("uId");
+				
+				
+				try {
+					ServicioServicio.cargarListaServiciosPendientes( req, resp, userId);
+				} catch (IOException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				} catch (SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+			}
 		}
 		
 		
@@ -91,7 +105,7 @@ protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws S
 		
 		if(accion!=null) {
 			if(accion.equals("ALTASERVICIO")) {
-				ServicioServicio.mostrarAltaServicio(req,resp,usuarioLogin);
+				ServicioServicio.altaNuevoServicio(req,resp,usuarioLogin);
 			} 
 		
 		}
