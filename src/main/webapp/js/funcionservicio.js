@@ -15,6 +15,8 @@ var idListaSeleccionada = "";
 var objOrigen = new Object();
 var objDestino = new Object();
 //let txtPrecioPeso = document
+var valorSeFracciona=false;
+let seFracciona = document.getElementById("chkSeFracciona");
 
 function BuscarClienteServicio(btn) {
 
@@ -651,6 +653,13 @@ const calcularTotales = () => {
 }
 
 
+seFracciona.addEventListener('click', function(){
+	if(seFracciona.checked){
+		valorSeFracciona=true;
+	}
+})
+	
+
 
 
 
@@ -676,8 +685,8 @@ async function altaNuevoServicio(){
 	NuevoServ.emailclientedestino = objDestino.email, 
 	NuevoServ.telefonoclientedestino = objDestino.telefono, 
 	NuevoServ.idubicaciondestino = objDestino.ubicacion ,
-//	NuevoServ.seFracciona = document.getElementById("chkSeFracciona").checked ? 1 : 0,
-	NuevoServ.estadoDespacho = "0",
+	NuevoServ.seFracciona = valorSeFracciona ,
+	NuevoServ.estadoDespacho = "P",
 	NuevoServ.estadoCobro = "0" , 
 	NuevoServ.nota="sss",
 	NuevoServ.iduser=mnuIdUser,

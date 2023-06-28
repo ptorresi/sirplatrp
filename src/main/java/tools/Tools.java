@@ -61,7 +61,7 @@ public class Tools {
         String nombreMes = dia.getMonth().getDisplayName(TextStyle.SHORT, Locale.getDefault());
         String tresLetrasMes = nombreMes.substring(0, 3);
         
-        return tresLetrasMes;
+        return tresLetrasMes.toUpperCase();
 	}
 	
 	public static void JsonGenerator (HttpServletResponse res, Object fuente) throws IOException {
@@ -80,6 +80,9 @@ public class Tools {
 	}
 	
 	@SuppressWarnings("unchecked")
-	public static <T> T JsonReciber(String jsonCadena, Class<T> destino) throws IOException {
-	    return new Gson().fromJson(jsonCadena, destino);
+	public static <T> T JsonReciber(HttpServletRequest req, Class<T> destino) throws IOException {
+	    String jsonCadena = "";
+	    BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()));
+	    jsonCadena = reader.readLine();
+		return new Gson().fromJson(jsonCadena, destino);
 	}}

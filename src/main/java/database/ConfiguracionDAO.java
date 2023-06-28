@@ -289,7 +289,7 @@ public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
 		configuracion.setNombreConfiguracion(rs.getString(Colecciones.configuracion.NOMBRE_CONFIGURACION));
 		configuracion.setValorConfigurable(rs.getString(Colecciones.configuracion.VALOR_CONFIGURABLE));
 		configuracion.setDescripcion(rs.getString(Colecciones.configuracion.DESCRIPCION));
-		configuracion.setCodigoConfiguracion(rs.getDouble(Colecciones.configuracion.CODIGO_CONFIGURACION));
+		configuracion.setCodigoConfiguracion(rs.getInt(Colecciones.configuracion.CODIGO_CONFIGURACION));
 		configuracion.setIdEmpresa(rs.getString(Colecciones.configuracion.ID_EMPRESA));
 		configuracion.setIdUbicacion(rs.getString(Colecciones.configuracion.ID_UBICACION));
 		configuracion.setCodUbicacion(rs.getString(Colecciones.configuracion.CODIGO_UBICACION));

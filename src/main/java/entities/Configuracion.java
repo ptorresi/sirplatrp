@@ -12,7 +12,7 @@ public class Configuracion implements Serializable {
     private String nombreConfiguracion;
     private String valorConfigurable;
     private String descripcion;
-    private Double codigoConfiguracion;
+    private Integer codigoConfiguracion;
     private String idEmpresa;
     private String idUbicacion;
     private String codUbicacion;
@@ -23,7 +23,7 @@ public class Configuracion implements Serializable {
 
 
 	public Configuracion(String idConfiguracion, String nombreConfiguracion, String valorConfigurable,
-			String descripcion, Double codigoConfiguracion, String idEmpresa, String idUbicacion, String codUbicacion) {
+			String descripcion, Integer codigoConfiguracion, String idEmpresa, String idUbicacion, String codUbicacion) {
 		this.idConfiguracion = idConfiguracion;
 		this.nombreConfiguracion = nombreConfiguracion;
 		this.valorConfigurable = valorConfigurable;
@@ -36,7 +36,7 @@ public class Configuracion implements Serializable {
 
 
 	public Configuracion(String nombreConfiguracion, String valorConfigurable, String descripcion,
-			Double codigoConfiguracion, String idEmpresa, String idUbicacion, String codUbicacion) {
+			Integer codigoConfiguracion, String idEmpresa, String idUbicacion, String codUbicacion) {
 		this.nombreConfiguracion = nombreConfiguracion;
 		this.valorConfigurable = valorConfigurable;
 		this.descripcion = descripcion;
@@ -92,12 +92,12 @@ public class Configuracion implements Serializable {
 	}
 
 
-	public Double getCodigoConfiguracion() {
+	public Integer getCodigoConfiguracion() {
 		return codigoConfiguracion;
 	}
 
 
-	public void setCodigoConfiguracion(Double codigoConfiguracion) {
+	public void setCodigoConfiguracion(Integer codigoConfiguracion) {
 		this.codigoConfiguracion = codigoConfiguracion;
 	}
 

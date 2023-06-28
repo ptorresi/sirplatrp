@@ -75,18 +75,30 @@ public class ServicioConfiguracion implements Serializable {
 		return config;
 	}
 	
+	public static void incrementarSemilla(String nombreConfig, Usuario u) throws SQLException {
+		Configuracion c = new Configuracion();
+		ConfiguracionDAO cD= new ConfiguracionDAO();
+		c = retornarConfiguracionActiva(nombreConfig, u);
+		int sumador = c.getCodigoConfiguracion();
+		sumador++;
+		c.setCodigoConfiguracion(sumador);
+		cD.ModificarDatos(c, u);
+		
+		
+	}
+	
 	
 	public static String nuevoNumeroServicio(Usuario u) {
 		Configuracion config = new Configuracion();
 		String nuevoNumero="";
 		String valorAComponer="";
-		config = retornarConfiguracionActiva(Colecciones.NUEVO_DESPACHO, u);
+		config = retornarConfiguracionActiva(Colecciones.NUEVO_SERVICIO, u);
 		
 		String[] valoresConfig = config.getValorConfigurable().split("-");
 		
 		for(int i=0; i<3; i++) {
 		
-			if(valoresConfig[i].substring(1, 1) == "@") {
+			if(valoresConfig[i].substring(0,1).equals("@") ) {
 				switch(valoresConfig[i]) {
 				case "@M":
 					//Aqui compone el codigo del mes
@@ -113,12 +125,17 @@ public class ServicioConfiguracion implements Serializable {
 			}
 			
 		}
-	
+		try {
+			incrementarSemilla(Colecciones.NUEVO_SERVICIO, u);
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			log.error("Error al actualizar el componente numerico del codigo del documento " + e.getMessage() + " " + e.getCause());
+		}
 		return nuevoNumero;
 	}
 
 
-	private static String numeroDocumento(String valor, Double nro) {
+	private static String numeroDocumento(String valor, Integer nro) {
 		String nroCadena = "";
 		String nroString = "";
 		
@@ -136,10 +153,13 @@ public class ServicioConfiguracion implements Serializable {
 			}
 			
 			nro ++;
+			
 			nroCadena = String.format(formatoString, nro);
 		} else {
 			nroCadena = String.valueOf(nro);
 		}
+		
+		
 		
 		return nroCadena;
 	}
@@ -261,7 +281,7 @@ public static void mostrarListaConfiguracionConError(HttpServletRequest req, Htt
 		UbicacionDAO uD = new UbicacionDAO();
 		
 		
-		config.setCodigoConfiguracion( Double.parseDouble(req.getParameter("txtModalConfiguracionSemilla")));
+		config.setCodigoConfiguracion( Integer.parseInt(req.getParameter("txtModalConfiguracionSemilla")));
 		config.setCodUbicacion(req.getParameter("cmbModConfUbicacion"));		
 		config.setNombreConfiguracion(req.getParameter("cmbModConfComprobante"));
 		

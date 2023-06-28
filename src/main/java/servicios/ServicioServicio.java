@@ -6,6 +6,7 @@ import java.io.PrintWriter;
 import java.io.Serializable;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 import javax.servlet.ServletException;
@@ -20,6 +21,7 @@ import com.google.gson.Gson;
 
 import database.BultoDAO;
 import database.ClienteDAO;
+import database.ConfiguracionDAO;
 import database.ListaPrecioDAO;
 import database.ListaPrecioDetalleDAO;
 import database.MovilesDAO;
@@ -30,6 +32,8 @@ import entities.*;
 import entities.beans.BeanServicio;
 import entities.beans.BeanServicioListaPendiente;
 import tools.Tools;
+
+
 
 public class ServicioServicio implements Serializable {
 
@@ -62,17 +66,89 @@ public class ServicioServicio implements Serializable {
 	
 	public static void altaNuevoServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 	    BeanServicio bServicio = new BeanServicio();
-
+	    Servicio servicio = new Servicio();
+	    Configuracion config = new Configuracion();
+	    Cliente origen = new Cliente();
+	    Cliente destino = new Cliente();
+	    ClienteDAO cliD = new ClienteDAO();
+	    
 	    try {
-	        StringBuilder jsonCadena = new StringBuilder();
-	        BufferedReader reader = req.getReader();
-	        String line;
-	        while ((line = reader.readLine()) != null) {
-	            jsonCadena.append(line);
-	        }
-
-	        bServicio = Tools.JsonReciber(jsonCadena.toString(), BeanServicio.class);
+	      
+	        bServicio = Tools.JsonReciber(req, BeanServicio.class);
+	        
 	        log.debug(bServicio.toString());
+	        
+	        //Pedir numero de servicio
+	        
+	        String numeroServicio=ServicioConfiguracion.nuevoNumeroServicio(usuarioLogin);
+	       
+	        //Aqui hay que armar los datos de servicio cabecera
+	        
+	        servicio.setNroservicio(numeroServicio);
+	       
+	        origen.setIdCliente(bServicio.getIdclienteremite());
+	        try {
+				origen=(Cliente) cliD.CargarClase(origen, usuarioLogin);
+			} catch (SQLException e) {
+				origen.setNombre("N/D");
+				log.error("Error al cargar lo datos del remitente" + e.getMessage()+ " " + e.getCause());
+			}
+	        
+	        servicio.setOrigen(origen);
+	        
+	        
+	        
+	        servicio.setDestino(destino);
+	        //..
+	        //..
+	        servicio.setAlicSeguro(bServicio.getAlicSeguro());
+	        
+	        //armar los datos de servicio detalle
+	        
+	        List<ServicioDet>detalles = new ArrayList<ServicioDet>();
+	        ServicioDet detalle = new ServicioDet();
+	        
+	        
+//	        for(int i = 0; i < bServicio.getDetalle().length; i++) {
+//	            bServicio.getDetalle().getPeso();
+//	        }
+//	        
+	    
+//	    import com.google.gson.Gson;
+//
+//	    public class Main {
+//	        public static void main(String[] args) {
+//	            String json = "[\"elemento1\",\"elemento2\",\"elemento3\"]";
+//
+//	            Gson gson = new Gson();
+//	            String[] array = gson.fromJson(json, String[].class);
+//
+//	            for (String elemento : array) {
+//	                System.out.println(elemento);
+//	            }
+//	        }
+//	    }
+
+
+	    
+	        
+	        
+	        
+	        
+	        //abrir transaccion
+	        
+	        //guardar los datos de cabecera
+	        
+	        //recorrer el detalle
+	        
+	        //Grabar los bultos
+	        
+	        //grabar datos detalle.
+	        
+	        //cerrar transaccion
+	        
+	        
+	        
 	    } catch (IOException e) {
 	        e.printStackTrace();
 	    }

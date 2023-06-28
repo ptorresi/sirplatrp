@@ -163,20 +163,20 @@
 						<div class="row">
 							<div class="col-md-2">
 								<label for="txtDescuento" class="form-label">Descuento</label> <input
-									id="txtDescuento" name="txtDescuento" type="number"
+									id="txtDescuento" name="txtDescuento" type="number" value="0"
 									class="form-control" />
 							</div>
 
 							<div class="col-md-2">
 								<label for="txtMontoDescuento" class="form-label">M
 									Descuento</label> <input id="txtMontoDescuento"
-									name="txtMontoDescuento" type="number" class="form-control"
+									name="txtMontoDescuento" type="number" class="form-control" value="0"
 									disabled  />
 							</div>
 
 							<div class="col-md-2">
 								<label for="txtSeguro" class="form-label">Seguro</label> <input
-									id="txtSeguro" name="txtSeguro" type="number"
+									id="txtSeguro" name="txtSeguro" type="number" value="0"
 									class="form-control"   />
 							</div>
 
@@ -190,7 +190,7 @@
 							<div class="col-md-2">
 								<label for="txtIva" class="form-label">Iva</label> <input
 									id="txtIva" name="txtIva" type="number"
-									class="form-control"   />
+									class="form-control" value="0"  />
 							</div>
 
 

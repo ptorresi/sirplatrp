@@ -51,13 +51,14 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 		private static final String SQL_BASE = "SELECT * FROM " + Colecciones.servicio.NOMBRE_TABLA ;
 		private static final String BY_ID = Colecciones.servicio.ID + " = ? ";
 		private static final String SQL_LISTASERVICIOPENDIENTE = "SELECT " + Colecciones.servicio.ID + " , " + Colecciones.servicio.NROSERVICIO + " , "
-				+ Colecciones.servicio.IDCLIENTEREMITE + " , " + Colecciones.servicio.IDCLIENTEDESTINO + " , "
+				+ Colecciones.servicio.IDCLIENTEREMITE + " , " + Colecciones.servicio.IDCLIENTEDESTINO + " , " + Colecciones.servicio.FECHA_SERVICIO + " , "
 				+ " concat( " + Colecciones.servicio.NOMBRECLIENTEREMITE + " , ' ', " + Colecciones.servicio.APELLIDOCLIENTEREMITE + " ) as origen , "
 				+ " concat( " + Colecciones.servicio.NOMBRECLIENTEDESTINO + " , ' ', " + Colecciones.servicio.APELLIDOCLIENTEDESTINO + " ) as destino , "
 				+ Colecciones.servicio.MONTO_SERVICIO + " , " + Colecciones.servicio.MONTO_SEGURO + " , " + Colecciones.servicio.MONTO_TOTAL 
 				+ " FROM " + Colecciones.servicio.NOMBRE_TABLA;
 		
 		
+		private static final String BY_FECHASERVICIO = Colecciones.servicio.FECHA_SERVICIO + " = ? " ;
 		private static final String BY_IDCLIENTEREMITE = Colecciones.servicio.IDCLIENTEREMITE + " = ? ";
 		private static final String BY_NROSERVICIO = Colecciones.servicio.NROSERVICIO + " = ? ";		
 		private static final String BY_APELLIDOCLIENTEREMITE = Colecciones.servicio.APELLIDOCLIENTEREMITE + " = ? ";
@@ -532,7 +533,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			srv.setMontoServicio(rs.getDouble(Colecciones.servicio.MONTO_SERVICIO));
 			srv.setMontoSeguro(rs.getDouble(Colecciones.servicio.MONTO_SEGURO));
 			srv.setMontoTotal(rs.getDouble(Colecciones.servicio.MONTO_TOTAL));
-			
+			srv.setFechaServicio(rs.getDate(Colecciones.servicio.FECHA_SERVICIO));
 		}
 
 		private void CargarDatosBeanServicio(BeanServicio serv, ResultSet rs, Usuario usuario) throws SQLException {
@@ -566,7 +567,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			serv.setMontoServicio(rs.getDouble(Colecciones.servicio.MONTO_SERVICIO));
 			serv.setCantidadBultos(rs.getInt(Colecciones.servicio.CANTIDAD_BULTOS));
 			serv.setMontoTotal(rs.getDouble(Colecciones.servicio.MONTO_TOTAL));
-
+			
 			
 		}
 
@@ -604,7 +605,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			servicio.setMontoServicio(rs.getDouble(Colecciones.servicio.MONTO_SERVICIO));
 			servicio.setCantidadBultos(rs.getInt(Colecciones.servicio.CANTIDAD_BULTOS));
 			servicio.setMontoTotal(rs.getDouble(Colecciones.servicio.MONTO_TOTAL));
-
+			
 		}
 
 		

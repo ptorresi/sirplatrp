@@ -24,6 +24,7 @@
                 <th data-priority="1">#</th>
                 <th hidden="true" >idServicio</th>
                 <th data-priority="1">Numero de Servicio</th>
+                <th data-priority="1">Fecha Servicio</th>
                 <th hidden="true">idOrigen</th>
                 <th data-priority="1">Origen</th>
                 <th hidden="true">idDestino</th>

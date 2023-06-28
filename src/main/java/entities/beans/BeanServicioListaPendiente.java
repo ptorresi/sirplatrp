@@ -1,6 +1,7 @@
 package entities.beans;
 
 import java.io.Serializable;
+import java.sql.Date;
 
 import entities.Empresa;
 import entities.Usuario;
@@ -22,10 +23,12 @@ public class BeanServicioListaPendiente implements Serializable {
 	private Double montoSeguro;
 	private Double montoServicio;
 	private Double montoTotal;
+	private Date fechaservicio;
+	
 	
 	
 	public BeanServicioListaPendiente(String idServicio, String idclienteremite, String origen, String idclientedestino,
-			String destino, String nroservicio, Double montoSeguro, Double montoServicio, Double montoTotal) {
+			String destino, String nroservicio, Double montoSeguro, Double montoServicio, Double montoTotal, Date fechaServicio) {
 		this.idServicio = idServicio;
 		this.idclienteremite = idclienteremite;
 		this.origen = origen;
@@ -35,6 +38,7 @@ public class BeanServicioListaPendiente implements Serializable {
 		this.montoSeguro = montoSeguro;
 		this.montoServicio = montoServicio;
 		this.montoTotal = montoTotal;
+		this.fechaservicio = fechaServicio;
 	}
 
 
@@ -131,14 +135,27 @@ public class BeanServicioListaPendiente implements Serializable {
 		this.montoTotal = montoTotal;
 	}
 
+	public Date getFechaServicio() {
+		return fechaservicio;
+	}
+
+
+	public void setFechaServicio(Date fechaServicio) {
+		this.fechaservicio = fechaServicio;
+	}
+
 
 	@Override
 	public String toString() {
 		return "BeanServicioListaPendiente [idServicio=" + idServicio + ", idclienteremite=" + idclienteremite
 				+ ", origen=" + origen + ", idclientedestino=" + idclientedestino + ", destino=" + destino
 				+ ", nroservicio=" + nroservicio + ", montoSeguro=" + montoSeguro + ", montoServicio=" + montoServicio
-				+ ", montoTotal=" + montoTotal + "]";
+				+ ", montoTotal=" + montoTotal + ", fechaservicio=" + fechaservicio + "]";
 	}
+
+
+	
+
 	
 	
 	

@@ -181,20 +181,20 @@
 								<div class="col-md-2">
 									<label for="txtDescuentoPantalla" class="form-label">Descuento</label> <input
 										id="txtDescuentoPantalla" name="txtDescuentoPantalla" type="number" onblur='forzarDosDecimales(this)'
-										class="form-control"  step="0.01" />
+										class="form-control"  step="0.01" value="0"/>
 								</div>
 	
 								<div class="col-md-2">
 									<label for="txtMontoDescuentoPantalla" class="form-label">M
 										Descuento</label> <input id="txtMontoDescuentoPantalla"
 										name="txtMontoDescuentoPantalla" type="number" class="form-control"
-										disabled  step="0.01" />
+										disabled  step="0.01" value="0" />
 								</div>
 	
 								<div class="col-md-2">
 									<label for="txtSeguroPantalla" class="form-label">Seguro</label> <input
 										id="txtSeguroPantalla" name="txtSeguroPantalla" type="number" onblur='forzarDosDecimales(this)'
-										class="form-control"  step="0.01"  />
+										class="form-control"  step="0.01"  value="0" />
 								</div>
 	
 	
@@ -207,7 +207,7 @@
 								<div class="col-md-2">
 									<label for="txtIvaPantalla" class="form-label">Iva</label> <input
 										id="txtIvaPantalla" name="txtIvaPantalla" type="number" onblur='forzarDosDecimales(this)'
-										class="form-control"  step="0.01"  />
+										class="form-control"  step="0.01" value="0"  />
 								</div>
 	
 	
