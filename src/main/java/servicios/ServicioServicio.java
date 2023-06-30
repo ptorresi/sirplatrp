@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.Serializable;
+import java.sql.Date;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -19,8 +20,10 @@ import org.apache.log4j.Logger;
 
 import com.google.gson.Gson;
 
+import colecciones.Colecciones;
 import database.BultoDAO;
 import database.ClienteDAO;
+import database.Conex;
 import database.ConfiguracionDAO;
 import database.ListaPrecioDAO;
 import database.ListaPrecioDetalleDAO;
@@ -81,61 +84,74 @@ public class ServicioServicio implements Serializable {
 	        //Pedir numero de servicio
 	        
 	        String numeroServicio=ServicioConfiguracion.nuevoNumeroServicio(usuarioLogin);
-	       
+	        //String fecha =
 	        //Aqui hay que armar los datos de servicio cabecera
 	        
-	        servicio.setNroservicio(numeroServicio);
+	        //servicio.setNroservicio(numeroServicio);
 	       
 	        origen.setIdCliente(bServicio.getIdclienteremite());
 	        try {
 				origen=(Cliente) cliD.CargarClase(origen, usuarioLogin);
 			} catch (SQLException e) {
-				origen.setNombre("N/D");
+				destino.setNombre("N/D");
 				log.error("Error al cargar lo datos del remitente" + e.getMessage()+ " " + e.getCause());
 			}
 	        
 	        servicio.setOrigen(origen);
 	        
 	        
+	        destino.setIdCliente(bServicio.getIdclienteremite());
+	        try {
+	        	destino=(Cliente) cliD.CargarClase(origen, usuarioLogin);
+			} catch (SQLException e) {
+				origen.setNombre("N/D");
+				log.error("Error al cargar lo datos del remitente" + e.getMessage()+ " " + e.getCause());
+			}
+	        
 	        
 	        servicio.setDestino(destino);
 	        //..
+	        servicio.setFechasolicitud((Date) Tools.DiaDeHoy());
+	        servicio.setNroservicio(bServicio.getNroservicio());
+	        servicio.setMontoTotal(bServicio.getMontoTotal());
+	        
 	        //..
+	        
 	        servicio.setAlicSeguro(bServicio.getAlicSeguro());
+	        servicio.setMontoSeguro(bServicio.getMontoSeguro());
+	        servicio.setAlicIva(bServicio.getAlicIva());
+	        servicio.setMontoIva(bServicio.getMontoIva());
+	        servicio.setAlicDescuento(bServicio.getAlicDescuento());
+	        servicio.setMontoDescuento(bServicio.getMontoDescuento());
 	        
 	        //armar los datos de servicio detalle
-	        
-	        List<ServicioDet>detalles = new ArrayList<ServicioDet>();
-	        ServicioDet detalle = new ServicioDet();
-	        
-	        
-//	        for(int i = 0; i < bServicio.getDetalle().length; i++) {
-//	            bServicio.getDetalle().getPeso();
+//	        List<ServicioDet> detalles = new ArrayList<>();
+//	        Object[] detallesServicio = bServicio.getDetalle();
+//	        
+//	        for (Object beanDetalle : detallesServicio) {
+//	            ServicioDet detalle = new ServicioDet();	            
+//	            // Establecer los valores del detalle
+//	            detalle.setAlto(beanDetalle.getAlto());
+//	            
+//	            
+//	            detalle.setCampo1(beanDetalle.getCampo1());
+//	            detalle.setCampo2(beanDetalle.getCampo2());
+//	            // ...
+//	            
+//	            // Agregar el detalle a la lista
+//	            detalles.add(detalle);
 //	        }
 //	        
-	    
-//	    import com.google.gson.Gson;
-//
-//	    public class Main {
-//	        public static void main(String[] args) {
-//	            String json = "[\"elemento1\",\"elemento2\",\"elemento3\"]";
-//
-//	            Gson gson = new Gson();
-//	            String[] array = gson.fromJson(json, String[].class);
-//
-//	            for (String elemento : array) {
-//	                System.out.println(elemento);
-//	            }
-//	        }
-//	    }
-
-
+	        
+	      
 	    
 	        
 	        
 	        
 	        
 	        //abrir transaccion
+	        
+	        
 	        
 	        //guardar los datos de cabecera
 	        
@@ -145,6 +161,7 @@ public class ServicioServicio implements Serializable {
 	        
 	        //grabar datos detalle.
 	        
+	        
 	        //cerrar transaccion
 	        
 	        
@@ -153,6 +170,98 @@ public class ServicioServicio implements Serializable {
 	        e.printStackTrace();
 	    }
 	}
+	
+	
+	
+	//funcion que me da chat gpt
+	
+//	public static void altaNuevoServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws SQLException {
+//	    BeanServicio bServicio = new BeanServicio();
+//	    Servicio servicio = new Servicio();
+//	    Configuracion config = new Configuracion();
+//	    Cliente origen = new Cliente();
+//	    Cliente destino = new Cliente();
+//	    ClienteDAO cliD = new ClienteDAO();
+//	    
+//	    try {
+//	      
+//	        bServicio = Tools.JsonReciber(req, BeanServicio.class);
+//	        
+//	        log.debug(bServicio.toString());
+//	        
+//	        // Pedir número de servicio
+//	        String numeroServicio = ServicioConfiguracion.nuevoNumeroServicio(usuarioLogin);
+//	        
+//	        // Armar los datos de servicio cabecera
+//	        origen.setIdCliente(bServicio.getIdclienteremite());
+//	        try {
+//	            origen = (Cliente) cliD.CargarClase(origen, usuarioLogin);
+//	        } catch (SQLException e) {
+//	            destino.setNombre("N/D");
+//	            log.error("Error al cargar los datos del remitente: " + e.getMessage() + " " + e.getCause());
+//	        }
+//	        servicio.setOrigen(origen);
+//	        
+//	        destino.setIdCliente(bServicio.getIdclienteremite());
+//	        try {
+//	            destino = (Cliente) cliD.CargarClase(origen, usuarioLogin);
+//	        } catch (SQLException e) {
+//	            origen.setNombre("N/D");
+//	            log.error("Error al cargar los datos del remitente: " + e.getMessage() + " " + e.getCause());
+//	        }
+//	        servicio.setDestino(destino);
+//	        
+//	        servicio.setNroservicio(numeroServicio);
+//	        servicio.setMontoTotal(bServicio.getMontoTotal());
+//	        servicio.setAlicSeguro(bServicio.getAlicSeguro());
+//	        servicio.setMontoSeguro(bServicio.getMontoSeguro());
+//	        servicio.setAlicIva(bServicio.getAlicIva());
+//	        servicio.setMontoIva(bServicio.getMontoIva());
+//	        servicio.setAlicDescuento(bServicio.getAlicDescuento());
+//	        servicio.setMontoDescuento(bServicio.getMontoDescuento());
+//	        
+//	        // Armar los datos de servicio detalle
+//	        List<ServicioDet> detalles = new ArrayList<>();
+//	        List<BeanServicioDet> detallesServicio = bServicio.getDetalles();
+//	        
+//	        for (BeanServicioDet beanDetalle : detallesServicio) {
+//	            ServicioDet detalle = new ServicioDet();
+//	            
+//	            // Establecer los valores del detalle
+//	            detalle.setCampo1(beanDetalle.getCampo1());
+//	            detalle.setCampo2(beanDetalle.getCampo2());
+//	            // ...
+//	            
+//	            // Agregar el detalle a la lista
+//	            detalles.add(detalle);
+//	        }
+//	        
+//	        // Abrir transacción
+//	        Connection cnn = null;
+//	        Boolean retorno = false;
+//	        cnn = Conex.getConnection(true);
+//	        cliD.setConnTrans(cnn);
+//	        
+//	        // Guardar los datos de cabecera
+//	        
+//	        // Recorrer el detalle
+//	        
+//	        // Grabar los bultos
+//	        
+//	        // Grabar datos detalle
+//	        
+//	        // Cerrar transacción
+//	        if (retorno) {
+//	            cnn.commit();
+//	        } else {
+//	            cnn.rollback();
+//	        }
+//	        
+//	    } catch (IOException e) {
+//	        e.printStackTrace();
+//	    }
+//	}
+
 
 
 //	@SuppressWarnings("unchecked")

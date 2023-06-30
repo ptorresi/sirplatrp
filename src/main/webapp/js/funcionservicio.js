@@ -9,6 +9,9 @@ var montoParaCalculo = 0;
 let idListaSelectPeso;
 let idListaSelectValor;
 let idListaSelectVolumen;
+var datoIdListaPeso = [];
+var datoIdListaVal = [];
+var datoIdListaVol = [];
 var mnuIdUser = document.getElementById('idUser').value;
 const idEmpresa = document.getElementById('mnuidEmpresa').value;
 var idListaSeleccionada = "";
@@ -137,7 +140,6 @@ const calcPrecio = async () => {
 			let i = 0;
 			var datoNombreListaPeso = [];
 			var datoFechaListaPeso = [];
-			var datoIdListaPeso = [];
 			
 			txtCobrarPeso.length = 0;
 			data.forEach(item => {
@@ -147,13 +149,12 @@ const calcPrecio = async () => {
 
 				datoNombreListaPeso.push(item.nombreLista);
 				datoFechaListaPeso.push(item.fechaCreacion);
-				datoIdListaPeso.push(item.idlistaPrecioDet);
+				datoIdListaPeso.push(item.idLista);
 				
 				console.log(datoNombreListaPeso);
 				console.log(datoFechaListaPeso);
 				console.log(datoIdListaPeso);
 				txtCobrarPeso.appendChild(optionElement);
-
 			}
 
 
@@ -195,7 +196,6 @@ const calcPrecio = async () => {
 			let i = 0;
 			var datoNombreListaVol = [];
 			var datoFechaListaVol = [];
-			var datoIdListaVol = [];
 
 			txtCobrarVol.length = 0;
 			data.forEach(item => {
@@ -205,7 +205,7 @@ const calcPrecio = async () => {
 
 				datoNombreListaVol.push(item.nombreLista);
 				datoFechaListaVol.push(item.fechaCreacion);
-				datoIdListaVol.push(item.idlistaPrecioDet)
+				datoIdListaVol.push(item.idLista)
 				console.log(datoNombreListaVol);
 				console.log(datoFechaListaVol);
 				txtCobrarVol.appendChild(optionElement);
@@ -247,7 +247,6 @@ const calcPrecio = async () => {
 			let i = 0;
 			var datoNombreListaVal = [];
 			var datoFechaListaVal = [];
-			var datoIdListaVal = [];
 
 			txtCobrarValor.length = 0;
 			data.forEach(item => {
@@ -257,7 +256,7 @@ const calcPrecio = async () => {
 
 				datoNombreListaVal.push(item.nombreLista);
 				datoFechaListaVal.push(item.fechaCreacion);
-				datoIdListaVal.push(item.idlistaPrecioDet)
+				datoIdListaVal.push(item.idLista)
 				console.log(datoNombreListaVal);
 				console.log(datoFechaListaVal);
 				txtCobrarValor.appendChild(optionElement);
