@@ -1,0 +1,456 @@
+package database;
+
+import java.io.Serializable;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.apache.log4j.Logger;
+
+import colecciones.Colecciones;
+import entities.Empresa;
+import entities.Servicio;
+import entities.ServicioDet;
+import entities.Usuario;
+import tools.Tools;
+
+public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
+
+	private static final long serialVersionUID = 1L;
+	private static final Logger log = Logger.getLogger(ServicioDetalleDAO.class);
+	private Connection connTrans;
+	
+	
+	public ServicioDetalleDAO() {
+	}
+	
+	public ServicioDetalleDAO(Connection connTrans) {
+		this.connTrans = connTrans;
+	}
+
+	public Connection getConnTrans() {
+		return connTrans;
+	}
+
+	public void setConnTrans(Connection connTrans) {
+		this.connTrans = connTrans;
+	}
+///================================================================
+	
+	private static final String SQL_BASE = "SELECT * FROM " + Colecciones.servicioDet.NOMBRE_TABLA ;
+	private static final String BY_ID = Colecciones.servicioDet.ID + " = ? ";
+	private static final String BY_IDSERVICIO = Colecciones.servicioDet.IDSERVICIO + " = ? ";
+	private static final String BY_IDEMPRESA = Colecciones.servicioDet.IDEMPRESA + " = ? ";
+	
+	
+	private static final String SQL_INSERT = 
+			"INSERT INTO " + Colecciones.servicioDet.NOMBRE_TABLA + " ( "
+					+ Colecciones.servicioDet.ID + " , "					 
+					+ Colecciones.servicioDet.IDSERVICIO  + " , " // "idservicio";
+					+ Colecciones.servicioDet.LINEADETALLE  + " , " //"lineadetalle";
+					+ Colecciones.servicioDet.CANTIDAD  + " , " //"cantidad";
+					+ Colecciones.servicioDet.REFERENCIA  + " , " //"referencia";
+					+ Colecciones.servicioDet.DESCRIPCIONENVIO  + " , " //"descripcionenvio";
+					+ Colecciones.servicioDet.VALORDECLARADO + " , " //"valordeclarado";
+					+ Colecciones.servicioDet.PESO + " , " //"peso";
+					+ Colecciones.servicioDet.LARGO  + " , " // "largo";
+					+ Colecciones.servicioDet.ANCHO  + " , " // "ancho";
+					+ Colecciones.servicioDet.ALTO  + " , " // "alto";
+					+ Colecciones.servicioDet.VOLUMEN  + " , " // "volumen";
+					+ Colecciones.servicioDet.IDLISTAPRECIO  + " , " // "idlistaprecio";
+					+ Colecciones.servicioDet.PRECIOENVIO  + " , " // "precioenvio";
+					+ Colecciones.servicioDet.PORCENTAJESEGURO  + " , " // "porcentajeseguro";
+					+ Colecciones.servicioDet.MONTOSEGURO  + " , " // "montoseguro";
+					+ Colecciones.servicioDet.PORCENTAJEDTO  + " , " // "porcentajedto";
+					+ Colecciones.servicioDet.MONTODESCUENTO  + " , " // "montodescuento";
+					+ Colecciones.servicioDet.MONTOTOTAL  + " , " // "montototal";
+					+ Colecciones.servicioDet.SEDESPACHO  + " , " // "sedespacho";
+					+ Colecciones.servicioDet.SECOBRO  + " , " // "secobro";
+					+ Colecciones.servicioDet.IDEMPRESA  + " , " // "idempresa";
+					+ Colecciones.servicioDet.ID_LISTA_POR_PESO  + " , " // "idlistapeso";
+					+ Colecciones.servicioDet.ID_LISTA_POR_VOLUMEN  + " , " // "idlistavol";
+					+ Colecciones.servicioDet.ID_LISTA_POR_VALOR  + " , " // "idlistavalor";
+					+ Colecciones.servicioDet.PRECIO_POR_PESO  + " , " // "preciopeso";
+					+ Colecciones.servicioDet.PRECIO_POR_VOLUMEN  + " , " // "preciovol";
+					+ Colecciones.servicioDet.PRECIO_POR_VALOR   // "preciovalor";
+					+ " ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )";
+
+	private static final String SQL_UPDATE = 
+			"UPDATE " + Colecciones.servicioDet.NOMBRE_TABLA + " ( "
+			+ " SET " + Colecciones.servicioDet.IDSERVICIO  + " = ? , " // "idservicio";
+					+ Colecciones.servicioDet.LINEADETALLE  + " = ? , " //"lineadetalle";
+					+ Colecciones.servicioDet.CANTIDAD  + " = ? , " //"cantidad";
+					+ Colecciones.servicioDet.REFERENCIA  + " = ? , " //"referencia";
+					+ Colecciones.servicioDet.DESCRIPCIONENVIO  + " = ? , " //"descripcionenvio";
+					+ Colecciones.servicioDet.VALORDECLARADO + " = ? , " //"valordeclarado";
+					+ Colecciones.servicioDet.PESO + " = ? , " //"peso";
+					+ Colecciones.servicioDet.LARGO  + " = ? , " // "largo";
+					+ Colecciones.servicioDet.ANCHO  + " = ? , " // "ancho";
+					+ Colecciones.servicioDet.ALTO  + " = ? , " // "alto";
+					+ Colecciones.servicioDet.VOLUMEN  + " = ? , " // "volumen";
+					+ Colecciones.servicioDet.IDLISTAPRECIO  + " = ? , " // "idlistaprecio";
+					+ Colecciones.servicioDet.PRECIOENVIO  + " = ? , " // "precioenvio";
+					+ Colecciones.servicioDet.PORCENTAJESEGURO  + " = ? , " // "porcentajeseguro";
+					+ Colecciones.servicioDet.MONTOSEGURO  + " = ? , " // "montoseguro";
+					+ Colecciones.servicioDet.PORCENTAJEDTO  + " = ? , " // "porcentajedto";
+					+ Colecciones.servicioDet.MONTODESCUENTO  + " = ? , " // "montodescuento";
+					+ Colecciones.servicioDet.MONTOTOTAL  + " = ? , " // "montototal";
+					+ Colecciones.servicioDet.SEDESPACHO  + " = ? , " // "sedespacho";
+					+ Colecciones.servicioDet.SECOBRO  + " = ? , " // "secobro";
+					+ Colecciones.servicioDet.IDEMPRESA  + " = ? , " // "idempresa";
+					+ Colecciones.servicioDet.ID_LISTA_POR_PESO  + " = ? , " // "idlistapeso";
+					+ Colecciones.servicioDet.ID_LISTA_POR_VOLUMEN  + " = ? , " // "idlistavol";
+					+ Colecciones.servicioDet.ID_LISTA_POR_VALOR  + " = ? , " // "idlistavalor";
+					+ Colecciones.servicioDet.PRECIO_POR_PESO  + " = ? , " // "preciopeso";
+					+ Colecciones.servicioDet.PRECIO_POR_VOLUMEN  + " = ? , " // "preciovol";
+					+ Colecciones.servicioDet.PRECIO_POR_VALOR  + " = ? " // "preciovalor";
+					+ " WHERE " + Colecciones.servicioDet.ID + " = ?";					 
+
+	private static final String SQL_DELETE = 
+			"DELETE FROM " + Colecciones.servicioDet.NOMBRE_TABLA
+			+ " WHERE " + Colecciones.servicioDet.ID + " = ?" ;
+	
+	private static final String SQL_DELETE_BASE = 
+			"DELETE FROM " + Colecciones.servicioDet.NOMBRE_TABLA;
+
+	@Override
+	public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		Integer registrosAfectados = 0;
+		ServicioDet servicioDet = new ServicioDet();
+		ServicioDet retorno = null;
+		servicioDet = (ServicioDet) o;
+		String auxId="";
+		
+		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		
+		ps=cnn.prepareStatement(SQL_INSERT);
+		auxId = Tools.newId();
+		
+		ps.setString(1, servicioDet.getIdServDet());
+		ps.setString(2, servicioDet.getIdServicio());
+		ps.setString(3,servicioDet.getLineaDetalle());
+		ps.setDouble(4,servicioDet.getCantidad());
+		ps.setString(5, servicioDet.getReferencia());
+		ps.setString(6, servicioDet.getDescripcionenvio());
+		ps.setDouble(7, servicioDet.getValorDeclarado());
+		ps.setDouble(8, servicioDet.getPeso());
+		ps.setDouble(9, servicioDet.getLargo());
+		ps.setDouble(10, servicioDet.getAncho());
+		ps.setDouble(11, servicioDet.getAlto());
+		ps.setDouble(12, servicioDet.getVolumen());
+		ps.setString(13, servicioDet.getIdListaPrecio());
+		ps.setDouble(14, servicioDet.getPrecioEnvio());		
+		ps.setDouble(15, servicioDet.getPorcentajeSeguro());
+		ps.setDouble(16, servicioDet.getMontoSeguro());
+		ps.setDouble(17, servicioDet.getPorcentajeDto());
+		ps.setDouble(18, servicioDet.getMontoDescuento());
+		ps.setDouble(19, servicioDet.getMontoTotal());
+		ps.setBoolean(20, servicioDet.getSeDespacho());
+		ps.setBoolean(21, servicioDet.getSeCobro());
+		ps.setString(22,servicioDet.getEmpresa().getIdEmpresa());
+		ps.setString(23, servicioDet.getIdListaPeso());
+		ps.setString(24, servicioDet.getIdListaVol());
+		ps.setString(25, servicioDet.getIdListaValor());
+		ps.setDouble(26,servicioDet.getPrecioPeso());
+		ps.setDouble(27, servicioDet.getPrecioVol());
+		ps.setDouble(28, servicioDet.getPrecioValor());
+				
+		registrosAfectados = ps.executeUpdate();
+		
+		if(registrosAfectados>0) {
+			servicioDet.setIdServicio(auxId);
+			
+			
+			retorno = servicioDet;
+		}
+		
+		Conex.close(ps);
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+		
+		log.info("Retorno todo el objeto a darse de alta con los datos agregados " + retorno.toString());
+		return retorno;
+	}
+
+	@Override
+	public boolean ModificarDatos(Object o, Usuario usuario) throws SQLException {
+		Connection cnn = null;
+		PreparedStatement ps = null;		
+		Integer registrosAfectados = 0;
+		
+		//Defino un objeto cliente 
+		ServicioDet servicioDet = new ServicioDet();
+		//le casteo el objeto o de los parametros
+		servicioDet = (ServicioDet) o;
+		Boolean retorno = false;
+//		
+//		//si existe una conexxion transaccional 
+		cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);
+		
+
+		ps = cnn.prepareStatement(SQL_UPDATE);
+		
+		
+		ps.setString(1, servicioDet.getIdServicio());
+		ps.setString(2,servicioDet.getLineaDetalle());
+		ps.setDouble(3,servicioDet.getCantidad());
+		ps.setString(4, servicioDet.getReferencia());
+		ps.setString(5, servicioDet.getDescripcionenvio());
+		ps.setDouble(6, servicioDet.getValorDeclarado());
+		ps.setDouble(7, servicioDet.getPeso());
+		ps.setDouble(8, servicioDet.getLargo());
+		ps.setDouble(9, servicioDet.getAncho());
+		ps.setDouble(10, servicioDet.getAlto());
+		ps.setDouble(11, servicioDet.getVolumen());
+		ps.setString(12, servicioDet.getIdListaPrecio());
+		ps.setDouble(13, servicioDet.getPrecioEnvio());		
+		ps.setDouble(14, servicioDet.getPorcentajeSeguro());
+		ps.setDouble(15, servicioDet.getMontoSeguro());
+		ps.setDouble(16, servicioDet.getPorcentajeDto());
+		ps.setDouble(17, servicioDet.getMontoDescuento());
+		ps.setDouble(18, servicioDet.getMontoTotal());
+		ps.setBoolean(19, servicioDet.getSeDespacho());
+		ps.setBoolean(20, servicioDet.getSeCobro());
+		ps.setString(21,servicioDet.getEmpresa().getIdEmpresa());
+		ps.setString(22, servicioDet.getIdListaPeso());
+		ps.setString(23, servicioDet.getIdListaVol());
+		ps.setString(24, servicioDet.getIdListaValor());
+		ps.setDouble(25,servicioDet.getPrecioPeso());
+		ps.setDouble(26, servicioDet.getPrecioVol());
+		ps.setDouble(27, servicioDet.getPrecioValor());
+		
+		ps.setString(28, servicioDet.getIdServDet());
+		
+		registrosAfectados = ps.executeUpdate();
+		
+		retorno=registrosAfectados>0?true:false;
+		
+		Conex.close(ps);
+		
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+//		
+		log.info("Se realizo la modificacion del servicio Detalle " + servicioDet.toString());
+//		
+		return retorno;
+	}
+
+	@Override
+	public boolean BorrarDatos(Object o, Usuario usuario) throws SQLException {
+		Connection cnn = null;
+		PreparedStatement ps = null;		
+		Integer registrosAfectados = 0;
+		
+//		//Defino un objeto cliente 
+		ServicioDet servicioDet = new ServicioDet();
+//		
+//		//le casteo el objeto o de los parametros
+		servicioDet = (ServicioDet) o;
+		Boolean retorno = false;
+//		
+//		//si existe una conexxion transaccional 
+		cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);	
+//		
+		ps = cnn.prepareStatement(SQL_DELETE);
+		ps.setString(1, servicioDet.getIdServDet());
+////		revisarlineacodigoarriba
+		registrosAfectados = ps.executeUpdate();
+//		
+		retorno=registrosAfectados>0?true:false;
+//		
+		Conex.close(ps);
+//		
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+//		
+		log.info("Se realizo la baja del service " + servicioDet.toString());
+		
+		return retorno;
+	}
+	
+	
+	public boolean BorrarDatos(Servicio servicio, Usuario usuario) throws SQLException {
+		Connection cnn = null;
+		PreparedStatement ps = null;		
+		Integer registrosAfectados = 0;
+		
+		Boolean retorno = false;
+//		
+//		//si existe una conexxion transaccional 
+		cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);	
+//		
+		ps = cnn.prepareStatement(SQL_DELETE_BASE + " WHERE " + BY_IDSERVICIO);
+		ps.setString(1, servicio.getIdServicio());
+////		revisarlineacodigoarriba
+		registrosAfectados = ps.executeUpdate();
+//		
+		retorno=registrosAfectados>0?true:false;
+//		
+		Conex.close(ps);
+//		
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+//		
+		log.info("Se realizo la baja del detalle del servicio " + servicio.toString());
+		
+		return retorno;
+	}
+
+
+	@Override
+	public Object CargarClase(Object o, Usuario usuario) throws SQLException {
+		ServicioDet servicioDet = null;
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		
+		servicioDet=(ServicioDet)o;
+		
+		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		
+		ps=cnn.prepareStatement(SQL_BASE + " WHERE "  + BY_ID );
+		ps.setString(1, servicioDet.getIdServicio());
+		rs=ps.executeQuery();
+		
+		while(rs.next()) {
+			CargarDatos(servicioDet, rs, usuario);
+		}
+		
+		Conex.close(rs);
+		Conex.close(ps);
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+		
+		return (Object) servicioDet;
+	}
+	
+
+
+	@Override
+	public List<?> Listar(Usuario usuario) throws SQLException {
+		List<ServicioDet> listaServicioDet = new ArrayList<ServicioDet>();
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		ServicioDet servicioDet = null;
+//		
+		try {
+//			
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+//			
+			ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_IDEMPRESA);
+			ps.setString(1, usuario.getEmpresa().getIdEmpresa());
+			rs=ps.executeQuery();
+			while(rs.next()) {
+				servicioDet=new ServicioDet();
+				CargarDatos(servicioDet,rs,usuario);
+				listaServicioDet.add(servicioDet);
+			}
+		} catch(Exception e) {
+			log.error("Error al generar la lista de servicios Detalle - " + e.getMessage() 
+			+ e.getCause());
+			listaServicioDet = null ;
+//			
+		}finally{
+			Conex.close(rs);
+			Conex.close(ps);
+			if(connTrans == null) {
+				Conex.close(cnn);
+			}
+		}
+	
+//		
+//		log.debug("Se genero la lista de choferes " + listaChoferes);
+		
+		return listaServicioDet;
+	}
+
+	public List<ServicioDet> ListarPorServicio (Servicio servicio, Usuario usuario ){
+		List<ServicioDet> listaServicioDet = new ArrayList<ServicioDet>();
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		ServicioDet servicioDet = null;
+//		
+		try {
+//			
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+//			
+			ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_IDSERVICIO);
+			ps.setString(1,servicio.getIdServicio());
+			rs=ps.executeQuery();
+			while(rs.next()) {
+				servicioDet=new ServicioDet();
+				CargarDatos(servicioDet,rs,usuario);
+				listaServicioDet.add(servicioDet);
+			}
+		} catch(Exception e) {
+			log.error("Error al generar la lista de servicios Detalle por Servicio - " + e.getMessage() 
+			+ e.getCause());
+			listaServicioDet = null ;
+//			
+		}finally{
+			Conex.close(rs);
+			Conex.close(ps);
+			if(connTrans == null) {
+				Conex.close(cnn);
+			}
+		}
+	
+//		
+//		log.debug("Se genero la lista de choferes " + listaChoferes);
+		
+		return listaServicioDet;
+	}
+	
+
+	private void CargarDatos(ServicioDet sd, ResultSet rs, Usuario usuario) throws SQLException {
+		Empresa emp = new Empresa();
+		EmpresaDAO eD = new EmpresaDAO();
+		
+		emp.setIdEmpresa(rs.getString(Colecciones.servicioDet.IDEMPRESA));
+		
+		emp=eD.cargarClase(emp.getIdEmpresa(), Colecciones.Empresas.ID);
+		
+		sd.setIdServDet(rs.getString(Colecciones.servicioDet.ID));
+		sd.setIdServicio(rs.getString(Colecciones.servicioDet.IDSERVICIO));;
+		sd.setLineaDetalle(rs.getString(Colecciones.servicioDet.LINEADETALLE)); 
+		sd.setCantidad(rs.getDouble(Colecciones.servicioDet.CANTIDAD));
+		sd.setReferencia(rs.getString(Colecciones.servicioDet.REFERENCIA));
+		sd.setDescripcionenvio(rs.getString(Colecciones.servicioDet.DESCRIPCIONENVIO));
+		sd.setValorDeclarado(rs.getDouble(Colecciones.servicioDet.VALORDECLARADO)); 
+		sd.setPeso(rs.getDouble(Colecciones.servicioDet.PESO));
+		sd.setLargo(rs.getDouble(Colecciones.servicioDet.LARGO));
+		sd.setAncho(rs.getDouble(Colecciones.servicioDet.ANCHO));
+		sd.setAlto(rs.getDouble(Colecciones.servicioDet.ALTO));
+		sd.setVolumen(rs.getDouble(Colecciones.servicioDet.VOLUMEN));
+		sd.setIdListaPrecio(rs.getString(Colecciones.servicioDet.IDLISTAPRECIO));
+		sd.setPrecioEnvio(rs.getDouble(Colecciones.servicioDet.PRECIOENVIO));
+		sd.setPorcentajeSeguro(rs.getDouble(Colecciones.servicioDet.PORCENTAJESEGURO));
+		sd.setMontoSeguro(rs.getDouble(Colecciones.servicioDet.MONTOSEGURO));;
+		sd.setPorcentajeDto(rs.getDouble(Colecciones.servicioDet.PORCENTAJEDTO));
+		sd.setMontoDescuento(rs.getDouble(Colecciones.servicioDet.MONTODESCUENTO));
+		sd.setMontoTotal(rs.getDouble(Colecciones.servicioDet.MONTOTOTAL));
+		sd.setSeDespacho(rs.getBoolean(Colecciones.servicioDet.SEDESPACHO));
+		sd.setSeCobro(rs.getBoolean(Colecciones.servicioDet.SECOBRO)); 
+		sd.setEmpresa(emp);
+		sd.setIdListaPeso(rs.getString(Colecciones.servicioDet.ID_LISTA_POR_PESO));
+		sd.setIdListaVol(rs.getString(Colecciones.servicioDet.ID_LISTA_POR_VOLUMEN));
+		sd.setIdListaValor(rs.getString(Colecciones.servicioDet.ID_LISTA_POR_VALOR));
+		sd.setPrecioPeso(rs.getDouble(Colecciones.servicioDet.PRECIO_POR_PESO));
+		sd.setPrecioVol(rs.getDouble(Colecciones.servicioDet.PRECIO_POR_VOLUMEN));
+		sd.setPrecioValor(rs.getDouble(Colecciones.servicioDet.PRECIO_POR_VALOR));
+		
+	}
+
+}

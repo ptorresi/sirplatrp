@@ -157,7 +157,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				+ " WHERE " + Colecciones.servicio.ID + " = ?";
 		
 		private static final String SQL_DELETE = 
-				"DELETE FROM " + Colecciones.choferes.NOMBRE_TABLA
+				"DELETE FROM " + Colecciones.servicio.NOMBRE_TABLA
 				+ " WHERE " + Colecciones.servicio.ID + " = ?" ;
 
 		
@@ -245,8 +245,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 //			
 //			//si existe una conexxion transaccional 
 			cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);
-			String auxId="";
-			auxId = Tools.newId();
+			
 
 			ps = cnn.prepareStatement(SQL_UPDATE);
 			

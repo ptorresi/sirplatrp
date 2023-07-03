@@ -120,6 +120,12 @@ public class Colecciones implements Serializable {
 		public static final String SEDESPACHO = "sedespacho";
 		public static final String SECOBRO = "secobro";
 		public static final String IDEMPRESA = "idempresa";
+		public static final String ID_LISTA_POR_PESO = "idlistapeso";
+		public static final String ID_LISTA_POR_VOLUMEN = "idlistavol";
+		public static final String ID_LISTA_POR_VALOR = "idlistavalor";
+		public static final String PRECIO_POR_PESO = "preciopeso";
+		public static final String PRECIO_POR_VOLUMEN = "preciovol";
+		public static final String PRECIO_POR_VALOR = "preciovalor";
 
 	}
 	//TODO Hacer Coleccion para listaPreciosDetalle
@@ -231,4 +237,11 @@ public class Colecciones implements Serializable {
 	
 	public static final String NUEVO_SERVICIO = "NUEVOSERVICIO";
 	public static final String NUEVO_DESPACHO = "NUEVODESPACHO";
+	
+	public static final Integer PESO = 2;
+	public static final Integer VOLUMEN = 1;
+	public static final Integer VALOR = 3;
 }
+//let uno = 1  //Volumen
+//let dos = 2 //peso
+//let tres = 3 //valor
