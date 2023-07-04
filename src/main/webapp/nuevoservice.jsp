@@ -103,10 +103,8 @@
 	
 				<div class="d-grid" style="justify-content: center;">
 					<div class="">
-						<h6>Numero Servicio:</h6>
-						<h6>(tabla configuracion)</h6>
+						
 	
-						<p id="diaHoy"></p>
 						<p class="btn" title="Detalles Servicio" data-bs-toggle="modal"
 							data-bs-placement="top" data-bs-target="#modalServicioDetalle" onclick="btnNuevoServiceModal()">
 							<i class='bx bxs-plus-circle'></i>
@@ -135,6 +133,17 @@
 							<th data-priority="1">CantBultos</th>
 							<th data-priority="1">Descripcion</th>
 							<th data-priority="3">Magnitud</th>
+							<th hidden=true>idLista</th>
+    						<th hidden=true>Vol</th>
+    						 <th hidden=true>Peso</th>
+    						<th hidden=true>Valor</th>
+      						<th hidden=true>Porcentaje Desc</th>
+      						<th hidden=true>porc seg</th>
+      						<th hidden=true>porc iva</th>
+      						<th hidden=true>m seguro</th>
+      						<th hidden=true>m desc</th>
+       						<th></th>
+    						
 							<th data-priority="2">Precio</th>
 							<th data-priority="5">Acciones</th>
 		
@@ -317,12 +326,7 @@
 		});
 		</script>
 
-		<script type="text/javascript">
-		const hoy = new Date();
-		const formatoComoQuiero = hoy.toLocaleString();
-		  document.getElementById("diaHoy").innerText = formatoComoQuiero;
-
-</script>
+	
  <script
       src="https://kit.fontawesome.com/bd12a30214.js"
       crossorigin="anonymous"

@@ -45,6 +45,9 @@ var txtTotal = document.getElementById("txtTotal");
 var tm = "";
 
 
+
+
+
 function BuscarClienteServicio(btn) {
 
 	let tipobusqueda = document.getElementById('tipoBusqueda');
@@ -334,6 +337,7 @@ function seleccionarPrecioParaCalculo(cmbMonto, idSelList, tipo ){
 	montoParaCalculo = cmbMonto.options[cmbMonto.selectedIndex].text;
 	txtTotal.value = cmbMonto.options[cmbMonto.selectedIndex].text;
 	idListaSeleccionada=idSelList;
+	//SWITCH NO ANDA. ABAJO SI ANDA
 	switch(tipo){
 		case '2':
 			tm = "Peso";
@@ -356,16 +360,20 @@ function seleccionarPrecio() {
 	if (document.getElementById('checkPeso').checked) {
 //		
 		seleccionarPrecioParaCalculo(txtCobrarPeso,idListaSelectPeso,2);
-		
+					tm = "Peso";
+
 	}
 	if (document.getElementById('checkVolumen').checked) {
 		
 		seleccionarPrecioParaCalculo(txtCobrarVol,idListaSelectVolumen,1);
+					tm = "Volumen";
+
 	}
 	if (document.getElementById('checkValor').checked) {
 
 		
 		seleccionarPrecioParaCalculo(txtCobrarValor,idListaSelectValor,3);
+					tm = "Valor";
 
 	}
 
@@ -410,7 +418,8 @@ const accederAcamposParaGuardar = () => {
 	let txtMontoSeguro = document.getElementById('txtMontoSeguro').value;
 	let txtDescuento =  document.getElementById('txtDescuento').value;
 	let txtMontoDescuento =  document.getElementById('txtMontoDescuento').value;
-	
+	let txtMontoIva = document.getElementById("txtMontoIva").value
+	let txtIva = document.getElementById("txtIva").value
 	//	let carro = {
 	// "color": "rojo",
 	// "typo": "cabrio",
@@ -431,12 +440,14 @@ const accederAcamposParaGuardar = () => {
 		"ancho": txtAncho,
 		"alto": txtAlto,
 		"volumen": txtVolumen,
-		"idListaPrecio": idListaSeleccionada,
+		"cidListaPrecio": idListaSeleccionada,
 		"precioEnvio":montoParaCalculo,
 		"porcentajeSeguro": txtSeguro,
 		"montoSeguro": txtMontoSeguro,
 		"porcentajeDto": txtDescuento,
 		"montoDescuento": txtMontoDescuento,
+		"montoIva": txtMontoIva,
+		"porcentajeIva": txtIva,
 		"empresa": idEmpresa,
 		"bultos": Number(txtCantidadBultos),
 		"descripcion": txtDescripcionEnvio,
@@ -510,9 +521,85 @@ function armarListaDetallePedido(memo) {
 		let nuevoTextMag = document.createTextNode(item.tmag)
 		nuevaMag.appendChild(nuevoTextMag)
 		nuevaFila.appendChild(nuevaMag)
+  
+        // HIDDEN DE ID
+        let nuevoId = document.createElement("td")
+		let nuevoTextid = document.createTextNode(item.cidListaPrecio)
+		nuevoId.className += "visually-hidden"
+		nuevoId.appendChild(nuevoTextid)
+		nuevaFila.appendChild(nuevoId)
+		
+		//hidden volumen
+		
+		let nuevoVol = document.createElement("td")
+		let nuevoTextVol = document.createTextNode(item.volumen)
+		nuevoVol.className += "visually-hidden"
+		nuevoVol.appendChild(nuevoTextVol)
+		nuevaFila.appendChild(nuevoVol)
 
-
-
+       // hidden peso
+       
+		let nuevoP = document.createElement("td")
+		let nuevoTextP = document.createTextNode(item.peso)
+		nuevoP.className += "visually-hidden"
+		nuevoP.appendChild(nuevoTextP)
+		nuevaFila.appendChild(nuevoP)
+        //hidden valor
+        
+        let nuevoV = document.createElement("td")
+		let nuevoTextV = document.createTextNode(item.valorDeclarado)
+		nuevoV.className += "visually-hidden"
+		nuevoV.appendChild(nuevoTextV)
+		nuevaFila.appendChild(nuevoV)
+      
+      
+      //porcentaje dto hidden 
+        let nuevoPDTO = document.createElement("td")
+		let nuevoTextPDTO = document.createTextNode(item.porcentajeDto)
+		nuevoPDTO.className += "visually-hidden"
+		nuevoPDTO.appendChild(nuevoTextPDTO)
+		nuevaFila.appendChild(nuevoPDTO)
+		
+		//porcentaje seg 
+ 
+        let nuevoPSeg = document.createElement("td")
+		let nuevoTextPSEG = document.createTextNode(item.porcentajeSeguro)
+		nuevoPSeg.className += "visually-hidden"
+		nuevoPSeg.appendChild(nuevoTextPSEG)
+		nuevaFila.appendChild(nuevoPSeg)
+       
+       //porcentaje iva 
+ 
+        let nuevoPIVA = document.createElement("td")
+		let nuevoTextPiva = document.createTextNode(item.porcentajeIva)
+		nuevoPIVA.className += "visually-hidden"
+		nuevoPIVA.appendChild(nuevoTextPiva)
+		nuevaFila.appendChild(nuevoPIVA)
+      
+      //m seg
+      
+ 
+        let nuevoMSEG = document.createElement("td")
+		let nuevoTextMSEG = document.createTextNode(item.montoSeguro)
+		nuevoMSEG.className += "visually-hidden"
+		nuevoMSEG.appendChild(nuevoTextMSEG)
+		nuevaFila.appendChild(nuevoMSEG)
+		
+		 //m desc
+      
+ 
+        let nuevoMDESC = document.createElement("td")
+		let nuevoTextMDESC = document.createTextNode(item.montoDescuento)
+		nuevoMDESC.className += "visually-hidden"
+		nuevoMDESC.appendChild(nuevoTextMDESC)
+		nuevaFila.appendChild(nuevoMDESC)
+		
+		//m iva
+		 let nuevoMIVA= document.createElement("td")
+		let nuevoTextMIVA = document.createTextNode(item.montoIva)
+		nuevoMIVA.className += "visually-hidden"
+		nuevoMIVA.appendChild(nuevoTextMIVA)
+		nuevaFila.appendChild(nuevoMIVA)
 		// Columna total
 
 		let nuevaTotal = document.createElement("td")
@@ -735,7 +822,8 @@ async function altaNuevoServicio(){
 	NuevoServ.montoServicio = document.getElementById('txtTotalServicio').value,
 	NuevoServ.cantidadBultos = document.getElementById('txtTotalBultos').value,
 	NuevoServ.montoTotal = document.getElementById('txtTotalCobrar').value;
-	
+  	NuevoServ.fecha = ""
+
 	memorias.forEach( (element)=>{
 		NuevoDet.idServDet= element.idServDet;
 		NuevoDet.idServicio= element.idServicio;

@@ -119,8 +119,9 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.servicio.MONTO_SEGURO + " , "
 				+ Colecciones.servicio.MONTO_SERVICIO + " , "
 				+ Colecciones.servicio.CANTIDAD_BULTOS + " , "
-				+ Colecciones.servicio.MONTO_TOTAL +
-				" ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+				+ Colecciones.servicio.MONTO_TOTAL + " , "
+				+ Colecciones.servicio.FECHA_SERVICIO +
+				" ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURDATE())";
 		
 //EL UPDATE Y DELETE TODAVIA NO LO TOQUE, ME ESTOY CENTRANDO AHORA EN EL ALTA.
 		private static final String SQL_UPDATE = 
