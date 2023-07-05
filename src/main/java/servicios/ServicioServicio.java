@@ -33,6 +33,7 @@ import database.ListaPrecioDAO;
 import database.ListaPrecioDetalleDAO;
 import database.MovilesDAO;
 import database.ServicioDAO;
+import database.ServicioDetalleDAO;
 import database.UbicacionDAO;
 import database.UsuarioDAO;
 import entities.*;
@@ -79,6 +80,8 @@ public class ServicioServicio implements Serializable {
 	    Cliente origen = new Cliente();
 	    Cliente destino = new Cliente();
 	    ClienteDAO cliD = new ClienteDAO();
+	    ServicioDAO sDAO = new ServicioDAO();
+	    ServicioDetalleDAO sDetDAO = new ServicioDetalleDAO();
 	    
 	    try {
 	      
@@ -126,28 +129,82 @@ public class ServicioServicio implements Serializable {
 	        
 	        //..
 	        
-	        servicio.setAlicSeguro(bServicio.getAlicSeguro());
-	        servicio.setMontoSeguro(bServicio.getMontoSeguro());
-	        servicio.setAlicIva(bServicio.getAlicIva());
-	        servicio.setMontoIva(bServicio.getMontoIva());
-	        servicio.setAlicDescuento(bServicio.getAlicDescuento());
-	        servicio.setMontoDescuento(bServicio.getMontoDescuento());
-	        
+	        servicio.setAlicSeguro(cabeceraServicio.get(Colecciones.servicio.PORCENTAJE_SEGURO).getAsDouble());
+	        servicio.setMontoSeguro(cabeceraServicio.get(Colecciones.servicio.MONTO_SEGURO).getAsDouble());
+	        servicio.setAlicIva(cabeceraServicio.get(Colecciones.servicio.PORCENTAJE_IVA).getAsDouble());
+	        servicio.setMontoIva(cabeceraServicio.get(Colecciones.servicio.MONTO_IVA).getAsDouble());
+	        servicio.setAlicDescuento(cabeceraServicio.get(Colecciones.servicio.PORCENTAJE_DESCUENTO).getAsDouble());
+	        servicio.setMontoDescuento(cabeceraServicio.get(Colecciones.servicio.MONTO_DESCUENTO).getAsDouble());
+	        servicio.setCantidadBultos(cabeceraServicio.get(Colecciones.servicio.CANTIDAD_BULTOS).getAsInt());
+	        servicio.setNota(cabeceraServicio.get(Colecciones.servicio.NOTA).getAsString());
+	        servicio.setEstadoCobro(cabeceraServicio.get(Colecciones.servicio.ESTADOCOBRO).getAsString());
+	        servicio.setEstadoDespacho(cabeceraServicio.get(Colecciones.servicio.ESTADODESPACHO).getAsString());
+	        servicio.setSeFracciona(cabeceraServicio.get(Colecciones.servicio.SEFRACCIONA).getAsBoolean());
 	        
 	        //abrir transaccion
 	        try {
-				Connection cnn = Conex.getConnection(true);
-				
+	        	Connection cnn = null;
+	        	cnn = Conex.getConnection(true);
+	        	sDAO.setConnTrans(cnn);
 				//guardar los datos de cabecera
 				
-				//servicio = sDAO.altaservicio(servicio);
+	        	
+	        	 servicio = (Servicio) sDAO.AgregarDatos(servicio, usuarioLogin);
+
+	        	    // Obtener el ID de la cabecera del servicio
+	        	    String idCabeceraServicio = servicio.getIdServicio();
+
+	        	    for (JsonElement detalleElement : detalleServicio) {
+	        	        JsonObject detalleObj = detalleElement.getAsJsonObject();
+
+	        	        ServicioDet detalle = new ServicioDet();
+		        	    String idServDet = detalle.getIdServDet();
+
+	        	        // Asignar valores al objeto Detalle
+	        	        detalle.setIdServicio(idCabeceraServicio);
+	        	        detalle.setAlto(detalleObj.get(Colecciones.servicioDet.ALTO).getAsDouble());
+	        	        detalle.setAncho(detalleObj.get(Colecciones.servicioDet.ANCHO).getAsDouble());
+	        	        detalle.setCantidad(detalleObj.get(Colecciones.servicioDet.CANTIDAD).getAsDouble());
+	        	        detalle.setDescripcionenvio(detalleObj.get(Colecciones.servicioDet.DESCRIPCIONENVIO).getAsString());
+	        	        //aca iria empresa, no sabria como ponerla
+	        	        detalle.setIdListaPeso(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_PESO).getAsString());
+	        	        detalle.setIdListaValor(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_VALOR).getAsString());
+	        	        detalle.setIdListaVol(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_VOLUMEN).getAsString());
+	        	        detalle.setIdServDet(idServDet);
+	        	        detalle.setLargo(detalleObj.get(Colecciones.servicioDet.LARGO).getAsDouble());
+	        	        detalle.setLineaDetalle(detalleObj.get(Colecciones.servicioDet.LINEADETALLE).getAsString());
+	        	        detalle.setMontoDescuento(detalleObj.get(Colecciones.servicioDet.MONTODESCUENTO).getAsDouble());
+	        	        detalle.setMontoSeguro(detalleObj.get(Colecciones.servicioDet.MONTOSEGURO).getAsDouble());
+	        	        detalle.setMontoTotal(detalleObj.get(Colecciones.servicioDet.MONTOTOTAL).getAsDouble());
+	        	        detalle.setPeso(detalleObj.get(Colecciones.servicioDet.PESO).getAsDouble());
+	        	        detalle.setPorcentajeDto(detalleObj.get(Colecciones.servicioDet.PORCENTAJEDTO).getAsDouble());
+	        	        detalle.setPorcentajeSeguro(detalleObj.get(Colecciones.servicioDet.PORCENTAJESEGURO).getAsDouble());
+	        	        detalle.setPrecioEnvio(detalleObj.get(Colecciones.servicioDet.PRECIOENVIO).getAsDouble());
+	        	        detalle.setPrecioPeso(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_PESO).getAsDouble());
+	        	        detalle.setPrecioValor(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_VALOR).getAsDouble());
+	        	        detalle.setPrecioVol(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_VOLUMEN).getAsDouble());
+	        	        detalle.setReferencia(detalleObj.get(Colecciones.servicioDet.REFERENCIA).getAsString());
+	        	        detalle.setSeCobro(detalleObj.get(Colecciones.servicioDet.SECOBRO).getAsBoolean());
+	        	        detalle.setSeDespacho(detalleObj.get(Colecciones.servicioDet.SEDESPACHO).getAsBoolean());
+	        	        detalle.setValorDeclarado(detalleObj.get(Colecciones.servicioDet.VALORDECLARADO).getAsDouble());
+	        	        detalle.setVolumen(detalleObj.get(Colecciones.servicioDet.VOLUMEN).getAsDouble());
+	        	        
+
+	        	        
+	        	        // Agregar el detalle a la base de datos
+	        	        sDetDAO.AgregarDatos(detalle, usuarioLogin);
+	        	    }
+
+	        	    // Cerrar transacción
+	        	    cnn.commit();
+	        	    log.debug("Transacción completada con éxito");				
 				
-				// devuelve el id_cabecera
 				
 				
 			} catch (SQLException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
+				
 			}
 	        
 	        
