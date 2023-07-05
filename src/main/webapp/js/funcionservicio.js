@@ -777,6 +777,7 @@ async function altaNuevoServicio(){
 	
 	let NuevoServ = new Object();
 	let NuevoDet = [];
+	let det = new Object();
 	//let nroServicioAux = "000252";
 	
 //	ServicioDet = new Object();
@@ -825,31 +826,39 @@ async function altaNuevoServicio(){
   	NuevoServ.fecha = ""
 
 	memorias.forEach( (element)=>{
-		NuevoDet.idServDet= element.idServDet;
-		NuevoDet.idServicio= element.idServicio;
-		NuevoDet.lineaDetalle= element.lineaDetalle;
-		NuevoDet.cantidad = element.cantidad;
-		NuevoDet.referencia = '' ;
-		NuevoDet.descripcionenvio = element.descripcionenvio;
-		NuevoDet.valorDeclarado = element.valorDeclarado;
-		NuevoDet.peso= element.peso;
-		NuevoDet.largo= element.largo;
-		NuevoDet.ancho= element.ancho;
-		NuevoDet.alto= element.alto;
-		NuevoDet.volumen= element.volumen;
-		NuevoDet.idListaPrecio= element.idListaPrecio;
-		NuevoDet.precioEnvio= element.precioEnvio;
-		NuevoDet.porcentajeSeguro= element.porcentajeSeguro;
-		NuevoDet.montoSeguro= element.montoSeguro;
-		NuevoDet.porcentajeDto= element.porcentajeDto;
-		NuevoDet.montoDescuento= element.montoDescuento;
-		NuevoDet.montoTotal= element.total;
-		NuevoDet.seDespacho=0;
-		NuevoDet.seCobro=0; 
-		NuevoDet.empresa= element.empresa;
+		det.idServDet= element.idServDet;
+		det.idServicio= element.idServicio;
+		det.lineaDetalle= element.lineaDetalle;
+		det.cantidad = element.cantidad;
+		det.referencia = '' ;
+		det.descripcionenvio = element.descripcionenvio;
+		det.valorDeclarado = element.valorDeclarado;
+		det.peso= element.peso;
+		det.largo= element.largo;
+		det.ancho= element.ancho;
+		det.alto= element.alto;
+		det.volumen= element.volumen;
+		det.idListaPrecio= element.idListaPrecio;
+		det.precioEnvio= element.precioEnvio;
+		det.porcentajeSeguro= element.porcentajeSeguro;
+		det.montoSeguro= element.montoSeguro;
+		det.porcentajeDto= element.porcentajeDto;
+		det.montoDescuento= element.montoDescuento;
+		det.montoTotal= element.total;
+		det.seDespacho=0;
+		det.seCobro=0; 
+		det.empresa= element.empresa;
 		
+		NuevoDet.push(det);
 		
 	})
+	
+	let jsonData = {
+		servicio: NuevoServ,
+		servicioDet: NuevoDet
+	};
+	
+	
 	
 //	"idServDet":'',
 //		"idServicio":'',
@@ -883,7 +892,7 @@ async function altaNuevoServicio(){
 			'Accept': 'application/json',
 			'Content-type': 'application/json'
 		},
-		body: JSON.stringify(NuevoServ)
+		body: JSON.stringify(jsonData)
 	})
 	
 	let dato = await response.json();

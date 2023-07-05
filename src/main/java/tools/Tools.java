@@ -16,6 +16,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 
 public class Tools {
 	public static String newId() {
@@ -85,4 +86,12 @@ public class Tools {
 	    BufferedReader reader = new BufferedReader(new InputStreamReader(req.getInputStream()));
 	    jsonCadena = reader.readLine();
 		return new Gson().fromJson(jsonCadena, destino);
-	}}
+	}
+
+	public static <T> JsonObject JsonReciber(HttpServletRequest req, HttpServletResponse res) throws IOException {
+		BufferedReader reader = req.getReader();
+		JsonObject jsonObject = (JsonObject) new Gson().fromJson(reader, JsonObject.class);
+		
+		return jsonObject;
+	}
+}

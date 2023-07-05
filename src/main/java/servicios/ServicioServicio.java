@@ -4,11 +4,13 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.Serializable;
+import java.sql.Connection;
 import java.sql.Date;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
@@ -18,7 +20,9 @@ import javax.servlet.http.HttpSession;
 import org.apache.bcel.generic.IF_ACMPEQ;
 import org.apache.log4j.Logger;
 
-import com.google.gson.Gson;
+
+import com.google.gson.*;
+
 
 import colecciones.Colecciones;
 import database.BultoDAO;
@@ -69,6 +73,7 @@ public class ServicioServicio implements Serializable {
 	
 	public static void altaNuevoServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 	    BeanServicio bServicio = new BeanServicio();
+	    JsonObject jServicio = new JsonObject();
 	    Servicio servicio = new Servicio();
 	    Configuracion config = new Configuracion();
 	    Cliente origen = new Cliente();
@@ -77,9 +82,14 @@ public class ServicioServicio implements Serializable {
 	    
 	    try {
 	      
-	        bServicio = Tools.JsonReciber(req, BeanServicio.class);
+	        jServicio = Tools.JsonReciber(req, resp);
+	        JsonObject cabeceraServicio = jServicio.getAsJsonObject("servicio");
+	        JsonArray detalleServicio = jServicio.getAsJsonArray("servicioDet");
 	        
-	        log.debug(bServicio.toString());
+	        
+	        
+	        log.debug(cabeceraServicio.toString());
+	        log.debug(detalleServicio.toString());
 	        
 	        //Pedir numero de servicio
 	        
@@ -89,7 +99,7 @@ public class ServicioServicio implements Serializable {
 	        
 	        //servicio.setNroservicio(numeroServicio);
 	       
-	        origen.setIdCliente(bServicio.getIdclienteremite());
+	        origen.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString());
 	        try {
 				origen=(Cliente) cliD.CargarClase(origen, usuarioLogin);
 			} catch (SQLException e) {
@@ -100,7 +110,7 @@ public class ServicioServicio implements Serializable {
 	        servicio.setOrigen(origen);
 	        
 	        
-	        destino.setIdCliente(bServicio.getIdclienteremite());
+	        destino.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEDESTINO).getAsString());
 	        try {
 	        	destino=(Cliente) cliD.CargarClase(origen, usuarioLogin);
 			} catch (SQLException e) {
@@ -108,12 +118,11 @@ public class ServicioServicio implements Serializable {
 				log.error("Error al cargar lo datos del remitente" + e.getMessage()+ " " + e.getCause());
 			}
 	        
-	        
 	        servicio.setDestino(destino);
 	        //..
-	        servicio.setFechasolicitud((Date) Tools.DiaDeHoy());
-	        servicio.setNroservicio(bServicio.getNroservicio());
-	        servicio.setMontoTotal(bServicio.getMontoTotal());
+	       // servicio.setFechasolicitud((Date) Tools.DiaDeHoy());
+	        servicio.setNroservicio(numeroServicio);
+	        servicio.setMontoTotal(cabeceraServicio.get(Colecciones.servicio.MONTO_TOTAL).getAsDouble());
 	        
 	        //..
 	        
@@ -124,45 +133,40 @@ public class ServicioServicio implements Serializable {
 	        servicio.setAlicDescuento(bServicio.getAlicDescuento());
 	        servicio.setMontoDescuento(bServicio.getMontoDescuento());
 	        
-	        //armar los datos de servicio detalle
-//	        List<ServicioDet> detalles = new ArrayList<>();
-//	        Object[] detallesServicio = bServicio.getDetalle();
-//	        
-//	        for (Object beanDetalle : detallesServicio) {
-//	            ServicioDet detalle = new ServicioDet();	            
-//	            // Establecer los valores del detalle
-//	            detalle.setAlto(beanDetalle.getAlto());
-//	            
-//	            
-//	            detalle.setCampo1(beanDetalle.getCampo1());
-//	            detalle.setCampo2(beanDetalle.getCampo2());
-//	            // ...
-//	            
-//	            // Agregar el detalle a la lista
-//	            detalles.add(detalle);
-//	        }
-//	        
-	        
-	      
-	    
-	        
-	        
-	        
 	        
 	        //abrir transaccion
+	        try {
+				Connection cnn = Conex.getConnection(true);
+				
+				//guardar los datos de cabecera
+				
+				//servicio = sDAO.altaservicio(servicio);
+				
+				// devuelve el id_cabecera
+				
+				
+			} catch (SQLException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
 	        
 	        
 	        
-	        //guardar los datos de cabecera
+	        //for
+	        //recorrer el detalle de servicio
+	        // y generas un objeto detalle, le asignas el id Servicio
+	        // y lo grabas
 	        
-	        //recorrer el detalle
 	        
 	        //Grabar los bultos
+	        //grabas un registro por cada bulto
+	        	//for   a 3
+	        	//	numero de servicio + " - " + i del for
 	        
-	        //grabar datos detalle.
+	        	//cierra for de bulto
+	        //cierra for de detalle
 	        
-	        
-	        //cerrar transaccion
+	        //commit transaccion
 	        
 	        
 	        
