@@ -12,6 +12,7 @@ import org.apache.log4j.Logger;
 
 import colecciones.Colecciones;
 import colecciones.Colecciones.servicio;
+import entities.Bulto;
 import entities.Chofer;
 import entities.Cliente;
 import entities.Movil;
@@ -570,6 +571,42 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			
 			
 		}
+		
+		public Object AgregarBulto(Servicio servicio, int numeroBulto, Usuario usuario) throws SQLException {
+		    Connection cnn = null;
+		    PreparedStatement ps = null;
+		    Integer registrosAfectados = 0;
+		    Bulto bulto = new Bulto();
+		    Bulto retorno = null;
+		    
+		    cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
+		    
+		    
+		    //aca iria bultos en este preparate statemen, el tema q no se si tengo q  llamar arriba a colecciones.bultos
+		    ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_IDEMPRESA);
+		    String auxId = Tools.newId();
+		    
+		    ps.setString(1, auxId);
+		    ps.setString(2, servicio.getNroServicio());
+		    ps.setInt(3, numeroBulto);
+		    
+		    registrosAfectados = ps.executeUpdate();
+		    
+		    if (registrosAfectados > 0) {
+		        bulto.setIdbultos(auxId);
+		        
+		        retorno = bulto;
+		    }
+		    
+		    Conex.close(ps);
+		    if (connTrans == null) {
+		        Conex.close(cnn);
+		    }
+		    
+		    log.info("Retorno el objeto de bulto agregado: " + retorno.toString());
+		    return retorno;
+		}
+
 
 		private void CargarDatos(Servicio servicio, ResultSet rs, Usuario usuario) throws SQLException {
 			
