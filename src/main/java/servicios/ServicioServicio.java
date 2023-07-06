@@ -99,7 +99,7 @@ public class ServicioServicio implements Serializable {
 	        String numeroServicio=ServicioConfiguracion.nuevoNumeroServicio(usuarioLogin);
 	        //String fecha =
 	        //Aqui hay que armar los datos de servicio cabecera
-	        
+	        servicio.setAlicDescuento(sDAO.);
 	        //servicio.setNroservicio(numeroServicio);
 	       
 	        origen.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString());
@@ -167,6 +167,7 @@ public class ServicioServicio implements Serializable {
 	        	        detalle.setCantidad(detalleObj.get(Colecciones.servicioDet.CANTIDAD).getAsDouble());
 	        	        detalle.setDescripcionenvio(detalleObj.get(Colecciones.servicioDet.DESCRIPCIONENVIO).getAsString());
 	        	        //aca iria empresa, no sabria como ponerla
+	        	        detalle.setEmpresa(servicio.getEmpresa());
 	        	        detalle.setIdListaPeso(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_PESO).getAsString());
 	        	        detalle.setIdListaValor(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_VALOR).getAsString());
 	        	        detalle.setIdListaVol(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_VOLUMEN).getAsString());
@@ -193,6 +194,13 @@ public class ServicioServicio implements Serializable {
 	        	        
 	        	        // Agregar el detalle a la base de datos
 	        	        sDetDAO.AgregarDatos(detalle, usuarioLogin);
+	        	        
+	        	        for (int i = 1; i <= servicio.setCantidadBultos(); i++) {
+	        	            String numeroBulto = numeroServicio + " - " + i;
+
+	        	            
+	        	            sDAO.AgregarBulto(servicio.getNroservicio(), numeroBulto, usuarioLogin);
+	        	        }
 	        	    }
 
 	        	    // Cerrar transacción
@@ -209,15 +217,14 @@ public class ServicioServicio implements Serializable {
 	        
 	        
 	        
-	        //for
-	        //recorrer el detalle de servicio
+	      
 	        // y generas un objeto detalle, le asignas el id Servicio
-	        // y lo grabas
+	        
 	        
 	        
 	        //Grabar los bultos
-	        //grabas un registro por cada bulto
-	        	//for   a 3
+	        //grabas un registro por cada bulto con uun buble for
+	        	//for   
 	        	//	numero de servicio + " - " + i del for
 	        
 	        	//cierra for de bulto
