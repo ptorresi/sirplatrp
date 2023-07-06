@@ -39,10 +39,8 @@
 	<div class="container">
 		<div class="header">
 			<span>Listado de Configuraciones</span>
-			<button id="btnNuevaConfiguracion" data-bs-toggle="modal" data-bs-target="#modalConfig">Nueva Configuracion</button>
 			<%
-			if(request.getAttribute("tieneerror")=="si"){
-			
+				if(request.getAttribute("tieneerror")=="si"){
 			%>
 			<div class="alert alert-danger alert-dismissible fade show" role="alert">
 			  <strong><%= request.getAttribute("mensajeerror") %></strong> 
@@ -50,29 +48,52 @@
 			</div>
 			
 			<%} %>
-		</div>
-		<table id="lstConfiguraciones" class="display" style="width:100%">
-			<thead>
-				<tr>
-					<th data-priority="1">#</th>
-					<th hidden=true>idConfiguracion</th>
-					<th data-priority="1">Ubicacion</th>
-					<th data-priority="1">Nombre</th>
-					<th data-priority="1">Valor</th>
-					<th data-priority="2">Descripcion</th>
-					<th data-priority="2">Codigo</th>
-					<th hidden=true>idEmpresa</th>
-					<th hidden=true>idUbicacion</th>
-					<th data-priority="1">Opciones</th>
-					
-				</tr>
-			</thead>
-			<tbody>
-				
 			
-			</tbody>
+		</div>
+		<div class="m-4">
+			<ul class="nav nav-tabs" id="tabServicios">
+				<li class="nav-item"><a href="#documentos" class="nav-link active"
+				data-bs-toggle="tab">Documentos</a></li>
+				<li class="nav-item"><a href="#opciones" class="nav-link active"
+				data-bs-toggle="tab">Opciones</a></li>
+			
+			</ul>
 		
-		</table>
+		</div>
+		<div class="tab-content">
+			<div class="tab-pane fade show active" id="documentos">
+				<button id="btnNuevaConfiguracion" data-bs-toggle="modal" data-bs-target="#modalConfig">Nueva Configuracion</button>
+				<table id="lstConfiguraciones" class="display" style="width:100%">
+					<thead>
+						<tr>
+							<th data-priority="1">#</th>
+							<th hidden=true>idConfiguracion</th>
+							<th data-priority="1">Ubicacion</th>
+							<th data-priority="1">Nombre</th>
+							<th data-priority="1">Valor</th>
+							<th data-priority="2">Descripcion</th>
+							<th data-priority="2">Codigo</th>
+							<th hidden=true>idEmpresa</th>
+							<th hidden=true>idUbicacion</th>
+							<th data-priority="1">Opciones</th>
+							
+						</tr>
+					</thead>
+					<tbody>
+						
+					
+					</tbody>
+				
+				</table>
+			
+			</div>
+			<div class="tab-pane fade show active" id="opciones">
+					
+			
+			</div>
+		</div>
+		
+			
 		
 		
 		
