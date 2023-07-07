@@ -392,14 +392,14 @@ const btnNuevoServiceModal = () => {
 	let txtCobrarPeso = document.getElementById("txtCobrarPeso").value = ""
 	let txtPeso = document.getElementById("txtPeso").value = ""
 	let txtCobrarVol = document.getElementById("txtCobrarVol").value = ""
-	let txtDescuento = document.getElementById("txtDescuento").value = ""
-	let txtMontoDescuento = document.getElementById("txtMontoDescuento").value = ""
-	let txtSeguro = document.getElementById("txtSeguro").value = ""
-	let txtMontoSeguro = document.getElementById("txtMontoSeguro").value = ""
+	let txtDescuento = document.getElementById("txtDescuento").value = 0
+	let txtMontoDescuento = document.getElementById("txtMontoDescuento").value = 0
+	let txtSeguro = document.getElementById("txtSeguro").value = 0
+	let txtMontoSeguro = document.getElementById("txtMontoSeguro").value = 0
 	let txtCobrarValor = document.getElementById("txtCobrarValor").value = ""
 	let txtTotal = document.getElementById("txtTotal").value = ""
-	let txtIva = document.getElementById("txtIva").value=""
-	let txtMontoIva = document.getElementById("txtMontoIva").value=""
+	let txtIva = document.getElementById("txtIva").value=0
+	let txtMontoIva = document.getElementById("txtMontoIva").value=0
 	ocultarModificacion()
 }
 
@@ -440,7 +440,7 @@ const accederAcamposParaGuardar = () => {
 		"ancho": txtAncho,
 		"alto": txtAlto,
 		"volumen": txtVolumen,
-		"cidListaPrecio": idListaSeleccionada,
+		"idListaPrecio": idListaSeleccionada,
 		"precioEnvio":montoParaCalculo,
 		"porcentajeSeguro": txtSeguro,
 		"montoSeguro": txtMontoSeguro,
@@ -453,6 +453,13 @@ const accederAcamposParaGuardar = () => {
 		"descripcion": txtDescripcionEnvio,
 		"total": Number(txtTotal.value),
 		"tmag": tm,
+		"idlistapeso":idListaSelectPeso,
+		"idlistavalor":idListaSelectValor,
+		"idlistavol":idListaSelectVolumen,
+		"preciopeso":txtCobrarPeso.options[txtCobrarPeso.selectedIndex].text,
+		"preciovol":txtCobrarVol.options[txtCobrarVol.selectedIndex].text,
+		"preciovalor":txtCobrarValor.options[txtCobrarValor.selectedIndex].text	
+		
 	}
 	memorias.push(memoria);
 	
@@ -808,21 +815,21 @@ async function altaNuevoServicio(){
 	NuevoServ.emailclientedestino = objDestino.email, 
 	NuevoServ.telefonoclientedestino = objDestino.telefono, 
 	NuevoServ.idubicaciondestino = objDestino.ubicacion ,
-	NuevoServ.seFracciona = valorSeFracciona ,
-	NuevoServ.estadoDespacho = "P",
-	NuevoServ.estadoCobro = "0" , 
+	NuevoServ.sefracciona = valorSeFracciona ,
+	NuevoServ.estadodespacho = "P",
+	NuevoServ.estadocobro = "0" , 
 	NuevoServ.nota='',
 	NuevoServ.iduser=mnuIdUser,
 	NuevoServ.idempresa=idEmpresa ,
-	NuevoServ.alicDescuento = document.getElementById('txtDescuentoPantalla').value,
-	NuevoServ.montoDescuento = document.getElementById('txtMontoDescuentoPantalla').value,
-	NuevoServ.alicSeguro = document.getElementById('txtSeguroPantalla').value,
-	NuevoServ.montoSeguro = document.getElementById('txtMontoSeguroPantalla').value,
-	NuevoServ.alicIva = document.getElementById('txtIvaPantalla').value,
-	NuevoServ.montoIva = document.getElementById('txtMontoIvaPantalla').value,
-	NuevoServ.montoServicio = document.getElementById('txtTotalServicio').value,
-	NuevoServ.cantidadBultos = document.getElementById('txtTotalBultos').value,
-	NuevoServ.montoTotal = document.getElementById('txtTotalCobrar').value;
+	NuevoServ.alicdescuento = document.getElementById('txtDescuentoPantalla').value,
+	NuevoServ.montodescuento = document.getElementById('txtMontoDescuentoPantalla').value,
+	NuevoServ.alicseguro = document.getElementById('txtSeguroPantalla').value,
+	NuevoServ.montoseguro = document.getElementById('txtMontoSeguroPantalla').value,
+	NuevoServ.aliciva = document.getElementById('txtIvaPantalla').value,
+	NuevoServ.montoiva = document.getElementById('txtMontoIvaPantalla').value,
+	NuevoServ.montoservicio = document.getElementById('txtTotalServicio').value,
+	NuevoServ.cantbultos = document.getElementById('txtTotalBultos').value,
+	NuevoServ.montototal = document.getElementById('txtTotalCobrar').value;
   	NuevoServ.fecha = ""
 
 	memorias.forEach( (element)=>{
@@ -831,24 +838,32 @@ async function altaNuevoServicio(){
 		det.lineaDetalle= element.lineaDetalle;
 		det.cantidad = element.cantidad;
 		det.referencia = '' ;
-		det.descripcionenvio = element.descripcionenvio;
-		det.valorDeclarado = element.valorDeclarado;
+		det.descripcionenvio = element.descripcion;
+		det.valordeclarado = element.valorDeclarado;
 		det.peso= element.peso;
 		det.largo= element.largo;
 		det.ancho= element.ancho;
 		det.alto= element.alto;
 		det.volumen= element.volumen;
-		det.idListaPrecio= element.idListaPrecio;
-		det.precioEnvio= element.precioEnvio;
-		det.porcentajeSeguro= element.porcentajeSeguro;
-		det.montoSeguro= element.montoSeguro;
-		det.porcentajeDto= element.porcentajeDto;
-		det.montoDescuento= element.montoDescuento;
-		det.montoTotal= element.total;
-		det.seDespacho=0;
-		det.seCobro=0; 
+		det.idlistaprecio= element.idListaPrecio;
+		det.precioenvio= element.precioEnvio;
+		det.porcentajeseguro= element.porcentajeSeguro;
+		det.montoseguro= element.montoSeguro;
+		det.porcentajedto= element.porcentajeDto;
+		det.montodescuento= element.montoDescuento;
+		det.porcentajeiva = element.porcentajeIva;
+		det.montoiva = element.montoIva;
+		det.montototal= element.total;
+		det.sedespacho=0;
+		det.secobro=0; 
 		det.empresa= element.empresa;
-		
+		det.idlistapeso= element.idlistapeso;
+		det.idlistavol=element.idlistavalor;
+		det.idlistavalor=element.idlistavol;
+		det.preciopeso=element.preciopeso;
+		det.preciovol=element.preciovol;
+		det.preciovalor=element.preciovalor;
+		det.cantbultos=element.bultos;
 		NuevoDet.push(det);
 		
 	})

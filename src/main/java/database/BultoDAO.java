@@ -51,26 +51,27 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			+ Colecciones.bultos.ID_ORDEN_CARGA_DET + " , "
 			+ Colecciones.bultos.ID_SERVDET + " , "
 			+ Colecciones.bultos.ID_SERVICIO + " , "
-			+ Colecciones.bultos.ID_UBICACION + " ) VALUES ( ?, ?, ?, ?, ?, ? )";
+			+ Colecciones.bultos.ID_UBICACION + " ) VALUES ( ?, ?, ?, ?, ?, ?, ? )";
 	
 	
 
 	@Override
-	public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
+	public Boolean AgregarDatos(Object o, Usuario usuario) throws SQLException {
 		Connection cnn = null;
 		PreparedStatement ps = null;
 		Integer registrosAfectados = 0;
 		Bulto bulto = new Bulto();
-		Bulto retorno = null;
+		
 		bulto = (Bulto) o;
-		String auxId="";
+		Boolean retorno = false;
+		
 		
 		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 		
 		ps=cnn.prepareStatement(SQL_INSERT);
-		auxId = Tools.newId();
 		
-		ps.setString(1, auxId);
+		
+		ps.setString(1, bulto.getIdbultos());
 		ps.setString(2, bulto.getIdempresa());
 		ps.setString(3, bulto.getIdordencarga());
 		ps.setString(4, bulto.getIdordencargadet());
@@ -81,8 +82,7 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 		registrosAfectados = ps.executeUpdate();
 		
 		if(registrosAfectados>0) {
-			bulto.setIdbultos(auxId);
-			retorno=bulto;
+			retorno = true;
 		}
 		
 		Conex.close(ps);
@@ -90,8 +90,8 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			Conex.close(cnn);
 		}
 		
-		
 		return retorno;
+		
 	}
 
 	@Override

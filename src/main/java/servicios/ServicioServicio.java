@@ -72,6 +72,7 @@ public class ServicioServicio implements Serializable {
 		}
 	}
 	
+	@SuppressWarnings("null")
 	public static void altaNuevoServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 	    BeanServicio bServicio = new BeanServicio();
 	    JsonObject jServicio = new JsonObject();
@@ -80,8 +81,10 @@ public class ServicioServicio implements Serializable {
 	    Cliente origen = new Cliente();
 	    Cliente destino = new Cliente();
 	    ClienteDAO cliD = new ClienteDAO();
-	    ServicioDAO sDAO = new ServicioDAO();
-	    ServicioDetalleDAO sDetDAO = new ServicioDetalleDAO();
+	    Bulto bulto = null;
+	    BultoDAO bD = null;
+	    ServicioDetalleDAO sDetDAO = null;
+	    Connection cnn = null;
 	    
 	    try {
 	      
@@ -99,53 +102,46 @@ public class ServicioServicio implements Serializable {
 	        String numeroServicio=ServicioConfiguracion.nuevoNumeroServicio(usuarioLogin);
 	        //String fecha =
 	        //Aqui hay que armar los datos de servicio cabecera
-	        servicio.setAlicDescuento(sDAO.);
+	        
+	        
+	        
 	        //servicio.setNroservicio(numeroServicio);
-	       
+	        cnn =  Conex.getConnection(true);
 	        origen.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString());
-	        try {
+	  
 				origen=(Cliente) cliD.CargarClase(origen, usuarioLogin);
-			} catch (SQLException e) {
-				destino.setNombre("N/D");
-				log.error("Error al cargar lo datos del remitente" + e.getMessage()+ " " + e.getCause());
-			}
-	        
-	        servicio.setOrigen(origen);
+			
+				servicio.setOrigen(origen);
 	        
 	        
-	        destino.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEDESTINO).getAsString());
-	        try {
+				destino.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEDESTINO).getAsString());
+	       
 	        	destino=(Cliente) cliD.CargarClase(origen, usuarioLogin);
-			} catch (SQLException e) {
-				origen.setNombre("N/D");
-				log.error("Error al cargar lo datos del remitente" + e.getMessage()+ " " + e.getCause());
-			}
-	        
-	        servicio.setDestino(destino);
-	        //..
-	       // servicio.setFechasolicitud((Date) Tools.DiaDeHoy());
-	        servicio.setNroservicio(numeroServicio);
-	        servicio.setMontoTotal(cabeceraServicio.get(Colecciones.servicio.MONTO_TOTAL).getAsDouble());
-	        
-	        //..
-	        
-	        servicio.setAlicSeguro(cabeceraServicio.get(Colecciones.servicio.PORCENTAJE_SEGURO).getAsDouble());
-	        servicio.setMontoSeguro(cabeceraServicio.get(Colecciones.servicio.MONTO_SEGURO).getAsDouble());
-	        servicio.setAlicIva(cabeceraServicio.get(Colecciones.servicio.PORCENTAJE_IVA).getAsDouble());
-	        servicio.setMontoIva(cabeceraServicio.get(Colecciones.servicio.MONTO_IVA).getAsDouble());
-	        servicio.setAlicDescuento(cabeceraServicio.get(Colecciones.servicio.PORCENTAJE_DESCUENTO).getAsDouble());
-	        servicio.setMontoDescuento(cabeceraServicio.get(Colecciones.servicio.MONTO_DESCUENTO).getAsDouble());
-	        servicio.setCantidadBultos(cabeceraServicio.get(Colecciones.servicio.CANTIDAD_BULTOS).getAsInt());
-	        servicio.setNota(cabeceraServicio.get(Colecciones.servicio.NOTA).getAsString());
-	        servicio.setEstadoCobro(cabeceraServicio.get(Colecciones.servicio.ESTADOCOBRO).getAsString());
-	        servicio.setEstadoDespacho(cabeceraServicio.get(Colecciones.servicio.ESTADODESPACHO).getAsString());
-	        servicio.setSeFracciona(cabeceraServicio.get(Colecciones.servicio.SEFRACCIONA).getAsBoolean());
-	        
+			
+				servicio.setDestino(destino);
+		        //..
+				servicio.setSeFracciona(cabeceraServicio.get(Colecciones.servicio.SEFRACCIONA).getAsBoolean());
+		        servicio.setEstadoDespacho(cabeceraServicio.get(Colecciones.servicio.ESTADODESPACHO).getAsString());
+				servicio.setEstadoCobro(cabeceraServicio.get(Colecciones.servicio.ESTADOCOBRO).getAsString());
+		        servicio.setNota(cabeceraServicio.get(Colecciones.servicio.NOTA).getAsString());
+		        servicio.setNroservicio(numeroServicio);
+		        servicio.setUser(usuarioLogin);
+		        servicio.setEmpresa(usuarioLogin.getEmpresa());
+		        servicio.setAlicDescuento(cabeceraServicio.get(Colecciones.servicio.PORCENTAJE_DESCUENTO).getAsDouble());
+		        servicio.setMontoDescuento(cabeceraServicio.get(Colecciones.servicio.MONTO_DESCUENTO).getAsDouble());
+		        servicio.setAlicSeguro(cabeceraServicio.get(Colecciones.servicio.PORCENTAJE_SEGURO).getAsDouble());
+		        servicio.setMontoSeguro(cabeceraServicio.get(Colecciones.servicio.MONTO_SEGURO).getAsDouble());
+		        servicio.setAlicIva(cabeceraServicio.get(Colecciones.servicio.PORCENTAJE_IVA).getAsDouble());
+		        servicio.setMontoIva(cabeceraServicio.get(Colecciones.servicio.MONTO_IVA).getAsDouble());
+		        servicio.setMontoServicio(cabeceraServicio.get(Colecciones.servicio.MONTO_SERVICIO).getAsDouble());
+		        servicio.setCantidadBultos(cabeceraServicio.get(Colecciones.servicio.CANTIDAD_BULTOS).getAsInt());
+		        servicio.setMontoTotal(cabeceraServicio.get(Colecciones.servicio.MONTO_TOTAL).getAsDouble());
+		        
 	        //abrir transaccion
-	        try {
-	        	Connection cnn = null;
-	        	cnn = Conex.getConnection(true);
-	        	sDAO.setConnTrans(cnn);
+	       
+	        	
+	        	ServicioDAO sDAO= new ServicioDAO(cnn);
+	        	
 				//guardar los datos de cabecera
 				
 	        	
@@ -153,53 +149,66 @@ public class ServicioServicio implements Serializable {
 
 	        	    // Obtener el ID de la cabecera del servicio
 	        	    String idCabeceraServicio = servicio.getIdServicio();
-
+	        	    Integer AuxLinea = 0;
 	        	    for (JsonElement detalleElement : detalleServicio) {
 	        	        JsonObject detalleObj = detalleElement.getAsJsonObject();
-
+	        	        AuxLinea++;
 	        	        ServicioDet detalle = new ServicioDet();
-		        	    String idServDet = detalle.getIdServDet();
+		        	    //String idServDet = detalle.getIdServDet();
 
 	        	        // Asignar valores al objeto Detalle
 	        	        detalle.setIdServicio(idCabeceraServicio);
-	        	        detalle.setAlto(detalleObj.get(Colecciones.servicioDet.ALTO).getAsDouble());
-	        	        detalle.setAncho(detalleObj.get(Colecciones.servicioDet.ANCHO).getAsDouble());
+	        	        detalle.setLineaDetalle((String.valueOf(AuxLinea)));
 	        	        detalle.setCantidad(detalleObj.get(Colecciones.servicioDet.CANTIDAD).getAsDouble());
+	        	        detalle.setReferencia(detalleObj.get(Colecciones.servicioDet.REFERENCIA).getAsString());
 	        	        detalle.setDescripcionenvio(detalleObj.get(Colecciones.servicioDet.DESCRIPCIONENVIO).getAsString());
-	        	        //aca iria empresa, no sabria como ponerla
+	        	        detalle.setValorDeclarado(detalleObj.get(Colecciones.servicioDet.VALORDECLARADO).getAsDouble());
+	        	        detalle.setPeso(detalleObj.get(Colecciones.servicioDet.PESO).getAsDouble());
+	        	        detalle.setLargo(detalleObj.get(Colecciones.servicioDet.LARGO).getAsDouble());
+	        	        detalle.setAncho(detalleObj.get(Colecciones.servicioDet.ANCHO).getAsDouble());
+	        	        detalle.setAlto(detalleObj.get(Colecciones.servicioDet.ALTO).getAsDouble());
+	        	        detalle.setVolumen(detalleObj.get(Colecciones.servicioDet.VOLUMEN).getAsDouble());
+	        	        detalle.setIdListaPrecio(detalleObj.get(Colecciones.servicioDet.IDLISTAPRECIO).getAsString());
+	        	        detalle.setPrecioEnvio(detalleObj.get(Colecciones.servicioDet.PRECIOENVIO).getAsDouble());
+	        	        detalle.setPorcentajeSeguro(detalleObj.get(Colecciones.servicioDet.PORCENTAJESEGURO).getAsDouble());
+	        	        detalle.setMontoSeguro(detalleObj.get(Colecciones.servicioDet.MONTOSEGURO).getAsDouble());
+	        	        detalle.setPorcentajeDto(detalleObj.get(Colecciones.servicioDet.PORCENTAJEDTO).getAsDouble());
+	        	        detalle.setMontoDescuento(detalleObj.get(Colecciones.servicioDet.MONTODESCUENTO).getAsDouble());
+	        	        detalle.setMontoTotal(detalleObj.get(Colecciones.servicioDet.MONTOTOTAL).getAsDouble());
+	        	        detalle.setSeDespacho(detalleObj.get(Colecciones.servicioDet.SEDESPACHO).getAsBoolean());
+	        	        detalle.setSeCobro(detalleObj.get(Colecciones.servicioDet.SECOBRO).getAsBoolean());
 	        	        detalle.setEmpresa(servicio.getEmpresa());
 	        	        detalle.setIdListaPeso(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_PESO).getAsString());
-	        	        detalle.setIdListaValor(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_VALOR).getAsString());
 	        	        detalle.setIdListaVol(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_VOLUMEN).getAsString());
-	        	        detalle.setIdServDet(idServDet);
-	        	        detalle.setLargo(detalleObj.get(Colecciones.servicioDet.LARGO).getAsDouble());
-	        	        detalle.setLineaDetalle(detalleObj.get(Colecciones.servicioDet.LINEADETALLE).getAsString());
-	        	        detalle.setMontoDescuento(detalleObj.get(Colecciones.servicioDet.MONTODESCUENTO).getAsDouble());
-	        	        detalle.setMontoSeguro(detalleObj.get(Colecciones.servicioDet.MONTOSEGURO).getAsDouble());
-	        	        detalle.setMontoTotal(detalleObj.get(Colecciones.servicioDet.MONTOTOTAL).getAsDouble());
-	        	        detalle.setPeso(detalleObj.get(Colecciones.servicioDet.PESO).getAsDouble());
-	        	        detalle.setPorcentajeDto(detalleObj.get(Colecciones.servicioDet.PORCENTAJEDTO).getAsDouble());
-	        	        detalle.setPorcentajeSeguro(detalleObj.get(Colecciones.servicioDet.PORCENTAJESEGURO).getAsDouble());
-	        	        detalle.setPrecioEnvio(detalleObj.get(Colecciones.servicioDet.PRECIOENVIO).getAsDouble());
+	        	        detalle.setIdListaValor(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_VALOR).getAsString());
 	        	        detalle.setPrecioPeso(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_PESO).getAsDouble());
-	        	        detalle.setPrecioValor(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_VALOR).getAsDouble());
 	        	        detalle.setPrecioVol(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_VOLUMEN).getAsDouble());
-	        	        detalle.setReferencia(detalleObj.get(Colecciones.servicioDet.REFERENCIA).getAsString());
-	        	        detalle.setSeCobro(detalleObj.get(Colecciones.servicioDet.SECOBRO).getAsBoolean());
-	        	        detalle.setSeDespacho(detalleObj.get(Colecciones.servicioDet.SEDESPACHO).getAsBoolean());
-	        	        detalle.setValorDeclarado(detalleObj.get(Colecciones.servicioDet.VALORDECLARADO).getAsDouble());
-	        	        detalle.setVolumen(detalleObj.get(Colecciones.servicioDet.VOLUMEN).getAsDouble());
+	        	        detalle.setPrecioValor(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_VALOR).getAsDouble());
+	        	        detalle.setCantbultos(detalleObj.get(Colecciones.servicioDet.CANTIDAD_BULTOS).getAsInt());
 	        	        
-
+	        	        
+	        	        sDetDAO = new ServicioDetalleDAO(cnn);
+	        	        
 	        	        
 	        	        // Agregar el detalle a la base de datos
-	        	        sDetDAO.AgregarDatos(detalle, usuarioLogin);
+	        	        detalle = (ServicioDet) sDetDAO.AgregarDatos(detalle, usuarioLogin);
 	        	        
-	        	        for (int i = 1; i <= servicio.setCantidadBultos(); i++) {
-	        	            String numeroBulto = numeroServicio + " - " + i;
-
+	        	        for (int i = 1; i <= detalle.getCantbultos(); i++) {
+	        	        	log.debug(i + " bulto ");
+	        	            bulto=new Bulto();
+	        	            bD=new BultoDAO(cnn);
+	        	            bulto.setIdempresa(usuarioLogin.getEmpresa().getIdEmpresa());
+	        	            bulto.setIdservdet(detalle.getIdServDet());
+	        	            bulto.setIdservicio(servicio.getIdServicio());
+	        	            bulto.setIdubicacion(usuarioLogin.getUbicacion().getIdUbicacion());
 	        	            
-	        	            sDAO.AgregarBulto(servicio.getNroservicio(), numeroBulto, usuarioLogin);
+	        	        	String numeroBulto = servicio.getNroservicio() + " - "+ detalle.getLineaDetalle() +" - " + i;
+	        	        	bulto.setIdbultos(numeroBulto);
+	        	            
+	        	        	bD.AgregarDatos(bulto, usuarioLogin);
+	        	        	
+	        	        	
+	        	            
 	        	        }
 	        	    }
 
@@ -207,36 +216,25 @@ public class ServicioServicio implements Serializable {
 	        	    cnn.commit();
 	        	    log.debug("Transacción completada con éxito");				
 				
-				
-				
-			} catch (SQLException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-				
+		
+	        
+	        
+	
+	    } catch(SQLException e) { 
+	    	log.error("Error al generar el servicio " + e.getMessage() + " " + e.getCause());
+		    try {
+				cnn.rollback();
+			} catch (SQLException e1) {
+				log.error("Error al hacer rollback de una transaccion" );
+				cnn=null;
 			}
 	        
-	        
-	        
-	      
-	        // y generas un objeto detalle, le asignas el id Servicio
-	        
-	        
-	        
-	        //Grabar los bultos
-	        //grabas un registro por cada bulto con uun buble for
-	        	//for   
-	        	//	numero de servicio + " - " + i del for
-	        
-	        	//cierra for de bulto
-	        //cierra for de detalle
-	        
-	        //commit transaccion
-	        
-	        
-	        
 	    } catch (IOException e) {
-	        e.printStackTrace();
+	        log.error("Error de transaccion en el alta de servicio: " + e.getMessage() + " " + e.getCause());
+	    }finally {
+	    	Conex.close(cnn);
 	    }
+	    
 	}
 	
 	

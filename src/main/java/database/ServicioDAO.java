@@ -2,6 +2,7 @@ package database;
 
 import java.io.Serializable;
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -121,8 +122,10 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.servicio.MONTO_SERVICIO + " , "
 				+ Colecciones.servicio.CANTIDAD_BULTOS + " , "
 				+ Colecciones.servicio.MONTO_TOTAL + " , "
-				+ Colecciones.servicio.FECHA_SERVICIO +
-				" ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURDATE())";
+				+ Colecciones.servicio.FECHA_SERVICIO 
+				+ " ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?,"
+				+ " ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,"
+				+ " ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )";
 		
 //EL UPDATE Y DELETE TODAVIA NO LO TOQUE, ME ESTOY CENTRANDO AHORA EN EL ALTA.
 		private static final String SQL_UPDATE = 
@@ -209,8 +212,10 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			ps.setDouble(29, servicio.getMontoServicio());
 			ps.setInt(30, servicio.getCantidadBultos());
 			ps.setDouble(31, servicio.getMontoTotal());
+			ps.setDate(32,(Date) Tools.FechaHoy());
 
-			
+//			
+//			+ Colecciones.servicio.FECHA_SERVICIO + " = CURSAT() "
 			
 			registrosAfectados = ps.executeUpdate();
 			
@@ -571,41 +576,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			
 			
 		}
-		
-		public Object AgregarBulto(Servicio servicio, int numeroBulto, Usuario usuario) throws SQLException {
-		    Connection cnn = null;
-		    PreparedStatement ps = null;
-		    Integer registrosAfectados = 0;
-		    Bulto bulto = new Bulto();
-		    Bulto retorno = null;
-		    
-		    cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
-		    
-		    
-		    //aca iria bultos en este preparate statemen, el tema q no se si tengo q  llamar arriba a colecciones.bultos
-		    ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_IDEMPRESA);
-		    String auxId = Tools.newId();
-		    
-		    ps.setString(1, auxId);
-		    ps.setString(2, servicio.getNroServicio());
-		    ps.setInt(3, numeroBulto);
-		    
-		    registrosAfectados = ps.executeUpdate();
-		    
-		    if (registrosAfectados > 0) {
-		        bulto.setIdbultos(auxId);
-		        
-		        retorno = bulto;
-		    }
-		    
-		    Conex.close(ps);
-		    if (connTrans == null) {
-		        Conex.close(cnn);
-		    }
-		    
-		    log.info("Retorno el objeto de bulto agregado: " + retorno.toString());
-		    return retorno;
-		}
+	
 
 
 		private void CargarDatos(Servicio servicio, ResultSet rs, Usuario usuario) throws SQLException {

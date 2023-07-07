@@ -36,16 +36,17 @@ public class ServicioDet implements Serializable {
 	private Double precioPeso;
 	private Double precioVol;
 	private Double precioValor;
-	
+	private Integer cantbultos;
+
 	public ServicioDet() {
 	}
 
 	public ServicioDet(String idServDet, String idServicio, String lineaDetalle, Double cantidad, String referencia,
 			String descripcionenvio, Double valorDeclarado, Double peso, Double largo, Double ancho, Double alto,
-			Double volumen, String idListaPrecio, Double precioEnvio, Double porcentajeSeguro,
-			Double montoSeguro, Double porcentajeDto, Double montoDescuento, Double montoTotal, Boolean seDespacho,
-			Boolean seCobro, Empresa empresa, String idListaPeso, String idListaVol, String idListaValor,
-			Double precioPeso, Double precioVol, Double precioValor) {
+			Double volumen, String idListaPrecio, Double precioEnvio, Double porcentajeSeguro, Double montoSeguro,
+			Double porcentajeDto, Double montoDescuento, Double montoTotal, Boolean seDespacho, Boolean seCobro,
+			Empresa empresa, String idListaPeso, String idListaVol, String idListaValor, Double precioPeso,
+			Double precioVol, Double precioValor, Integer cantbultos) {
 		this.idServDet = idServDet;
 		this.idServicio = idServicio;
 		this.lineaDetalle = lineaDetalle;
@@ -74,6 +75,7 @@ public class ServicioDet implements Serializable {
 		this.precioPeso = precioPeso;
 		this.precioVol = precioVol;
 		this.precioValor = precioValor;
+		this.cantbultos = cantbultos;
 	}
 
 	public ServicioDet(String idServDet) {
@@ -82,10 +84,10 @@ public class ServicioDet implements Serializable {
 
 	public ServicioDet(String idServicio, String lineaDetalle, Double cantidad, String referencia,
 			String descripcionenvio, Double valorDeclarado, Double peso, Double largo, Double ancho, Double alto,
-			Double volumen, String idListaPrecio, Double precioEnvio, Double porcentajeSeguro,
-			Double montoSeguro, Double porcentajeDto, Double montoDescuento, Double montoTotal, Boolean seDespacho,
-			Boolean seCobro, Empresa empresa, String idListaPeso, String idListaVol, String idListaValor,
-			Double precioPeso, Double precioVol, Double precioValor) {
+			Double volumen, String idListaPrecio, Double precioEnvio, Double porcentajeSeguro, Double montoSeguro,
+			Double porcentajeDto, Double montoDescuento, Double montoTotal, Boolean seDespacho, Boolean seCobro,
+			Empresa empresa, String idListaPeso, String idListaVol, String idListaValor, Double precioPeso,
+			Double precioVol, Double precioValor, Integer cantbultos) {
 		this.idServicio = idServicio;
 		this.lineaDetalle = lineaDetalle;
 		this.cantidad = cantidad;
@@ -113,6 +115,7 @@ public class ServicioDet implements Serializable {
 		this.precioPeso = precioPeso;
 		this.precioVol = precioVol;
 		this.precioValor = precioValor;
+		this.cantbultos = cantbultos;
 	}
 
 	public String getIdServDet() {
@@ -339,12 +342,20 @@ public class ServicioDet implements Serializable {
 		this.precioValor = precioValor;
 	}
 
+	public Integer getCantbultos() {
+		return cantbultos;
+	}
+
+	public void setCantbultos(Integer cantbultos) {
+		this.cantbultos = cantbultos;
+	}
+
 	@Override
 	public int hashCode() {
-		return Objects.hash(alto, ancho, cantidad, descripcionenvio, empresa, idListaPeso, idListaPrecio, idListaValor,
-				idListaVol, idServDet, idServicio, largo, lineaDetalle, montoDescuento, montoSeguro, montoTotal, peso,
-				porcentajeDto, porcentajeSeguro, precioEnvio, precioPeso, precioValor, precioVol, referencia, seCobro,
-				seDespacho, valorDeclarado, volumen);
+		return Objects.hash(alto, ancho, cantbultos, cantidad, descripcionenvio, empresa, idListaPeso, idListaPrecio,
+				idListaValor, idListaVol, idServDet, idServicio, largo, lineaDetalle, montoDescuento, montoSeguro,
+				montoTotal, peso, porcentajeDto, porcentajeSeguro, precioEnvio, precioPeso, precioValor, precioVol,
+				referencia, seCobro, seDespacho, valorDeclarado, volumen);
 	}
 
 	@Override
@@ -357,9 +368,9 @@ public class ServicioDet implements Serializable {
 			return false;
 		ServicioDet other = (ServicioDet) obj;
 		return Objects.equals(alto, other.alto) && Objects.equals(ancho, other.ancho)
-				&& Objects.equals(cantidad, other.cantidad) && Objects.equals(descripcionenvio, other.descripcionenvio)
-				&& Objects.equals(empresa, other.empresa) && Objects.equals(idListaPeso, other.idListaPeso)
-				&& Objects.equals(idListaPrecio, other.idListaPrecio)
+				&& Objects.equals(cantbultos, other.cantbultos) && Objects.equals(cantidad, other.cantidad)
+				&& Objects.equals(descripcionenvio, other.descripcionenvio) && Objects.equals(empresa, other.empresa)
+				&& Objects.equals(idListaPeso, other.idListaPeso) && Objects.equals(idListaPrecio, other.idListaPrecio)
 				&& Objects.equals(idListaValor, other.idListaValor) && Objects.equals(idListaVol, other.idListaVol)
 				&& Objects.equals(idServDet, other.idServDet) && Objects.equals(idServicio, other.idServicio)
 				&& Objects.equals(largo, other.largo) && Objects.equals(lineaDetalle, other.lineaDetalle)
@@ -384,8 +395,10 @@ public class ServicioDet implements Serializable {
 				+ ", porcentajeDto=" + porcentajeDto + ", montoDescuento=" + montoDescuento + ", montoTotal="
 				+ montoTotal + ", seDespacho=" + seDespacho + ", seCobro=" + seCobro + ", empresa=" + empresa
 				+ ", idListaPeso=" + idListaPeso + ", idListaVol=" + idListaVol + ", idListaValor=" + idListaValor
-				+ ", precioPeso=" + precioPeso + ", precioVol=" + precioVol + ", precioValor=" + precioValor + "]";
+				+ ", precioPeso=" + precioPeso + ", precioVol=" + precioVol + ", precioValor=" + precioValor
+				+ ", cantbultos=" + cantbultos + "]";
 	}
+
 	
 	
 	

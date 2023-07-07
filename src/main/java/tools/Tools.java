@@ -47,6 +47,12 @@ public class Tools {
 	
 	}
 	
+	public static java.sql.Date FechaHoy(){
+		long millis = System.currentTimeMillis();
+		java.sql.Date diaDeHoy = new java.sql.Date(millis);
+		return diaDeHoy;
+	}
+	
 	public static Integer MesActual() {
 		int mes;
 		
