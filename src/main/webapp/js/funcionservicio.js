@@ -36,6 +36,7 @@ var txtCobrarValor = document.getElementById("txtCobrarValor")
 var descripcionListaPeso = document.getElementById("descripcionListaPeso");
 var descripcionListaPrecioValor = document.getElementById("listaPrecioValor")
 var descripcionListaPrecioVol = document.getElementById("listaPrecioVol")
+var submitDetalleService = document.getElementById("submitDetalleService")
 			
 //let txtPrecioPeso = document
 var valorSeFracciona=false;
@@ -44,8 +45,7 @@ let seFracciona = document.getElementById("chkSeFracciona");
 var txtTotal = document.getElementById("txtTotal");
 var tm = "";
 
-
-
+var contenedornota =""
 
 
 function BuscarClienteServicio(btn) {
@@ -456,9 +456,9 @@ const accederAcamposParaGuardar = () => {
 		"idlistapeso":idListaSelectPeso,
 		"idlistavalor":idListaSelectValor,
 		"idlistavol":idListaSelectVolumen,
-		"preciopeso":txtCobrarPeso.options[txtCobrarPeso.selectedIndex].text,
-		"preciovol":txtCobrarVol.options[txtCobrarVol.selectedIndex].text,
-		"preciovalor":txtCobrarValor.options[txtCobrarValor.selectedIndex].text	
+		"preciopeso":txtCobrarPeso.options[txtCobrarPeso.selectedIndex]?.text|| 0,
+		"preciovol":txtCobrarVol.options[txtCobrarVol.selectedIndex]?.text|| 0,
+		"preciovalor":txtCobrarValor.options[txtCobrarValor.selectedIndex]?.text|| 0	
 		
 	}
 	memorias.push(memoria);
@@ -726,13 +726,65 @@ const ocultarSubmit = () => {
 	let submitDetalleService = document.getElementById("submitDetalleService")
 	submitDetalleService.style.display = "none";
 }
+
+
+
 const guardarEnMemoriaService = () => {
+  validarQueHayaDatosModal();
+  calcularTotales()
+};
 
-	let submitDetalleService = document.getElementById("submitDetalleService")
-	submitDetalleService.addEventListener("click", accederAcamposParaGuardar())
+submitDetalleService.addEventListener("click", guardarEnMemoriaService);
 
-	calcularTotales()
+function validarQueHayaDatosModal() {
+  let txtCantidad = document.getElementById("txtCantidad").value;
+  let txtCantidadBultos = document.getElementById("txtCantidadBultos").value;
+  let txtDescripcionEnvio = document.getElementById("txtDescripcionEnvio").value;
+  let txtVolumen = document.getElementById("txtVolumen").value;
+  let txtAlto = document.getElementById("txtAlto").value;
+  let txtAncho = document.getElementById("txtAncho").value;
+  let txtLargo = document.getElementById("txtLargo").value;
+  let txtVDeclarado = document.getElementById("txtVDeclarado").value;
+  let txtPeso = document.getElementById("txtPeso").value;
+  let txtDescuento = document.getElementById("txtDescuento").value;
+  let txtMontoDescuento = document.getElementById("txtMontoDescuento").value;
+  let txtSeguro = document.getElementById("txtSeguro").value;
+  let txtMontoSeguro = document.getElementById("txtMontoSeguro").value;
+  let txtTotal = document.getElementById("txtTotal").value;
+  let txtIva = document.getElementById("txtIva").value;
+  let txtMontoIva = document.getElementById("txtMontoIva").value;
+
+  if (
+    txtCantidad === "" ||
+    txtCantidadBultos === "" ||
+    txtDescripcionEnvio === "" ||
+    txtVolumen === "" ||
+    txtAlto === "" ||
+    txtAncho === "" ||
+    txtLargo === "" ||
+    txtVDeclarado === "" ||
+    txtPeso === "" ||
+    txtDescuento === "" ||
+    txtMontoDescuento === "" ||
+    txtSeguro === "" ||
+    txtMontoSeguro === "" ||
+    txtTotal === "" ||
+    txtIva === "" ||
+    txtMontoIva === ""
+  ) {
+    Swal.fire({
+      icon: "error",
+      title: "Faltan datos",
+      text: "No se va a guardar este servicio",
+    });
+  } else {
+    accederAcamposParaGuardar();
+    const modal = document.getElementById("modalServicioDetalle");
+    const bootstrapModal = bootstrap.Modal.getInstance(modal);
+    bootstrapModal.hide();
+  }
 }
+
 
 function forzarDosDecimales(inputBox){
 	const componente = document.getElementById(inputBox.id);
@@ -777,27 +829,30 @@ seFracciona.addEventListener('click', function(){
 })
 	
 
+function validarQueAllaOrigenDestino() {
+  let nsOrigen = document.getElementById("nsOrigen");
+  let nsDestino = document.getElementById("nsDestino");
+ 
+  
+  if (nsDestino.textContent === "" || nsOrigen.textContent === "") {
+     Swal.fire({
+  icon: 'error',
+  title: 'Faltan origen o destino',
+  text: 'Estos datos son obligatorios'
+})	
+  } else {
+    altaNuevoServicio();
+  }
+}
 
 
 
 async function altaNuevoServicio(){
-	
+	try{
 	let NuevoServ = new Object();
 	let NuevoDet = [];
 	let det = new Object();
-	//let nroServicioAux = "000252";
-	
-//	ServicioDet = new Object();
-//	
-//	memorias.forEach( (element)=>{
-//		ServicioDet.lineaDetalle = element.lineaDetalle;
-//      ServicioDet.alto = element.alto;
 
-//     NuevoServ.detalle=
-//	})
-	
-	
-	
 	
 	NuevoServ.idservicio = '' ,
 	NuevoServ.nroservicio = '' ,
@@ -818,7 +873,7 @@ async function altaNuevoServicio(){
 	NuevoServ.sefracciona = valorSeFracciona ,
 	NuevoServ.estadodespacho = "P",
 	NuevoServ.estadocobro = "0" , 
-	NuevoServ.nota='',
+	NuevoServ.nota=document.getElementById("nota").value,
 	NuevoServ.iduser=mnuIdUser,
 	NuevoServ.idempresa=idEmpresa ,
 	NuevoServ.alicdescuento = document.getElementById('txtDescuentoPantalla').value,
@@ -873,32 +928,7 @@ async function altaNuevoServicio(){
 		servicioDet: NuevoDet
 	};
 	
-	
-	
-//	"idServDet":'',
-//		"idServicio":'',
-//		"lineaDetalle":0,
-//		"cantidad": txtCantidad,
-//		"descripcionenvio":'',
-//		"valorDeclarado": txtVDeclarado,
-//		"peso": txtPeso,
-//		"largo": txtLargo,
-//		"ancho": txtAncho,
-//		"alto": txtAlto,
-//		"volumen": txtVolumen,
-//		"idListaPrecio": idListaSeleccionada,
-//		"precioEnvio":montoParaCalculo,
-//		"porcentajeSeguro": txtSeguro,
-//		"montoSeguro": txtMontoSeguro,
-//		"porcentajeDto": txtDescuento,
-//		"montoDescuento": txtMontoDescuento,
-//		"empresa": idEmpresa,
-//		"bultos": Number(txtCantidadBultos),
-//		"descripcion": txtDescripcionEnvio,
-//		"total": Number(txtTotal.value),
-//		"tmag": tm,
-//	
-	
+
 	
 	
 	let response = await fetch('/sirpla-transporte/sirplaTransporteServletServicio?accion=ALTASERVICIO', {
@@ -912,11 +942,18 @@ async function altaNuevoServicio(){
 	
 	let dato = await response.json();
 		if (dato) {
-			setTimeout(function() {
-				window.location.href = "/sirpla-transporte/sirplaTransporteServletServicio?accion=LISTARSERVICIOS&usuario=1"
-			}, 2000)
+			console.log("todo correcto")
 		}
 	
+	
+	 }catch (error) {
+    console.error(error);
+      } 
+      finally{
+	setTimeout(function() {
+				window.location.href = "/sirpla-transporte/sirplaTransporteServletServicio?accion=LISTARSERVICIOS&usuario=" + mnuIdUser
+	}, 2000)
+}
 	
 	
 }

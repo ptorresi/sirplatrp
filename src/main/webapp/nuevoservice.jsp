@@ -15,6 +15,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<link href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-dark@4/dark.css" rel="stylesheet">
 
 <link
 	href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
@@ -241,7 +242,7 @@
 							<button onclick="calcularTotalPantalla()">Calcular</button>
 					</div>
 					<div style="margin-top: auto;">
-						<button type="button" onclick="altaNuevoServicio()" id="submitNuevoServicio" name="submitNuevoServicio" class="btn btn-primary"						>Guardar</button>
+						<button type="button" onclick="validarQueAllaOrigenDestino()" id="submitNuevoServicio" name="submitNuevoServicio" class="btn btn-primary"						>Guardar</button>
 					</div>
 			</div>
 
@@ -331,6 +332,7 @@
       src="https://kit.fontawesome.com/bd12a30214.js"
       crossorigin="anonymous"
     ></script>
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 		
 	
 

@@ -65,7 +65,7 @@
 						</div>
 
 						<div class="col-md-2">
-							<label for="txtVolumen" class="form-label">Volumen (cm3)</label>
+							<label for="txtVolumen" class="form-label">Volumen (m3)</label>
 
 							<input id="txtVolumen" name="txtVolumen" class="form-control"
 								disabled />
@@ -216,8 +216,8 @@
 								data-bs-dismiss="modal">Cerrar</button>
 
 							<button type="button" class="btn btn-primary"
-								id="submitDetalleService" data-bs-dismiss="modal"
-								onclick="guardarEnMemoriaService()">Guardar</button>
+								id="submitDetalleService" 
+								>Guardar</button>
 
 							<button type="button" class="btn btn-primary"
 								id="modificarListaPrecioDetalle" data-bs-dismiss="modal">

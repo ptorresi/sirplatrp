@@ -6,11 +6,8 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-        	<form id="frmSelectListaPrecio" method="post"> 
-                <input type="hidden" name="idListaClonada" id="idListaClonada"> 
-				<input type="hidden" name="posicion" id="posicion">
 				<div class="input-group">
-  <textarea class="form-control" aria-label="With textarea" maxlength="500"></textarea>
+  <textarea id="nota" class="form-control" aria-label="With textarea" maxlength="500"></textarea>
 </div>
                
                           
@@ -20,11 +17,10 @@
 	          	<div class="modal-footer">
 		          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
 		          
-		          <button type="button" class="btn btn-primary" id="submitlistaPrecioAlta" onclick="enviarAClonar()" data-bs-dismiss="modal">Enviar</button>
+		          <button type="button" class="btn btn-primary" id="submitnota"  data-bs-dismiss="modal">Enviar</button>
 		          
 		        </div>            
                               
-            </form>
           
         </div>
         
