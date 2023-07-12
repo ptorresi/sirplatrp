@@ -232,6 +232,38 @@ public class Colecciones implements Serializable {
 		public static final String ID_UBICACION="idubicacion";
 	}
 	
+	public static class OrdenCarga {
+		public static final String NOMBRE_TABLA = "ordencarga";
+		public static final String ID_ORDENCARGA = "idordencarga";
+		public static final String ID_MOVIL = "idmovil";
+		public static final String ID_CHOFER = "idchofer";
+		public static final String CODIGO_ORDENCARGA = "codigoordencarga";
+		public static final String MARCA = "marca";
+		public static final String MODELO = "modelo";
+		public static final String PATENTE = "patente";
+		public static final String NRO_BIEN = "nrobien";
+		public static final String LLEVA_SEMI = "llevasemi";
+		public static final String ID_MOVIL_SEMI = "idmovilsemi";
+		public static final String MARCA_SEMI = "marcasemi";
+		public static final String MODELO_SEMI = "modelosemi";
+		public static final String PATENTE_SEMI = "patentesemi";
+		public static final String NRO_BIEN_SEMI = "nrobiensemi";
+		public static final String NOMBRE_CHOFER = "nombrechofer";
+		public static final String FECHA_CIERRE = "fechacierre";
+		public static final String USERNAME_APERTURA = "usernameapertura";
+		public static final String USERNAME_CIERRE = "usernamecierre";
+		public static final String ESTADO = "estado";
+		public static final String ID_EMPRESA = "idempresa";
+		public static final String FECHA_APERTURA = "fechaapertura";
+		public static final String ID_UBICACION_ORIGEN = "idubicacionorigen";
+		public static final String ID_UBICACION_DESTINO = "idubicaciondestino";
+		public static final String COD_UBICACION_ORIGEN = "codubicacionorigen";
+		public static final String COD_UBICACION_DESTINO = "codubicaciondestino";
+		public static final String NOTA = "nota";
+		public static final String PRECIO_TOTAL_DECLARADO = "preciototaldeclarado";
+		public static final String PRECIO_TOTAL_SEGURO = "preciototalseguro";
+	}
+	
 	public static final Integer TIPOPERMISO_ADMINISTRADOR = 1;
 	public static final Integer TIPOPERMISO_SUPERUSUARIO = 2;
 	public static final Integer TIPOPERMISO_USUARIO = 3;

@@ -54,7 +54,7 @@
 			<ul class="nav nav-tabs" id="tabServicios">
 				<li class="nav-item"><a href="#documentos" class="nav-link active"
 				data-bs-toggle="tab">Documentos</a></li>
-				<li class="nav-item"><a href="#opciones" class="nav-link active"
+				<li class="nav-item"><a href="#opciones" class="nav-link"
 				data-bs-toggle="tab">Opciones</a></li>
 			
 			</ul>
@@ -87,8 +87,8 @@
 				</table>
 			
 			</div>
-			<div class="tab-pane fade show active" id="opciones">
-					
+			<div class="tab-pane fade" id="opciones">
+				<jsp:include page="/opcsistema.jsp"></jsp:include>	
 			
 			</div>
 		</div>

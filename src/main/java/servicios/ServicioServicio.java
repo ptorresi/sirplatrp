@@ -116,7 +116,7 @@ public class ServicioServicio implements Serializable {
 	        
 				destino.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEDESTINO).getAsString());
 	       
-	        	destino=(Cliente) cliD.CargarClase(origen, usuarioLogin);
+	        	destino=(Cliente) cliD.CargarClase(destino, usuarioLogin);
 			
 				servicio.setDestino(destino);
 		        //..

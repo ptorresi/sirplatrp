@@ -585,13 +585,14 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			
 			
 			Cliente origen = new Cliente();
-			Cliente destino = new Cliente();
 			
-			ClienteDAO cD = new ClienteDAO();			
-
+			
+			ClienteDAO cD = new ClienteDAO();
 			origen.setIdCliente(rs.getString(Colecciones.servicio.IDCLIENTEREMITE));
 			origen=(Cliente) cD.CargarClase(origen, usuario);
 			
+			
+			Cliente destino = new Cliente();
 			destino.setIdCliente(rs.getString(Colecciones.servicio.IDCLIENTEDESTINO));
 			destino= (Cliente) cD.CargarClase(destino, usuario);
 			
