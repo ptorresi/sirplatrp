@@ -121,35 +121,6 @@ function seleccionCliente(data) {
 //}
 
 
-
-
-
-/**
- * FUNCION QUE TRAE LOS PRECIOS POR PESO ACTIVOS
- */
-async function SeleccionarListaPrecioPeso(idEmpresa, txtPeso, esFragil){
-	
-	let respuesta = await fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=PRECIOACTIVO&iEm=' + idEmpresa + '&val=' + txtPeso + '&mgn=2&frg=' + esFragil);
-	let data = await respuesta.json();
-	let i = 0;
-	txtCobrarPeso.length = 0;
-	data.forEach(item => {
-		const optionElement = document.createElement('option');
-		optionElement.textContent = item.precioTotal; // Establece el valor del option como el id
-		optionElement.value = i++;
-
-		datoNombreListaPeso.push(item.nombreLista);
-		datoFechaListaPeso.push(item.fechaCreacion);
-		datoIdListaPeso.push(item.idLista);
-				
-		txtCobrarPeso.appendChild(optionElement);
-		
-		escribirHelperListaPrecios(descripcionListaPeso,txtCobrarPeso,datoNombreListaPeso,datoFechaListaPeso);
-		idListaSelectPeso = datoIdListaPeso[txtCobrarPeso.selectedIndex]
-	
-}
-)}
-
 /**
  * FUNCION QUE ESCRIBE EL HELPER DE LOS DISTINTOS DESPLEGABLES
  */
@@ -162,6 +133,45 @@ function escribirHelperListaPrecios(nombreHelper, nombreLista, vectorNombreLista
 		+ vectorFechaLista[nombreLista.selectedIndex];	
 	}
 }
+
+
+/**
+ * FUNCION QUE TRAE LOS PRECIOS POR PESO ACTIVOS
+ */
+async function SeleccionarListaPrecioPeso(idEmpresa, txtPeso, esFragil){
+	const optionElement = document.createElement('option');
+	let respuesta = await fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=PRECIOACTIVO&iEm=' + idEmpresa + '&val=' + txtPeso + '&mgn=2&frg=' + esFragil);
+	let data = await respuesta.json();
+	let i = 0;
+	txtCobrarPeso.length = 0;
+	data.forEach(item => {
+		
+		optionElement.textContent = item.precioTotal; // Establece el valor del option como el id
+		optionElement.value = i++;
+
+		datoNombreListaPeso.push(item.nombreLista);
+		datoFechaListaPeso.push(item.fechaCreacion);
+		datoIdListaPeso.push(item.idLista);
+				
+		txtCobrarPeso.appendChild(optionElement);
+	})
+	
+	
+	if(i==0){
+		optionElement.textContent=0;
+		optionElement.value=i++;
+		txtCobrarPeso.appendChild(optionElement);
+		
+		escribirHelperListaPrecios(descripcionListaPeso,txtCobrarPeso,datoNombreListaPeso,datoFechaListaPeso);
+		idListaSelectPeso = '';
+	} else {
+		
+		escribirHelperListaPrecios(descripcionListaPeso,txtCobrarPeso,datoNombreListaPeso,datoFechaListaPeso);
+		idListaSelectPeso = datoIdListaPeso[txtCobrarPeso.selectedIndex]
+	}
+
+}
+
 
 
 /**
@@ -206,8 +216,20 @@ async function SaleccionarListaPrecioVolumen(idEmpresa, txtVolumen, esFragill){
 			}
 		)
 	
+	if(i==0){
+		optionElement.textContent=0;
+		optionElement.value=i++;
+		txtCobrarVol.appendChild(optionElement);
+		
+		escribirHelperListaPrecios(descripcionListaPrecioVol,txtCobrarVol,datoNombreListaVol,datoFechaListaVol);
+		idListaSelectPeso = '';
+	} else {
+		
 		escribirHelperListaPrecios(descripcionListaPrecioVol,txtCobrarVol,datoNombreListaVol,datoFechaListaVol);
 		idListaSelectVolumen=datoIdListaVol[txtCobrarVol.selectedIndex]
+	}
+	
+		
 })
 }
 
@@ -254,8 +276,21 @@ async function SeleccionarListaPrecioValor(idEmpresa,txtVDeclarado,esFragill){
 				txtCobrarValor.appendChild(optionElement);
 
 			})
-			escribirHelperListaPrecios(descripcionListaPrecioValor,txtCobrarValor,datoNombreListaVal,datoFechaListaVal);
-			idListaSelectValor=datoIdListaVal[txtCobrarValor.selectedIndex];
+			
+			if(i==0){
+				optionElement.textContent=0;
+				optionElement.value=i++;
+				txtCobrarValor.appendChild(optionElement);
+				
+				escribirHelperListaPrecios(descripcionListaPrecioValor,txtCobrarValor,datoNombreListaVal,datoFechaListaVal);
+				idListaSelectPeso = '';
+			} else {
+				
+				escribirHelperListaPrecios(descripcionListaPrecioValor,txtCobrarValor,datoNombreListaVal,datoFechaListaVal);
+				idListaSelectValor=datoIdListaVal[txtCobrarValor.selectedIndex];
+			}
+			
+			
 	})
 
 }
@@ -456,9 +491,9 @@ const accederAcamposParaGuardar = () => {
 		"idlistapeso":idListaSelectPeso,
 		"idlistavalor":idListaSelectValor,
 		"idlistavol":idListaSelectVolumen,
-		"preciopeso":txtCobrarPeso.options[txtCobrarPeso.selectedIndex]?.text|| 0,
-		"preciovol":txtCobrarVol.options[txtCobrarVol.selectedIndex]?.text|| 0,
-		"preciovalor":txtCobrarValor.options[txtCobrarValor.selectedIndex]?.text|| 0	
+		"preciopeso":txtCobrarPeso.options[txtCobrarPeso.selectedIndex].text,
+		"preciovol":txtCobrarVol.options[txtCobrarVol.selectedIndex].text,
+		"preciovalor":txtCobrarValor.options[txtCobrarValor.selectedIndex].text	
 		
 	}
 	memorias.push(memoria);
@@ -656,40 +691,47 @@ function armarListaDetallePedido(memo) {
 }
 
 const calcTot = () => {
-	console.log(txtTotal.value)
-	let txtDescuento = document.getElementById("txtDescuento").value
-	let txtMontoDescuento = document.getElementById("txtMontoDescuento")
-	let txtSeguro = document.getElementById("txtSeguro").value
-	let txtMontoSeguro = document.getElementById("txtMontoSeguro")
-	let txtCantidadBultos = document.getElementById("txtCantidadBultos").value
-	let txtIva = document.getElementById("txtIva").value
-	let txtMontoIva = document.getElementById("txtMontoIva")
-	// 2000 20% 1.5%
-	// 2000 - 2000 - (2000/(1+(20/100))) + (2000 *(1+(1.5/100)))
-	// 2000 = 2000 - (2000/1.20) + (2000*1.015)
+    console.log(txtTotal.value);
+    let txtDescuento = document.getElementById("txtDescuento").value;
+    let txtMontoDescuento = document.getElementById("txtMontoDescuento");
+    let txtSeguro = document.getElementById("txtSeguro").value;
+    let txtMontoSeguro = document.getElementById("txtMontoSeguro");
+    let txtCantidadBultos = document.getElementById("txtCantidadBultos").value;
+    let txtIva = document.getElementById("txtIva").value;
+    let txtMontoIva = document.getElementById("txtMontoIva");
 
-	let cuentaDesc = (montoParaCalculo * txtDescuento / 100)
-	let cuentaSeg = (montoParaCalculo * txtSeguro / 100)
-	let cuentaIva = (montoParaCalculo * txtIva / 100)
-	console.log(cuentaDesc)
-	//let restoDesc = montoParaCalculo - cuentaDesc
-	console.log(cuentaSeg)
-	//let restoSeguro =montoParaCalculo + txtSeguro
+    // 2000 20% 1.5%
+    // 2000 - 2000 - (2000/(1+(20/100))) + (2000 *(1+(1.5/100)))
+    // 2000 = 2000 - (2000/1.20) + (2000*1.015)
 
-	txtMontoSeguro.value = cuentaSeg
-	txtMontoDescuento.value = cuentaDesc
-	txtMontoIva.value=cuentaIva
-	txtTotal.value = (montoParaCalculo - cuentaDesc + cuentaSeg + cuentaIva) * txtCantidadBultos
+    let cuentaDesc = (montoParaCalculo * txtDescuento / 100);
+    let cuentaSeg = (montoParaCalculo * txtSeguro / 100);
+    let cuentaIva = (montoParaCalculo * txtIva / 100);
 
+    console.log(cuentaDesc);
+    console.log(cuentaSeg);
 
-	//let cuentaSeguro = (txtTotal.value / 100 * txtSeguro)
-	//console.log(cuentaSeguro)
-	//let restoSeguro = (txtTotal.value + cuentaSeguro)
-	//console.log(restoSeguro)
+    txtMontoSeguro.value = cuentaSeg;
+    txtMontoDescuento.value = cuentaDesc;
+    txtMontoIva.value = cuentaIva;
+    txtTotal.value = (montoParaCalculo - cuentaDesc + cuentaSeg + cuentaIva) * txtCantidadBultos;
+};
 
+// Asignar el evento change al campo txtDescuento
+let txtDescuento = document.getElementById("txtDescuento");
+txtDescuento.addEventListener("change", calcTot);
 
+// Asignar el evento change al campo txtSeguro
+let txtSeguro = document.getElementById("txtSeguro");
+txtSeguro.addEventListener("change", calcTot);
 
-}
+// Asignar el evento change al campo txtIva
+let txtIva = document.getElementById("txtIva");
+txtIva.addEventListener("change", calcTot);
+
+ let txtCantidadBultos = document.getElementById("txtCantidadBultos")
+ txtCantidadBultos.addEventListener("change", calcTot);
+
 
 const calcularTotalPantalla = () => {
 	let montoParaCalculoPantalla = document.getElementById("txtTotalServicio").value
@@ -957,6 +999,8 @@ async function altaNuevoServicio(){
 	
 	
 }
+
+
 
 
 

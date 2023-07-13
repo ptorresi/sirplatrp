@@ -138,8 +138,8 @@
             </form>
           </div>
           <div class="row" style="font-size: 12px;">
-			<p><small>version: 0.7.3</small></p>
-			<p style="display: flex;justify-content: end;" ><small  style="margin-top: -33px;">DB: 230417-01</small></p>
+			<p><small>version: 0.7.4</small></p>
+			<p style="display: flex;justify-content: end;" ><small  style="margin-top: -33px;">DB: 20230713-01</small></p>
 		</div>
         </div>
 		

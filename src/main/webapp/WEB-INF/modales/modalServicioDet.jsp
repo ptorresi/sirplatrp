@@ -205,7 +205,6 @@
 
 							<div class="col-md-4 ">
 								<label for="txtTotal" class="form-label">Total</label>
-								<button onclick="calcTot()" type="button">calcular</button>
 								 <input
 									id="txtTotal" name="txtTotal" class="form-control"  />
 
