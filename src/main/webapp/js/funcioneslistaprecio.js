@@ -645,8 +645,8 @@ flexRadioDefault1.addEventListener('click', function(e) {
 		document.getElementById('magnitud').value = ""
 		document.getElementById('txtPrecio').value = ""
 		document.getElementById('chkEsFragil').check = false;
-		document.getElementById('txtImpuesto1').value = ""
-		document.getElementById('txtImpuesto2').value = ""
+		document.getElementById('txtImpuesto1').value = 0
+		document.getElementById('txtImpuesto2').value = 0
 		document.getElementById('txtPrecioFinal').value = ""
 		
 	}
@@ -918,29 +918,36 @@ flexRadioDefault1.addEventListener('click', function(e) {
 	
 	
 	function calcularMontoTotal() {
-		habilitarBotonEnviar();
-		
-		let precio = document.getElementById('txtPrecio').value;
-		let impuesto1 = document.getElementById('txtImpuesto1').value;
-		let impuesto2 = document.getElementById('txtImpuesto2').value;
-		let montoFinal;
-		montoFinal=  (precio*(1+impuesto1/100))+(precio*(impuesto2/100));
-		
-		return Number(montoFinal.toFixed(2));
-	
-	}
-	
-	function calcularTotal(){
-		
-		let final = document.getElementById('txtPrecioFinal');
-		precioFinalOcultoEnModal = calcularMontoTotal();
-		
-		final.disabled=false;
-		final.value = precioFinalOcultoEnModal;
-		final.disabled=true;
-		
-		
-	}
+    habilitarBotonEnviar();
+
+    let precio = document.getElementById('txtPrecio').value;
+    let impuesto1 = document.getElementById('txtImpuesto1').value;
+    let impuesto2 = document.getElementById('txtImpuesto2').value;
+    let montoFinal;
+    montoFinal = (precio * (1 + impuesto1 / 100)) + (precio * (impuesto2 / 100));
+
+    return Number(montoFinal.toFixed(2));
+}
+
+function calcularTotal() {
+    let final = document.getElementById('txtPrecioFinal');
+    precioFinalOcultoEnModal = calcularMontoTotal();
+
+    final.disabled = false;
+    final.value = precioFinalOcultoEnModal;
+    final.disabled = true;
+}
+
+// Obtener referencias a los elementos input
+let txtPrecio = document.getElementById('txtPrecio');
+let txtImpuesto1 = document.getElementById('txtImpuesto1');
+let txtImpuesto2 = document.getElementById('txtImpuesto2');
+
+// Agregar el evento change a la función calcularTotal para cada input
+txtPrecio.addEventListener("change", calcularTotal);
+txtImpuesto1.addEventListener("change", calcularTotal);
+txtImpuesto2.addEventListener("change", calcularTotal);
+
 
 /**
 	 * Funcion encargada de calcular el precio final del detalle. Es la que
