@@ -6,9 +6,9 @@ var contFila = 1
 var contFilaServ=1
 var memorias = [];
 var montoParaCalculo = 0;
-let idListaSelectPeso;
-let idListaSelectValor;
-let idListaSelectVolumen;
+var idListaSelectPeso;
+var idListaSelectValor;
+var idListaSelectVolumen;
 var datoIdListaVol = [];
 var mnuIdUser = document.getElementById('idUser').value;
 const idEmpresa = document.getElementById('mnuidEmpresa').value;
@@ -139,13 +139,14 @@ function escribirHelperListaPrecios(nombreHelper, nombreLista, vectorNombreLista
  * FUNCION QUE TRAE LOS PRECIOS POR PESO ACTIVOS
  */
 async function SeleccionarListaPrecioPeso(idEmpresa, txtPeso, esFragil){
-	const optionElement = document.createElement('option');
+	const optionElementNull = document.createElement('option');
 	let respuesta = await fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=PRECIOACTIVO&iEm=' + idEmpresa + '&val=' + txtPeso + '&mgn=2&frg=' + esFragil);
 	let data = await respuesta.json();
 	let i = 0;
 	txtCobrarPeso.length = 0;
 	data.forEach(item => {
 		
+		const optionElement = document.createElement('option');
 		optionElement.textContent = item.precioTotal; // Establece el valor del option como el id
 		optionElement.value = i++;
 
@@ -158,16 +159,18 @@ async function SeleccionarListaPrecioPeso(idEmpresa, txtPeso, esFragil){
 	
 	
 	if(i==0){
-		optionElement.textContent=0;
-		optionElement.value=i++;
-		txtCobrarPeso.appendChild(optionElement);
+		optionElementNull.textContent=0;
+		optionElementNull.value=i++;
+		txtCobrarPeso.appendChild(optionElementNull);
 		
-		escribirHelperListaPrecios(descripcionListaPeso,txtCobrarPeso,datoNombreListaPeso,datoFechaListaPeso);
 		idListaSelectPeso = '';
+		escribirHelperListaPrecios(descripcionListaPeso,txtCobrarPeso,datoNombreListaPeso,datoFechaListaPeso);
+		
 	} else {
 		
-		escribirHelperListaPrecios(descripcionListaPeso,txtCobrarPeso,datoNombreListaPeso,datoFechaListaPeso);
 		idListaSelectPeso = datoIdListaPeso[txtCobrarPeso.selectedIndex]
+		escribirHelperListaPrecios(descripcionListaPeso,txtCobrarPeso,datoNombreListaPeso,datoFechaListaPeso);
+		
 	}
 
 }
@@ -179,9 +182,8 @@ async function SeleccionarListaPrecioPeso(idEmpresa, txtPeso, esFragil){
  */
 txtCobrarPeso.addEventListener('change', (e)=>{
 	
-	escribirHelperListaPrecios(descripcionListaPeso,txtCobrarPeso,datoNombreListaPeso,datoFechaListaPeso);
 	idListaSelectPeso = datoIdListaPeso[txtCobrarPeso.selectedIndex]
-	
+	escribirHelperListaPrecios(descripcionListaPeso,txtCobrarPeso,datoNombreListaPeso,datoFechaListaPeso);
 	
 	if (document.getElementById('checkPeso').checked) {
 						
@@ -194,16 +196,16 @@ txtCobrarPeso.addEventListener('change', (e)=>{
  * FUNCION QUE ARMA EL COMBO DE PRECIO DISPONIBLE POR VOLUMEN
  */
 async function SaleccionarListaPrecioVolumen(idEmpresa, txtVolumen, esFragill){
+	let i = 0;
+	
+	const optionElementNull = document.createElement('option');
 	await fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=PRECIOACTIVO&iEm=" + idEmpresa + "&val=" + txtVolumen.value + "&mgn=1&frg=" + esFragill)
 		.then(response => response.json())
 		.then(data => {
-
-			let i = 0;
-			
-
 			txtCobrarVol.length = 0;
 			data.forEach(item => {
 				const optionElement = document.createElement('option');
+				
 				optionElement.textContent = item.precioTotal; // Establece el valor del option como el id
 				optionElement.value = i++;
 
@@ -215,19 +217,21 @@ async function SaleccionarListaPrecioVolumen(idEmpresa, txtVolumen, esFragill){
 
 			}
 		)
-	
-	if(i==0){
-		optionElement.textContent=0;
-		optionElement.value=i++;
-		txtCobrarVol.appendChild(optionElement);
 		
-		escribirHelperListaPrecios(descripcionListaPrecioVol,txtCobrarVol,datoNombreListaVol,datoFechaListaVol);
-		idListaSelectPeso = '';
-	} else {
-		
-		escribirHelperListaPrecios(descripcionListaPrecioVol,txtCobrarVol,datoNombreListaVol,datoFechaListaVol);
-		idListaSelectVolumen=datoIdListaVol[txtCobrarVol.selectedIndex]
-	}
+		if(i==0){
+			optionElementNull.textContent=0;
+			optionElementNull.value=i++;
+			txtCobrarVol.appendChild(optionElementNull);
+			
+			idListaSelectVolumen = '';
+			escribirHelperListaPrecios(descripcionListaPrecioVol,txtCobrarVol,datoNombreListaVol,datoFechaListaVol);
+			
+		} else {
+			
+			idListaSelectVolumen=datoIdListaVol[txtCobrarVol.selectedIndex]
+			escribirHelperListaPrecios(descripcionListaPrecioVol,txtCobrarVol,datoNombreListaVol,datoFechaListaVol);
+			
+		}
 	
 		
 })
@@ -239,9 +243,8 @@ async function SaleccionarListaPrecioVolumen(idEmpresa, txtVolumen, esFragill){
  */
 txtCobrarVol.addEventListener('change', (e)=>{
 	
-	escribirHelperListaPrecios(descripcionListaPrecioVol,txtCobrarVol,datoNombreListaVol,datoFechaListaVol);
 	idListaSelectVolumen=datoIdListaVol[txtCobrarVol.selectedIndex]
-	
+	escribirHelperListaPrecios(descripcionListaPrecioVol,txtCobrarVol,datoNombreListaVol,datoFechaListaVol);
 	
 	if (document.getElementById('checkVolumen').checked) {
 						
@@ -256,13 +259,12 @@ txtCobrarVol.addEventListener('change', (e)=>{
  */
 
 async function SeleccionarListaPrecioValor(idEmpresa,txtVDeclarado,esFragill){
+	
+	let i = 0;
+	const optionElementNull = document.createElement('option');
 	await fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=PRECIOACTIVO&iEm=" + idEmpresa + "&val=" + txtVDeclarado + "&mgn=3&frg=" + esFragill)
 		.then(response => response.json())
 		.then(data => {
-
-			let i = 0;
-			
-
 			txtCobrarValor.length = 0;
 			data.forEach(item => {
 				const optionElement = document.createElement('option');
@@ -278,16 +280,18 @@ async function SeleccionarListaPrecioValor(idEmpresa,txtVDeclarado,esFragill){
 			})
 			
 			if(i==0){
-				optionElement.textContent=0;
-				optionElement.value=i++;
-				txtCobrarValor.appendChild(optionElement);
-				
+				optionElementNull.textContent=0;
+				optionElementNull.value=i++;
+				txtCobrarValor.appendChild(optionElementNull);
+	
+				idListaSelectValor = '';			
 				escribirHelperListaPrecios(descripcionListaPrecioValor,txtCobrarValor,datoNombreListaVal,datoFechaListaVal);
-				idListaSelectPeso = '';
+	
 			} else {
 				
-				escribirHelperListaPrecios(descripcionListaPrecioValor,txtCobrarValor,datoNombreListaVal,datoFechaListaVal);
 				idListaSelectValor=datoIdListaVal[txtCobrarValor.selectedIndex];
+				escribirHelperListaPrecios(descripcionListaPrecioValor,txtCobrarValor,datoNombreListaVal,datoFechaListaVal);
+				
 			}
 			
 			
