@@ -1,4 +1,4 @@
-<jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>
+
 
 
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
@@ -28,6 +28,10 @@
 	<link rel="stylesheet" href="https://cdn.datatables.net/1.11.4/css/jquery.dataTables.min.css">
 	<!-- Link para el DataTable Responsive -->
 	<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css">
+
+<jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>
+<jsp:useBean id="servicioCabecera" class="entities.Servicio" scope="request"></jsp:useBean>
+
 
 <title>Nuevo Servicio</title>
 <style>
@@ -67,12 +71,21 @@
 		
 			<input hidden="true" name="listaClientes" id="listaClientes">
 			<input hidden="true" name="listaServDet" id="listaServDet">
-			<input hidden="true" name="tipoABM" id="tipoABM">
 			
 			<h5 class="modal-title" id="modalFichaChoferesTitle">Nuevo
 				Servicio</h5>
 			<br>
-			<div class="d-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+			<div class="row">
+				<input type="text" id="numeroServicio" name="numeroServicio"
+					
+				<% if(request.getAttribute("tipoABM")!="M"){ %>	
+					hidden="true"
+				<%} else { %>
+					value= <jsp:getProperty name="servicioCabecera" property="nroservicio"></jsp:getProperty>>		
+				<%} %>
+				>
+			</div>
+   			<div class="d-grid" style="grid-template-columns: 1fr 1fr 1fr;">
 				<div>
 					<button class="btn btn-primary" data-bs-toggle="modal" id="clientedestino"
 						data-bs-placement="top" data-bs-target="#modalSelectCliente"
