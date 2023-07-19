@@ -44,7 +44,7 @@
                 id="imagencarga"
                 name="imagencarga"
               />
-            </div>
+             </div>
             <form
               action="${pageContext.request.contextPath}/sirplaTransporteServletLogin"
               method="POST"              

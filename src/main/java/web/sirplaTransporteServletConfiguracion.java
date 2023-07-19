@@ -51,8 +51,15 @@ public class sirplaTransporteServletConfiguracion extends HttpServlet implements
 			case "ARMARLISTA":
 				ServicioConfiguracion.armarListaConfiguracion(req, resp, usuarioLogin);
 				break;
-				
-			
+			case "ALTACONFIGIVA":
+				ServicioConfiguracion.configurarMuestraIva(req,resp, usuarioLogin );
+				break;
+			case "ALTACONFIGDTO":
+				ServicioConfiguracion.configarMuestraDescuento(req,resp,usuarioLogin);
+				break;
+			case "ALTACONFIGSEGURO":
+				ServicioConfiguracion.configurarMuestraSeguro(req,resp,usuarioLogin);
+				break;
 				
 			}
 			
@@ -76,7 +83,7 @@ public class sirplaTransporteServletConfiguracion extends HttpServlet implements
 			switch(accion) {
 			case "ALTACONFIGDOCUM":
 				try {
-					ServicioConfiguracion.agregarConfiguracion(req, req, usuarioLogin);
+					ServicioConfiguracion.agregarConfiguracion(req, resp, usuarioLogin);
 				} catch (IOException | SQLException e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
@@ -88,7 +95,11 @@ public class sirplaTransporteServletConfiguracion extends HttpServlet implements
 				break;
 			case "BORRARMODIFICACION":
 				break;
+			
+			
+			
 			}
+			
 			
 		}
 		

@@ -40,8 +40,20 @@ let zero='0';
 let indiCmbUbi=0;
 let indiCmbDocu=0;
 
+var frmConfigVistaIva = document.getElementById("configIva");
+var frmConfigVistaDto = document.getElementById("configDto");
+var frmConfigVistaSeguro = document.getElementById("configSeguro");
+var tipoSelectIva = document.getElementById("tipoSelectIva");
+var tipoSelectSeguro = document.getElementById("tipoSelectSeguro");
+var tipoSelectDto = document.getElementById("tipoSelectDto");
+var optChekIva = document.getElementsByName('radioOptionIva');
+var optChekSeguro = document.getElementsByName('radioOptionSeguro');
+var optChekDescuento = document.getElementsByName('radioOptionDescuento');
 
-
+var tabOpciones = document.getElementById('opciones');
+var mnuConfMostrarIva = document.getElementById('muestroIva');
+var mnuConfMostrarSeguro = document.getElementById('muestroSeguro');
+var mnuConfMostrarDescuento = document.getElementById('muestroDescuento');
 function ocultarBtnEnviar (){
 	btnSubmit.style.display = "none";
 	btnModificarUbicacion.style.display = "block";
@@ -385,6 +397,112 @@ function seGraba(){
 	return retorno;
 }
 
+
+
 function mostrarConfiguracion(idConfiguracion, idUsuario){
 	
 }
+
+
+
+if(frmConfigVistaIva){
+	frmConfigVistaIva.addEventListener('click', async (event)=>{
+	let strCadena = "/sirpla-transporte/sirplaTransporteServletConfiguracion?accion=ALTACONFIGIVA"; 
+	switch(event.target.id){
+		case 'roiListaPrecio':
+			tipoSelectIva.value="LP";
+			break;
+		case 'roiDetalle':
+			tipoSelectIva.value="DE"
+			break;
+		case 'roiTotal':
+			tipoSelectIva.value="TO"
+			break;
+		default:
+			tipoSelectIva.value="TO"
+	}
+		if(tipoSelectIva.value!=""){
+			
+			respuesta = await fetch(strCadena + '&tsi=' + tipoSelectIva.value);
+			
+		}
+	}
+)
+
+}
+
+if(frmConfigVistaSeguro){
+	frmConfigVistaSeguro.addEventListener('click', async (event)=>{
+		let strCadena = "/sirpla-transporte/sirplaTransporteServletConfiguracion?accion=ALTACONFIGSEGURO";
+		
+		switch(event.target.id){
+			case 'rosListaPrecio':
+				tipoSelectSeguro.value='LP';
+				break;
+			case 'rosDetalle':
+				tipoSelectSeguro.value='DE';
+				break;
+			case 'rosTotal':
+				tipoSelectSeguro.value='TO';
+				break
+			default:	
+				tipoSelectSeguro.value='TO';
+		}
+		
+		if(tipoSelectSeguro.value!=''){
+			
+			respuesta = await fetch(strCadena + '&tss=' + tipoSelectSeguro.value);
+		}
+	})
+}
+
+if(frmConfigVistaDto){
+	frmConfigVistaDto.addEventListener('click',async (event)=>{
+		let strCadena = "/sirpla-transporte/sirplaTransporteServletConfiguracion?accion=ALTACONFIGDTO";
+		switch(event.target.id){
+			case 'rodDetalle':
+				tipoSelectDto.value='DE';
+				break;
+			case 'rodTotal':
+				tipoSelectDto.value='TO';
+				break;
+			default:
+				tipoSelectDto.value='TO';
+		}
+		if(tipoSelectDto.value!=''){
+			respuesta = await fetch(strCadena + '&tsd=' + tipoSelectDto.value);
+		}
+	})
+}
+
+tabOpciones.addEventListener('click', (e)=>{
+	switch(mnuConfMostrarIva){
+		case 'TO':
+			let roiTotal = document.getElementById('roiTotal');
+			roiTotal.checked=true;
+			break;
+		case 'LP':
+			let roiListaPrecio = document.getElementById('roilistaPrecio');
+			roiListaPrecio.checked=true;
+			break;
+		default:
+			let roiDetalle=document.getElementById('roiDetalle');
+			roiDetalle.checked=true;
+	}
+	switch(mnuConfMostrarSeguro){
+		case 'TO':
+			break;
+		case 'LP':
+			break;
+		default:
+			
+	}
+	switch(mnuConfMostrarDescuento){
+		case 'TO':
+			break;
+		default:
+	}
+	
+})
+	
+

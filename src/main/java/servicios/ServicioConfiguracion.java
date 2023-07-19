@@ -273,7 +273,7 @@ public static void mostrarListaConfiguracionConError(HttpServletRequest req, Htt
 		
 	}
 	
-	public static void agregarConfiguracion(HttpServletRequest req, HttpServletRequest res, Usuario usuarioLogin) throws IOException, SQLException {
+	public static void agregarConfiguracion(HttpServletRequest req, HttpServletResponse res, Usuario usuarioLogin) throws IOException, SQLException {
 		Configuracion config = new Configuracion();
 		ConfiguracionDAO cfgD = new ConfiguracionDAO();
 		
@@ -311,6 +311,72 @@ public static void mostrarListaConfiguracionConError(HttpServletRequest req, Htt
 		}
 	}
 
+	public static void configurarMuestraIva(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		String selectIva = req.getParameter("tsi");
+		dondeMuestro(selectIva,"MUESTROIVA",usuarioLogin);
+		
+	}
+
+//	public static void configurarMuestraDto(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+//		String selectDescuento = req.getParameter("tipoSelectDto");)
+//		dondeMuestro(selectDescuento,"MUESTRODTO",usuarioLogin);
+//	}
+
+	public static void configurarMuestraSeguro(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		String selectSeguro = req.getParameter("tss");
+		dondeMuestro(selectSeguro,"MUESTROSEGURO", usuarioLogin);
+	}
+	
+	public static void configarMuestraDescuento(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		String selectDescuento = req.getParameter("tsd");
+		dondeMuestro(selectDescuento,"MUESTRODTO",usuarioLogin);
+	}
+
+	
+	private static void dondeMuestro(String paramLugar, String paramTipoDato, Usuario usuarioLogin) {
+		Configuracion conf = new Configuracion();
+		ConfiguracionDAO cD = new ConfiguracionDAO();
+		
+		
+		conf.setNombreConfiguracion(paramTipoDato);
+		conf.setIdEmpresa(usuarioLogin.getEmpresa().getIdEmpresa());
+		conf.setIdUbicacion("XXIV");
+		conf.setCodigoConfiguracion(1);
+		conf.setCodUbicacion("XXIV");
+		
+		
+		switch(paramTipoDato) {
+		case "MUESTROIVA":
+			conf.setDescripcion("Pantalla donde se permite cargar el IVA");
+			break;
+		case "MUESTRODTO":
+			conf.setDescripcion("Pantalla donde se permite cargar el Descuento");
+			break;
+		case "MUESTROSEGURO":
+			conf.setDescripcion("Pantalla donde se permite cargar el Seguro");
+		break;
+		
+		}
+		
+		try {
+			conf=(Configuracion) cD.CargarClase(conf,usuarioLogin.getEmpresa().getIdEmpresa(),"XXIV");
+			
+			if(conf.getIdConfiguracion()== null) {
+				conf.setValorConfigurable(paramLugar);
+				//Aqui gener un nuevo registro de esa configuracion
+				cD.AgregarDatos(conf, usuarioLogin);
+			}else {
+				conf.setValorConfigurable(paramLugar);
+				//Aqui actualizo el registro de esa configuracion
+				cD.ModificarDatos(conf, usuarioLogin);
+				
+			}
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+	}
 
 	
 

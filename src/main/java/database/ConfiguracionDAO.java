@@ -8,11 +8,14 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.jasper.tagplugins.jstl.core.ForEach;
 import org.apache.log4j.Logger;
+import org.apache.xalan.templates.ElemForEach;
 
 import colecciones.Colecciones;
 import entities.Configuracion;
 import entities.Usuario;
+import entities.beans.BeanConfiguracion;
 import tools.Tools;
 
 public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
@@ -248,9 +251,59 @@ public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
 		return configuracion;
 	}
 	
-
+	public Configuracion CargarClase(Object o, String idEmpresa, String idUbicacion) throws SQLException {
+		Configuracion configuracion = null;
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		
+		configuracion=(Configuracion) o;
+		
+		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		
+		ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_NOMBRE + " AND " + BY_EMPRESA + " AND " + BY_UBICACION);
+		ps.setString(1, configuracion.getNombreConfiguracion());
+		ps.setString(2, idEmpresa);
+		ps.setString(3, idUbicacion);
+		
+		rs=ps.executeQuery();
+		while(rs.next()) {
+			CargarDatosConfiguracion(configuracion,rs,null);
+		}
+		
+		return configuracion;
+	}
 	
-
+	private List<Configuracion> Listar(Usuario usuario, String codigoConfig) throws SQLException{
+		List<Configuracion>configuraciones = new ArrayList<Configuracion>();
+		Connection cnn = null;
+		PreparedStatement ps=null;
+		ResultSet rs = null;
+		Configuracion configuracion = null;
+		
+		try {
+		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_EMPRESA + " AND " + BY_UBICACION);
+		ps.setString(1, usuario.getEmpresa().getIdEmpresa());
+		ps.setString(2, codigoConfig);
+		rs=ps.executeQuery();
+		while(rs.next()) {
+			configuracion = new Configuracion();
+			CargarDatosConfiguracion(configuracion,rs,usuario);
+			configuraciones.add(configuracion);
+		}
+		} finally {
+			Conex.close(rs);
+			Conex.close(ps);
+			if(connTrans == null) {
+				Conex.close(cnn);
+			}
+		}
+		
+		
+		return configuraciones;
+		
+	}
 	@Override
 	public List<?> Listar(Usuario usuario) throws SQLException {
 		List<Configuracion>configuraciones = new ArrayList<Configuracion>();
@@ -281,7 +334,38 @@ public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
 		return configuraciones;
 	}
 
-	
+	public BeanConfiguracion CargarBeanConfiguracion(Usuario usuarioLogin) throws SQLException {
+		BeanConfiguracion bC = new BeanConfiguracion();
+		List<Configuracion>configuraciones = new ArrayList<Configuracion>();
+		
+		configuraciones=Listar(usuarioLogin, "XXIV");
+		
+		for(Configuracion cnf :configuraciones) {
+		      switch(cnf.getNombreConfiguracion()) {
+		      case "MUESTROSEGURO":
+		    	  bC.setMostrarSeguro(!cnf.getValorConfigurable().equals(null)?cnf.getValorConfigurable():"TO");
+		    	  break;
+		      case "MUESTROIVA":
+		    	  bC.setMostrarIva(!cnf.getValorConfigurable().equals(null)?cnf.getValorConfigurable():"TO");
+		    	  break;
+		      case "MUESTRODTO":
+		    	  bC.setMostrarDescuento(!cnf.getValorConfigurable().equals(null)?cnf.getValorConfigurable():"TO" );
+		    	  break;
+		      }
+		    }
+		
+		if(bC.getMostrarIva()==null) {
+			bC.setMostrarIva("TO");
+		}
+		if(bC.getMostrarDescuento()==null) {
+			bC.setMostrarDescuento("TO");
+		}
+		if(bC.getMostrarSeguro()==null) {
+			bC.setMostrarSeguro("TO");
+		}
+		return bC;
+		
+	}
 	
 	private void CargarDatosConfiguracion(Configuracion configuracion, ResultSet rs, Usuario usuario) throws SQLException {
 		

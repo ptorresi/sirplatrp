@@ -21,6 +21,9 @@
 	<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css">
 	<!-- Bean de Usuario -->
 	<jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>	
+	<jsp:useBean id="empresaUsuario" class="entities.Empresa" scope="session"></jsp:useBean>	
+	<jsp:useBean id="beanConfiguracion" class="entities.beans.BeanConfiguracion" scope="session"></jsp:useBean>
+	
 	<!-- BootsTrap -->
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 	<!--Iconos de FontAwesome -->
