@@ -367,10 +367,137 @@ private static Servicio AsignarDatosServicio(HttpServletRequest req, HttpServlet
 
 
 
+public static void editarServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+	Servicio ser = new Servicio();
+	Servicio serNew = new Servicio();
+	ServicioDAO lD = new ServicioDAO();
+	try {
+		//1 - Cargo los datos del formulario
+		serNew = AsignarDatosSer(req, resp, usuarioLogin, serNew);
+		//2 - Valido que  no exista
+		serNew.setIdServicio(serNew.getIdServicio());
+		
+		ser = (Servicio) lD.CargarClase(ser, usuarioLogin);
+	    
+		serNew.setEmpresa(ser.getEmpresa());
+		serNew.setUser(ser.getUser());
+		
+		
+		if (!ser.equals(serNew)) {
+	    	if (lD.ModificarDatos(serNew, usuarioLogin)){
+	    		mostrarListaServicio(req, resp,usuarioLogin);	
+	    	}
+	    } else {
+	    	mostrarListaServicio(req, resp,usuarioLogin);	
+	    }
+
+	} catch (SQLException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+				log.error(e);
+	}
+			
+}
+
+private static Servicio AsignarDatosSer(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, Servicio serNew) {
+    Cliente origen = new Cliente();
+    Cliente destino = new Cliente();
+    ClienteDAO cliD = new ClienteDAO();
+	
+    serNew.setIdServicio(req.getParameter("idServicio"));
+    
+    // Convertir campos numéricos de String a double o int
+    try {
+        double alicDescuento = Double.parseDouble(req.getParameter("txtDescuentoPantalla"));
+        serNew.setAlicDescuento(alicDescuento);
+    } catch (NumberFormatException e) {
+        // Manejar excepción si el valor no es un número válido
+    }
+    
+    try {
+        double alicIva = Double.parseDouble(req.getParameter("txtIvaPantalla"));
+        serNew.setAlicIva(alicIva);
+    } catch (NumberFormatException e) {
+        // Manejar excepción si el valor no es un número válido
+    }
+    
+    try {
+        double alicSeguro = Double.parseDouble(req.getParameter("txtSeguroPantalla"));
+        serNew.setAlicSeguro(alicSeguro);
+    } catch (NumberFormatException e) {
+        // Manejar excepción si el valor no es un número válido
+    }
+    
+    try {
+        int cantidadBultos = Integer.parseInt(req.getParameter("txtTotalBultos"));
+        serNew.setCantidadBultos(cantidadBultos);
+    } catch (NumberFormatException e) {
+        // Manejar excepción si el valor no es un número válido
+    }
+    
+    // Continuar con el resto de los campos
+    serNew.setDestino(destino);
+    serNew.setEmpresa(usuarioLogin.getEmpresa());
+    serNew.setEstadoCobro(req.getParameter("estadoCobro"));
+    serNew.setEstadoDespacho(req.getParameter("estadoDespacho"));
+    try {
+    	Date fech =Date.parse(req.getParameter("fechaSolicitud"));
+    	
+    } catch(NumberFormatException e) {
+    	
+    }
+    serNew.setFechasolicitud(req.getParameter("fechaSolicitud"));
+    
+    try {
+        double mdes = Double.parseDouble(req.getParameter("txtMontoDescuentoPantalla"));
+        serNew.setMontoDescuento(mdes);
+    } catch (NumberFormatException e) {
+        // Manejar excepción si el valor no es un número válido
+    }
+    try {
+        double miva = Double.parseDouble(req.getParameter("txtMontoIvaPantalla"));
+        serNew.setMontoIva(miva);
+    } catch (NumberFormatException e) {
+        // Manejar excepción si el valor no es un número válido
+    }
+    try {
+        double mseg = Double.parseDouble(req.getParameter("txtMontoSeguroPantalla"));
+        serNew.setMontoSeguro(mseg);
+    } catch (NumberFormatException e) {
+        // Manejar excepción si el valor no es un número válido
+    }
+    try {
+        double mser = Double.parseDouble(req.getParameter("txtTotalServicio"));
+        serNew.setMontoServicio(mser);
+    } catch (NumberFormatException e) {
+        // Manejar excepción si el valor no es un número válido
+    }
+    try {
+        double mtot = Double.parseDouble(req.getParameter("txtTotalCobrar"));
+        serNew.setMontoTotal(mtot);
+    } catch (NumberFormatException e) {
+        // Manejar excepción si el valor no es un número válido
+    }
+    
+    serNew.setNota(req.getParameter("nota"));
+    serNew.setNroservicio(req.getParameter("nroServicio"));
+    serNew.setOrigen(origen);
+    serNew.setUser(usuarioLogin);
+	
+    String ch = req.getParameter("chkSeFracciona");
+    serNew.setSeFracciona(ch != null && ch.equals("1"));
+	
+    return serNew;
+}
 
 
+public static void editarServicioDet (HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+    ServicioDet detalle = new ServicioDet();
+    ServicioDet detalleNew = new ServicioDet();
+    ServicioDetalleDAO detDao = new ServicioDetalleDAO();
+    
 
-
+}
 @SuppressWarnings("unchecked")
 public static void nuevoServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 	
@@ -388,6 +515,36 @@ public static void nuevoServicio(HttpServletRequest req, HttpServletResponse res
 	} catch (ServletException | IOException e) {
 		log.error("Error al intentar mostrar la lista de servicio " 
 				+ e.getMessage() + " " + e.getCause());
+	}
+	
+	
+}
+
+public static void borrarServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,String idser) {
+	// TODO Auto-generated method stub
+	Servicio servicio = new Servicio();
+	
+	ServicioDAO servDao = new ServicioDAO();
+	
+	try {
+		Connection cnn = Conex.getConnection(true);
+		servDao.setConnTrans(cnn);
+		servicio.setIdServicio(idser);
+		
+		if(servDao.BorrarDatos(servicio, usuarioLogin)) {
+		
+				cnn.commit();
+				mostrarListaServicio(req,resp,usuarioLogin);
+			}else {
+				cnn.rollback();
+				mostrarListaServicio(req,resp,usuarioLogin);
+			}
+			
+	} catch (SQLException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+		mostrarListaServicio(req,resp,usuarioLogin);
+		log.error("Error al borrar servicio");
 	}
 	
 	

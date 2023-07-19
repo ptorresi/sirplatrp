@@ -239,7 +239,6 @@
 							<label for="txtTotalCobrar" class="form-label">Total a cobrar</label>
 						<input id="txtTotalCobrar" name="txtTotalCobrar"
 							class="form-control" disabled value="0" step="0.01" /> 
-							<button onclick="calcularTotalPantalla()">Calcular</button>
 					</div>
 					<div style="margin-top: auto;">
 						<button type="button" onclick="validarQueAllaOrigenDestino()" id="submitNuevoServicio" name="submitNuevoServicio" class="btn btn-primary"						>Guardar</button>
