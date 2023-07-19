@@ -125,17 +125,16 @@
 		        	{ data: 'montoSeguro'},
 		        	{ data: 'montoTotal'},
 		        	{
-		        		data:null,
-		        		"defaultContent": "<button type='button' class='btn btn-light' "
-							+ "data-bs-placement='top' data-bs-target='#'"  
-							+ "title='Editar' id='btnEditarServicio' name='btnEditarServicio'" 
-							+ "><i class='fa-solid fa-pen-to-square'></i></button>" 
-							+ "<button type='button' class='btn btn-light'  "
-							+ "data-bs-placement='top' data-bs-target='#' title='Borrar Configuracion' "
-							+ "id='btnBorrarServ' name='btnBorrarServ'"
-							+ "><i class='fa-solid fa-trash-can'></i></button>"
-		        	
-		        	}
+		        		  data: null,
+		        		  render: function(data, type, row) {
+		        		    var idServicio = row.idServicio; // Obtener el valor del ID del servicio de la fila
+		        		    var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=EDITARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
+		        		    var borrarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=BORRARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
+		        		    return "<button type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Editar' id='btnEditarServicio' name='btnEditarServicio' onclick=\"location.href='" + editarHref + "'\"><i class='fa-solid fa-pen-to-square'></i></button>" 
+		        		         + "<button type='button' class='btn btn-light' data-bs-placement='top' title='Borrar' id='btnBorrarServ' name='btnBorrarServ' onclick=\"confirmarBorrar('" + borrarHref + "')\"><i class='fa-solid fa-trash-can'></i></button>";
+		        		  }
+		        		}
+
 		        ]
 		    } )
 		});
@@ -143,5 +142,12 @@
 		
 		
 	</script>
+	<script>
+  function confirmarBorrar(url) {
+      location.href = url;
+    
+  }
+</script>
+	
 </body>
 </html>

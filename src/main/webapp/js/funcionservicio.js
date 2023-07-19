@@ -738,26 +738,40 @@ txtIva.addEventListener("change", calcTot);
 
 
 const calcularTotalPantalla = () => {
-	let montoParaCalculoPantalla = document.getElementById("txtTotalServicio").value
-	let txtTotalCobrar = document.getElementById("txtTotalCobrar")
-	let txtDescuento = document.getElementById("txtDescuentoPantalla").value
-	let txtMontoDescuento = document.getElementById("txtMontoDescuentoPantalla")
-	let txtSeguro = document.getElementById("txtSeguroPantalla").value
-	let txtMontoSeguro = document.getElementById("txtMontoSeguroPantalla")
-	let txtIva = document.getElementById("txtIvaPantalla").value
-	let txtMontoIva = document.getElementById("txtMontoIvaPantalla")
-	//t3 llamo q se corto
-	let cuentaDesc = (montoParaCalculoPantalla * txtDescuento / 100)
-	let cuentaSeg = (montoParaCalculoPantalla * txtSeguro / 100)
-	let cuentaIva = (montoParaCalculoPantalla * txtIva / 100)
-	
-	txtMontoSeguro.value = cuentaSeg.toFixed(2)
-	txtMontoDescuento.value = cuentaDesc.toFixed(2)
-	txtMontoIva.value=cuentaIva.toFixed(2)
-	let finalTotal = (montoParaCalculoPantalla - cuentaDesc + cuentaSeg + cuentaIva)
-	txtTotalCobrar.value = finalTotal.toFixed(2)
+  let montoParaCalculoPantalla = document.getElementById("txtTotalServicio").value;
+  let txtTotalCobrar = document.getElementById("txtTotalCobrar");
+  let txtDescuento = document.getElementById("txtDescuentoPantalla").value;
+  let txtMontoDescuento = document.getElementById("txtMontoDescuentoPantalla");
+  let txtSeguro = document.getElementById("txtSeguroPantalla").value;
+  let txtMontoSeguro = document.getElementById("txtMontoSeguroPantalla");
+  let txtIva = document.getElementById("txtIvaPantalla").value;
+  let txtMontoIva = document.getElementById("txtMontoIvaPantalla");
 
-}
+  //t3 llamo q se corto
+  let cuentaDesc = (montoParaCalculoPantalla * txtDescuento / 100);
+  let cuentaSeg = (montoParaCalculoPantalla * txtSeguro / 100);
+  let cuentaIva = (montoParaCalculoPantalla * txtIva / 100);
+
+  txtMontoSeguro.value = cuentaSeg.toFixed(2);
+  txtMontoDescuento.value = cuentaDesc.toFixed(2);
+  txtMontoIva.value = cuentaIva.toFixed(2);
+
+  let finalTotal = (montoParaCalculoPantalla - cuentaDesc + cuentaSeg + cuentaIva);
+  txtTotalCobrar.value = finalTotal.toFixed(2);
+};
+
+// Obtener los elementos relevantes
+const txtTotalServicio = document.getElementById("txtTotalServicio");
+const txtDescuentoPantalla = document.getElementById("txtDescuentoPantalla");
+const txtSeguroPantalla = document.getElementById("txtSeguroPantalla");
+const txtIvaPantalla = document.getElementById("txtIvaPantalla");
+
+// Agregar el evento onchange a los campos relevantes
+txtTotalServicio.onchange = calcularTotalPantalla;
+txtDescuentoPantalla.onchange = calcularTotalPantalla;
+txtSeguroPantalla.onchange = calcularTotalPantalla;
+txtIvaPantalla.onchange = calcularTotalPantalla;
+
 
 const ocultarModificacion = () => {
 	let modificarListaPrecioDetalle = document.getElementById("modificarListaPrecioDetalle")

@@ -33,7 +33,7 @@
 						  <option selected>Seleccione la Magnitud</option>
 						  <option value="1">Volumen</option>
 						  <option value="2">Peso</option>
-						  <option value="3">Tamaño</option>
+						  <option value="3">Valor</option>
 						</select>
                   </div>
               </div>
@@ -69,7 +69,6 @@
                 <div class="col-md-4">             
                       <label for="txtPrecioFinal" class="form-label">PrecioTotal</label>
                   
-                      <button type="button" onclick="calcularTotal()">Calcular</button>
                       <input id="txtPrecioFinal" name="txtPrecioFinal" value="0" type="number" step=".01" class="form-control" disabled  />
                    	  
                </div>

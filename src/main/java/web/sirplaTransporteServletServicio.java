@@ -51,13 +51,20 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 			log.error("Error al cargar la clase de usuarios" + e.getMessage() + " " + e.getCause());
 		}
 		
+		
+		
 		if(accion!=null) {
 			if(accion.equals("LISTARSERVICIOS")) {
 				ServicioServicio.mostrarListaServicio(req,resp,usuarioLogin);
+				
 			} 
 			if(accion.equals("BORRARSERVICIO")) {
-				String idCamion = req.getParameter("id");
-				ServicioCamion.borrarDatoCamion(req, resp, usuarioLogin,idCamion );	
+				String idser = req.getParameter("id");
+				ServicioServicio.borrarServicio(req, resp, usuarioLogin, idser);	
+				}
+			if(accion.equals("EDITARSERVICIO")) {
+				//String idser = req.getParameter("id");
+				//ServicioServicio.editarServicio(req, resp, usuarioLogin, idser);	
 				}
 			
 			
