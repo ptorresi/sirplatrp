@@ -87,7 +87,7 @@ public class ServicioServicio implements Serializable {
 	    Connection cnn = null;
 	    
 	    try {
-	      
+	      //aca mirando lo que tiene el json reciber, veo que esta mal. tiene el ultimo 
 	        jServicio = Tools.JsonReciber(req, resp);
 	        JsonObject cabeceraServicio = jServicio.getAsJsonObject("servicio");
 	        JsonArray detalleServicio = jServicio.getAsJsonArray("servicioDet");
@@ -191,6 +191,7 @@ public class ServicioServicio implements Serializable {
 	        	        
 	        	        
 	        	        // Agregar el detalle a la base de datos
+	        	        //puse un punto aca, dirrctamente agarro el ultimo detalle. 
 	        	        detalle = (ServicioDet) sDetDAO.AgregarDatos(detalle, usuarioLogin);
 	        	        
 	        	        for (int i = 1; i <= detalle.getCantbultos(); i++) {
@@ -369,7 +370,8 @@ private static Servicio AsignarDatosServicio(HttpServletRequest req, HttpServlet
 
 public static void editarServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 	String idServicio = req.getParameter("id");
-	Servicio ser = new Servicio();
+	BeanServicio ser = new BeanServicio();
+	//Servicio ser = new Servicio();
 	List<ServicioDet>servicioDetalles = new ArrayList<ServicioDet>();
 	ServicioDetalleDAO sdD = new ServicioDetalleDAO();
 	
@@ -379,7 +381,7 @@ public static void editarServicio(HttpServletRequest req, HttpServletResponse re
 //	
 		ser.setIdServicio(idServicio);
 	
-		ser = (Servicio) lD.CargarClase(ser, usuarioLogin);
+		ser = (BeanServicio) lD.cargarClase(idServicio, usuarioLogin);
 		servicioDetalles = sdD.ListarPorServicio(ser, usuarioLogin);
 		
 		mostrarServicioEnEdit(req, resp, usuarioLogin, ser, servicioDetalles);	
@@ -393,12 +395,13 @@ public static void editarServicio(HttpServletRequest req, HttpServletResponse re
 }
 
 private static void mostrarServicioEnEdit(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
-		Servicio ser, List<ServicioDet> servicioDetalles) {
+		BeanServicio ser, List<ServicioDet> servicioDetalles) {
+	List<Cliente>Clientes = new ArrayList<Cliente>();
 	
-	HttpSession session = req.getSession();
+  	HttpSession session = req.getSession();
 	session.setAttribute("usuariologin", usuarioLogin);
 	req.setAttribute("servicioCabecera", ser);
-	session.setAttribute("listaServDet", servicioDetalles);
+	req.setAttribute("listaServDet", servicioDetalles);
 	req.setAttribute("tipoABM", "M");
 	
 	try {

@@ -15,6 +15,7 @@ import entities.Empresa;
 import entities.Servicio;
 import entities.ServicioDet;
 import entities.Usuario;
+import entities.beans.BeanServicio;
 import tools.Tools;
 
 public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
@@ -380,6 +381,47 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		return listaServicioDet;
 	}
 
+	public List<ServicioDet> ListarPorServicio(BeanServicio servicio, Usuario usuario) {
+	    List<ServicioDet> listaServicioDet = new ArrayList<>();
+	    Connection cnn = null;
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    ServicioDet servicioDet = null;
+
+	    try {
+	        cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
+	        ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_IDSERVICIO);
+	        ps.setString(1, servicio.getIdServicio());
+	        rs = ps.executeQuery();
+	        log.debug("Datos del ResultSet:");
+
+	        while (rs.next()) {
+	        	 log.debug("ID: " + rs.getString(Colecciones.servicioDet.ID));
+	             log.debug("ID Servicio: " + rs.getString(Colecciones.servicioDet.IDSERVICIO));
+	             log.debug("Linea Detalle: " + rs.getString(Colecciones.servicioDet.LINEADETALLE));
+	            
+	            servicioDet = new ServicioDet();
+	            CargarDatos(servicioDet, rs, usuario);
+	            listaServicioDet.add(servicioDet);
+	        }
+	        
+	        log.info(listaServicioDet); // Mueve este log aquí para obtener los resultados completos
+
+	    } catch (Exception e) {
+	        log.error("Error al generar la lista de servicios Detalle por Servicio - " + e.getMessage() + e.getCause());
+	        listaServicioDet = null;
+	    } finally {
+	        Conex.close(rs);
+	        Conex.close(ps);
+	        if (connTrans == null) {
+	            Conex.close(cnn);
+	        }
+	    }
+	    
+	    return listaServicioDet;
+	}
+
+	
 	public List<ServicioDet> ListarPorServicio (Servicio servicio, Usuario usuario ){
 		List<ServicioDet> listaServicioDet = new ArrayList<ServicioDet>();
 		Connection cnn = null;

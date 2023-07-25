@@ -952,7 +952,7 @@ async function altaNuevoServicio(){
 		det.idServicio= element.idServicio;
 		det.lineaDetalle= element.lineaDetalle;
 		det.cantidad = element.cantidad;
-		det.referencia = '' ;
+		det.referencia = tm ;
 		det.descripcionenvio = element.descripcion;
 		det.valordeclarado = element.valorDeclarado;
 		det.peso= element.peso;
