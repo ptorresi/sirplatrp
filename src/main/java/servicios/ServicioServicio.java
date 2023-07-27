@@ -373,7 +373,14 @@ public static void editarServicio(HttpServletRequest req, HttpServletResponse re
 	BeanServicio ser = new BeanServicio();
 	//Servicio ser = new Servicio();
 	List<ServicioDet>servicioDetalles = new ArrayList<ServicioDet>();
+	Cliente origen = new Cliente();
+	Cliente destino = new Cliente();
+	ClienteDAO cD = new ClienteDAO();
 	ServicioDetalleDAO sdD = new ServicioDetalleDAO();
+	
+	
+	
+	
 	
 //	Servicio serNew = new Servicio();
 	ServicioDAO lD = new ServicioDAO();
@@ -382,9 +389,17 @@ public static void editarServicio(HttpServletRequest req, HttpServletResponse re
 		ser.setIdServicio(idServicio);
 	
 		ser = (BeanServicio) lD.cargarClase(idServicio, usuarioLogin);
+		
+		origen.setIdCliente(ser.getIdclienteremite());
+		
+		destino.setIdCliente(ser.getIdclientedestino());
+		
+		origen=(Cliente) cD.CargarClase(origen, usuarioLogin);
+		destino=(Cliente) cD.CargarClase(destino, usuarioLogin);
+		
 		servicioDetalles = sdD.ListarPorServicio(ser, usuarioLogin);
 		
-		mostrarServicioEnEdit(req, resp, usuarioLogin, ser, servicioDetalles);	
+		mostrarServicioEnEdit(req, resp, usuarioLogin, ser, servicioDetalles,origen,destino);	
 
 //
 	} catch (SQLException e) {
@@ -395,7 +410,7 @@ public static void editarServicio(HttpServletRequest req, HttpServletResponse re
 }
 
 private static void mostrarServicioEnEdit(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
-		BeanServicio ser, List<ServicioDet> servicioDetalles) {
+		BeanServicio ser, List<ServicioDet> servicioDetalles, Cliente origen, Cliente destino) {
 	List<Cliente>Clientes = new ArrayList<Cliente>();
 	
   	HttpSession session = req.getSession();
@@ -403,6 +418,8 @@ private static void mostrarServicioEnEdit(HttpServletRequest req, HttpServletRes
 	req.setAttribute("servicioCabecera", ser);
 	req.setAttribute("listaServDet", servicioDetalles);
 	req.setAttribute("tipoABM", "M");
+	req.setAttribute("attribOrigen", origen);
+	req.setAttribute("attribDestino", destino);
 	
 	try {
 		req.getRequestDispatcher("nuevoservice.jsp").forward(req, resp);

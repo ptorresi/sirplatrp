@@ -31,7 +31,8 @@
 
 <jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>
 <jsp:useBean id="servicioCabecera" class="entities.beans.BeanServicio" scope="request"></jsp:useBean>
-
+<jsp:useBean id="attribOrigen" class="entities.Cliente" scope="request"></jsp:useBean>
+<jsp:useBean id="attribDestino" class="entities.Cliente" scope="request"></jsp:useBean>
 
 <title>Nuevo Servicio</title>
 <style>
@@ -78,9 +79,9 @@
 			<div class="row">
 				<input type="text" id="numeroServicio" name="numeroServicio"
 					disabled style="
-    border: none;
-    background-color: white;
-"
+    				border: none;
+    				background-color: white;
+					"
 				<% if(request.getAttribute("tipoABM")!="M"){ %>	
 					hidden="true"
 				<%} else { %>
@@ -108,36 +109,29 @@
 					<div class="">
 					<div>
 					<strong> Destino: </strong>
-						<p id="nsDestino" class="destinoParrafo">
-				
-				
-				<% if(request.getAttribute("tipoABM")=="M"){ %>	
-				<jsp:getProperty name="servicioCabecera" property="nombreclientedestino"></jsp:getProperty>	
-				<jsp:getProperty name="servicioCabecera" property="apellidoclientedestino"></jsp:getProperty>	
-				<jsp:getProperty name="servicioCabecera" property="domicilioclientedestino"></jsp:getProperty>	
-				Telefono: 
- 				<jsp:getProperty name="servicioCabecera" property="telefonoclientedestino"></jsp:getProperty>
- 				DNI  <jsp:getProperty name="servicioCabecera" property="idclientedestino"></jsp:getProperty>
-				<%} %>
-				
-						
-						</p>
-						</div>
-						<div>
+					<p id="nsDestino" class="destinoParrafo">
+						<% if(request.getAttribute("tipoABM")=="M"){ %>	
+							<jsp:getProperty name="attribDestino" property="nombre"></jsp:getProperty>	
+							<jsp:getProperty name="attribDestino" property="apellido"></jsp:getProperty>	
+							<jsp:getProperty name="attribDestino" property="calle"></jsp:getProperty>	
+							Telefono: 
+			 				<jsp:getProperty name="attribDestino" property="telefono"></jsp:getProperty>
+			 				DNI  <jsp:getProperty name="attribDestino" property="documento"></jsp:getProperty>
+						<%} %>
+					</p>
+					</div>
+					<div>
 						<strong> Origen: </strong>
 						<p id="nsOrigen" class="origenParrafo">
-						
-						
 						<% if(request.getAttribute("tipoABM")=="M"){ %>	
-				<jsp:getProperty name="servicioCabecera" property="nombreclienteremite"></jsp:getProperty>	 
-				<jsp:getProperty name="servicioCabecera" property="apellidoclienteremite"></jsp:getProperty>	
-				<jsp:getProperty name="servicioCabecera" property="domicilioclienteremite"></jsp:getProperty>	
-				Telefono: 
- 				<jsp:getProperty name="servicioCabecera" property="telefonoclienteremite"></jsp:getProperty>
- 				DNI  <jsp:getProperty name="servicioCabecera" property="idclienteremite"></jsp:getProperty>
-<!--  				falta dni. en mysql no hay campo dni -->
-				<%} %>
-						
+							<jsp:getProperty name="attribOrigen" property="nombre"></jsp:getProperty>	 
+							<jsp:getProperty name="attribOrigen" property="apellido"></jsp:getProperty>	
+							<jsp:getProperty name="attribOrigen" property="calle"></jsp:getProperty>	
+							Telefono: 
+			 				<jsp:getProperty name="attribOrigen" property="telefono"></jsp:getProperty>
+			 				DNI  <jsp:getProperty name="attribOrigen" property="documento"></jsp:getProperty>
+
+						<%} %>
 						</p>
 					</div>
 					</div>
@@ -171,7 +165,7 @@
 					<thead>
 						<tr>
 							<th data-priority="1">#</th>
-							<th class="visually-hidden">idServicio</th>
+							<th hidden=true>idServicio</th>
 							<th data-priority="1">Cantidad</th>
 							<th data-priority="1">CantBultos</th>
 							<th data-priority="1">Descripcion</th>
@@ -185,8 +179,6 @@
       						<th hidden=true>porc iva</th>
       						<th hidden=true>m seguro</th>
       						<th hidden=true>m desc</th>
-       						<th></th>
-    						
 							<th data-priority="2">Precio</th>
 							<th data-priority="5">Acciones</th>
 		
@@ -203,18 +195,8 @@
 							          <td>${servDet.cantidad}</td>
 							          <td>${servDet.cantbultos}</td>
 							          <td>${servDet.descripcionenvio}</td>
-							          <c:if var= "peso" test="${servDet.idListaPrecio == servDet.idListaPeso}">
-							          	<td>Peso</td>
-							          	<script>console.log("Peso")</script>
-							          </c:if>
-							          <c:if var= "volumen" test="${servDet.idListaPrecio == servDet.idListaVol}">
-							          	<td>Volumen</td>
-							          	<script>console.log("Volumen")</script>
-							          </c:if>
-							          <c:if var= "declarado" test="${servDet.idListaPrecio == servDet.idListaValor}">
-							          	<td>Declarado</td>
-							          	  <script>console.log("declarado")</script>
-							          </c:if>
+							          <td>${servDet.referencia}</td>
+							          
 							          
 							          <td>${servDet.precioEnvio}</td>
 							          <td>botones</td>
@@ -287,12 +269,11 @@
 							class="form-control" disabled value="0" step="0.01" /> 
 					</div>
 					<div style="margin-top: auto;">
-												    <% if(request.getAttribute("tipoABM")=="M"){ %>
-						<button type="button" onclick="validarQueAllaOrigenDestino()" id="submitNuevoServicio" name="submitModServicio" class="btn btn-primary"						>Modificar</button>
-						
-													 <%} 					 else { %>
-						<button type="button" onclick="validarQueAllaOrigenDestino()" id="submitNuevoServicio" name="submitNuevoServicio" class="btn btn-primary"						>Guardar</button>
-									<%} %>
+						<% if(request.getAttribute("tipoABM")=="M"){ %>
+							<button type="button" id="submitModServicio" name="submitModServicio" class="btn btn-primary">Modificar</button>
+						<%}	 else { %>
+							<button type="button" onclick="validarQueAllaOrigenDestino()" id="submitNuevoServicio" name="submitNuevoServicio" class="btn btn-primary">Guardar</button>
+						<%} %>
 					
 					</div>
 			</div>
