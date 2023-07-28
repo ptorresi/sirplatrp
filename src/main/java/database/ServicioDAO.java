@@ -373,9 +373,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			Connection cnn = null;
 			PreparedStatement ps = null;
 			ResultSet rs = null;
-			
 			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
-			
 			//le puse by nota xq no hay un campo muy unico como en lista precio, chofer u otras.
 			ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_NOMBRECLIENTEREMITE + " AND " + BY_IDEMPRESA );
 			ps.setString(1, nombre);
@@ -386,9 +384,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			while(rs.next()) {
 				retorno=new Servicio();
 				CargarDatos(retorno, rs, usuario);
-				
 			}
-			
 			Conex.close(rs);
 			Conex.close(ps);
 			if(connTrans==null) {
@@ -400,13 +396,39 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			} else {
 				log.info("No se encontro el servicio buscado");
 			}
+			return retorno;
+		}
+
+		public BeanServicio cargarClase(String idServicio, Usuario usuario) throws SQLException {
+			BeanServicio retorno = null;
+			Connection cnn = null;
+			PreparedStatement ps = null;
+			ResultSet rs = null;
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			//le puse by nota xq no hay un campo muy unico como en lista precio, chofer u otras.
+			ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_ID );
+			ps.setString(1, idServicio);
+			rs=ps.executeQuery();
 			
+			while(rs.next()) {
+				retorno=new BeanServicio();
+				CargarDatosBeanServicio(retorno, rs, usuario);
+			}
+			Conex.close(rs);
+			Conex.close(ps);
+			if(connTrans==null) {
+				Conex.close(cnn);
+			}
 			
+			if (retorno!=null) {
+				log.info("Retorno el objeto de servicio cargado: " + retorno.toString());
+			} else {
+				log.info("No se encontro el servicio buscado");
+			}
 			return retorno;
 			
 			
 		}
-
 		@Override
 		public List<?> Listar(Usuario usuario) throws SQLException {
 			List<Servicio> listaServicio = new ArrayList<Servicio>();

@@ -87,6 +87,8 @@ function cargarDataClientes(obj,data){
 }
 
 
+//Funcion que recibe la llamada del datatable. El paramaetro data es todo 
+//el registro del datatable
 function seleccionCliente(data) {
 	
 	
@@ -535,7 +537,8 @@ function armarListaDetallePedido(memo) {
 		//Columna IdServicioDet
 		let nuevoIdServicio = document.createElement("td")
 		let nuevoTextIdServicio = document.createTextNode(iX);
-		nuevoIdServicio.className += "visually-hidden"
+		//nuevoIdServicio.className += "visually-hidden"
+		nuevoIdServicio.setAttribute("hidden", "true");
 		nuevoIdServicio.appendChild(nuevoTextIdServicio)
 		nuevaFila.appendChild(nuevoIdServicio)
 
@@ -571,7 +574,7 @@ function armarListaDetallePedido(memo) {
         // HIDDEN DE ID
         let nuevoId = document.createElement("td")
 		let nuevoTextid = document.createTextNode(item.cidListaPrecio)
-		nuevoId.className += "visually-hidden"
+		nuevoId.setAttribute("hidden", "true");
 		nuevoId.appendChild(nuevoTextid)
 		nuevaFila.appendChild(nuevoId)
 		
@@ -579,7 +582,7 @@ function armarListaDetallePedido(memo) {
 		
 		let nuevoVol = document.createElement("td")
 		let nuevoTextVol = document.createTextNode(item.volumen)
-		nuevoVol.className += "visually-hidden"
+		nuevoVol.setAttribute("hidden", "true");
 		nuevoVol.appendChild(nuevoTextVol)
 		nuevaFila.appendChild(nuevoVol)
 
@@ -587,14 +590,14 @@ function armarListaDetallePedido(memo) {
        
 		let nuevoP = document.createElement("td")
 		let nuevoTextP = document.createTextNode(item.peso)
-		nuevoP.className += "visually-hidden"
+		nuevoP.setAttribute("hidden", "true");
 		nuevoP.appendChild(nuevoTextP)
 		nuevaFila.appendChild(nuevoP)
         //hidden valor
         
         let nuevoV = document.createElement("td")
 		let nuevoTextV = document.createTextNode(item.valorDeclarado)
-		nuevoV.className += "visually-hidden"
+		nuevoV.setAttribute("hidden", "true");
 		nuevoV.appendChild(nuevoTextV)
 		nuevaFila.appendChild(nuevoV)
       
@@ -602,7 +605,7 @@ function armarListaDetallePedido(memo) {
       //porcentaje dto hidden 
         let nuevoPDTO = document.createElement("td")
 		let nuevoTextPDTO = document.createTextNode(item.porcentajeDto)
-		nuevoPDTO.className += "visually-hidden"
+		nuevoPDTO.setAttribute("hidden", "true");
 		nuevoPDTO.appendChild(nuevoTextPDTO)
 		nuevaFila.appendChild(nuevoPDTO)
 		
@@ -610,7 +613,7 @@ function armarListaDetallePedido(memo) {
  
         let nuevoPSeg = document.createElement("td")
 		let nuevoTextPSEG = document.createTextNode(item.porcentajeSeguro)
-		nuevoPSeg.className += "visually-hidden"
+		nuevoPSeg.setAttribute("hidden", "true");
 		nuevoPSeg.appendChild(nuevoTextPSEG)
 		nuevaFila.appendChild(nuevoPSeg)
        
@@ -618,7 +621,7 @@ function armarListaDetallePedido(memo) {
  
         let nuevoPIVA = document.createElement("td")
 		let nuevoTextPiva = document.createTextNode(item.porcentajeIva)
-		nuevoPIVA.className += "visually-hidden"
+		nuevoPIVA.setAttribute("hidden", "true");
 		nuevoPIVA.appendChild(nuevoTextPiva)
 		nuevaFila.appendChild(nuevoPIVA)
       
@@ -627,7 +630,7 @@ function armarListaDetallePedido(memo) {
  
         let nuevoMSEG = document.createElement("td")
 		let nuevoTextMSEG = document.createTextNode(item.montoSeguro)
-		nuevoMSEG.className += "visually-hidden"
+		nuevoMSEG.setAttribute("hidden", "true");
 		nuevoMSEG.appendChild(nuevoTextMSEG)
 		nuevaFila.appendChild(nuevoMSEG)
 		
@@ -636,14 +639,14 @@ function armarListaDetallePedido(memo) {
  
         let nuevoMDESC = document.createElement("td")
 		let nuevoTextMDESC = document.createTextNode(item.montoDescuento)
-		nuevoMDESC.className += "visually-hidden"
+		nuevoMDESC.setAttribute("hidden", "true");
 		nuevoMDESC.appendChild(nuevoTextMDESC)
 		nuevaFila.appendChild(nuevoMDESC)
 		
 		//m iva
 		 let nuevoMIVA= document.createElement("td")
 		let nuevoTextMIVA = document.createTextNode(item.montoIva)
-		nuevoMIVA.className += "visually-hidden"
+		nuevoMIVA.setAttribute("hidden", "true");
 		nuevoMIVA.appendChild(nuevoTextMIVA)
 		nuevaFila.appendChild(nuevoMIVA)
 		// Columna total
@@ -894,7 +897,7 @@ function validarQueAllaOrigenDestino() {
   let nsDestino = document.getElementById("nsDestino");
  
   
-  if (nsDestino.textContent === "" || nsOrigen.textContent === "") {
+  if (nsDestino.innerText == "" || nsOrigen.innerText == "") {
      Swal.fire({
   icon: 'error',
   title: 'Faltan origen o destino',
@@ -947,41 +950,44 @@ async function altaNuevoServicio(){
 	NuevoServ.montototal = document.getElementById('txtTotalCobrar').value;
   	NuevoServ.fecha = ""
 
-	memorias.forEach( (element)=>{
-		det.idServDet= element.idServDet;
-		det.idServicio= element.idServicio;
-		det.lineaDetalle= element.lineaDetalle;
-		det.cantidad = element.cantidad;
-		det.referencia = '' ;
-		det.descripcionenvio = element.descripcion;
-		det.valordeclarado = element.valorDeclarado;
-		det.peso= element.peso;
-		det.largo= element.largo;
-		det.ancho= element.ancho;
-		det.alto= element.alto;
-		det.volumen= element.volumen;
-		det.idlistaprecio= element.idListaPrecio;
-		det.precioenvio= element.precioEnvio;
-		det.porcentajeseguro= element.porcentajeSeguro;
-		det.montoseguro= element.montoSeguro;
-		det.porcentajedto= element.porcentajeDto;
-		det.montodescuento= element.montoDescuento;
-		det.porcentajeiva = element.porcentajeIva;
-		det.montoiva = element.montoIva;
-		det.montototal= element.total;
-		det.sedespacho=0;
-		det.secobro=0; 
-		det.empresa= element.empresa;
-		det.idlistapeso= element.idlistapeso;
-		det.idlistavol=element.idlistavalor;
-		det.idlistavalor=element.idlistavol;
-		det.preciopeso=element.preciopeso;
-		det.preciovol=element.preciovol;
-		det.preciovalor=element.preciovalor;
-		det.cantbultos=element.bultos;
-		NuevoDet.push(det);
-		
-	})
+	memorias.forEach((element) => {
+  const det = {}; // Creamos un nuevo objeto en cada iteración
+
+  // Asignamos los valores del elemento actual a det
+  det.idServDet = element.idServDet;
+  det.idServicio = element.idServicio;
+  det.lineaDetalle = element.lineaDetalle;
+  det.cantidad = element.cantidad;
+  det.referencia = element.tmag;
+  det.descripcionenvio = element.descripcion;
+  det.valordeclarado = element.valorDeclarado;
+  det.peso = element.peso;
+  det.largo = element.largo;
+  det.ancho = element.ancho;
+  det.alto = element.alto;
+  det.volumen = element.volumen;
+  det.idlistaprecio = element.idListaPrecio;
+  det.precioenvio = element.precioEnvio;
+  det.porcentajeseguro = element.porcentajeSeguro;
+  det.montoseguro = element.montoSeguro;
+  det.porcentajedto = element.porcentajeDto;
+  det.montodescuento = element.montoDescuento;
+  det.porcentajeiva = element.porcentajeIva;
+  det.montoiva = element.montoIva;
+  det.montototal = element.total;
+  det.sedespacho = 0;
+  det.secobro = 0;
+  det.empresa = element.empresa;
+  det.idlistapeso = element.idlistapeso;
+  det.idlistavol = element.idlistavalor;
+  det.idlistavalor = element.idlistavol;
+  det.preciopeso = element.preciopeso;
+  det.preciovol = element.preciovol;
+  det.preciovalor = element.preciovalor;
+  det.cantbultos = element.bultos;
+
+  NuevoDet.push(det); // Agregamos el objeto det al array NuevoDet
+});
 	
 	let jsonData = {
 		servicio: NuevoServ,
@@ -989,7 +995,7 @@ async function altaNuevoServicio(){
 	};
 	
 
-	
+	//miro el json data y trae mal los datos
 	
 	let response = await fetch('/sirpla-transporte/sirplaTransporteServletServicio?accion=ALTASERVICIO', {
 		method: 'POST',

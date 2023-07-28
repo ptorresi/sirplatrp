@@ -30,8 +30,9 @@
 	<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css">
 
 <jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>
-<jsp:useBean id="servicioCabecera" class="entities.Servicio" scope="request"></jsp:useBean>
-
+<jsp:useBean id="servicioCabecera" class="entities.beans.BeanServicio" scope="request"></jsp:useBean>
+<jsp:useBean id="attribOrigen" class="entities.Cliente" scope="request"></jsp:useBean>
+<jsp:useBean id="attribDestino" class="entities.Cliente" scope="request"></jsp:useBean>
 
 <title>Nuevo Servicio</title>
 <style>
@@ -77,13 +78,16 @@
 			<br>
 			<div class="row">
 				<input type="text" id="numeroServicio" name="numeroServicio"
-					
+					disabled style="
+    				border: none;
+    				background-color: white;
+					"
 				<% if(request.getAttribute("tipoABM")!="M"){ %>	
 					hidden="true"
 				<%} else { %>
 					value= <jsp:getProperty name="servicioCabecera" property="nroservicio"></jsp:getProperty>>		
 				<%} %>
-				>
+				
 			</div>
    			<div class="d-grid" style="grid-template-columns: 1fr 1fr 1fr;">
 				<div>
@@ -105,11 +109,30 @@
 					<div class="">
 					<div>
 					<strong> Destino: </strong>
-						<p id="nsDestino" class="destinoParrafo"></p>
-						</div>
-						<div>
+					<p id="nsDestino" class="destinoParrafo">
+						<% if(request.getAttribute("tipoABM")=="M"){ %>	
+							<jsp:getProperty name="attribDestino" property="nombre"></jsp:getProperty>	
+							<jsp:getProperty name="attribDestino" property="apellido"></jsp:getProperty>	
+							<jsp:getProperty name="attribDestino" property="calle"></jsp:getProperty>	
+							Telefono: 
+			 				<jsp:getProperty name="attribDestino" property="telefono"></jsp:getProperty>
+			 				DNI  <jsp:getProperty name="attribDestino" property="documento"></jsp:getProperty>
+						<%} %>
+					</p>
+					</div>
+					<div>
 						<strong> Origen: </strong>
-						<p id="nsOrigen" class="origenParrafo"></p>
+						<p id="nsOrigen" class="origenParrafo">
+						<% if(request.getAttribute("tipoABM")=="M"){ %>	
+							<jsp:getProperty name="attribOrigen" property="nombre"></jsp:getProperty>	 
+							<jsp:getProperty name="attribOrigen" property="apellido"></jsp:getProperty>	
+							<jsp:getProperty name="attribOrigen" property="calle"></jsp:getProperty>	
+							Telefono: 
+			 				<jsp:getProperty name="attribOrigen" property="telefono"></jsp:getProperty>
+			 				DNI  <jsp:getProperty name="attribOrigen" property="documento"></jsp:getProperty>
+
+						<%} %>
+						</p>
 					</div>
 					</div>
 				</div>
@@ -142,7 +165,7 @@
 					<thead>
 						<tr>
 							<th data-priority="1">#</th>
-							<th class="visually-hidden">idServicio</th>
+							<th hidden=true>idServicio</th>
 							<th data-priority="1">Cantidad</th>
 							<th data-priority="1">CantBultos</th>
 							<th data-priority="1">Descripcion</th>
@@ -156,8 +179,6 @@
       						<th hidden=true>porc iva</th>
       						<th hidden=true>m seguro</th>
       						<th hidden=true>m desc</th>
-       						<th></th>
-    						
 							<th data-priority="2">Precio</th>
 							<th data-priority="5">Acciones</th>
 		
@@ -166,29 +187,23 @@
 					<tbody id="tbodyDetalle">
 							<tr >
 						    </tr>
-						    <c:choose>
-						    	<c:when test="${param.tipoABM=='A'}">
-						    	
-						    	
-						    	</c:when>
-						    	<c:when test="${param.tipoABM=='M'}">
-						    		<c:forEach var="servDet" items="${listaServDet}" varStatus="orderServDet">
-						    			<tr>
-						    				<td data-priority="1">${orderServDet.count}</td>
-						    				<td hidden=true id="idServicioDet_${orderServDet.count}">${servDet.idServicioDetalle}</td>
-						    				<td>${servDet.cantidad}</td>
-						    				<td>${servDet.bultos}</td>
-						    				<td>${servDet.descripcion}</td>
-						    				<td>${servDet.magnitud}</td>
-						    				<td>${servDet.precio}</td>
-						    				<td>botones</td>
-						    			</tr>
-						    
-						   			</c:forEach>
-						    			
-						    	</c:when>					    
-						    </c:choose>	
-						    					    
+						    <% if(request.getAttribute("tipoABM")=="M"){ %>
+							      <c:forEach var="servDet" items="${listaServDet}" varStatus="orderServDet">
+							        <tr>
+							          <td data-priority="1">${orderServDet.count}</td>
+							          <td hidden="true" id="idServicioDet_${orderServDet.count}">${servDet.idServDet}</td>
+							          <td>${servDet.cantidad}</td>
+							          <td>${servDet.cantbultos}</td>
+							          <td>${servDet.descripcionenvio}</td>
+							          <td>${servDet.referencia}</td>
+							          
+							          
+							          <td>${servDet.precioEnvio}</td>
+							          <td>botones</td>
+							        </tr>
+							      </c:forEach>
+							 <%} %>
+							      
 					</tbody>
 				</table>
 			
@@ -254,7 +269,12 @@
 							class="form-control" disabled value="0" step="0.01" /> 
 					</div>
 					<div style="margin-top: auto;">
-						<button type="button" onclick="validarQueAllaOrigenDestino()" id="submitNuevoServicio" name="submitNuevoServicio" class="btn btn-primary"						>Guardar</button>
+						<% if(request.getAttribute("tipoABM")=="M"){ %>
+							<button type="button" id="submitModServicio" name="submitModServicio" class="btn btn-primary">Modificar</button>
+						<%}	 else { %>
+							<button type="button" onclick="validarQueAllaOrigenDestino()" id="submitNuevoServicio" name="submitNuevoServicio" class="btn btn-primary">Guardar</button>
+						<%} %>
+					
 					</div>
 			</div>
 
