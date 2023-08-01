@@ -368,7 +368,7 @@ private static Servicio AsignarDatosServicio(HttpServletRequest req, HttpServlet
 
 
 
-public static void editarServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+public static void editarServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws IOException {
 	String idServicio = req.getParameter("id");
 	BeanServicio ser = new BeanServicio();
 	//Servicio ser = new Servicio();
@@ -400,7 +400,12 @@ public static void editarServicio(HttpServletRequest req, HttpServletResponse re
 		servicioDetalles = sdD.ListarPorServicio(ser, usuarioLogin);
 		
 		mostrarServicioEnEdit(req, resp, usuarioLogin, ser, servicioDetalles,origen,destino);	
-
+		Tools.JsonGenerator(resp, servicioDetalles);
+		
+		
+		
+		
+		
 //
 	} catch (SQLException e) {
 		log.error("Error al intentar mostrar el servicio en edicion: " + e.getMessage() + " " + e.getCause());
