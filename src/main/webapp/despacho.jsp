@@ -19,20 +19,21 @@
 	<link rel="stylesheet" href="https://cdn.datatables.net/1.11.4/css/jquery.dataTables.min.css">
 	<!-- Link para el DataTable Responsive -->
 	<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css">
+	<!-- Propio -->
+	<link rel="stylesheet" href="./css/validacionesSirpla.css">
+	
 	<!-- Bean de Usuario -->
 	<jsp:useBean id="usuario" class="entities.Usuario" scope="session"></jsp:useBean>	
-	<!-- BootsTrap -->
+	<!-- BootsTrap --> 	
  	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous"> 
-	<!-- iconos de borrar y edit -->
-    <link href='https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css' rel='stylesheet'>
+	
     <!--Iconos de FontAwesome -->
     <script
       src="https://kit.fontawesome.com/bd12a30214.js"
       crossorigin="anonymous">
     </script>
- 	<script>
-    	var contFilaServ=1;
-    </script>
+ 
+  
 
 <title>Ordenes de Despacho</title>
 </head>
@@ -44,7 +45,7 @@
 			<br>
 			<div style="display: flex; justify-content: end; margin-botton: -62px;">
 				<a class="btn btn-primary" id="llamadorNuevaOrdenTransporte" name="llamadorNuevaOrdenTransporte"
-				href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenTranporte?accion=NUEVAORDEN&usuario=<%= usuariologin.getIdUsuario()%>">Nuevo Orden</a>
+				href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=NUEVAORDEN&usuario=<%= usuariologin.getIdUsuario()%>">Nuevo Orden</a>
 			</div>
 			<div class "m-4">
 				<ul class="nav nav-tabs" id="TabOrdenServicio">
@@ -73,7 +74,7 @@
 			</div>
  		</div> 
 	</div>
-	
+	<!-- BootsTrap -->
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
 
 	<!-- Vinculo al jQuery -->
@@ -89,7 +90,18 @@
 	<script
 		src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
 
+	<!-- Inicializao los Datatables que se utilizan en este modulo -->
 	
-	
+	<script>
+		$(document).ready(function(){
+			var table= $('#enviosPendientes').DataTable({
+				responsive: true,
+				languaje: {
+					 url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
+		        }
+			})
+			});
+	</script>
+	<script src="./js/funcionesenvios.js"></script>
 </body>
 </html>

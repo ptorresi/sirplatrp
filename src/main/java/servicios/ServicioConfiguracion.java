@@ -87,6 +87,51 @@ public class ServicioConfiguracion implements Serializable {
 		
 	}
 	
+	public static String nuevoNumeroDespacho(Usuario u) {
+		Configuracion config = new Configuracion();
+		String nuevoNumero="";
+		String valorAComponer="";
+		config = retornarConfiguracionActiva(Colecciones.NUEVO_DESPACHO, u);
+		
+		String[] valoresConfig = config.getValorConfigurable().split("-");
+		
+		for(int i=0; i<3; i++) {
+		
+			if(valoresConfig[i].substring(0,1).equals("@") ) {
+				switch(valoresConfig[i]) {
+				case "@M":
+					//Aqui compone el codigo del mes
+					valorAComponer = codigoMes();
+					break;
+				case "@U":
+					valorAComponer = codigoUbicacion(u);
+					break;
+				case "":
+					valorAComponer = "";
+					break;
+				default:
+					valorAComponer = numeroDocumento(valoresConfig[i], config.getCodigoConfiguracion());
+					
+				}
+			}else {
+				valorAComponer += valoresConfig[i];
+			}
+			
+			if(i>0) {
+				nuevoNumero = nuevoNumero + "-" + valorAComponer;
+			}else {
+				nuevoNumero = nuevoNumero +  valorAComponer;
+			}
+			
+		}
+		try {
+			incrementarSemilla(Colecciones.NUEVO_SERVICIO, u);
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			log.error("Error al actualizar el componente numerico del codigo del documento " + e.getMessage() + " " + e.getCause());
+		}
+		return nuevoNumero;
+	}
 	
 	public static String nuevoNumeroServicio(Usuario u) {
 		Configuracion config = new Configuracion();
@@ -373,6 +418,31 @@ public static void mostrarListaConfiguracionConError(HttpServletRequest req, Htt
 			}
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+	}
+
+	public static void retornarNuevoNumeroDespacho(HttpServletRequest req, HttpServletResponse resp,
+			Usuario usuarioLogin) {
+		String nroDespacho = nuevoNumeroDespacho(usuarioLogin);
+		try {
+			Tools.JsonGenerator(resp, nroDespacho);
+		} catch (IOException e) {
+			
+			log.error("Error al retornar el nuevo numero de despacho " + e.getMessage() + " " + e.getCause());
+			e.printStackTrace();
+		}
+		
+	}
+
+	public static void retornarNuevaFecha(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		String nuevaFecha = Tools.FechaDeHoy();
+		
+		try {
+			Tools.JsonGenerator(resp, nuevaFecha);
+		} catch (IOException e) {
+			log.error("Error al retornar una nueva fecha " + e.getMessage() + " " + e.getCause());
 			e.printStackTrace();
 		}
 		

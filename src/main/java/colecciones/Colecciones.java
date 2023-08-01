@@ -269,7 +269,7 @@ public class Colecciones implements Serializable {
 	public static final Integer TIPOPERMISO_USUARIO = 3;
 	
 	public static final String NUEVO_SERVICIO = "NUEVOSERVICIO";
-	public static final String NUEVO_DESPACHO = "NUEVODESPACHO";
+	public static final String NUEVO_DESPACHO = "ORDENDESPACHO";
 	
 	public static final Integer PESO = 2;
 	public static final Integer VOLUMEN = 1;

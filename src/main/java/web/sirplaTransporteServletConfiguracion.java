@@ -60,7 +60,11 @@ public class sirplaTransporteServletConfiguracion extends HttpServlet implements
 			case "ALTACONFIGSEGURO":
 				ServicioConfiguracion.configurarMuestraSeguro(req,resp,usuarioLogin);
 				break;
-				
+			case "NUEVONUMERODESPACHO":
+				ServicioConfiguracion.retornarNuevoNumeroDespacho(req,resp,usuarioLogin);
+			case "NUEVAFECHA":
+				ServicioConfiguracion.retornarNuevaFecha(req,resp,usuarioLogin);
+			
 			}
 			
 		}

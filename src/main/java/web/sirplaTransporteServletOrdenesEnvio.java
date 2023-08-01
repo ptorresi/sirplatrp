@@ -58,6 +58,9 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 			case "LISTARREALIZADAS":
 				ServicioOrdenesDespacho.listarOrdenesRealizadas(req,resp,usuarioLogin);
 				break;
+			case "NUEVAORDEN":
+				ServicioOrdenesDespacho.abrirNuevaOrden(req,resp,usuarioLogin);
+				
 			}
 		}
 		

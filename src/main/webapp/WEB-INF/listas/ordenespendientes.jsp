@@ -72,7 +72,7 @@
 							<a type="button" class="btn btn-light"
 							href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=EDIT&usr=<%=usuariologin.getIdUsuario() %>&id=${OrdenesEnvio.idordencarga}"
 							id="btnEditOrden_${orderOd.count}"
-							data-bs-placement="top" title="Borrar"><i class="fa-solid fa-pen-to-can"></i></a>
+							data-bs-placement="top" title="Editar"><i class='fa-solid fa-pen-to-square'></i></a>
 							<a type="button" class="btn btn-light"
 							href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=BAJA&usr=<%=usuariologin.getIdUsuario() %>&id=${OrdenesEnvio.idordencarga}"
 							id="btnBorrarOrden_${orderOd.count}"
@@ -84,6 +84,15 @@
 		</table>
 	
 	</div>
+	<!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script> -->
+	<script src="https://code.jquery.com/jquery-3.5.1.js"> </script>
+		
+	<!-- Vinculo de jquery DAtatables -->
+	<script src="https://cdn.datatables.net/1.11.4/js/jquery.dataTables.min.js"></script>
+	
+	<!-- Vinculo de responsive Datatables -->
+	<script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
+		
 	
 </body>
 </html>

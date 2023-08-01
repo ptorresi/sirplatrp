@@ -1,17 +1,51 @@
 package servicios;
 
+import java.io.IOException;
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 
+import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
-import entities.Usuario;
+import org.apache.log4j.Logger;
+
+import colecciones.Colecciones.OrdenCarga;
+import database.ConfiguracionDAO;
+import database.OrdenCargaDAO;
+import entities.*;
+import tools.Tools;
 
 public class ServicioOrdenesDespacho implements Serializable {
 
-	public static void listarOrdenesPendientes(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
-		// TODO Auto-generated method stub
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	private static final Logger log= Logger.getLogger(ServicioOrdenesDespacho.class);
+	
+
+	public ServicioOrdenesDespacho() {
 		
+	}
+	
+	
+	public static void listarOrdenesPendientes(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		OrdenCargaDAO ocD = new OrdenCargaDAO();
+		List<entities.OrdenCarga> ordenesCarga = new ArrayList<entities.OrdenCarga>();
+		
+		ordenesCarga=ocD.Listar(usuarioLogin, "P");
+		
+		HttpSession session = req.getSession();
+		session.setAttribute("listaOrdenes", ordenesCarga);
+		
+		try {
+			req.getRequestDispatcher("despacho.jsp").forward(req,resp);
+		} catch (ServletException | IOException e) {
+			log.error("Error al intentar mostrar la lista de Envios Pendientes " + e.getMessage() + " " + e.getCause());
+		}
 	}
 
 	public static void listarOrdenesEnTransito(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
@@ -21,6 +55,25 @@ public class ServicioOrdenesDespacho implements Serializable {
 
 	public static void listarOrdenesRealizadas(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 		// TODO Auto-generated method stub
+		
+	}
+
+
+	public static void abrirNuevaOrden(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		
+		String nroDespacho = ServicioConfiguracion.nuevoNumeroDespacho(usuarioLogin);
+		String fechaHoy=Tools.FechaDeHoy();
+		
+		HttpSession session = req.getSession();
+		//Aqui tengo que pasarle el numero nuevo y la fecha
+			
+			try {
+				req.getRequestDispatcher("nuevodespacho.jsp").forward(req, resp);
+			} catch (ServletException | IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		
 		
 	}
 
