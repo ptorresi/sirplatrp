@@ -7,8 +7,26 @@
         </div>
         <div class="modal-body">
 				<div class="input-group">
-  <textarea id="nota" class="form-control" aria-label="With textarea" maxlength="500"></textarea>
-</div>
+					<%
+					if(request.getAttribute("tipoABM") != "M") {
+					%>
+
+					<textarea id="nota" class="form-control" aria-label="With textarea"
+						maxlength="500"></textarea>
+					<%
+					} else {
+					%>
+					<textarea id="nota" class="form-control" aria-label="With textarea"
+						maxlength="500">	
+						
+						</textarea>
+						
+
+					<%
+					}
+					%>
+
+				</div>
                
                           
                

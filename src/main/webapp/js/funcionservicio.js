@@ -916,7 +916,7 @@ async function altaNuevoServicio(){
 	let NuevoDet = [];
 	let det = new Object();
 
-	
+//	if(tipoABM=="A"){
 	NuevoServ.idservicio = '' ,
 	NuevoServ.nroservicio = '' ,
 	NuevoServ.idclienteremite = objOrigen.idCliente,
@@ -949,45 +949,53 @@ async function altaNuevoServicio(){
 	NuevoServ.cantbultos = document.getElementById('txtTotalBultos').value,
 	NuevoServ.montototal = document.getElementById('txtTotalCobrar').value;
   	NuevoServ.fecha = ""
+//	}else{
+		//Asignar fecha de pantalla
+		//NuevoServ.fecha=document.getElementById
+//		NuevoServ.idservicio = document.getElementById('') ,
+//		NuevoServ.nroservicio = document.getElementById('') ,
+//	}
+		memorias.forEach((element) => {
+			//if(tipoABM == 'A') {
+			const det = {}; // Creamos un nuevo objeto en cada iteración
 
-	memorias.forEach((element) => {
-  const det = {}; // Creamos un nuevo objeto en cada iteración
-
-  // Asignamos los valores del elemento actual a det
-  det.idServDet = element.idServDet;
-  det.idServicio = element.idServicio;
-  det.lineaDetalle = element.lineaDetalle;
-  det.cantidad = element.cantidad;
-  det.referencia = element.tmag;
-  det.descripcionenvio = element.descripcion;
-  det.valordeclarado = element.valorDeclarado;
-  det.peso = element.peso;
-  det.largo = element.largo;
-  det.ancho = element.ancho;
-  det.alto = element.alto;
-  det.volumen = element.volumen;
-  det.idlistaprecio = element.idListaPrecio;
-  det.precioenvio = element.precioEnvio;
-  det.porcentajeseguro = element.porcentajeSeguro;
-  det.montoseguro = element.montoSeguro;
-  det.porcentajedto = element.porcentajeDto;
-  det.montodescuento = element.montoDescuento;
-  det.porcentajeiva = element.porcentajeIva;
-  det.montoiva = element.montoIva;
-  det.montototal = element.total;
-  det.sedespacho = 0;
-  det.secobro = 0;
-  det.empresa = element.empresa;
-  det.idlistapeso = element.idlistapeso;
-  det.idlistavol = element.idlistavalor;
-  det.idlistavalor = element.idlistavol;
-  det.preciopeso = element.preciopeso;
-  det.preciovol = element.preciovol;
-  det.preciovalor = element.preciovalor;
-  det.cantbultos = element.bultos;
-
-  NuevoDet.push(det); // Agregamos el objeto det al array NuevoDet
-});
+			// Asignamos los valores del elemento actual a det
+			det.idServDet = element.idServDet;
+			det.idServicio = element.idServicio;
+			det.lineaDetalle = element.lineaDetalle;
+			det.cantidad = element.cantidad;
+			det.referencia = element.tmag;
+			det.descripcionenvio = element.descripcion;
+			det.valordeclarado = element.valorDeclarado;
+			det.peso = element.peso;
+			det.largo = element.largo;
+			det.ancho = element.ancho;
+			det.alto = element.alto;
+			det.volumen = element.volumen;
+			det.idlistaprecio = element.idListaPrecio;
+			det.precioenvio = element.precioEnvio;
+			det.porcentajeseguro = element.porcentajeSeguro;
+			det.montoseguro = element.montoSeguro;
+			det.porcentajedto = element.porcentajeDto;
+			det.montodescuento = element.montoDescuento;
+			det.porcentajeiva = element.porcentajeIva;
+			det.montoiva = element.montoIva;
+			det.montototal = element.total;
+			det.sedespacho = 0;
+			det.secobro = 0;
+			det.empresa = element.empresa;
+			det.idlistapeso = element.idlistapeso;
+			det.idlistavol = element.idlistavalor;
+			det.idlistavalor = element.idlistavol;
+			det.preciopeso = element.preciopeso;
+			det.preciovol = element.preciovol;
+			det.preciovalor = element.preciovalor;
+			det.cantbultos = element.bultos;
+//			} else {
+//				det.idServDet = element.idServDet;
+//			}
+			NuevoDet.push(det); // Agregamos el objeto det al array NuevoDet
+		});
 	
 	let jsonData = {
 		servicio: NuevoServ,
@@ -1023,11 +1031,3 @@ async function altaNuevoServicio(){
 	
 	
 }
-
-
-
-
-
-
-
-
