@@ -1057,21 +1057,8 @@ function alCargar(){
 	console.log(listaDetServ);
 	
 	if (tipoABM=="M"){
-		const cadena = listaDetServ;
-		// Eliminamos el texto "ServicioDet" para que queden solo los objetos
-		const jsonStringCleaned = cadena.replace(/\[ServicioDet /g, '{"').replace(/\]/g, '"}');
-		
-		// Reemplazamos los símbolos de igual "=" por dos puntos ":" para formatear el JSON
-		const jsonStringFormatted = jsonStringCleaned.replace(/=/g, '":"').replace(/,\s*}/g, '"}');
-		
-		// Agregamos comas entre cada objeto para formar un JSON válido
-		const jsonArrayString = `[${jsonStringFormatted}]`;
-		
-		// Convertimos la cadena en un vector de objetos
-		const vectorServicioDet = JSON.parse(jsonArrayString);
-		
-		// Ahora, 'vectorServicioDet' es un array de objetos en formato JSON válido
-		console.log(vectorServicioDet);
+		let listaDetServReemplazada=listaDetServ.replace("'","\"");
+		console.log(listaDetServReemplazada);
 	}
 }
   	

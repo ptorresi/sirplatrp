@@ -17,6 +17,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import com.mysql.cj.log.Log;
 
 public class Tools {
 	/**
@@ -166,5 +167,10 @@ public class Tools {
 		return jsonObject;
 	}
 	
+	public static String JsonCadena(Object fuente) {
+		Gson gson=new Gson();
+		String fuenteJson = gson.toJson(fuente);
+		return fuenteJson.toString();
+	}
 	
 }

@@ -418,7 +418,13 @@ private static void mostrarServicioEnEdit(HttpServletRequest req, HttpServletRes
   	HttpSession session = req.getSession();
 	session.setAttribute("usuariologin", usuarioLogin);
 	req.setAttribute("servicioCabecera", ser);
-	req.setAttribute("listaServDet", servicioDetalles);
+	
+	String jsonListaDetalle = Tools.JsonCadena(servicioDetalles);
+	
+	String comillasDobles = 
+	jsonListaDetalle = jsonListaDetalle.replace("\"", "'");
+	
+	req.setAttribute("listaServDet", jsonListaDetalle);
 	req.setAttribute("tipoABM", "M");
 	req.setAttribute("attribOrigen", origen);
 	req.setAttribute("attribDestino", destino);
