@@ -379,9 +379,6 @@ public static void editarServicio(HttpServletRequest req, HttpServletResponse re
 	ServicioDetalleDAO sdD = new ServicioDetalleDAO();
 	
 	
-	
-	
-	
 //	Servicio serNew = new Servicio();
 	ServicioDAO lD = new ServicioDAO();
 	try {
@@ -400,7 +397,7 @@ public static void editarServicio(HttpServletRequest req, HttpServletResponse re
 		servicioDetalles = sdD.ListarPorServicio(ser, usuarioLogin);
 		
 		mostrarServicioEnEdit(req, resp, usuarioLogin, ser, servicioDetalles,origen,destino);	
-		Tools.JsonGenerator(resp, servicioDetalles);
+		//Tools.JsonGenerator(resp, servicioDetalles);
 		
 		
 		
@@ -437,6 +434,9 @@ private static void mostrarServicioEnEdit(HttpServletRequest req, HttpServletRes
 	
 	
 }
+
+
+
 
 //private static Servicio AsignarDatosSer(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, Servicio serNew) {
 //    Cliente origen = new Cliente();

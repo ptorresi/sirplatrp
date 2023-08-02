@@ -45,33 +45,34 @@ var txtTotal = document.getElementById("txtTotal");
 var tm = "";
 
 var contenedornota =""
+var cuerpo = document.getElementById('cuerpo');
 
-var objeto = {}
-async function obtenerDatosDesdeServlet() {
-  try {
-	const params = new URLSearchParams(window.location.search)
-const id = params.get('id')
-    console.log('Valor de id:', id);
 
-let  editarHref = `/sirpla-transporte/sirplaTransporteServletServicio?accion=EDITARSERVICIO&usuario=${mnuIdUser}&id=${id}`
-
-    let response = await fetch(editarHref)
-
-    let jsonData = await response.json()
-    
-      // Suponiendo que los datos son un arreglo de detalles de servicios, actualizamos el arreglo 'memorias'
-      //memorias = jsonData
-      console.log(jsonData)
-      
-      //recorrer el jsondatat y  asignar a memoria
-    
-  } catch (error) {
-    console.log('Error al obtener los datos:', error);
-  }
-}
+//async function obtenerDatosDesdeServlet() {
+//	try {
+//		const params = new URLSearchParams(window.location.search)
+//		const id = params.get('id')
+//		console.log('Valor de id:', id);
+//
+//		let editarHref = `/sirpla-transporte/sirplaTransporteServletServicio?accion=EDITARSERVICIO&usuario=${mnuIdUser}&id=${id}`
+//
+//		let response = await fetch(editarHref)
+//
+//		let jsonData = await response.json()
+//
+//		// Suponiendo que los datos son un arreglo de detalles de servicios, actualizamos el arreglo 'memorias'
+//		//memorias = jsonData
+//		console.log(jsonData)
+//
+//		//recorrer el jsondatat y  asignar a memoria
+//
+//	} catch (error) {
+//		console.log('Error al obtener los datos:', error);
+//	}
+//}
 
 // Llama a la función para obtener los datos desde el servidor y actualizar el arreglo 'memorias'
-obtenerDatosDesdeServlet();
+//obtenerDatosDesdeServlet();
 function BuscarClienteServicio(btn) {
 
 	let tipobusqueda = document.getElementById('tipoBusqueda');
@@ -1047,6 +1048,37 @@ async function altaNuevoServicio(){
 	
 	
 }
+
+
+function alCargar(){
+	let tipoABM = document.getElementById('tipoAbm').value;
+	let listaDetServ = document.getElementById('listaServDet').value;
+	console.log(tipoABM);
+	console.log(listaDetServ);
+	
+	if (tipoABM=="M"){
+		const cadena = listaDetServ;
+		// Eliminamos el texto "ServicioDet" para que queden solo los objetos
+		const jsonStringCleaned = cadena.replace(/\[ServicioDet /g, '{"').replace(/\]/g, '"}');
+		
+		// Reemplazamos los símbolos de igual "=" por dos puntos ":" para formatear el JSON
+		const jsonStringFormatted = jsonStringCleaned.replace(/=/g, '":"').replace(/,\s*}/g, '"}');
+		
+		// Agregamos comas entre cada objeto para formar un JSON válido
+		const jsonArrayString = `[${jsonStringFormatted}]`;
+		
+		// Convertimos la cadena en un vector de objetos
+		const vectorServicioDet = JSON.parse(jsonArrayString);
+		
+		// Ahora, 'vectorServicioDet' es un array de objetos en formato JSON válido
+		console.log(vectorServicioDet);
+	}
+}
+  	
+
+
+
+
 
 /// Función para obtener los datos desde el servidor y almacenarlos en la variable 'memorias'
 

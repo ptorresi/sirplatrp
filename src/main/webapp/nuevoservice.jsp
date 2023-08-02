@@ -59,64 +59,69 @@
 
 </head>
 
-<body>
+<body onload="alCargar()" >
 	<jsp:include page="/WEB-INF/comunes/menu.jsp"></jsp:include>
-						<input type="hidden" id="tipoAbm" value=${request.getAttribute("tipoABM")}/>
-	<div class="container">
-		<input hidden="true" name="idUser" id="idUser"
-		value=<jsp:getProperty name="usuariologin" property="idUsuario"></jsp:getProperty>>
-	
-		<input hidden="true" name="userName" id="userName"
-		value=<jsp:getProperty name="usuariologin" property="userName"></jsp:getProperty>>
+	<form id="frmNuevoServicio">
+
+		<input id="tipoAbm" value="${requestScope.tipoABM}" />
 		
-		
+		<div class="container">
+			<input hidden="true" name="idUser" id="idUser"
+				value=<jsp:getProperty name="usuariologin" property="idUsuario"></jsp:getProperty>>
+
+			<input hidden="true" name="userName" id="userName"
+				value=<jsp:getProperty name="usuariologin" property="userName"></jsp:getProperty>>
+
+
 			<input hidden="true" name="listaClientes" id="listaClientes">
-			<input hidden="true" name="listaServDet" id="listaServDet">
-			<input hidden="true" name="notaAlevantar" id="notaAlevantar" >
-			
-			
+			<input name="listaServDet" id="listaServDet" value = "${requestScope.listaServDet}"/> 
+			<input hidden="true" name="notaAlevantar" id="notaAlevantar">
+
+
 			<h5 class="modal-title" id="modalFichaChoferesTitle">Nuevo
 				Servicio</h5>
 			<br>
 			<div class="d-grid">
-			<div style="justify-content: end;display: grid;margin-right: 103px;margin-top: -14px;">
-				
-				<strong id="numeroServicio" >
-  <% if (request.getAttribute("tipoABM") != "M") { %>
-    <!-- Si no es de tipo modificación, ocultar el elemento strong -->
-    <span hidden="true"></span>
-  <% } else { %>
-	<jsp:getProperty name="servicioCabecera" property="nroservicio"></jsp:getProperty>
-	<input hidden="true" name="notaAlevantar" id="notaAlevantar" value=<jsp:getProperty name="servicioCabecera" property="nota"></jsp:getProperty>	 >	
-  <% } %>
-</strong>
-				
-		</div>		
-		
-		<div style="justify-content: end;display: grid;margin-right: 103px">
-				
-				<strong id="fecha">
-  <% if (request.getAttribute("tipoABM") != "M") { %>
-    <!-- Si no es de tipo modificación, ocultar el elemento strong -->
-    <span hidden="true"></span>
-  <% } else { %>
-	<jsp:getProperty name="servicioCabecera" property="fecha"></jsp:getProperty>	
-  <% } %>
-</strong>
-				
-		</div>		
-		
+				<div
+					style="justify-content: end; display: grid; margin-right: 103px; margin-top: -14px;">
+
+					<strong id="numeroServicio"> 
+					<% if (request.getAttribute("tipoABM") != "M") { %>
+						<!-- Si no es de tipo modificación, ocultar el elemento strong -->
+						<span hidden="true"></span> 
+					<% } else { %> 
+						<jsp:getProperty name="servicioCabecera" property="nroservicio"></jsp:getProperty>
+						<input hidden="true" name="notaAlevantar" id="notaAlevantar"
+						value=<jsp:getProperty name="servicioCabecera" property="nota"></jsp:getProperty>>
+					<%}	%>
+					</strong>
+
+				</div>
+
+				<div
+					style="justify-content: end; display: grid; margin-right: 103px">
+
+					<strong id="fecha"> 
+					<% if (request.getAttribute("tipoABM") != "M") { %> <!-- Si no es de tipo modificación, ocultar el elemento strong --> <span
+						hidden="true"></span> 
+					<% } else { %> 
+						<jsp:getProperty name="servicioCabecera" property="fecha"></jsp:getProperty>
+					<%}%>
+					</strong>
+
+				</div>
+
 			</div>
-   			<div class="d-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+			<div class="d-grid" style="grid-template-columns: 1fr 1fr 1fr;">
 				<div>
-					<button class="btn btn-primary" data-bs-toggle="modal" id="clientedestino"
-						data-bs-placement="top" data-bs-target="#modalSelectCliente"
-						onclick="BuscarClienteServicio(this)">
-						Destino</button>
-					<button class=" btn btn-primary" data-bs-toggle="modal" id="clienteorigen"
-						data-bs-placement="top" data-bs-target="#modalSelectCliente"
-						onclick="BuscarClienteServicio(this)">
-						Origen</button>
+					<button class="btn btn-primary" data-bs-toggle="modal"
+						id="clientedestino" data-bs-placement="top"
+						data-bs-target="#modalSelectCliente"
+						onclick="BuscarClienteServicio(this)">Destino</button>
+					<button class=" btn btn-primary" data-bs-toggle="modal"
+						id="clienteorigen" data-bs-placement="top"
+						data-bs-target="#modalSelectCliente"
+						onclick="BuscarClienteServicio(this)">Origen</button>
 					<div>
 						<br> <label class="form-check-label" for="chkSeFracciona">
 							Se Fracciona? </label> <input class="form-check-input" type="checkbox"
@@ -125,78 +130,89 @@
 				</div>
 				<div class="d-grid" style="justify-content: center;">
 					<div class="">
-					<div>
-					<strong> Destino: </strong>
-					<p id="nsDestino" class="destinoParrafo">
-						<% if(request.getAttribute("tipoABM")=="M"){ %>	
-							<jsp:getProperty name="attribDestino" property="nombre"></jsp:getProperty>	
-							<jsp:getProperty name="attribDestino" property="apellido"></jsp:getProperty>	
-							<jsp:getProperty name="attribDestino" property="calle"></jsp:getProperty>
-							<jsp:getProperty name="attribDestino" property="numero"></jsp:getProperty>
-							<jsp:getProperty name="attribDestino" property="piso"></jsp:getProperty>
-							<jsp:getProperty name="attribDestino" property="dto"></jsp:getProperty>							
-							-
-							<jsp:getProperty name="attribDestino" property="localidad"></jsp:getProperty>
-							-
-							<jsp:getProperty name="attribDestino" property="provincia"></jsp:getProperty>
-							
-								
-							Telefono: 
-			 				<jsp:getProperty name="attribDestino" property="telefono"></jsp:getProperty>
-			 				DNI  <jsp:getProperty name="attribDestino" property="documento"></jsp:getProperty>
-						<%} %>
-					</p>
-					</div>
-					<div>
-						<strong> Origen: </strong>
-						<p id="nsOrigen" class="origenParrafo">
-						<% if(request.getAttribute("tipoABM")=="M"){ %>	
-							<jsp:getProperty name="attribOrigen" property="nombre"></jsp:getProperty>	 
-							<jsp:getProperty name="attribOrigen" property="apellido"></jsp:getProperty>	
-							<jsp:getProperty name="attribOrigen" property="calle"></jsp:getProperty>
-							<jsp:getProperty name="attribOrigen" property="numero"></jsp:getProperty>
-							<jsp:getProperty name="attribOrigen" property="piso"></jsp:getProperty>
-							<jsp:getProperty name="attribOrigen" property="dto"></jsp:getProperty>							
-							-
-							<jsp:getProperty name="attribOrigen" property="localidad"></jsp:getProperty>
-							-
-							<jsp:getProperty name="attribOrigen" property="provincia"></jsp:getProperty>
-							
-								
-							Telefono: 
-			 				<jsp:getProperty name="attribOrigen" property="telefono"></jsp:getProperty>
-			 				DNI  <jsp:getProperty name="attribOrigen" property="documento"></jsp:getProperty>
-						<%} %>
-						</p>
-					</div>
+						<div>
+							<strong> Destino: </strong>
+							<p id="nsDestino" class="destinoParrafo">
+								<%
+								if (request.getAttribute("tipoABM") == "M") {
+								%>
+								<jsp:getProperty name="attribDestino" property="nombre"></jsp:getProperty>
+								<jsp:getProperty name="attribDestino" property="apellido"></jsp:getProperty>
+								<jsp:getProperty name="attribDestino" property="calle"></jsp:getProperty>
+								<jsp:getProperty name="attribDestino" property="numero"></jsp:getProperty>
+								<jsp:getProperty name="attribDestino" property="piso"></jsp:getProperty>
+								<jsp:getProperty name="attribDestino" property="dto"></jsp:getProperty>
+								-
+								<jsp:getProperty name="attribDestino" property="localidad"></jsp:getProperty>
+								-
+								<jsp:getProperty name="attribDestino" property="provincia"></jsp:getProperty>
+
+
+								Telefono:
+								<jsp:getProperty name="attribDestino" property="telefono"></jsp:getProperty>
+								DNI
+								<jsp:getProperty name="attribDestino" property="documento"></jsp:getProperty>
+								<%
+								}
+								%>
+							</p>
+						</div>
+						<div>
+							<strong> Origen: </strong>
+							<p id="nsOrigen" class="origenParrafo">
+								<%
+								if (request.getAttribute("tipoABM") == "M") {
+								%>
+								<jsp:getProperty name="attribOrigen" property="nombre"></jsp:getProperty>
+								<jsp:getProperty name="attribOrigen" property="apellido"></jsp:getProperty>
+								<jsp:getProperty name="attribOrigen" property="calle"></jsp:getProperty>
+								<jsp:getProperty name="attribOrigen" property="numero"></jsp:getProperty>
+								<jsp:getProperty name="attribOrigen" property="piso"></jsp:getProperty>
+								<jsp:getProperty name="attribOrigen" property="dto"></jsp:getProperty>
+								-
+								<jsp:getProperty name="attribOrigen" property="localidad"></jsp:getProperty>
+								-
+								<jsp:getProperty name="attribOrigen" property="provincia"></jsp:getProperty>
+
+
+								Telefono:
+								<jsp:getProperty name="attribOrigen" property="telefono"></jsp:getProperty>
+								DNI
+								<jsp:getProperty name="attribOrigen" property="documento"></jsp:getProperty>
+								<%
+								}
+								%>
+							</p>
+						</div>
 					</div>
 				</div>
-	
-	
+
+
 				<div class="d-grid" style="justify-content: center;">
 					<div class="">
-						
-	
+
+
 						<p class="btn" title="Detalles Servicio" data-bs-toggle="modal"
-							data-bs-placement="top" data-bs-target="#modalServicioDetalle" onclick="btnNuevoServiceModal()">
-						<i style="color: green;" class='bx bxs-plus-circle '></i>
-					</p>
-						<p class=" btn" data-bs-toggle="modal" data-bs-placement="top" onclick="validarNota()"
-							data-bs-target="#modalNota">
-						<i style="color: blue;" class="bx bx-notepad"></i>
-					</p>
+							data-bs-placement="top" data-bs-target="#modalServicioDetalle"
+							onclick="btnNuevoServiceModal()">
+							<i style="color: green;" class='bx bxs-plus-circle '></i>
+						</p>
+						<p class=" btn" data-bs-toggle="modal" data-bs-placement="top"
+							onclick="validarNota()" data-bs-target="#modalNota">
+							<i style="color: blue;" class="bx bx-notepad"></i>
+						</p>
 					</div>
 				</div>
 				<br>
 			</div>
 			<!-- 					otro datatable que contenga la opcion de agregar detalle del servicio -->
-	
+
 			<!-- 					dsp me faltaria boton de detalle servicio q es como en la maqueta -->
-	
-	
+
+
 			<div class="row">
-			
-				<table id="DetalleService" >
+
+				<table id="DetalleService">
 					<thead>
 						<tr>
 							<th data-priority="1">#</th>
@@ -206,50 +222,49 @@
 							<th data-priority="1">Descripcion</th>
 							<th data-priority="3">Magnitud</th>
 							<th hidden=true>idLista</th>
-    						<th hidden=true>Vol</th>
-    						 <th hidden=true>Peso</th>
-    						<th hidden=true>Valor</th>
-      						<th hidden=true>Porcentaje Desc</th>
-      						<th hidden=true>porc seg</th>
-      						<th hidden=true>porc iva</th>
-      						<th hidden=true>m seguro</th>
-      						<th hidden=true>m desc</th>
+							<th hidden=true>Vol</th>
+							<th hidden=true>Peso</th>
+							<th hidden=true>Valor</th>
+							<th hidden=true>Porcentaje Desc</th>
+							<th hidden=true>porc seg</th>
+							<th hidden=true>porc iva</th>
+							<th hidden=true>m seguro</th>
+							<th hidden=true>m desc</th>
 							<th data-priority="2">Precio</th>
 							<th data-priority="5">Acciones</th>
-		
+
 						</tr>
 					</thead>
 					<tbody id="tbodyDetalle">
-							<tr >
-						    </tr>
-						    <% if(request.getAttribute("tipoABM")=="M"){ %>
-							      <c:forEach var="servDet" items="${listaServDet}" varStatus="orderServDet">
-							        <tr>
-							          <td data-priority="1">${orderServDet.count}</td>
-							          <td hidden="true" id="idServicioDet_${orderServDet.count}">${servDet.idServDet}</td>
-							          <td>${servDet.cantidad}</td>
-							          <td>${servDet.cantbultos}</td>
-							          <td>${servDet.descripcionenvio}</td>
-							          <td>${servDet.referencia}</td>
-							          
-							          
-							          <td>${servDet.precioEnvio}</td>
-							          <td><button class="btn fa-solid fa-trash-can cs"></button></td>
-							        </tr>
-							      </c:forEach>
-							 <%} %>
-							      
+						<tr>
+						</tr>
+						<%-- 						    <% if(request.getAttribute("tipoABM")=="M"){ %> --%>
+						<%-- 							      <c:forEach var="servDet" items="${listaServDet}" varStatus="orderServDet"> --%>
+						<!-- 							        <tr> -->
+						<%-- 							          <td data-priority="1">${orderServDet.count}</td> --%>
+						<%-- 							          <td hidden="true" id="idServicioDet_${orderServDet.count}">${servDet.idServDet}</td> --%>
+						<%-- 							          <td>${servDet.cantidad}</td> --%>
+						<%-- 							          <td>${servDet.cantbultos}</td> --%>
+						<%-- 							          <td>${servDet.descripcionenvio}</td> --%>
+						<%-- 							          <td>${servDet.referencia}</td> --%>
+
+
+						<%-- 							          <td>${servDet.precioEnvio}</td> --%>
+						<!-- 							          <td><button class="btn fa-solid fa-trash-can cs"></button></td> -->
+						<!-- 							        </tr> -->
+						<%-- 							      </c:forEach> --%>
+						<%-- 							 <%} %> --%>
+
 					</tbody>
 				</table>
-			
-			
-			
+
+
+
 			</div>
-	
-	
-	
-	
-			<div class="modal-footer">
+	</form>
+
+
+	<div class="modal-footer">
 					
 							
 		                  <% if(request.getAttribute("tipoABM")=="M"){ %>
@@ -348,41 +363,45 @@
 							
 							<div class="centradoResponsive">
 					<br>
-					
-							                  <% if(request.getAttribute("tipoABM")=="M"){ %>
-					
-					
-						<label for="txtTotal" class="form-label">Total del Servicio</label>
-						<input id="txtTotalServicio" name="txtTotalServicio"
-							class="form-control" disabled value=<jsp:getProperty name="servicioCabecera" property="montoServicio"></jsp:getProperty>> 
-							<label
-							for="txtTotalBultos" class="form-label">Cantidad Bultos</label> <input
-							id="txtTotalBultos" name="txtTotalBultos" class="form-control"
-							disabled  value=<jsp:getProperty name="servicioCabecera" property="cantidadBultos"></jsp:getProperty>>
-							
-							<label for="txtTotalCobrar" class="form-label">Total a cobrar</label>
-						<input id="txtTotalCobrar" name="txtTotalCobrar"
-							class="form-control" disabled " step="0.01" value=<jsp:getProperty name="servicioCabecera" property="montoTotal"></jsp:getProperty>>  
-							
-									<%}	 else { %>
-							<label for="txtTotal" class="form-label">Total del Servicio</label>
-						<input id="txtTotalServicio" name="txtTotalServicio"
-							class="form-control" disabled value="0" /> <label
-							for="txtTotalBultos" class="form-label">Cantidad Bultos</label> <input
-							id="txtTotalBultos" name="txtTotalBultos" class="form-control"
-							disabled value="0" />
-							
-							<label for="txtTotalCobrar" class="form-label">Total a cobrar</label>
-						<input id="txtTotalCobrar" name="txtTotalCobrar"
-							class="form-control" disabled value="0" step="0.01" /> 
-														
-														
-							<%} %>
-														
-							
-					</div>
+
+				<%
+				if (request.getAttribute("tipoABM") == "M") {
+				%>
+
+
+				<label for="txtTotal" class="form-label">Total del Servicio</label> <input id="txtTotalServicio" name="txtTotalServicio"
+					class="form-control" disabled
+					value=<jsp:getProperty name="servicioCabecera" property="montoServicio"></jsp:getProperty>> <label for="txtTotalBultos" class="form-label">Cantidad
+					Bultos</label> <input id="txtTotalBultos" name="txtTotalBultos"
+					class="form-control" disabled
+					value=<jsp:getProperty name="servicioCabecera" property="cantidadBultos"></jsp:getProperty>> <label for="txtTotalCobrar" class="form-label">Total a
+					cobrar</label> <input id="txtTotalCobrar" name="txtTotalCobrar"
+					class="form-control" disabled " step="0.01"
+					value=<jsp:getProperty name="servicioCabecera" property="montoTotal"></jsp:getProperty>>
+
+				<%
+				} else {
+				%>
+				<label for="txtTotal" class="form-label">Total del Servicio</label> <input id="txtTotalServicio" name="txtTotalServicio"
+					class="form-control" disabled value="0" /> <label
+					for="txtTotalBultos" class="form-label">Cantidad Bultos</label> <input
+					id="txtTotalBultos" name="txtTotalBultos" class="form-control"
+					disabled value="0" /> <label for="txtTotalCobrar"
+					class="form-label">Total a cobrar</label> <input
+					id="txtTotalCobrar" name="txtTotalCobrar" class="form-control"
+					disabled value="0" step="0.01" />
+
+
+				<%
+				}
+				%>
+
+
+			</div>
 					<div style="margin-top: auto;">
-						<% if(request.getAttribute("tipoABM")=="M"){ %>
+						<%
+						if (request.getAttribute("tipoABM") == "M") {
+						%>
 							<button type="button" id="submitModServicio" name="submitModServicio" class="btn btn-primary">Modificar</button>
 						<%}	 else { %>
 							<button type="button" onclick="validarQueAllaOrigenDestino()" id="submitNuevoServicio" name="submitNuevoServicio" class="btn btn-primary">Guardar</button>
