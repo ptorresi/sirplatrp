@@ -17,9 +17,7 @@
 					} else {
 					%>
 					<textarea id="nota" class="form-control" aria-label="With textarea"
-						maxlength="500">	
-						
-						</textarea>
+						maxlength="500"></textarea>
 						
 
 					<%
@@ -35,7 +33,7 @@
 	          	<div class="modal-footer">
 		          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
 		          
-		          <button type="button" class="btn btn-primary" id="submitnota"  data-bs-dismiss="modal">Enviar</button>
+		          <button type="button" class="btn btn-primary" id="submitnota" data-bs-dismiss="modal">Enviar</button>
 		          
 		        </div>            
                               

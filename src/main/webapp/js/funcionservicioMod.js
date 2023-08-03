@@ -1048,26 +1048,68 @@ async function altaNuevoServicio(){
 	
 	
 }
+function alCargar() {
+  let tipoABM = document.getElementById('tipoAbm').value;
+  let listaDetServ = document.getElementById('listaServDet').value;
+  console.log(tipoABM);
 
+  if (tipoABM === "M") {
+    let listaDetServReemplazada = listaDetServ.replace(/'/g, "\"");
 
-function alCargar(){
-	let tipoABM = document.getElementById('tipoAbm').value;
-	let listaDetServ = document.getElementById('listaServDet').value;
-	console.log(tipoABM);
-	console.log(listaDetServ);
-	
-	if (tipoABM=="M"){
-		let listaDetServReemplazada=listaDetServ.replace("'","\"");
-		console.log(listaDetServReemplazada);
-	}
+    // Parsear el JSON reemplazado en un array de objetos JavaScript
+    let datosDesdeServidor = JSON.parse(listaDetServReemplazada);
+
+    // Modificar las claves "cantbultos" a "bultos" en los objetos obtenidos desde el servidor
+    datosDesdeServidor = datosDesdeServidor.map(obj => {
+      if ("cantbultos" in obj) {
+        obj["bultos"] = obj["cantbultos"];
+        delete obj["cantbultos"];
+      }
+      if ("descripcionenvio" in obj) {
+        obj["descripcion"] = obj["descripcionenvio"];
+        delete obj["descripcionenvio"];
+      }
+       if ("referencia" in obj) {
+        obj["tmag"] = obj["referencia"];
+        delete obj["referencia"];
+      }
+      if ("precioEnvio" in obj) {
+        obj["total"] = obj["precioEnvio"];
+        delete obj["precioEnvio"];
+      }
+      return obj;
+    });
+
+    if (typeof memorias === 'undefined') {
+      // Si `memorias` no tiene datos, asigna el array parseado directamente
+      memorias = datosDesdeServidor;
+    } else {
+      // Si `memorias` ya tiene datos, agrega los nuevos datos al final del array
+      memorias.push(...datosDesdeServidor);
+      armarListaDetallePedido(memorias)
+    }
+  }
 }
-  	
+
+const notanueva = () =>{
+ const notaAlevantar  = document.getElementById("notaAlevantar").value
+	console.log(notaAlevantar)
+	
+ const nota = document.getElementById("nota")
+ nota.value=notaAlevantar
+}
+
+const guardarnotaModificacion = () =>{
+	const notaa = document.getElementById("nota").value
+	console.log(notaa)
+} 	
 
 
 
 
 
 /// Función para obtener los datos desde el servidor y almacenarlos en la variable 'memorias'
+
 
 
 

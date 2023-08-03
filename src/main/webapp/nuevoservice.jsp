@@ -61,9 +61,8 @@
 
 <body onload="alCargar()" >
 	<jsp:include page="/WEB-INF/comunes/menu.jsp"></jsp:include>
-	<form id="frmNuevoServicio">
 
-		<input id="tipoAbm" value="${requestScope.tipoABM}" />
+		<input hidden="true" id="tipoAbm" value="${requestScope.tipoABM}" />
 		
 		<div class="container">
 			<input hidden="true" name="idUser" id="idUser"
@@ -74,9 +73,11 @@
 
 
 			<input hidden="true" name="listaClientes" id="listaClientes">
-			<input name="listaServDet" id="listaServDet" value = "${requestScope.listaServDet}"/> 
-			<input hidden="true" name="notaAlevantar" id="notaAlevantar">
-
+			<input hidden="true" name="listaServDet" id="listaServDet" value = "${requestScope.listaServDet}"/> 
+			<% if (request.getAttribute("tipoABM") == "M") { %>
+<input type="hidden" name="notaAlevantar" id="notaAlevantar" value="<jsp:getProperty name='servicioCabecera' property='nota'/>">
+			
+<%}	%>
 
 			<h5 class="modal-title" id="modalFichaChoferesTitle">Nuevo
 				Servicio</h5>
@@ -123,10 +124,24 @@
 						data-bs-target="#modalSelectCliente"
 						onclick="BuscarClienteServicio(this)">Origen</button>
 					<div>
-						<br> <label class="form-check-label" for="chkSeFracciona">
-							Se Fracciona? </label> <input class="form-check-input" type="checkbox"
-							value="" id="chkSeFracciona" name="chkSeFracciona">
-					</div>
+					<%
+					if (request.getAttribute("tipoABM") != "M") {
+					%>
+					<br> <label class="form-check-label" for="chkSeFracciona">
+						Se Fracciona? </label> <input class="form-check-input"
+						type="checkbox" value="" id="chkSeFracciona" name="chkSeFracciona">
+					<%
+					} else {
+					%>
+					<br> <label class="form-check-label" for="chkSeFracciona">Se
+						Fracciona?</label> <input class="form-check-input"
+						type="checkbox" id="chkSeFracciona" name="chkSeFracciona"
+						value="true"
+						${requestScope.servicioCabecera != null && requestScope.servicioCabecera.seFracciona ? 'checked' : ''}>
+					<%
+					}
+					%>
+				</div>
 				</div>
 				<div class="d-grid" style="justify-content: center;">
 					<div class="">
@@ -198,7 +213,7 @@
 							<i style="color: green;" class='bx bxs-plus-circle '></i>
 						</p>
 						<p class=" btn" data-bs-toggle="modal" data-bs-placement="top"
-							onclick="validarNota()" data-bs-target="#modalNota">
+							onclick="notanueva()" data-bs-target="#modalNota">
 							<i style="color: blue;" class="bx bx-notepad"></i>
 						</p>
 					</div>
@@ -261,7 +276,7 @@
 
 
 			</div>
-	</form>
+	
 
 
 	<div class="modal-footer">
