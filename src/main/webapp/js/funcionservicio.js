@@ -991,6 +991,7 @@ async function altaNuevoServicio(){
 			det.preciovol = element.preciovol;
 			det.preciovalor = element.preciovalor;
 			det.cantbultos = element.bultos;
+			det.preciomanual = 1
 //			} else {
 //				det.idServDet = element.idServDet;
 //			}

@@ -116,6 +116,9 @@ public class Colecciones implements Serializable {
 		public static final String MONTOSEGURO = "montoseguro";
 		public static final String PORCENTAJEDTO = "porcentajedto";
 		public static final String MONTODESCUENTO = "montodescuento";
+		public static final String MONTOIVA = "montoiva";
+		public static final String PORCENTAJEIVA = "porcentajeiva";
+		public static final String MONTOMANUAL = "preciomanual";
 		public static final String MONTOTOTAL = "montototal";
 		public static final String SEDESPACHO = "sedespacho";
 		public static final String SECOBRO = "secobro";

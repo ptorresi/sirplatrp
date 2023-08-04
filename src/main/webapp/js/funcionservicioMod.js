@@ -1101,7 +1101,7 @@ const notanueva = () =>{
 
 const guardarnotaModificacion = () =>{
 	const notaa = document.getElementById("nota").value
-	console.log(notaa)
+	notaa=document.getElementById("nota").value
 } 	
 
 
