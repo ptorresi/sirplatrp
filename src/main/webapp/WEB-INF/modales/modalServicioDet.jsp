@@ -85,7 +85,7 @@
 							<button class="btn btn-warning" type="button" onclick="calcPrecio()" 
 								style="display: grid; justify-content: center;">Mostrar Precios</button>
 						</div>
-						<div class="col-md-4">
+						<div class="col-md-3">
 							<div class="d-flex">
 								<label for="" class="form-label">Peso</label>
 								<div class="form-check form-switch"
@@ -106,7 +106,7 @@
 							</div>
 						</div>
 
-						<div class="col-md-4">
+						<div class="col-md-3">
 							<div class="d-flex">
 								<label for="" class="form-label">Volumen</label>
 
@@ -132,7 +132,7 @@
 							
 
 						</div>
-						<div class="col-md-4">
+						<div class="col-md-3">
 							<div class="d-flex">
 								<label for="" class="form-label">Valor</label>
 
@@ -152,6 +152,26 @@
 								</select>
 								<br>
 								<p class="text-primary" style="display: block ruby;font-size: 13px;" id="listaPrecioValor"></p>
+							</div>
+							
+
+
+						</div>
+						
+						<div class="col-md-3">
+							<div class="d-flex">
+								<label for="" class="form-label">Manual</label>
+
+								<div class="form-check form-switch"
+									style="margin-left: 10px; margin-top: 1px;">
+									<input class="form-check-input" type="radio" name="checkk"
+										id="checkManual">
+								</div>
+							</div>
+							
+							<div class="input-group mb-3">
+
+								<input class="form-control" type="number" id="txtCobrarMan">
 							</div>
 							
 
