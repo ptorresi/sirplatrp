@@ -62,9 +62,9 @@ public class sirplaTransporteServletUbicacion extends HttpServlet implements Ser
 			case "GENERARLISTA":
 				ServicioUbicacion.generarListaDeUbicaciones(req, resp, usuarioLogin);
 				break;
-			
-			}
-		}
+				
+			}}
+		
 	}
 
 

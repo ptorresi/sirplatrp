@@ -66,7 +66,10 @@ public class sirplaTransporteServletChofer extends HttpServlet implements Serial
 			case"BAJACHOFER":
 				String idClienteBaja = req.getParameter("id");
 				ServicioChofer.borrarDatoChofer(req, resp, usuarioLogin, idClienteBaja);
-				
+				break;
+			
+			case"BUSCARCHOFER":
+				ServicioChofer.buscarChofer(req,resp,usuarioLogin);
 			
 				
 

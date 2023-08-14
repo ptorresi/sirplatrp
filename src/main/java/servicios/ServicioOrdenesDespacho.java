@@ -12,6 +12,7 @@ import javax.servlet.http.HttpSession;
 
 import org.apache.log4j.Logger;
 
+import colecciones.Colecciones;
 import colecciones.Colecciones.OrdenCarga;
 import database.ConfiguracionDAO;
 import database.OrdenCargaDAO;
@@ -63,11 +64,15 @@ public class ServicioOrdenesDespacho implements Serializable {
 		
 		String nroDespacho = ServicioConfiguracion.nuevoNumeroDespacho(usuarioLogin);
 		String fechaHoy=Tools.FechaDeHoy();
+		String tipoABM = "A";
 		
 		HttpSession session = req.getSession();
 		//Aqui tengo que pasarle el numero nuevo y la fecha
 			
 			try {
+				req.setAttribute("nuevoDespachoTipoABM", tipoABM);
+				req.setAttribute("nroDespacho", nroDespacho);
+				req.setAttribute("fechaHoy",fechaHoy);
 				req.getRequestDispatcher("nuevodespacho.jsp").forward(req, resp);
 			} catch (ServletException | IOException e) {
 				// TODO Auto-generated catch block

@@ -62,9 +62,10 @@ public class sirplaTransporteServletCamiones extends HttpServlet implements Seri
 			if(accion.equals("BORRARCAMION")) {
 				String idCamion = req.getParameter("id");
 				ServicioCamion.borrarDatoCamion(req, resp, usuarioLogin,idCamion );	
-				
-			
 			} 
+			if(accion.equals("BUSCARCAMION")) {
+				ServicioCamion.buscarCamion(req, resp, usuarioLogin);
+			}
 		}
 		
 		

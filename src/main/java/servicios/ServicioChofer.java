@@ -288,4 +288,23 @@ public static void editarChofer(HttpServletRequest req, HttpServletResponse resp
 		mostrarListaChoferes(req, resp, usuariologin);
 	}
 }
+
+@SuppressWarnings("unchecked")
+public static void buscarChofer(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+	List<Chofer> choferes = new ArrayList<Chofer>();
+	ChoferDAO chD = new ChoferDAO();
+	
+	try {
+		choferes=(List<Chofer>) chD.Listar(usuarioLogin);
+		Tools.JsonGenerator(resp, choferes);
+	} catch (SQLException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	} catch (IOException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	}
+	
+	
+}
 }

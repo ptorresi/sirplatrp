@@ -1,5 +1,5 @@
 <jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>
-
+<jsp:useBean id="despacho" class="entities.OrdenCarga" scope="request"></jsp:useBean>
 
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
@@ -38,22 +38,37 @@
 </head>
 <body>
 	<jsp:include page="/WEB-INF/comunes/menu.jsp"></jsp:include>
-	<input hidden="true" id="tipoABM" name="tipoABM"></input>
+	<input hidden="true" id="nuevoDespachoTipoABM" name="nuevoDespachoTipoABM" value="${requestScope.nuevoDespachoTipoABM}"></input>
 	<div class="container">
-		<div class="card">
+		<div class="card" id="">
 		  <div class="card-header">
 		    <div class="row">
 		    	<div class="col-md-6">
-		    	
-    					<label class="col-sm-4"># Envio:</label>
-    					<label class="col-sm-8" id="nroEnvio"></label>
+		    		<strong>
+    					<label class="col-sm-4"># Despacho:</label>
+    					<label class="col-sm-8" id="nroEnvio">
+	    					<% if (request.getAttribute("nuevoDespachoTipoABM") != "M") { %> 
+								 <c:out value="${requestScope.nroDespacho}" />
+							<% } else { %> 
+								<jsp:getProperty name="despacho" property="codigoordencarga"></jsp:getProperty>
+							<%}%>
+						</label>
+					</strong>
     			
 		    	</div>
 		    	<div class="col-md-6">
-		    	
+		    		<strong>
     					<label class="col-sm-4">Fecha: </label>
-    					<label class="col-sm-8" id="fechaEnvio"></label>
-    			
+    					<label class="col-sm-8" id="fechaEnvio">
+    						<% if (request.getAttribute("nuevoDespachoTipoABM") != "M") { %> 
+								 <c:out value="${requestScope.fechaHoy}" />
+							<% } else { %> 
+								<jsp:getProperty name="despacho" property="fechaapertura"></jsp:getProperty>
+							<%}%>
+    					
+    					
+    					</label>
+    				</strong>
 		    	</div>
 		    	<div class="col-md-6">
 		    	</div>
@@ -64,45 +79,61 @@
 		    <div class="row">
 		        <div class="col-md-6">
 		        	<div class="input-group mb-3">
-			    		<input type="text" class="form-control" placeholder="Ubicacion Origen" aria-describedby="btnSelectOrigen">
-	  					<button class="btn btn-outline-secondary" type="button" id="btnSelectOrigen">Origen</button>
+			    		<input type="text" id="envioOrigen" class="form-control" placeholder="Ubicacion Origen" aria-describedby="btnSelectOrigen">
+	  					<button class="btn btn-outline-secondary" type="button" id="btnSelectOrigen"
+	  						data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#modalBusquedaUbicacion"
+							onclick="pasarTipoBusqueda('ORI')"
+						>Origen</button>
 					</div>	
 			    </div>
 			    <div class="col-md-6">
 			    	<div class="input-group mb-3">
-			    		<input type="text" class="form-control" placeholder="Ubicacion Destino" aria-describedby="btnSelectDestino">
-	  					<button class="btn btn-outline-secondary" type="button" id="btnSelectDestino">Destino</button>
+			    		<input type="text" id="envioDestino" class="form-control" placeholder="Ubicacion Destino" aria-describedby="btnSelectDestino">
+	  					<button class="btn btn-outline-secondary" type="button" id="btnSelectDestino"
+	  					data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#modalBusquedaUbicacion"
+	  					onclick="pasarTipoBusqueda('DES')"
+	  					>Destino</button>
 					</div>	
 			    </div>
 		    </div>
 		    <div class="row">
 		    	<div class="col-md-4">
 		    		<div class="input-group mb-3">
-		    			<input type="text" class="form-control" placeholder="Camion" aria-describedby="btnSelectCamion">
-		    			<button class="btn btn-outline-secondary" type="button" id="btnSelectCamion">Camion</button>
+		    			<input type="text" id="txtEnvioCamion" class="form-control" placeholder="Camion" aria-describedby="btnSelectCamion">
+		    			<button class="btn btn-outline-secondary" type="button" id="btnSelectCamion"
+		    			data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#modalBusquedaCamion"
+		    			onclick="pasarTipoBusquedaCamion('CAM')"
+						>Camion</button>
 		    		</div>
 		    		<p id="datoCamion">Marca: Mercedes Benz - Modelo: 1114 - Nro.Motor: 123456487864352 - Nro.Chasis: 12345654846 - Patente: AA-542-KB</p>
 		    	</div>
 		    	<div class="col-md-4">
 		    		<div class="input-group mb-3">
-		    			<input type="text" class="form-control" placeholder="Semi" aria-describedby="btnSelectSemi">
-		    			<button class="btn btn-outline-secondary" type="button" id="btnSelectSemi">Semi</button>
+		    			<input type="text" id="txtEnvioAcoplado" class="form-control" placeholder="Semi" aria-describedby="btnSelectSemi">
+		    			<button class="btn btn-outline-secondary" type="button" id="btnSelectSemi"
+		    			data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#modalBusquedaCamion"
+		    			onclick="pasarTipoBusquedaCamion('ACO')"
+		    			>Semi</button>
 		    		</div>
 		    		<p id="datoSemi">Marca: Torresi - Modelo: ad44 - Tara:5000Kg - Nro.Chasis: 12345654846 - Patente: AA-542-KB</p>
 		    	</div>
 		    	<div class="col-md-4">
 		    		<div class="input-group mb-3">
-		    			<input type="text" class="form-control" placeholder="Chofer" aria-describedby="btnSelectChofer">
-		    			<button class="btn btn-outline-secondary" type="button" id="btnSelectChofer">Chofer</button>
+		    			<input type="text" id="txtEnvioChofer" class="form-control" placeholder="Chofer" aria-describedby="btnSelectChofer">
+		    			<button class="btn btn-outline-secondary" type="button" id="btnSelectChofer"
+		    			data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#modalBusquedaChofer"
+		    			>Chofer</button>
 		    		</div>
 		    		<p id="datoChofer">Nombre: Pablo - Apellido: Torresi - cel:01159758893 - mail: pmtorresi@gmail.com </p>
 		    	</div>
 		    </div>
 		    <div class="row">
 		    	<div class="d-grid gap-2 d-md-flex justify-content-md-end">
-	  				<button class="btn btn-primary me-md-1" type="button"><i class="fa-solid fa-dolly"></i></button>
-	  				<button class="btn btn-primary me-md-1" type="button"><i class="fa-solid fa-cart-flatbed"></i></button>
+	  				<button class="btn btn-primary me-md-1" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalBusquedaBultos"><i class="fa-solid fa-dolly"></i></button>
+	  				<button class="btn btn-primary me-md-1" type="button"class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalBusquedaServicio"><i class="fa-solid fa-cart-flatbed"></i></button>
 	  				<button class="btn btn-primary me-md-1" type="button"><i class="fa-solid fa-table"></i></button>
+					
+			
 				</div>
 		    </div>
 		    <div class="row">
@@ -122,5 +153,25 @@
   		  </div>
 	</div>
 	</div>
+	
+	<jsp:include page="/WEB-INF/modales/modalBusquedaUbicacion.jsp"></jsp:include>
+	<jsp:include page="/WEB-INF/modales/modalBusquedaBultos.jsp"></jsp:include>
+	<jsp:include page="/WEB-INF/modales/modalBusquedaCamion.jsp"></jsp:include>
+	<jsp:include page="/WEB-INF/modales/modalBusquedaServicio.jsp"></jsp:include>
+	<jsp:include page="/WEB-INF/modales/modalBusquedaChofer.jsp"></jsp:include>
+	
+	<script type="application/javascript"
+	      src="./js/funcionesenvios.js">
+	</script>
+	<!-- Modal -->
+	<script
+			src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+			integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+			crossorigin="anonymous">
+	</script>
+	
+
+	</script>	
+				
 </body>
 </html>

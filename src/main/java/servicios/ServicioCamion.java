@@ -24,6 +24,7 @@ import entities.Movil;
 import entities.Ubicacion;
 import entities.Usuario;
 import entities.beans.BeanCamion;
+import tools.Tools;
 
 public class ServicioCamion implements Serializable {
 
@@ -325,6 +326,24 @@ public static void modificarCamion(HttpServletRequest req, HttpServletResponse r
 		}
 			
 			
+}
+
+@SuppressWarnings("unchecked")
+public static void buscarCamion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+	List<Movil>camiones = new ArrayList<Movil>();
+	MovilesDAO mD = new MovilesDAO();
+	
+	try {
+		camiones=(List<Movil>) mD.Listar(usuarioLogin);
+		Tools.JsonGenerator(resp, camiones);
+	} catch (SQLException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	} catch (IOException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	}
+	
 }
 	
 

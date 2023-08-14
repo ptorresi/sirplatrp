@@ -46,6 +46,13 @@ public class ChoferDAO extends FuncionesConex implements Serializable {
 	 */
 		private static final String SQL_BASE = "SELECT * FROM " + Colecciones.choferes.NOMBRE_TABLA ;
 		
+		private static final String SQL_BASE_BUSQUEDA = "SELECT " + Colecciones.choferes.ID + " , " 
+				+ "( " + Colecciones.choferes.NOMBRE + Colecciones.choferes.APELLIDO + " ) as nombre ,"
+				+ Colecciones.choferes.NUMERO_REGISTRO + " , " + Colecciones.choferes.TELEFONO + " , "
+				+ Colecciones.choferes.EMAIL + " , " + Colecciones.choferes.CATEGORIA_REGISTRO + " , "
+				+ Colecciones.choferes.VENCIMIENTO_REGISTRO + " , " + Colecciones.choferes.EMPRESA 
+				+ " FROM " + Colecciones.choferes.NOMBRE_TABLA;
+		
 		private static final String BY_EMPRESA = Colecciones.choferes.EMPRESA + " = ? ";
 		
 		private static final String BY_UBICACION = Colecciones.choferes.UBICACION + " = ? ";
@@ -399,7 +406,7 @@ public class ChoferDAO extends FuncionesConex implements Serializable {
 			
 			
 		}
-
+		
 		private void CargarDatos(Chofer chofer, ResultSet rs, Usuario usuario) throws SQLException {
 			chofer.setIdChoferes(rs.getString(Colecciones.choferes.ID));
 			chofer.setNombre(rs.getString(Colecciones.choferes.NOMBRE));
