@@ -1,7 +1,7 @@
 /**
  * FUNCIONES RELACIONADAS CON LOS SERVICIOS
  */
-
+  let tipoABM = document.getElementById('tipoAbm').value;
 var contFila = 1
 var contFilaServ=1
 var memorias = [];
@@ -64,29 +64,43 @@ function BuscarClienteServicio(btn) {
 
 }
 
-
+//FUNCION QUE ASIGNA LOS DATOS DE CLIENTE AL CAMBIAR EL ORIGIEN
+//Y EL DESTINO.
 function cargarDataClientes(obj,data){
-	obj.idCliente=data['idCliente'];
-	obj.nombre=data['nombre'];
-	obj.telefono=data['telefono'];
-	obj.email=data['email'];
-	obj.tipoDoc=data['tipoDoc'];
-	obj.nroDoc=data['documento'];
-	obj.tipoCliente=data['tipoCliente'];
-	obj.apellido = data['apellido'];
-	obj.calle = data['calle'];
-	obj.numero = data['numero'];
-	obj.piso = data['piso'];
-	obj.dto = data['dto'];
-	obj.codPost = data['codPost'];
-	obj.localidad = data['localidad'];
-	obj.provincia = data['provincia'];
-	obj.pais = data['pais'];
-	obj.ubicacion = data['ubicacion'];
-	obj.usuario = data['usuario'];
+	if (tipoABM != "M") {
+		obj.idCliente = data['idCliente'];
+		obj.nombre = data['nombre'];
+		obj.telefono = data['telefono'];
+		obj.email = data['email'];
+		obj.tipoDoc = data['tipoDoc'];
+		obj.nroDoc = data['documento'];
+		obj.tipoCliente = data['tipoCliente'];
+		obj.apellido = data['apellido'];
+		obj.calle = data['calle'];
+		obj.numero = data['numero'];
+		obj.piso = data['piso'];
+		obj.dto = data['dto'];
+		obj.codPost = data['codPost'];
+		obj.localidad = data['localidad'];
+		obj.provincia = data['provincia'];
+		obj.pais = data['pais'];
+		obj.ubicacion = data['ubicacion'];
+		obj.usuario = data['usuario'];
+//	} else {
+//		if(tipoBusqueda=="O"){
+//			
+//			document.getElementById('idmodOr').value = data['idCliente'];
+//			document.getElementById('nombremodOr').value = data['nombre'];
+//			
+//		}else{
+//			document.getelmentById('idmodDes').value = data['idCliente'];
+//			document.getElementById('nombremodDes').value = data['nombre'];
+//		}
+//		
+//
+//	}
 }
-
-
+}
 //Funcion que recibe la llamada del datatable. El paramaetro data es todo 
 //el registro del datatable
 function seleccionCliente(data) {
@@ -238,6 +252,22 @@ async function SaleccionarListaPrecioVolumen(idEmpresa, txtVolumen, esFragill){
 		
 })
 }
+
+
+//PRECIO MANUAL
+
+document.getElementById('checkManual').addEventListener('change', () => {
+    seleccionarPrecioManual();
+});
+function seleccionarPrecioManual() {
+    if (document.getElementById('checkManual').checked) {
+        const txtCobrarMan = document.getElementById('txtCobrarMan');
+        montoParaCalculo = parseFloat(txtCobrarMan.value) || 0;
+        tm = "Manual";
+        txtTotal.value = montoParaCalculo.toFixed(2); // Actualizar el valor con dos decimales
+    }
+}
+
 
 
 /**
@@ -441,6 +471,7 @@ const btnNuevoServiceModal = () => {
 	let txtTotal = document.getElementById("txtTotal").value = ""
 	let txtIva = document.getElementById("txtIva").value=0
 	let txtMontoIva = document.getElementById("txtMontoIva").value=0
+	 document.getElementById('txtCobrarMan').value=0
 	ocultarModificacion()
 }
 
@@ -722,6 +753,8 @@ const calcTot = () => {
     txtMontoDescuento.value = cuentaDesc;
     txtMontoIva.value = cuentaIva;
     txtTotal.value = (montoParaCalculo - cuentaDesc + cuentaSeg + cuentaIva) * txtCantidadBultos;
+    calcularTotalPantalla()
+    
 };
 
 // Asignar el evento change al campo txtDescuento
@@ -795,6 +828,8 @@ const ocultarSubmit = () => {
 const guardarEnMemoriaService = () => {
   validarQueHayaDatosModal();
   calcularTotales()
+  	calcularTotalPantalla()
+
 };
 
 submitDetalleService.addEventListener("click", guardarEnMemoriaService);
@@ -873,6 +908,7 @@ const borrarServiceMem = (btn) => {
 
 	armarListaDetallePedido(memorias);
 	calcularTotales()
+	calcularTotalPantalla()
 
 }
 
@@ -910,124 +946,332 @@ function validarQueAllaOrigenDestino() {
 
 
 
+
 async function altaNuevoServicio(){
-	try{
-	let NuevoServ = new Object();
-	let NuevoDet = [];
-	let det = new Object();
+	if (tipoABM != "M") {
+		try {
+			let NuevoServ = new Object();
+			let NuevoDet = [];
+			let det = new Object();
 
-//	if(tipoABM=="A"){
-	NuevoServ.idservicio = '' ,
-	NuevoServ.nroservicio = '' ,
-	NuevoServ.idclienteremite = objOrigen.idCliente,
-	NuevoServ.nombreclienteremite = objOrigen.nombre,
-	NuevoServ.apellidoclienteremite= objOrigen.apellido,
-	NuevoServ.domicilioclienteremite= objOrigen.calle + ' ' + objOrigen.numero + ' ' + objOrigen.piso + objOrigen.dto + ' - ' + objOrigen.localidad + ' - ' + objOrigen.provincia + ' - ' + objOrigen.pais ,
-	NuevoServ.emailclienteremite= objOrigen.email,
-	NuevoServ.telefonoclienteremite= objOrigen.telefono,
-	NuevoServ.idubicacionclienteremite= objOrigen.ubicacion ,
-	NuevoServ.idclientedestino = objDestino.idCliente ,
-	NuevoServ.nombreclientedestino = objDestino.nombre ,
-	NuevoServ.apellidoclientedestino = objDestino.apellido ,
-	NuevoServ.domicilioclientedestino = objDestino.calle + ' ' + objDestino.numero + ' ' + objDestino.piso + objDestino.dto + ' - ' + objDestino.localidad + ' - ' + objDestino.provincia + ' - ' + objDestino.pais , 
-	NuevoServ.emailclientedestino = objDestino.email, 
-	NuevoServ.telefonoclientedestino = objDestino.telefono, 
-	NuevoServ.idubicaciondestino = objDestino.ubicacion ,
-	NuevoServ.sefracciona = valorSeFracciona ,
-	NuevoServ.estadodespacho = "P",
-	NuevoServ.estadocobro = "0" , 
-	NuevoServ.nota=document.getElementById("nota").value,
-	NuevoServ.iduser=mnuIdUser,
-	NuevoServ.idempresa=idEmpresa ,
-	NuevoServ.alicdescuento = document.getElementById('txtDescuentoPantalla').value,
-	NuevoServ.montodescuento = document.getElementById('txtMontoDescuentoPantalla').value,
-	NuevoServ.alicseguro = document.getElementById('txtSeguroPantalla').value,
-	NuevoServ.montoseguro = document.getElementById('txtMontoSeguroPantalla').value,
-	NuevoServ.aliciva = document.getElementById('txtIvaPantalla').value,
-	NuevoServ.montoiva = document.getElementById('txtMontoIvaPantalla').value,
-	NuevoServ.montoservicio = document.getElementById('txtTotalServicio').value,
-	NuevoServ.cantbultos = document.getElementById('txtTotalBultos').value,
-	NuevoServ.montototal = document.getElementById('txtTotalCobrar').value;
-  	NuevoServ.fecha = ""
-//	}else{
-		//Asignar fecha de pantalla
-		//NuevoServ.fecha=document.getElementById
-//		NuevoServ.idservicio = document.getElementById('') ,
-//		NuevoServ.nroservicio = document.getElementById('') ,
-//	}
-		memorias.forEach((element) => {
-			//if(tipoABM == 'A') {
-			const det = {}; // Creamos un nuevo objeto en cada iteración
+			//	if(tipoABM=="A"){
+			NuevoServ.idservicio = '',
+				NuevoServ.nroservicio = '',
+				NuevoServ.idclienteremite = objOrigen.idCliente,
+				NuevoServ.nombreclienteremite = objOrigen.nombre,
+				NuevoServ.apellidoclienteremite = objOrigen.apellido,
+				NuevoServ.domicilioclienteremite = objOrigen.calle + ' ' + objOrigen.numero + ' ' + objOrigen.piso + objOrigen.dto + ' - ' + objOrigen.localidad + ' - ' + objOrigen.provincia + ' - ' + objOrigen.pais,
+				NuevoServ.emailclienteremite = objOrigen.email,
+				NuevoServ.telefonoclienteremite = objOrigen.telefono,
+				NuevoServ.idubicacionclienteremite = objOrigen.ubicacion,
+				NuevoServ.idclientedestino = objDestino.idCliente,
+				NuevoServ.nombreclientedestino = objDestino.nombre,
+				NuevoServ.apellidoclientedestino = objDestino.apellido,
+				NuevoServ.domicilioclientedestino = objDestino.calle + ' ' + objDestino.numero + ' ' + objDestino.piso + objDestino.dto + ' - ' + objDestino.localidad + ' - ' + objDestino.provincia + ' - ' + objDestino.pais,
+				NuevoServ.emailclientedestino = objDestino.email,
+				NuevoServ.telefonoclientedestino = objDestino.telefono,
+				NuevoServ.idubicaciondestino = objDestino.ubicacion,
+				NuevoServ.sefracciona = valorSeFracciona,
+				NuevoServ.estadodespacho = "P",
+				NuevoServ.estadocobro = "0",
+				NuevoServ.nota = document.getElementById("nota").value,
+				NuevoServ.iduser = mnuIdUser,
+				NuevoServ.idempresa = idEmpresa,
+				NuevoServ.alicdescuento = document.getElementById('txtDescuentoPantalla').value,
+				NuevoServ.montodescuento = document.getElementById('txtMontoDescuentoPantalla').value,
+				NuevoServ.alicseguro = document.getElementById('txtSeguroPantalla').value,
+				NuevoServ.montoseguro = document.getElementById('txtMontoSeguroPantalla').value,
+				NuevoServ.aliciva = document.getElementById('txtIvaPantalla').value,
+				NuevoServ.montoiva = document.getElementById('txtMontoIvaPantalla').value,
+				NuevoServ.montoservicio = document.getElementById('txtTotalServicio').value,
+				NuevoServ.cantbultos = document.getElementById('txtTotalBultos').value,
+				NuevoServ.montototal = document.getElementById('txtTotalCobrar').value;
+			NuevoServ.fecha = ""
+			//	}else{
+			//Asignar fecha de pantalla
+			//NuevoServ.fecha=document.getElementById
+			//		NuevoServ.idservicio = document.getElementById('') ,
+			//		NuevoServ.nroservicio = document.getElementById('') ,
+			//	}
+			memorias.forEach((element) => {
+				//if(tipoABM == 'A') {
+				const det = {}; // Creamos un nuevo objeto en cada iteración
 
-			// Asignamos los valores del elemento actual a det
-			det.idServDet = element.idServDet;
-			det.idServicio = element.idServicio;
-			det.lineaDetalle = element.lineaDetalle;
-			det.cantidad = element.cantidad;
-			det.referencia = element.tmag;
-			det.descripcionenvio = element.descripcion;
-			det.valordeclarado = element.valorDeclarado;
-			det.peso = element.peso;
-			det.largo = element.largo;
-			det.ancho = element.ancho;
-			det.alto = element.alto;
-			det.volumen = element.volumen;
-			det.idlistaprecio = element.idListaPrecio;
-			det.precioenvio = element.precioEnvio;
-			det.porcentajeseguro = element.porcentajeSeguro;
-			det.montoseguro = element.montoSeguro;
-			det.porcentajedto = element.porcentajeDto;
-			det.montodescuento = element.montoDescuento;
-			det.porcentajeiva = element.porcentajeIva;
-			det.montoiva = element.montoIva;
-			det.montototal = element.total;
-			det.sedespacho = 0;
-			det.secobro = 0;
-			det.empresa = element.empresa;
-			det.idlistapeso = element.idlistapeso;
-			det.idlistavol = element.idlistavalor;
-			det.idlistavalor = element.idlistavol;
-			det.preciopeso = element.preciopeso;
-			det.preciovol = element.preciovol;
-			det.preciovalor = element.preciovalor;
-			det.cantbultos = element.bultos;
-//			} else {
-//				det.idServDet = element.idServDet;
-//			}
-			NuevoDet.push(det); // Agregamos el objeto det al array NuevoDet
-		});
-	
-	let jsonData = {
-		servicio: NuevoServ,
-		servicioDet: NuevoDet
-	};
-	
+				// Asignamos los valores del elemento actual a det
+				det.idServDet = element.idServDet;
+				det.idServicio = element.idServicio;
+				det.lineaDetalle = element.lineaDetalle;
+				det.cantidad = element.cantidad;
+				det.referencia = element.tmag;
+				det.descripcionenvio = element.descripcion;
+				det.valordeclarado = element.valorDeclarado;
+				det.peso = element.peso;
+				det.largo = element.largo;
+				det.ancho = element.ancho;
+				det.alto = element.alto;
+				det.volumen = element.volumen;
+				det.idlistaprecio = element.idListaPrecio;
+				det.precioenvio = element.precioEnvio;
+				det.porcentajeseguro = element.porcentajeSeguro;
+				det.montoseguro = element.montoSeguro;
+				det.porcentajedto = element.porcentajeDto;
+				det.montodescuento = element.montoDescuento;
+				det.porcentajeiva = element.porcentajeIva;
+				det.montoiva = element.montoIva;
+				det.montototal = element.total;
+				det.sedespacho = 0;
+				det.secobro = 0;
+				det.empresa = element.empresa;
+				det.idlistapeso = element.idlistapeso;
+				det.idlistavol = element.idlistavalor;
+				det.idlistavalor = element.idlistavol;
+				det.preciopeso = element.preciopeso;
+				det.preciovol = element.preciovol;
+				det.preciovalor = element.preciovalor;
+				det.cantbultos = element.bultos;
+				det.preciomanual = 1
+				//			} else {
+				//				det.idServDet = element.idServDet;
+				//			}
+				NuevoDet.push(det); // Agregamos el objeto det al array NuevoDet
+			});
 
-	//miro el json data y trae mal los datos
-	
-	let response = await fetch('/sirpla-transporte/sirplaTransporteServletServicio?accion=ALTASERVICIO', {
-		method: 'POST',
-		headers: {
-			'Accept': 'application/json',
-			'Content-type': 'application/json'
-		},
-		body: JSON.stringify(jsonData)
-	})
-	
-	let dato = await response.json();
-		if (dato) {
-			console.log("todo correcto")
+			let jsonData = {
+				servicio: NuevoServ,
+				servicioDet: NuevoDet
+			};
+
+
+			//miro el json data y trae mal los datos
+
+			let response = await fetch('/sirpla-transporte/sirplaTransporteServletServicio?accion=ALTASERVICIO', {
+				method: 'POST',
+				headers: {
+					'Accept': 'application/json',
+					'Content-type': 'application/json'
+				},
+				body: JSON.stringify(jsonData)
+			})
+
+			let dato = await response.json();
+			if (dato) {
+				console.log("todo correcto")
+			}
+
+
+		} catch (error) {
+			console.error(error);
 		}
-	
-	
-	 }catch (error) {
-    console.error(error);
-      } 
-      finally{
-	setTimeout(function() {
+		finally {
+			setTimeout(function() {
 				window.location.href = "/sirpla-transporte/sirplaTransporteServletServicio?accion=LISTARSERVICIOS&usuario=" + mnuIdUser
-	}, 2000)
+			}, 2000)
+		}
+
+
+	}
+	else {
+		try {
+
+			let NuevoServ = new Object();
+			let NuevoDet = [];
+			let det = new Object();
+			let numeroServicio = document.getElementById("numeroServicio").innerText
+			let fecha = document.getElementById("fecha").innerText
+			let idServ = document.getElementById("idServicio").value
+			let callemodOr = document.getElementById("callemodOr").value
+			let numeromodOr = document.getElementById("numeromodOr").value
+			let pisomodOr = document.getElementById("pisomodOr").value
+			let dtomodOr = document.getElementById("dtomodOr").value
+			let locmodOr = document.getElementById("locmodOr").value
+			let provmodOr = document.getElementById("provmodOr").value
+			let paismodOr = document.getElementById("paismodOr").value
+			
+			let callemodDes = document.getElementById("callemodDes").value
+			let numeromodDes = document.getElementById("numeromodDes").value
+			let pisomodDes = document.getElementById("pisomodDes").value
+			let dtomodDes = document.getElementById("dtomodDes").value
+			let locmodDes = document.getElementById("locmodDes").value
+			let provmodDes = document.getElementById("provmodDes").value
+			let paismodDes = document.getElementById("paismodDes").value
+			NuevoServ.idservicio = idServ,
+				NuevoServ.nroservicio = numeroServicio,
+				NuevoServ.idclienteremite = document.getElementById('idmodOr').value,
+				NuevoServ.nombreclienteremite = document.getElementById('nombremodOr').value,
+				NuevoServ.apellidoclienteremite = document.getElementById('apellidomodOr').value,
+				NuevoServ.domicilioclienteremite = callemodOr + ' ' + numeromodOr + ' ' + pisomodOr + dtomodOr + ' - ' + locmodOr + ' - ' + provmodOr + ' - ' + paismodOr,
+				NuevoServ.emailclienteremite =  document.getElementById("emailmodOr").value,
+				NuevoServ.telefonoclienteremite = document.getElementById("telefmodOr").value,
+				NuevoServ.idubicacionclienteremite = document.getElementById("idUbicacionOrigen").value,
+				NuevoServ.idclientedestino = document.getElementById('idmodDes').value,
+				NuevoServ.nombreclientedestino = document.getElementById('nombremodDes').value,
+				NuevoServ.apellidoclientedestino = document.getElementById('apellidomodDes').value,
+				NuevoServ.domicilioclientedestino = callemodDes + ' ' + numeromodDes + ' ' + pisomodDes + dtomodDes + ' - ' + locmodDes + ' - ' + provmodDes + ' - ' + paismodDes,
+				NuevoServ.emailclientedestino = document.getElementById("emailmodDes").value,
+				NuevoServ.telefonoclientedestino = document.getElementById("telefmodDes").value,
+				NuevoServ.idubicaciondestino = document.getElementById("idUbicacionDestino").value,
+				NuevoServ.sefracciona = valorSeFracciona,
+				NuevoServ.estadodespacho = "P",
+				NuevoServ.estadocobro = "0",
+				NuevoServ.nota = document.getElementById("nota").value,
+				NuevoServ.iduser = mnuIdUser,
+				NuevoServ.idempresa = idEmpresa,
+				NuevoServ.alicdescuento = document.getElementById('txtDescuentoPantalla').value,
+				NuevoServ.montodescuento = document.getElementById('txtMontoDescuentoPantalla').value,
+				NuevoServ.alicseguro = document.getElementById('txtSeguroPantalla').value,
+				NuevoServ.montoseguro = document.getElementById('txtMontoSeguroPantalla').value,
+				NuevoServ.aliciva = document.getElementById('txtIvaPantalla').value,
+				NuevoServ.montoiva = document.getElementById('txtMontoIvaPantalla').value,
+				NuevoServ.montoservicio = document.getElementById('txtTotalServicio').value,
+				NuevoServ.cantbultos = document.getElementById('txtTotalBultos').value,
+				NuevoServ.montototal = document.getElementById('txtTotalCobrar').value;
+			NuevoServ.fecha = fecha
+
+			memorias.forEach((element) => {
+				const det = {}; // Creamos un nuevo objeto en cada iteración
+
+				// Asignamos los valores del elemento actual a det
+				det.idServDet = element.idServDet;
+				det.idServicio = element.idServicio;
+				det.lineaDetalle = element.lineaDetalle;
+				det.cantidad = element.cantidad;
+				det.referencia = element.tmag;
+				det.descripcionenvio = element.descripcion;
+				det.valordeclarado = element.valorDeclarado;
+				det.peso = element.peso;
+				det.largo = element.largo;
+				det.ancho = element.ancho;
+				det.alto = element.alto;
+				det.volumen = element.volumen;
+				det.idlistaprecio = element.idListaPrecio;
+				det.precioenvio = element.precioEnvio;
+				det.porcentajeseguro = element.porcentajeSeguro;
+				det.montoseguro = element.montoSeguro;
+				det.porcentajedto = element.porcentajeDto;
+				det.montodescuento = element.montoDescuento;
+				det.porcentajeiva = element.porcentajeIva;
+				det.montoiva = element.montoIva;
+				det.montototal = element.total;
+				det.sedespacho = 0;
+				det.secobro = 0;
+				det.empresa = element.empresa;
+				det.idlistapeso = element.idlistapeso;
+				det.idlistavol = element.idlistavalor;
+				det.idlistavalor = element.idlistavol;
+				det.preciopeso = element.preciopeso;
+				det.preciovol = element.preciovol;
+				det.preciovalor = element.preciovalor;
+				det.cantbultos = element.bultos;
+				det.preciomanual = 1
+
+				NuevoDet.push(det); // Agregamos el objeto det al array NuevoDet
+			});
+
+			let jsonData = {
+				servicio: NuevoServ,
+				servicioDet: NuevoDet
+			};
+
+
+			//miro el json data y trae mal los datos
+
+			let response = await fetch('/sirpla-transporte/sirplaTransporteServletServicio?accion=EDICIONERVICIO', {
+				method: 'POST',
+				headers: {
+					'Accept': 'application/json',
+					'Content-type': 'application/json'
+				},
+				body: JSON.stringify(jsonData)
+			})
+
+			let dato = await response.json();
+			if (dato) {
+				console.log("todo correcto")
+			}
+
+
+		} catch (error) {
+			console.error(error);
+		}
+		finally {
+			setTimeout(function() {
+				window.location.href = "/sirpla-transporte/sirplaTransporteServletServicio?accion=LISTARSERVICIOS&usuario=" + mnuIdUser
+			}, 2000)
+		}
+	}
 }
-	
-	
+function alCargar() {
+  let listaDetServ = document.getElementById('listaServDet').value;
+  console.log(tipoABM);
+
+  if (tipoABM === "M") {
+    let listaDetServReemplazada = listaDetServ.replace(/'/g, "\"");
+
+    // Parsear el JSON reemplazado en un array de objetos JavaScript
+    let datosDesdeServidor = JSON.parse(listaDetServReemplazada);
+
+    // Modificar las claves "cantbultos" a "bultos" en los objetos obtenidos desde el servidor
+    datosDesdeServidor = datosDesdeServidor.map(obj => {
+      if ("cantbultos" in obj) {
+        obj["bultos"] = obj["cantbultos"];
+        delete obj["cantbultos"];
+      }
+      if ("descripcionenvio" in obj) {
+        obj["descripcion"] = obj["descripcionenvio"];
+        delete obj["descripcionenvio"];
+      }
+       if ("referencia" in obj) {
+        obj["tmag"] = obj["referencia"];
+        delete obj["referencia"];
+      }
+      if ("precioEnvio" in obj) {
+        obj["total"] = obj["precioEnvio"];
+        delete obj["precioEnvio"];
+      }
+      return obj;
+    });
+
+    if (typeof memorias === 'undefined') {
+      // Si `memorias` no tiene datos, asigna el array parseado directamente
+      memorias = datosDesdeServidor;
+    } else {
+      // Si `memorias` ya tiene datos, agrega los nuevos datos al final del array
+      memorias.push(...datosDesdeServidor);
+      armarListaDetallePedido(memorias)
+    }
+  }
 }
+
+const notanueva = () =>{
+if (tipoABM === "M") {
+ if(alf.length>1){
+const notaElement  = document.getElementById("notaAlevantar")
+notaElement.value=alf	
+}
+ else{
+ const notaAlevantar  = document.getElementById("notaAlevantar").value
+	console.log(notaAlevantar)
+	
+ const nota = document.getElementById("nota")
+ nota.value=notaAlevantar
+ }
+}
+}
+var alf = ""
+const guardarnotaModificacion = () =>{
+	 if (tipoABM === "M") {
+	var a =document.getElementById("nota").value
+console.log(a)
+
+alf=a
+console.log(alf)
+}}
+
+ let listaCabServ = document.getElementById('listaCabeceraSer').value;
+ 
+ let listaDetServReemplazadaa = listaCabServ.replace(/'/g, "\"");
+
+    // Parsear el JSON reemplazado en un array de objetos JavaScript
+  let datosDesdeServidorr = JSON.parse(listaDetServReemplazadaa);
+  console.log(datosDesdeServidorr)  
+    

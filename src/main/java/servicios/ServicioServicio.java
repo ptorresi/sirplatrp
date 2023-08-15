@@ -7,6 +7,8 @@ import java.io.Serializable;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.SQLException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -22,7 +24,7 @@ import org.apache.log4j.Logger;
 
 
 import com.google.gson.*;
-
+import com.google.protobuf.TextFormat.ParseException;
 
 import colecciones.Colecciones;
 import database.BultoDAO;
@@ -185,7 +187,10 @@ public class ServicioServicio implements Serializable {
 	        	        detalle.setPrecioVol(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_VOLUMEN).getAsDouble());
 	        	        detalle.setPrecioValor(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_VALOR).getAsDouble());
 	        	        detalle.setCantbultos(detalleObj.get(Colecciones.servicioDet.CANTIDAD_BULTOS).getAsInt());
-	        	        
+	        	        detalle.setMontoiva(detalleObj.get(Colecciones.servicioDet.MONTOIVA).getAsDouble());
+	        	        detalle.setPorcentajeiva(detalleObj.get(Colecciones.servicioDet.PORCENTAJEIVA).getAsDouble());
+	        	        detalle.setPreciomanual(detalleObj.get(Colecciones.servicioDet.MONTOMANUAL).getAsDouble());
+
 	        	        
 	        	        sDetDAO = new ServicioDetalleDAO(cnn);
 	        	        
@@ -239,6 +244,177 @@ public class ServicioServicio implements Serializable {
 	}
 	
 	
+	
+	
+	public static void edicionServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws java.text.ParseException, ParseException {
+	    BeanServicio bServicio = new BeanServicio();
+	    JsonObject jServicio = new JsonObject();
+	    Servicio servicio = new Servicio();
+	    Configuracion config = new Configuracion();
+	    Cliente origen = new Cliente();
+	    Cliente destino = new Cliente();
+	    ClienteDAO cliD = new ClienteDAO();
+	    Bulto bulto = null;
+	    BultoDAO bD = null;
+	    ServicioDetalleDAO sDetDAO = null;
+	    Connection cnn = null;
+	    
+	    try {
+	      //aca mirando lo que tiene el json reciber, veo que esta mal. tiene el ultimo 
+	        jServicio = Tools.JsonReciber(req, resp);
+	        JsonObject cabeceraServicio = jServicio.getAsJsonObject("servicio");
+	        JsonArray detalleServicio = jServicio.getAsJsonArray("servicioDet");
+	        
+	        
+	        
+	        log.debug(cabeceraServicio.toString());
+	        log.debug(detalleServicio.toString());
+	        
+	        //Pedir numero de servicio
+	        
+	        //String fecha =
+	        //Aqui hay que armar los datos de servicio cabecera
+	        
+	        
+	        
+	        //servicio.setNroservicio(numeroServicio);
+	        cnn =  Conex.getConnection(true);
+	        origen.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString());
+	  
+				origen=(Cliente) cliD.CargarClase(origen, usuarioLogin);
+			
+				servicio.setOrigen(origen);
+	        
+	        
+				destino.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEDESTINO).getAsString());
+	       
+	        	destino=(Cliente) cliD.CargarClase(destino, usuarioLogin);
+			
+				servicio.setDestino(destino);
+		        //..
+				servicio.setSeFracciona(cabeceraServicio.get(Colecciones.servicio.SEFRACCIONA).getAsBoolean());
+		        servicio.setEstadoDespacho(cabeceraServicio.get(Colecciones.servicio.ESTADODESPACHO).getAsString());
+				servicio.setEstadoCobro(cabeceraServicio.get(Colecciones.servicio.ESTADOCOBRO).getAsString());
+		        servicio.setNota(cabeceraServicio.get(Colecciones.servicio.NOTA).getAsString());
+		        servicio.setUser(usuarioLogin);
+		        servicio.setEmpresa(usuarioLogin.getEmpresa());
+		        servicio.setAlicDescuento(cabeceraServicio.get(Colecciones.servicio.PORCENTAJE_DESCUENTO).getAsDouble());
+		        servicio.setMontoDescuento(cabeceraServicio.get(Colecciones.servicio.MONTO_DESCUENTO).getAsDouble());
+		        servicio.setAlicSeguro(cabeceraServicio.get(Colecciones.servicio.PORCENTAJE_SEGURO).getAsDouble());
+		        servicio.setMontoSeguro(cabeceraServicio.get(Colecciones.servicio.MONTO_SEGURO).getAsDouble());
+		        servicio.setAlicIva(cabeceraServicio.get(Colecciones.servicio.PORCENTAJE_IVA).getAsDouble());
+		        servicio.setMontoIva(cabeceraServicio.get(Colecciones.servicio.MONTO_IVA).getAsDouble());
+		        servicio.setMontoServicio(cabeceraServicio.get(Colecciones.servicio.MONTO_SERVICIO).getAsDouble());
+		        servicio.setCantidadBultos(cabeceraServicio.get(Colecciones.servicio.CANTIDAD_BULTOS).getAsInt());
+		        servicio.setMontoTotal(cabeceraServicio.get(Colecciones.servicio.MONTO_TOTAL).getAsDouble());
+		        servicio.setIdServicio(cabeceraServicio.get(Colecciones.servicio.ID).getAsString());
+		        servicio.setNroservicio(cabeceraServicio.get(Colecciones.servicio.NROSERVICIO).getAsString());
+		  //      Tools.DarFormatoFecha(servicio.setFechasolicitud(cabeceraServicio.get(Colecciones.servicio.FECHA_SERVICIO).getAsString()));
+	       
+	        	
+	        	ServicioDAO sDAO= new ServicioDAO(cnn);
+	        	
+				//guardar los datos de cabecera
+				
+	        	
+	        	 //servicio = (Servicio) sDAO.AgregarDatos(servicio, usuarioLogin);
+	        	 if(sDAO.ModificarDatos(servicio, usuarioLogin)) {
+	        		 //Aqui va la modi del detalle
+	        	    // Obtener el ID de la cabecera del servicio
+	        	    String idCabeceraServicio = servicio.getIdServicio();
+	        	    Integer AuxLinea = 0;
+	        	    BultoDAO bultoDAO = new BultoDAO(cnn);
+	                bultoDAO.BorrarBultosPorIdServDet(idCabeceraServicio, usuarioLogin);
+
+	        	    
+	        	    for (JsonElement detalleElement : detalleServicio) {
+	        	        JsonObject detalleObj = detalleElement.getAsJsonObject();
+	        	        AuxLinea++;
+	        	        ServicioDet detalle = new ServicioDet();
+		        	    //String idServDet = detalle.getIdServDet();
+
+	        	        // Asignar valores al objeto Detalle
+	        	        detalle.setIdServicio(idCabeceraServicio);
+	        	        detalle.setLineaDetalle((String.valueOf(AuxLinea)));
+	        	        detalle.setCantidad(detalleObj.get(Colecciones.servicioDet.CANTIDAD).getAsDouble());
+	        	        detalle.setReferencia(detalleObj.get(Colecciones.servicioDet.REFERENCIA).getAsString());
+	        	        detalle.setDescripcionenvio(detalleObj.get(Colecciones.servicioDet.DESCRIPCIONENVIO).getAsString());
+	        	        detalle.setValorDeclarado(detalleObj.get(Colecciones.servicioDet.VALORDECLARADO).getAsDouble());
+	        	        detalle.setPeso(detalleObj.get(Colecciones.servicioDet.PESO).getAsDouble());
+	        	        detalle.setLargo(detalleObj.get(Colecciones.servicioDet.LARGO).getAsDouble());
+	        	        detalle.setAncho(detalleObj.get(Colecciones.servicioDet.ANCHO).getAsDouble());
+	        	        detalle.setAlto(detalleObj.get(Colecciones.servicioDet.ALTO).getAsDouble());
+	        	        detalle.setVolumen(detalleObj.get(Colecciones.servicioDet.VOLUMEN).getAsDouble());
+	        	        detalle.setIdListaPrecio(detalleObj.get(Colecciones.servicioDet.IDLISTAPRECIO).getAsString());
+	        	        detalle.setPrecioEnvio(detalleObj.get(Colecciones.servicioDet.PRECIOENVIO).getAsDouble());
+	        	        detalle.setPorcentajeSeguro(detalleObj.get(Colecciones.servicioDet.PORCENTAJESEGURO).getAsDouble());
+	        	        detalle.setMontoSeguro(detalleObj.get(Colecciones.servicioDet.MONTOSEGURO).getAsDouble());
+	        	        detalle.setPorcentajeDto(detalleObj.get(Colecciones.servicioDet.PORCENTAJEDTO).getAsDouble());
+	        	        detalle.setMontoDescuento(detalleObj.get(Colecciones.servicioDet.MONTODESCUENTO).getAsDouble());
+	        	        detalle.setMontoTotal(detalleObj.get(Colecciones.servicioDet.MONTOTOTAL).getAsDouble());
+	        	        detalle.setSeDespacho(detalleObj.get(Colecciones.servicioDet.SEDESPACHO).getAsBoolean());
+	        	        detalle.setSeCobro(detalleObj.get(Colecciones.servicioDet.SECOBRO).getAsBoolean());
+	        	        detalle.setEmpresa(servicio.getEmpresa());
+	        	        detalle.setIdListaPeso(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_PESO).getAsString());
+	        	        detalle.setIdListaVol(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_VOLUMEN).getAsString());
+	        	        detalle.setIdListaValor(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_VALOR).getAsString());
+	        	        detalle.setPrecioPeso(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_PESO).getAsDouble());
+	        	        detalle.setPrecioVol(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_VOLUMEN).getAsDouble());
+	        	        detalle.setPrecioValor(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_VALOR).getAsDouble());
+	        	        detalle.setCantbultos(detalleObj.get(Colecciones.servicioDet.CANTIDAD_BULTOS).getAsInt());
+	        	        detalle.setMontoiva(detalleObj.get(Colecciones.servicioDet.MONTOIVA).getAsDouble());
+	        	        detalle.setPorcentajeiva(detalleObj.get(Colecciones.servicioDet.PORCENTAJEIVA).getAsDouble());
+	        	        detalle.setPreciomanual(detalleObj.get(Colecciones.servicioDet.MONTOMANUAL).getAsDouble());
+
+	        	        
+	        	        sDetDAO = new ServicioDetalleDAO(cnn);
+	        	        
+	        	            	        
+	        	        // Agregar el detalle a la base de datos
+	        	        sDetDAO.ModificarDatos(detalle, usuarioLogin);
+	        	        
+	        	    	        
+	        	        
+	        	        //Borro los bultos del detalle del servicio
+	        	        //DELETE BULTOS WHERE BULTOS.IDSERVDET = ?
+	        	        BultoDAO bultoo = new BultoDAO(cnn);
+	                    bultoo.BorrarBultosPorIdServDet(idCabeceraServicio, usuarioLogin);
+
+	        	        
+	        	        for (int i = 1; i <= detalle.getCantbultos(); i++) {
+	                        log.debug(i + " bulto ");
+	                        bulto = new Bulto();
+	                        bD = new BultoDAO(cnn);
+	                        String numeroBulto = servicio.getNroservicio() + " - " + detalle.getLineaDetalle() + " - " + i;
+	                        bulto.setIdbultos(numeroBulto);
+	                        bD.AgregarDatos(bulto, usuarioLogin);
+	                    }
+	        	    }
+	        	 }
+	        	    // Cerrar transacción
+	        	    cnn.commit();
+	        	    log.debug("Transacción completada con éxito");				
+				
+		
+	        
+	        
+	
+	    } catch(SQLException e) { 
+	    	log.error("Error al generar el servicio " + e.getMessage() + " " + e.getCause());
+		    try {
+				cnn.rollback();
+			} catch (SQLException e1) {
+				log.error("Error al hacer rollback de una transaccion" );
+				cnn=null;
+			}
+	        
+	    } catch (IOException e) {
+	        log.error("Error de transaccion en el alta de servicio: " + e.getMessage() + " " + e.getCause());
+	    }finally {
+	    	Conex.close(cnn);
+	    }
+	    
+	}
 	
 	//funcion que me da chat gpt
 	
@@ -428,6 +604,8 @@ private static void mostrarServicioEnEdit(HttpServletRequest req, HttpServletRes
 	req.setAttribute("tipoABM", "M");
 	req.setAttribute("attribOrigen", origen);
 	req.setAttribute("attribDestino", destino);
+	req.setAttribute("idUbicacionOrigen",origen.getUsuario().getUbicacion().getIdUbicacion());
+	req.setAttribute("idUbicacionDestino", destino.getUsuario().getUbicacion().getIdUbicacion());
 	
 	try {
 		req.getRequestDispatcher("nuevoservice.jsp").forward(req, resp);
@@ -622,5 +800,64 @@ try {
 		
 	}
 	
+public static void cargarListaServiciosCamino(HttpServletRequest req, HttpServletResponse resp,
+		String userId) throws IOException, SQLException {
+		
+		Usuario user = new Usuario();
+		UsuarioDAO uD = new UsuarioDAO();
+		
+		user.setIdUsuario(userId);
+		user = uD.CargarClase(user);
+		
+		
+		ServicioDAO sD = new ServicioDAO();
+		List<BeanServicioListaPendiente> servicios = new ArrayList<BeanServicioListaPendiente>();
+		
+	//	//crear bean camino
+		//preguntar a pablo que le ponemos a en camino, si c o que?
+	try {
+			servicios = (List<BeanServicioListaPendiente>) sD.ListarPendientes(user,"C");
+			
+			Tools.JsonGenerator(resp, servicios);
+			
+		} catch (SQLException e) {
+			log.error("Error al generar la lista de servicios " + e.getMessage() + " " + e.getCause());
+			
+		}
+			
+		}
+
+
+
+public static void cargarListaServiciosRealizados(HttpServletRequest req, HttpServletResponse resp,
+		String userId) throws IOException, SQLException {
+		
+		Usuario user = new Usuario();
+		UsuarioDAO uD = new UsuarioDAO();
+		
+		user.setIdUsuario(userId);
+		user = uD.CargarClase(user);
+		
+		
+		ServicioDAO sD = new ServicioDAO();
+		List<BeanServicioListaPendiente> servicios = new ArrayList<BeanServicioListaPendiente>();
+		
+	//	//crear bean camino
+		//preguntar a pablo que le ponemos a en camino, si c o que?
+	try {
+			servicios = (List<BeanServicioListaPendiente>) sD.ListarPendientes(user,"R");
+			
+			Tools.JsonGenerator(resp, servicios);
+			
+		} catch (SQLException e) {
+			log.error("Error al generar la lista de servicios " + e.getMessage() + " " + e.getCause());
+			
+		}
+			
+		}
+
+
+
+
 }
 	

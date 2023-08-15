@@ -90,7 +90,8 @@ function BuscarClienteServicio(btn) {
 }
 
 
-function cargarDataClientes(obj,data){
+function cargarDataClientes(obj,data, tipoAlta){
+//	if(tipoAlta=="A"){
 	obj.idCliente=data['idCliente'];
 	obj.nombre=data['nombre'];
 	obj.telefono=data['telefono'];
@@ -109,6 +110,10 @@ function cargarDataClientes(obj,data){
 	obj.pais = data['pais'];
 	obj.ubicacion = data['ubicacion'];
 	obj.usuario = data['usuario'];
+//	} else {
+//		obj.idCliente=document.getelmentById('campoocultodelId').value;
+//		obj.nombre=document.getElementById('campoocultodelnombre').value;
+//	}
 }
 
 
@@ -123,14 +128,14 @@ function seleccionCliente(data) {
 	switch (tipoBusqueda) {
 		case "D":
 			let destino = document.getElementById('nsDestino');
-			cargarDataClientes(objDestino,data);		
+			cargarDataClientes(objDestino,data, "A");		
 
 			destino.innerText = objDestino.nombre + ' ' + data['domicilio'] + ' - ' + objDestino.localidad + ' - '  
 			+ objDestino.provincia + ' ' + "Telefono: " + objDestino.telefono + ' ' + objDestino.tipoDoc + ' ' + objDestino.nroDoc;
 			break;
 		case "O":
 			let origen = document.getElementById('nsOrigen');
-			cargarDataClientes(objOrigen, data);
+			cargarDataClientes(objOrigen, data, "A");
 			origen.innerText = objOrigen.nombre + ' ' + data['domicilio'] + ' - ' + objOrigen.localidad + ' - '
 			 + objOrigen.provincia + ' ' + "Telefono: " + objOrigen.telefono + ' ' + objOrigen.tipoDoc + ' ' + objOrigen.nroDoc;
 			break;
@@ -219,6 +224,21 @@ txtCobrarPeso.addEventListener('change', (e)=>{
 	
 })
 
+
+
+//PRECIO MANUAL
+
+document.getElementById('checkManual').addEventListener('change', () => {
+    seleccionarPrecioManual();
+});
+function seleccionarPrecioManual() {
+    if (document.getElementById('checkManual').checked) {
+        const txtCobrarMan = document.getElementById('txtCobrarMan');
+        montoParaCalculo = parseFloat(txtCobrarMan.value) || 0;
+        tm = "Manual";
+        txtTotal.value = montoParaCalculo.toFixed(2); // Actualizar el valor con dos decimales
+    }
+}
 /**
  * FUNCION QUE ARMA EL COMBO DE PRECIO DISPONIBLE POR VOLUMEN
  */
@@ -466,6 +486,8 @@ const btnNuevoServiceModal = () => {
 	let txtTotal = document.getElementById("txtTotal").value = ""
 	let txtIva = document.getElementById("txtIva").value=0
 	let txtMontoIva = document.getElementById("txtMontoIva").value=0
+		 document.getElementById('txtCobrarMan').value=0
+
 	ocultarModificacion()
 }
 
@@ -940,10 +962,10 @@ async function altaNuevoServicio(){
 	let NuevoServ = new Object();
 	let NuevoDet = [];
 	let det = new Object();
-
-	
+	let numeroServicio = document.getElementById("numeroServicio").innerText
+	let fecha = document.getElementById("fecha").innerText
 	NuevoServ.idservicio = '' ,
-	NuevoServ.nroservicio = '' ,
+	NuevoServ.nroservicio = numeroServicio ,
 	NuevoServ.idclienteremite = objOrigen.idCliente,
 	NuevoServ.nombreclienteremite = objOrigen.nombre,
 	NuevoServ.apellidoclienteremite= objOrigen.apellido,
@@ -973,7 +995,7 @@ async function altaNuevoServicio(){
 	NuevoServ.montoservicio = document.getElementById('txtTotalServicio').value,
 	NuevoServ.cantbultos = document.getElementById('txtTotalBultos').value,
 	NuevoServ.montototal = document.getElementById('txtTotalCobrar').value;
-  	NuevoServ.fecha = ""
+  	NuevoServ.fecha = fecha
 
 	memorias.forEach((element) => {
   const det = {}; // Creamos un nuevo objeto en cada iteración
@@ -1010,6 +1032,7 @@ async function altaNuevoServicio(){
   det.preciovol = element.preciovol;
   det.preciovalor = element.preciovalor;
   det.cantbultos = element.bultos;
+  det.preciomanual = 1
 
   NuevoDet.push(det); // Agregamos el objeto det al array NuevoDet
 });
@@ -1022,7 +1045,7 @@ async function altaNuevoServicio(){
 
 	//miro el json data y trae mal los datos
 	
-	let response = await fetch('/sirpla-transporte/sirplaTransporteServletServicio?accion=ALTASERVICIO', {
+	let response = await fetch('/sirpla-transporte/sirplaTransporteServletServicio?accion=EDICIONERVICIO', {
 		method: 'POST',
 		headers: {
 			'Accept': 'application/json',
@@ -1048,26 +1071,78 @@ async function altaNuevoServicio(){
 	
 	
 }
+function alCargar() {
+  let tipoABM = document.getElementById('tipoAbm').value;
+  let listaDetServ = document.getElementById('listaServDet').value;
+  console.log(tipoABM);
 
+  if (tipoABM === "M") {
+    let listaDetServReemplazada = listaDetServ.replace(/'/g, "\"");
 
-function alCargar(){
-	let tipoABM = document.getElementById('tipoAbm').value;
-	let listaDetServ = document.getElementById('listaServDet').value;
-	console.log(tipoABM);
-	console.log(listaDetServ);
-	
-	if (tipoABM=="M"){
-		let listaDetServReemplazada=listaDetServ.replace("'","\"");
-		console.log(listaDetServReemplazada);
-	}
+    // Parsear el JSON reemplazado en un array de objetos JavaScript
+    let datosDesdeServidor = JSON.parse(listaDetServReemplazada);
+
+    // Modificar las claves "cantbultos" a "bultos" en los objetos obtenidos desde el servidor
+    datosDesdeServidor = datosDesdeServidor.map(obj => {
+      if ("cantbultos" in obj) {
+        obj["bultos"] = obj["cantbultos"];
+        delete obj["cantbultos"];
+      }
+      if ("descripcionenvio" in obj) {
+        obj["descripcion"] = obj["descripcionenvio"];
+        delete obj["descripcionenvio"];
+      }
+       if ("referencia" in obj) {
+        obj["tmag"] = obj["referencia"];
+        delete obj["referencia"];
+      }
+      if ("precioEnvio" in obj) {
+        obj["total"] = obj["precioEnvio"];
+        delete obj["precioEnvio"];
+      }
+      return obj;
+    });
+
+    if (typeof memorias === 'undefined') {
+      // Si `memorias` no tiene datos, asigna el array parseado directamente
+      memorias = datosDesdeServidor;
+    } else {
+      // Si `memorias` ya tiene datos, agrega los nuevos datos al final del array
+      memorias.push(...datosDesdeServidor);
+      armarListaDetallePedido(memorias)
+    }
+  }
 }
-  	
+
+const notanueva = () =>{
+ if(alf.length>1){
+const notaElement  = document.getElementById("notaAlevantar")
+notaElement.value=alf	
+}
+ else{
+ const notaAlevantar  = document.getElementById("notaAlevantar").value
+	console.log(notaAlevantar)
+	
+ const nota = document.getElementById("nota")
+ nota.value=notaAlevantar
+ 
+}
+}
+var alf = ""
+const guardarnotaModificacion = () =>{
+	var a =document.getElementById("nota").value
+console.log(a)
+
+alf=a
+console.log(alf)
+} 	
 
 
 
 
 
 /// Función para obtener los datos desde el servidor y almacenarlos en la variable 'memorias'
+
 
 
 
