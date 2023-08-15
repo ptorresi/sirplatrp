@@ -264,6 +264,29 @@ public class Colecciones implements Serializable {
 		public static final String PRECIO_TOTAL_SEGURO = "preciototalseguro";
 	}
 	
+	public static class OrdenCargaDet {
+		public static final String NOMBRE_TABLA = "ordencargadet";
+		public static final String ID = "idordencargadet";
+		public static final String ID_SERVICIO_DET = "idserviciodet";
+		public static final String CANTIDAD = "cantidad";
+		public static final String ID_SERVICIO = "idservicio";
+		public static final String SE_ENTREGO = "seentrego";
+		public static final String FECHA_ENTREGA = "fechaentrega";
+		public static final String OBSERVACIONES = "observaciones";
+		public static final String PERSONA_RECIBO = "recibio";
+		public static final String DOCUMENTO_RECIBO = "documento";
+		public static final String TIPO_DOCUMENTO_RECIBO = "tipodni";
+		public static final String ID_BULTO = "idbulto";
+		public static final String VALOR_DECLARADO = "valordeclarado";
+		public static final String ID_CIENTE = "idcliente";
+		public static final String PESO = "peso";
+		public static final String VOLUMEN = "volumen";
+		public static final String MONTO_SERVICIO = "montoservicio";
+		public static final String MONTO_SEGURO="montoseguro";
+		public static final String FECHA_DESPACHO="fechadespacho";
+		
+	}
+	
 	public static final Integer TIPOPERMISO_ADMINISTRADOR = 1;
 	public static final Integer TIPOPERMISO_SUPERUSUARIO = 2;
 	public static final Integer TIPOPERMISO_USUARIO = 3;
