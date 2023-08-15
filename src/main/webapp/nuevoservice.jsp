@@ -69,6 +69,9 @@
 		<div class="container">
 			<input hidden="true" name="idUser" id="idUser"
 				value=<jsp:getProperty name="usuariologin" property="idUsuario"></jsp:getProperty>>
+				
+				<p><jsp:getProperty name="servicioCabecera" property="nombreclienteremite"></jsp:getProperty></p>
+				
 
 			<input hidden="true" name="userName" id="userName"
 				value=<jsp:getProperty name="usuariologin" property="userName"></jsp:getProperty>>
@@ -76,6 +79,8 @@
 
 			<input hidden="true" name="listaClientes" id="listaClientes">
 			<input hidden="true" name="listaServDet" id="listaServDet" value = "${requestScope.listaServDet}"/> 
+			<input hidden="true" name="listaCabeceraSer" id="listaCabeceraSer" value ="${requestScope.servicioCabecera}"/>
+			
 			<% if (request.getAttribute("tipoABM") == "M") { %>
 <input type="hidden" name="notaAlevantar" id="notaAlevantar" value="<jsp:getProperty name='servicioCabecera' property='nota'/>">
 			<input type="hidden" name="idServicio" id="idServicio" value="<jsp:getProperty name='servicioCabecera' property='idServicio'/>">

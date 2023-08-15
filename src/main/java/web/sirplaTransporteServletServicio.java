@@ -3,6 +3,7 @@ package web;
 import java.io.IOException;
 import java.io.Serializable;
 import java.sql.SQLException;
+import java.text.ParseException;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -85,6 +86,26 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 					e.printStackTrace();
 				}
 			}
+			if(accion.equals("MOSTRARLISTASERVCAMINO")) {
+				String userId = req.getParameter("uId");
+				try {
+					ServicioServicio.cargarListaServiciosCamino(req,resp,userId);
+				} catch (IOException | SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+			}
+			
+			
+			if(accion.equals("MOSTRARLISTASERVREALIZADO")) {
+				String userId = req.getParameter("uId");
+				try {
+					ServicioServicio.cargarListaServiciosRealizados(req,resp,userId);
+				} catch (IOException | SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+			}
 		}
 		
 		
@@ -114,7 +135,12 @@ protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws S
 				ServicioServicio.altaNuevoServicio(req,resp,usuarioLogin);
 			}
 			if(accion.equals("EDICIONERVICIO")) {
-				ServicioServicio.edicionServicio(req,resp,usuarioLogin);
+				try {
+					ServicioServicio.edicionServicio(req,resp,usuarioLogin);
+				} catch (ParseException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
 			} 
 		
 		}

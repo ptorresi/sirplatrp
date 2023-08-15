@@ -7,6 +7,8 @@ import java.io.Serializable;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.SQLException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -22,7 +24,7 @@ import org.apache.log4j.Logger;
 
 
 import com.google.gson.*;
-
+import com.google.protobuf.TextFormat.ParseException;
 
 import colecciones.Colecciones;
 import database.BultoDAO;
@@ -244,7 +246,7 @@ public class ServicioServicio implements Serializable {
 	
 	
 	
-	public static void edicionServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+	public static void edicionServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws java.text.ParseException, ParseException {
 	    BeanServicio bServicio = new BeanServicio();
 	    JsonObject jServicio = new JsonObject();
 	    Servicio servicio = new Servicio();
@@ -305,9 +307,9 @@ public class ServicioServicio implements Serializable {
 		        servicio.setMontoServicio(cabeceraServicio.get(Colecciones.servicio.MONTO_SERVICIO).getAsDouble());
 		        servicio.setCantidadBultos(cabeceraServicio.get(Colecciones.servicio.CANTIDAD_BULTOS).getAsInt());
 		        servicio.setMontoTotal(cabeceraServicio.get(Colecciones.servicio.MONTO_TOTAL).getAsDouble());
-		        
-		        
-	        //abrir transaccion
+		        servicio.setIdServicio(cabeceraServicio.get(Colecciones.servicio.ID).getAsString());
+		        servicio.setNroservicio(cabeceraServicio.get(Colecciones.servicio.NROSERVICIO).getAsString());
+		  //      Tools.DarFormatoFecha(servicio.setFechasolicitud(cabeceraServicio.get(Colecciones.servicio.FECHA_SERVICIO).getAsString()));
 	       
 	        	
 	        	ServicioDAO sDAO= new ServicioDAO(cnn);
@@ -317,14 +319,14 @@ public class ServicioServicio implements Serializable {
 	        	
 	        	 //servicio = (Servicio) sDAO.AgregarDatos(servicio, usuarioLogin);
 	        	 if(sDAO.ModificarDatos(servicio, usuarioLogin)) {
-	        		 
 	        		 //Aqui va la modi del detalle
-	        		 
-	        	 }
-
 	        	    // Obtener el ID de la cabecera del servicio
 	        	    String idCabeceraServicio = servicio.getIdServicio();
 	        	    Integer AuxLinea = 0;
+	        	    BultoDAO bultoDAO = new BultoDAO(cnn);
+	                bultoDAO.BorrarBultosPorIdServDet(idCabeceraServicio, usuarioLogin);
+
+	        	    
 	        	    for (JsonElement detalleElement : detalleServicio) {
 	        	        JsonObject detalleObj = detalleElement.getAsJsonObject();
 	        	        AuxLinea++;
@@ -367,36 +369,28 @@ public class ServicioServicio implements Serializable {
 	        	        
 	        	        sDetDAO = new ServicioDetalleDAO(cnn);
 	        	        
-	        	        
+	        	            	        
 	        	        // Agregar el detalle a la base de datos
-	        	        //puse un punto aca, dirrctamente agarro el ultimo detalle. 
 	        	        sDetDAO.ModificarDatos(detalle, usuarioLogin);
 	        	        
-	        	        
+	        	    	        
 	        	        
 	        	        //Borro los bultos del detalle del servicio
 	        	        //DELETE BULTOS WHERE BULTOS.IDSERVDET = ?
-	        	        
+	        	        BultoDAO bultoo = new BultoDAO(cnn);
+	                    bultoo.BorrarBultosPorIdServDet(idCabeceraServicio, usuarioLogin);
+
 	        	        
 	        	        for (int i = 1; i <= detalle.getCantbultos(); i++) {
-	        	        	log.debug(i + " bulto ");
-	        	            bulto=new Bulto();
-	        	            bD=new BultoDAO(cnn);
-	        	            bulto.setIdempresa(usuarioLogin.getEmpresa().getIdEmpresa());
-	        	            bulto.setIdservdet(detalle.getIdServDet());
-	        	            bulto.setIdservicio(servicio.getIdServicio());
-	        	            bulto.setIdubicacion(usuarioLogin.getUbicacion().getIdUbicacion());
-	        	            
-	        	        	String numeroBulto = servicio.getNroservicio() + " - "+ detalle.getLineaDetalle() +" - " + i;
-	        	        	bulto.setIdbultos(numeroBulto);
-	        	            //creo que aca esta bien agregar datos, hize una funcion igual pero con el prepare statement en sql update
-	        	        	bD.AgregarDatos(bulto, usuarioLogin);
-	        	        	
-	        	        	
-	        	            
-	        	        }
+	                        log.debug(i + " bulto ");
+	                        bulto = new Bulto();
+	                        bD = new BultoDAO(cnn);
+	                        String numeroBulto = servicio.getNroservicio() + " - " + detalle.getLineaDetalle() + " - " + i;
+	                        bulto.setIdbultos(numeroBulto);
+	                        bD.AgregarDatos(bulto, usuarioLogin);
+	                    }
 	        	    }
-
+	        	 }
 	        	    // Cerrar transacción
 	        	    cnn.commit();
 	        	    log.debug("Transacción completada con éxito");				
@@ -806,5 +800,64 @@ try {
 		
 	}
 	
+public static void cargarListaServiciosCamino(HttpServletRequest req, HttpServletResponse resp,
+		String userId) throws IOException, SQLException {
+		
+		Usuario user = new Usuario();
+		UsuarioDAO uD = new UsuarioDAO();
+		
+		user.setIdUsuario(userId);
+		user = uD.CargarClase(user);
+		
+		
+		ServicioDAO sD = new ServicioDAO();
+		List<BeanServicioListaPendiente> servicios = new ArrayList<BeanServicioListaPendiente>();
+		
+	//	//crear bean camino
+		//preguntar a pablo que le ponemos a en camino, si c o que?
+	try {
+			servicios = (List<BeanServicioListaPendiente>) sD.ListarPendientes(user,"C");
+			
+			Tools.JsonGenerator(resp, servicios);
+			
+		} catch (SQLException e) {
+			log.error("Error al generar la lista de servicios " + e.getMessage() + " " + e.getCause());
+			
+		}
+			
+		}
+
+
+
+public static void cargarListaServiciosRealizados(HttpServletRequest req, HttpServletResponse resp,
+		String userId) throws IOException, SQLException {
+		
+		Usuario user = new Usuario();
+		UsuarioDAO uD = new UsuarioDAO();
+		
+		user.setIdUsuario(userId);
+		user = uD.CargarClase(user);
+		
+		
+		ServicioDAO sD = new ServicioDAO();
+		List<BeanServicioListaPendiente> servicios = new ArrayList<BeanServicioListaPendiente>();
+		
+	//	//crear bean camino
+		//preguntar a pablo que le ponemos a en camino, si c o que?
+	try {
+			servicios = (List<BeanServicioListaPendiente>) sD.ListarPendientes(user,"R");
+			
+			Tools.JsonGenerator(resp, servicios);
+			
+		} catch (SQLException e) {
+			log.error("Error al generar la lista de servicios " + e.getMessage() + " " + e.getCause());
+			
+		}
+			
+		}
+
+
+
+
 }
 	
