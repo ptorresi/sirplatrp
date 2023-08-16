@@ -6,15 +6,15 @@
 
 <div class="container">
 
-<table id="findUnidadd" class="display" >
+<table id="findUnidadd" class="display"  style="width:100%">
         <thead>
             <tr>
                <th data-priority="1">#</th>
                 <th hidden="true" >Id Chofer</th>
                 <th data-priority="1">Nombre</th>
                 <th data-priority="1">Registro</th>
-                <th data-priority="1">Telefono</th>
-                <th data-priority="1">Email</th>
+                <th data-priority="5">Telefono</th>
+                <th data-priority="5">Email</th>
 	        </tr>
         </thead>
         

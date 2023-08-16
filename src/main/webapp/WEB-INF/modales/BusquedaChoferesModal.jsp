@@ -42,14 +42,11 @@
 				{ data: 'idChoferes', visible: false},
 				{ data: 'nombre',
 					"render": function(data, type, row, meta){
-						return '<a href="#" id="nombreChofer" data-bs-dismiss="modal">' + data + '</a>'
+						return '<a href="#" id="nombreChofer" data-bs-dismiss="modal">' + data + ' ' + row.apellido + '</a>';
 					}},
 					{ data: 'nroRegistro'},
 					{ data: 'telefono'},
 					{ data: 'email'},
-
-				
-				
 			]
 			
 		});
