@@ -70,7 +70,7 @@ public class sirplaTransporteServletChofer extends HttpServlet implements Serial
 			
 			case"BUSCARCHOFER":
 				ServicioChofer.buscarChofer(req,resp,usuarioLogin);
-			
+			break;
 				
 
 			}

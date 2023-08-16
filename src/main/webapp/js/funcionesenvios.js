@@ -135,7 +135,3 @@ function cargarDatosChofer(obj, data){
 }
 
 //Funcion para probar el select de busqueda de choferes
-function datosChoferes(){
-	let cadenaFetch = '/sirpla-transporte/sirplaTransporteServletCamiones?accion=BUSCARCAMION&usuario=' + mnuIdUser ;
-	
-}
