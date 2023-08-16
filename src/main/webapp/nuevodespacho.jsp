@@ -161,7 +161,7 @@
 	<jsp:include page="/WEB-INF/modales/modalBusquedaServicio.jsp"></jsp:include>
 	
 	
-	<  <script src="./js/funcionesenvios.js"></script>
+	  <script src="./js/funcionesenvios.js"></script>
 
 	<!-- Modal -->
 	<script

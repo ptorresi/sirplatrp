@@ -8,6 +8,7 @@ var nroEnvio = document.getElementById('nroEnvio');
 var fechaEnvio = document.getElementById('fechaEnvio');
 var cardDetDespacho = document.getElementById('cardDetDespacho');
 var contFila = 1
+var userName = document.getElementById("userName").value
 var tipoBusquedaUbi = document.getElementById('modTipoBusquedaUbi');
 var tipoBusquedaMovil = document.getElementById('modTipoBusquedaMovil');
 var tipoBusquedaChofer = document.getElementById('modTipoBusquedaChofer');

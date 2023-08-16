@@ -2,7 +2,7 @@
 
 
 <body>
-<h5>Seleccione una Unidad</h5>
+<h5>Seleccione un chofer</h5>
 
 <div class="container">
 
@@ -13,8 +13,8 @@
                 <th hidden="true" >Id Chofer</th>
                 <th data-priority="1">Nombre</th>
                 <th data-priority="1">Registro</th>
-                <th data-priority="2">Telefono</th>
-                <th data-priority="2">Email</th>
+                <th data-priority="1">Telefono</th>
+                <th data-priority="1">Email</th>
 	        </tr>
         </thead>
         
