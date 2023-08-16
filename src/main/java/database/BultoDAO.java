@@ -151,9 +151,11 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 		return null;
 	}
 	
-	public void BorrarBultosPorIdServDet(String idServDet, Usuario usuario) throws SQLException {
+	public boolean BorrarBultosPorIdServDet(String idServDet, Usuario usuario) throws SQLException {
         Connection cnn = null;
         PreparedStatement ps = null;
+        Boolean retorno = false;
+        Integer registrosAfectados;
 
         try {
             cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
@@ -162,20 +164,23 @@ public class BultoDAO extends FuncionesConex implements Serializable {
             ps = cnn.prepareStatement(query);
             ps.setString(1, idServDet);
 
-            ps.executeUpdate();
+            registrosAfectados= ps.executeUpdate();
 
-            Conex.close(ps);
-            if (connTrans == null) {
-                Conex.close(cnn);
-            }
+            retorno = registrosAfectados>0?true:false;
+            
+           
         } catch (SQLException e) {
             log.error("Error al borrar bultos por ID de detalle de servicio: " + e.getMessage());
             throw e;
         } finally {
+        	
             Conex.close(ps);
             if (connTrans == null) {
                 Conex.close(cnn);
             }}
+        
+        return retorno;
+        
         }
 
 	@Override

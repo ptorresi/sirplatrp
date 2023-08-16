@@ -10,6 +10,7 @@ var cardDetDespacho = document.getElementById('cardDetDespacho');
 var contFila = 1
 var tipoBusquedaUbi = document.getElementById('modTipoBusquedaUbi');
 var tipoBusquedaMovil = document.getElementById('modTipoBusquedaMovil');
+var tipoBusquedaChofer = document.getElementById('modTipoBusquedaChofer');
 var envioOrigen = document.getElementById('envioOrigen');
 var envioDestino = document.getElementById('envioDestino');
 var objUbicacionDestino = new Object();
@@ -20,6 +21,7 @@ var objCamion = new Object();
 var objAcoplado = new Object();
 var txtEnvioChofer = document.getElementById('txtEnvioChofer')
 var objChofer = new Object();
+
 
 
 function mostrarNuevoFormDespacho(){
@@ -101,9 +103,14 @@ function cargarDatosCamion(obj, data){
 	obj.idempresa = data['idEmpresa'];
 }
 
+
+
 function seleccionChofer(data){
-	cargarDatosChofer(objChofer, data)
-	txtEnvioChofer.value=objChofer.nombre;
+	if(tipoBusquedaChofer=='CHOF'){
+		cargarDatosChofer(objChofer, data)
+		txtEnvioChofer.value=objChofer.nombre;
+	
+	}
 }
 
 function cargarDatosChofer(obj, data){
@@ -125,4 +132,10 @@ function cargarDatosChofer(obj, data){
 	obj.idUbicacion= data ['idUbicacion'];
 	obj.userName= data ['userName'];
 	obj.idEmpresa= data ['idEmpresa'];
+}
+
+//Funcion para probar el select de busqueda de choferes
+function datosChoferes(){
+	let cadenaFetch = '/sirpla-transporte/sirplaTransporteServletCamiones?accion=BUSCARCAMION&usuario=' + mnuIdUser ;
+	
 }

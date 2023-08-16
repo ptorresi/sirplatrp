@@ -109,7 +109,7 @@
 				<div
 					style="justify-content: end; display: grid; margin-right: 103px">
 
-					<strong id="fecha"> 
+					<strong id="fecha" name="fechaServicio"> 
 					<% if (request.getAttribute("tipoABM") != "M") { %> <!-- Si no es de tipo modificación, ocultar el elemento strong --> <span
 						hidden="true"></span> 
 					<% } else { %> 

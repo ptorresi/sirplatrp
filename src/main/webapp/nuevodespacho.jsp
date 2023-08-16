@@ -121,7 +121,7 @@
 		    		<div class="input-group mb-3">
 		    			<input type="text" id="txtEnvioChofer" class="form-control" placeholder="Chofer" aria-describedby="btnSelectChofer">
 		    			<button class="btn btn-outline-secondary" type="button" id="btnSelectChofer"
-		    			data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#modalBusquedaChofer"
+		    			data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#BusquedaChoferesModal"
 		    			>Chofer</button>
 		    		</div>
 		    		<p id="datoChofer">Nombre: Pablo - Apellido: Torresi - cel:01159758893 - mail: pmtorresi@gmail.com </p>
@@ -155,10 +155,11 @@
 	</div>
 	
 	<jsp:include page="/WEB-INF/modales/modalBusquedaUbicacion.jsp"></jsp:include>
-	<jsp:include page="/WEB-INF/modales/modalBusquedaBultos.jsp"></jsp:include>
 	<jsp:include page="/WEB-INF/modales/modalBusquedaCamion.jsp"></jsp:include>
+	<jsp:include page="/WEB-INF/modales/BusquedaChoferesModal.jsp"></jsp:include>
+	<jsp:include page="/WEB-INF/modales/modalBusquedaBultos.jsp"></jsp:include>	
 	<jsp:include page="/WEB-INF/modales/modalBusquedaServicio.jsp"></jsp:include>
-	<jsp:include page="/WEB-INF/modales/modalBusquedaChofer.jsp"></jsp:include>
+	
 	
 	<script type="application/javascript"
 	      src="./js/funcionesenvios.js">
@@ -170,8 +171,16 @@
 			crossorigin="anonymous">
 	</script>
 	
+	<!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script> -->
+	<script src="https://code.jquery.com/jquery-3.5.1.js"> </script>
+		
+		<!-- Vinculo de jquery DAtatables -->
+	<script src="https://cdn.datatables.net/1.11.4/js/jquery.dataTables.min.js"></script>
+		
+		<!-- Vinculo de responsive Datatables -->
+	<script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
+		
 
-	</script>	
 				
 </body>
 </html>

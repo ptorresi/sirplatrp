@@ -233,6 +233,7 @@ public class ServicioUbicacion implements Serializable {
 		return retorno;
 	}
 
+	@SuppressWarnings("unchecked")
 	public static void generarListaDeUbicaciones(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 		List<Ubicacion>ubicaciones = new ArrayList<Ubicacion>();
 		UbicacionDAO uD = new UbicacionDAO();
