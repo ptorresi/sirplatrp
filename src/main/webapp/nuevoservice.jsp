@@ -70,7 +70,6 @@
 			<input hidden="true" name="idUser" id="idUser"
 				value=<jsp:getProperty name="usuariologin" property="idUsuario"></jsp:getProperty>>
 				
-				<p><jsp:getProperty name="servicioCabecera" property="nombreclienteremite"></jsp:getProperty></p>
 				
 
 			<input hidden="true" name="userName" id="userName"
@@ -122,6 +121,9 @@
 			</div>
 			<div class="d-grid" style="grid-template-columns: 1fr 1fr 1fr;">
 				<div>
+				<%
+					if (request.getAttribute("tipoABM") != "M") {
+					%>
 					<button class="btn btn-primary" data-bs-toggle="modal"
 						id="clientedestino" data-bs-placement="top"
 						data-bs-target="#modalSelectCliente"
@@ -131,6 +133,20 @@
 						data-bs-target="#modalSelectCliente"
 						onclick="BuscarClienteServicio(this)">Origen</button>
 					<div>
+					<%
+					} else {
+					%>
+					
+					<button class="btn btn-primary"
+						id="clientedestino" 
+						onclick="BuscarClienteServicio(this)">Destino</button>
+					<button class=" btn btn-primary" 
+						id="clienteorigen" 
+						
+						onclick="BuscarClienteServicio(this)">Origen</button>
+					<div>
+					
+					<%} %>
 					<%
 					if (request.getAttribute("tipoABM") != "M") {
 					%>
