@@ -181,8 +181,7 @@
 		        		    var idServicio = row.idServicio; // Obtener el valor del ID del servicio de la fila
 		        		    var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=EDITARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
 		        		    var borrarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=BORRARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
-		        		    return "<button type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Editar' id='btnEditarServicio' name='btnEditarServicio' onclick=\"location.href='" + editarHref + "'\"><i class='fa-solid fa-pen-to-square'></i></button>" 
-		        		         + "<button type='button' class='btn btn-light' data-bs-placement='top' title='Borrar' id='btnBorrarServ' name='btnBorrarServ' onclick=\"confirmarBorrar('" + borrarHref + "')\"><i class='fa-solid fa-trash-can'></i></button>";
+		        		    return "<button type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Detalle' id='btnEditarServicio' name='btnEditarServicio' onclick=\"location.href='" + editarHref + "'\"><i class='fa-solid fa-list-ol'></i></button>" 
 		        		  }
 		        		}
 
@@ -204,7 +203,7 @@
 		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
 		        }, 
 		        ajax: {
-		        	url:'/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARLISTASERVCAMINO&uId=' + <%= usuariologin.getIdUsuario()%> ,
+		        	url:'/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARLISTASERVREALIZADO&uId=' + <%= usuariologin.getIdUsuario()%> ,
 		        	dataSrc:''		
 		        },
 		        columns:[

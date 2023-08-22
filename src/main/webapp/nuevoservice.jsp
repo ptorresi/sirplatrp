@@ -85,8 +85,19 @@
 			<input type="hidden" name="idServicio" id="idServicio" value="<jsp:getProperty name='servicioCabecera' property='idServicio'/>">
 <%}	%>
 
+
+					<% if (request.getAttribute("tipoABM") != "M") { %>
+
 			<h5 class="modal-title" id="modalFichaChoferesTitle">Nuevo
 				Servicio</h5>
+				
+									<% } else { %> 
+				
+				<h5 class="modal-title" id="modalFichaChoferesTitle">Modificacion
+				Servicio</h5>
+				
+									<%}	%>
+				
 			<br>
 			<div class="d-grid">
 				<div
@@ -137,11 +148,11 @@
 					} else {
 					%>
 					
-					<button class="btn btn-primary"
+					<button class="btn btn-primary" disabled
 						id="clientedestino" 
 						onclick="BuscarClienteServicio(this)">Destino</button>
 					<button class=" btn btn-primary" 
-						id="clienteorigen" 
+						id="clienteorigen" disabled
 						
 						onclick="BuscarClienteServicio(this)">Origen</button>
 					<div>
