@@ -22,6 +22,14 @@ var objCamion = new Object();
 var objAcoplado = new Object();
 var txtEnvioChofer = document.getElementById('txtEnvioChofer')
 var objChofer = new Object();
+var cargaMaxCamion = 0;
+var cargaMaxSemi = 0;
+
+var arrayListaBultos=[];
+var arrayListaDetalleEnvios=[];
+var pruebaBultos ;
+
+var bultoSelected;
 
 
 
@@ -78,16 +86,29 @@ function cargarDatosUbicacion(obj,data){
 }
 
 function seleccionMovil(data){
+	let cargaMax = document.getElementById('cargaMax');
+	let cargaTot = 0;
 	switch(tipoBusquedaMovil.value){
 		case "CAM":
+			let datoCamion = document.getElementById('datoCamion');
 			cargarDatosCamion (objCamion, data);
 			txtEnvioCamion.value = objCamion.descripcion;
+			cargaMaxCamion=objCamion.cargaMax;
+			datoCamion.innerText = "Marca: " + objCamion.marca + " - Modelo: " + objCamion.Modelo
+			+ " - Patente: " + objCamion.patente + " - Tara: " + objCamion.tara
+			cargaTot=number(cargaMaxCamion) + number(cargaMaxSemi);
 			break;
 		case "ACO":
+			let datoSemi = document.getElementById('datoSemi');
 			cargarDatosCamion(objAcoplado,data);
 			txtEnvioAcoplado.value=objAcoplado.descripcion;
+			cargaMaxSemi = objAcoplado.cargaMax
+			datoSemi.innerText = "Marca: " + objAcoplado.marca + " - Modelo: " + objAcoplado.Modelo
+			+ " - Patente: " + objAcoplado.patente + " - Tara: " + objAcoplado.tara
+			cargaTot=number(cargaMaxCamion) + number(cargaMaxSemi);
 			break;
 	}
+	cargaMax.innerText = 'Carga Maxima Equipo= ' + String(cargaTot);
 }
 
 function cargarDatosCamion(obj, data){
@@ -107,16 +128,20 @@ function cargarDatosCamion(obj, data){
 
 
 function seleccionChofer(data){
-	if(tipoBusquedaChofer=='CHOF'){
-		cargarDatosChofer(objChofer, data)
-		txtEnvioChofer.value=objChofer.nombre;
 	
-	}
+		cargarDatosChofer(objChofer, data)
+		txtEnvioChofer.value=objChofer.nombre + " " + objChofer.apellido;
+	
+		let datoChofer = document.getElementById('datoChofer');
+		datoChofer.innerText = "Nro. Registro: " + objChofer.nroRegistro + " - " + "Categoria: " + objChofer.categopropertyIsEnumerable
+		+ "vto: " + objChofer.vencimiento; 
+	
 }
 
 function cargarDatosChofer(obj, data){
 	obj.idChoferes = data ['idChoferes'];
 	obj.nombre= data ['nombre'];
+	obj.apellido = data['apellido'];
 	obj.nroRegistro= data ['nroRegistro'];
 	obj.categoria= data ['categoria'];
 	obj.vencimiento= data ['vencimiento'];
@@ -135,4 +160,105 @@ function cargarDatosChofer(obj, data){
 	obj.idEmpresa= data ['idEmpresa'];
 }
 
-//Funcion para probar el select de busqueda de choferes
+async function armarListaBultos(){
+	let strCadena = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=BULTOSPENDIENTES&usuario=' + mnuIdUser;
+
+	let respuesta = await fetch(strCadena);
+	let data = await respuesta.json();
+	
+	
+	data.forEach(item=>{
+		let arrayBulto = [
+		
+		item.idBulto,
+		item.cantidad,
+		item.descripcion,
+		item.peso,
+		item.sedespacho,
+		item.nroServicio,
+		item.fechaSolicitud,
+		item.nombreClienteDestino,
+		item.apellidoClienteDestino,
+		item.domicilioClienteDestino,
+		item.seFracciona
+		
+		];
+//		
+		arrayListaBultos.push(arrayBulto);
+		
+	})
+	
+	var dataTableBusquedaBultos = new DataTable('#findBultos', {
+    columns: [
+        { title: 'Bulto', 
+        "render": function(data,type,row,meta){
+			return '<a href="#" id="nroBulto" data-bs-dismiss="modal">' + data + '</a>'
+			
+		} },
+        { title: 'Cantidad' },
+        { title: 'descripcion' },
+        { title: 'peso' },
+        { title: 'sedespacho', visible: false },
+        { title: 'nroServicio' },
+        { title: 'fecha' },
+        { title: 'nombre', visible: false },
+        { title: 'apellido', visible: false },
+        { title: 'domicilio', visible: false },
+        { title: 'seFracciona', visible: false }       
+    ],
+    data: arrayListaBultos
+});
+
+	dataTableBusquedaBultos.on('click', 'tr', function(){
+		var dato = dataTableBusquedaBultos.row(this).data();
+		
+		armarListaBultosEnvio(dato);
+		  
+	})		
+}
+
+
+function armarListaBultosEnvio(arrayBulto){
+	arrayBulto.forEach(item=>{
+		let arrayEnvioDetalle = [
+			item.idBulto,
+			item.cantidad,
+			item.descripcion,
+			item.peso,
+			item.sedespacho,
+			item.nroServicio,
+			item.fechaSolicitud,
+			item.nombreClienteDestino,
+			item.apellidoClienteDestino,
+			item.domicilioClienteDestino,
+			item.seFracciona
+		]
+		arrayListaDetalleEnvios.push(arrayEnvioDetalle);
+	})
+	
+	var dataTableDetalleEnvio = new DataTable('#detalleOrden', {
+	columns: [
+        { title: 'Bulto', 
+        "render": function(data,type,row,meta){
+			return '<a href="#" id="nroBulto" data-bs-dismiss="modal">' + data + '</a>'
+			
+		} },
+        { title: 'Cantidad' },
+        { title: 'descripcion' },
+        { title: 'peso' },
+        { title: 'sedespacho', visible: false },
+        { title: 'nroServicio' },
+        { title: 'fecha' },
+        { title: 'nombre', visible: false },
+        { title: 'apellido', visible: false },
+        { title: 'domicilio', visible: false },
+        { title: 'seFracciona', visible: false }       
+    ],
+    data: arrayListaDetalleEnvios
+	});
+}
+
+
+
+
+

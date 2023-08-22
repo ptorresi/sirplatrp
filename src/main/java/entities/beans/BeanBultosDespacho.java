@@ -1,0 +1,128 @@
+package entities.beans;
+
+import java.io.Serializable;
+import java.sql.Date;
+
+public class BeanBultosDespacho implements Serializable {
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	
+	private String idBulto;
+	private Integer cantidad;
+	private String descripcion;
+	private Double peso;
+	private Integer sedespacho;
+	private String nroServicio;
+	private Date fechaSolicitud;
+	private Integer seFracciona;
+	private String nombreClienteDestino;
+	private String apellidoClienteDestino;
+	private String domicilioClienteDestino;
+	
+	public BeanBultosDespacho() {
+	}
+
+	public String getIdBulto() {
+		return idBulto;
+	}
+
+	public void setIdBulto(String idBulto) {
+		this.idBulto = idBulto;
+	}
+
+	public Integer getCantidad() {
+		return cantidad;
+	}
+
+	public void setCantidad(Integer cantidad) {
+		this.cantidad = cantidad;
+	}
+
+	public String getDescripcion() {
+		return descripcion;
+	}
+
+	public void setDescripcion(String descripcion) {
+		this.descripcion = descripcion;
+	}
+
+	public Double getPeso() {
+		return peso;
+	}
+
+	public void setPeso(Double peso) {
+		this.peso = peso;
+	}
+
+	public Integer getSedespacho() {
+		return sedespacho;
+	}
+
+	public void setSedespacho(Integer sedespacho) {
+		this.sedespacho = sedespacho;
+	}
+
+	public String getNroServicio() {
+		return nroServicio;
+	}
+
+	public void setNroServicio(String nroServicio) {
+		this.nroServicio = nroServicio;
+	}
+
+	public Date getFechaSolicitud() {
+		return fechaSolicitud;
+	}
+
+	public void setFechaSolicitud(Date fechaSolicitud) {
+		this.fechaSolicitud = fechaSolicitud;
+	}
+
+	public Integer getSeFracciona() {
+		return seFracciona;
+	}
+
+	public void setSeFracciona(Integer seFracciona) {
+		this.seFracciona = seFracciona;
+	}
+
+	public String getNombreClienteDestino() {
+		return nombreClienteDestino;
+	}
+
+	public void setNombreClienteDestino(String nombreClienteDestino) {
+		this.nombreClienteDestino = nombreClienteDestino;
+	}
+
+	public String getApellidoClienteDestino() {
+		return apellidoClienteDestino;
+	}
+
+	public void setApellidoClienteDestino(String apellidoClienteDestino) {
+		this.apellidoClienteDestino = apellidoClienteDestino;
+	}
+
+	public String getDomicilioClienteDestino() {
+		return domicilioClienteDestino;
+	}
+
+	public void setDomicilioClienteDestino(String domicilioClienteDestino) {
+		this.domicilioClienteDestino = domicilioClienteDestino;
+	}
+
+	@Override
+	public String toString() {
+		return "BeanBultosDespacho [idBulto=" + idBulto + ", cantidad=" + cantidad + ", descripcion=" + descripcion
+				+ ", peso=" + peso + ", sedespacho=" + sedespacho + ", nroServicio=" + nroServicio + ", fechaSolicitud="
+				+ fechaSolicitud + ", seFracciona=" + seFracciona + ", nombreClienteDestino=" + nombreClienteDestino
+				+ ", apellidoClienteDestino=" + apellidoClienteDestino + ", domicilioClienteDestino="
+				+ domicilioClienteDestino + "]";
+	}
+	
+	
+	
+	
+}

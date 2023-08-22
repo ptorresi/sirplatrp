@@ -3,15 +3,20 @@ package database;
 import java.io.Serializable;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.log4j.Logger;
+
+import com.mysql.cj.protocol.Resultset;
 
 import colecciones.Colecciones;
 import entities.Bulto;
 import entities.Servicio;
 import entities.Usuario;
+import entities.beans.BeanBultosDespacho;
 import tools.Tools;
 
 public class BultoDAO extends FuncionesConex implements Serializable {
@@ -61,7 +66,20 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 	        + Colecciones.bultos.ID_SERVICIO + " = ?, "
 	        + Colecciones.bultos.ID_UBICACION + " = ? WHERE " + Colecciones.bultos.ID + " = ?";
 
-
+	private static final String SQL_BULTOS_ENVIADOS ="SELECT " + Colecciones.bultos.NOMBRE_TABLA + "." +Colecciones.bultos.ID + " , "
+			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.CANTIDAD + " , " + Colecciones.servicioDet.NOMBRE_TABLA + "." +Colecciones.servicioDet.DESCRIPCIONENVIO + " , " 
+			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.PESO + " , " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.SEDESPACHO + " , "
+			+ Colecciones.servicio.NOMBRE_TABLA + "." +  Colecciones.servicio.NROSERVICIO + " , " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.FECHA_SERVICIO + " , "
+			+ Colecciones.servicio.NOMBRE_TABLA + "." +  Colecciones.servicio.SEFRACCIONA + " , " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.NOMBRECLIENTEDESTINO + " , "
+			+ Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.APELLIDOCLIENTEDESTINO + " , " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.DOMICILIOCLIENTEDESTINO 
+			+ " FROM " + Colecciones.bultos.NOMBRE_TABLA + " INNER JOIN " + Colecciones.servicioDet.NOMBRE_TABLA 
+			+ " ON " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + " = " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID
+			+ " INNER JOIN " + Colecciones.servicio.NOMBRE_TABLA
+			+ " ON " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVICIO + " = " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ID
+			+ " WHERE " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_EMPRESA + " like ? "
+			+ " AND " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.SEDESPACHO + " = ? "
+			+ " AND " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.SEFRACCIONA + " = ? ";
+	
 	@Override
 	public Boolean AgregarDatos(Object o, Usuario usuario) throws SQLException {
 		Connection cnn = null;
@@ -187,6 +205,55 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 	public List<?> Listar(Usuario usuario) throws SQLException {
 		// TODO Auto-generated method stub
 		return null;
+	}
+	
+	public List<BeanBultosDespacho> ListarBultosSinDespachar(Usuario usuario){
+		List<BeanBultosDespacho> bultos = new ArrayList<BeanBultosDespacho>();
+		Connection cnn = null;
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    BeanBultosDespacho bulto = null;
+		
+	    try {
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			ps = cnn.prepareStatement(SQL_BULTOS_ENVIADOS);
+			ps.setString(1, usuario.getEmpresa().getIdEmpresa());
+			ps.setInt(2, 0);
+			ps.setInt(3, 1);
+			
+			rs=ps.executeQuery();
+			while(rs.next()) {
+				bulto=new BeanBultosDespacho();
+				
+				bulto.setIdBulto(rs.getString(1));
+				bulto.setCantidad(rs.getInt(2));
+				bulto.setDescripcion(rs.getString(3));
+				bulto.setPeso(rs.getDouble(4));
+				bulto.setSedespacho(rs.getInt(5));
+				bulto.setNroServicio(rs.getString(6));
+				bulto.setFechaSolicitud(rs.getDate(7));
+				bulto.setSeFracciona(rs.getInt(8));
+				bulto.setNombreClienteDestino(rs.getString(9));
+				bulto.setApellidoClienteDestino(rs.getString(10));
+				bulto.setDomicilioClienteDestino(rs.getString(11));
+				
+				bultos.add(bulto);
+				
+			}
+			
+		} catch (SQLException e) {
+			log.error("Error al generar una lista de bultos por despacharse " + e.getMessage() + " " + e.getCause());
+			bultos=null;
+		} finally{
+			Conex.close(rs);
+			Conex.close(ps);
+            if (connTrans == null) {
+                Conex.close(cnn);
+            }
+		}
+		
+		
+		return bultos;
 	}
 
 }

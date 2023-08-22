@@ -15,22 +15,7 @@
 <body>
 	<h5>Lista de Servicios Agregados</h5>
 	<div class="container">
-		<table id="detalleOrden" class="display" style="width:100%">
-			<thead>
-				<tr>
-					<th data-priority="1">#</th>
-					<th data-priority="1"># Servicio</th>
-					<th data-priority="1"># Bulto</th>
-					<th hidden="true">idServDet</th>
-					<th data-priority="2">Descripcion</th>
-					<th data-priority="3">Precio</th>
-					<th data-priority="3">Seguro</th>
-					<th data-priority="1">Opciones</th>
-				
-				</tr>
-			</thead>
-		
-		</table>
+		<table id="detalleOrden" class="display" style="width:100%"></table>
 	</div>
 </body>
 </html>

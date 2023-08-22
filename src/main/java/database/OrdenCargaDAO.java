@@ -415,6 +415,5 @@ public class OrdenCargaDAO extends FuncionesConex implements Serializable {
         
 	}
 
-	
 
 }
