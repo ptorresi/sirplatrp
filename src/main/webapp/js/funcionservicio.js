@@ -156,8 +156,8 @@ function escribirHelperListaPrecios(nombreHelper, nombreLista, vectorNombreLista
  */
 async function SeleccionarListaPrecioPeso(idEmpresa, txtPeso, esFragil){
 	const optionElementNull = document.createElement('option');
-	let respuesta = await fetch(estoy
-	);
+	let respuesta = await fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=PRECIOACTIVO&iEm=' + idEmpresa + '&val=' + txtPeso + '&mgn=2&frg=' + esFragil);
+
 	let data = await respuesta.json();
 	let i = 0;
 	txtCobrarPeso.length = 0;

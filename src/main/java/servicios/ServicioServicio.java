@@ -292,23 +292,24 @@ public class ServicioServicio implements Serializable {
 			
 				servicio.setDestino(destino);
 		        //..
+				servicio.setNroservicio(cabeceraServicio.get(Colecciones.servicio.NROSERVICIO).getAsString());
 				servicio.setSeFracciona(cabeceraServicio.get(Colecciones.servicio.SEFRACCIONA).getAsBoolean());
 		        servicio.setEstadoDespacho(cabeceraServicio.get(Colecciones.servicio.ESTADODESPACHO).getAsString());
 				servicio.setEstadoCobro(cabeceraServicio.get(Colecciones.servicio.ESTADOCOBRO).getAsString());
 		        servicio.setNota(cabeceraServicio.get(Colecciones.servicio.NOTA).getAsString());
-		        servicio.setUser(usuarioLogin);
 		        servicio.setEmpresa(usuarioLogin.getEmpresa());
+		        servicio.setUser(usuarioLogin);		        
 		        servicio.setAlicDescuento(cabeceraServicio.get(Colecciones.servicio.PORCENTAJE_DESCUENTO).getAsDouble());
 		        servicio.setMontoDescuento(cabeceraServicio.get(Colecciones.servicio.MONTO_DESCUENTO).getAsDouble());
-		        servicio.setAlicSeguro(cabeceraServicio.get(Colecciones.servicio.PORCENTAJE_SEGURO).getAsDouble());
-		        servicio.setMontoSeguro(cabeceraServicio.get(Colecciones.servicio.MONTO_SEGURO).getAsDouble());
 		        servicio.setAlicIva(cabeceraServicio.get(Colecciones.servicio.PORCENTAJE_IVA).getAsDouble());
 		        servicio.setMontoIva(cabeceraServicio.get(Colecciones.servicio.MONTO_IVA).getAsDouble());
+		        servicio.setAlicSeguro(cabeceraServicio.get(Colecciones.servicio.PORCENTAJE_SEGURO).getAsDouble());
+		        servicio.setMontoSeguro(cabeceraServicio.get(Colecciones.servicio.MONTO_SEGURO).getAsDouble());		       
 		        servicio.setMontoServicio(cabeceraServicio.get(Colecciones.servicio.MONTO_SERVICIO).getAsDouble());
-		        servicio.setCantidadBultos(cabeceraServicio.get(Colecciones.servicio.CANTIDAD_BULTOS).getAsInt());
+		        servicio.setCantidadBultos(cabeceraServicio.get(Colecciones.servicio.CANTIDAD_BULTOS).getAsInt()); 
 		        servicio.setMontoTotal(cabeceraServicio.get(Colecciones.servicio.MONTO_TOTAL).getAsDouble());
 		        servicio.setIdServicio(cabeceraServicio.get(Colecciones.servicio.ID).getAsString());
-		        servicio.setNroservicio(cabeceraServicio.get(Colecciones.servicio.NROSERVICIO).getAsString());
+		        
 		  //      Tools.DarFormatoFecha(servicio.setFechasolicitud(cabeceraServicio.get(Colecciones.servicio.FECHA_SERVICIO).getAsString()));
 	       
 	        	

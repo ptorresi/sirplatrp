@@ -131,6 +131,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 		private static final String SQL_UPDATE = 
 				"UPDATE " + Colecciones.servicio.NOMBRE_TABLA +
 				" SET " + Colecciones.servicio.NROSERVICIO + " = ? , "
+				+ Colecciones.servicio.IDCLIENTEREMITE + " = ? , "
 				+ Colecciones.servicio.APELLIDOCLIENTEREMITE + " = ? , "
 				+ Colecciones.servicio.DOMICILIOCLIENTEREMITE + " = ? , "
 				+ Colecciones.servicio.EMAILCLIENTEREMITE + " = ? , "
@@ -288,6 +289,12 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			ps.setDouble(30, servicio.getMontoTotal());
 			ps.setString(31, servicio.getIdServicio());
 
+
+
+			
+			
+			
+			
 			registrosAfectados = ps.executeUpdate();
 			
 			retorno=registrosAfectados>0?true:false;
