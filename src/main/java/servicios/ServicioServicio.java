@@ -590,6 +590,82 @@ public static void editarServicio(HttpServletRequest req, HttpServletResponse re
 			
 }
 
+
+public static void editarServicioC(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws IOException {
+	String idServicio = req.getParameter("id");
+	BeanServicio ser = new BeanServicio();
+	//Servicio ser = new Servicio();
+	List<ServicioDet>servicioDetalles = new ArrayList<ServicioDet>();
+	Cliente origen = new Cliente();
+	Cliente destino = new Cliente();
+	ClienteDAO cD = new ClienteDAO();
+	ServicioDetalleDAO sdD = new ServicioDetalleDAO();
+	
+	
+//	Servicio serNew = new Servicio();
+	ServicioDAO lD = new ServicioDAO();
+	try {
+//	
+		ser.setIdServicio(idServicio);
+	
+		ser = (BeanServicio) lD.cargarClase(idServicio, usuarioLogin);
+		
+		origen.setIdCliente(ser.getIdclienteremite());
+		
+		destino.setIdCliente(ser.getIdclientedestino());
+		
+		origen=(Cliente) cD.CargarClase(origen, usuarioLogin);
+		destino=(Cliente) cD.CargarClase(destino, usuarioLogin);
+		
+		servicioDetalles = sdD.ListarPorServicio(ser, usuarioLogin);
+		
+		mostrarServicioEnEditC(req, resp, usuarioLogin, ser, servicioDetalles,origen,destino);	
+		//Tools.JsonGenerator(resp, servicioDetalles);
+		
+		
+		
+		
+		
+//
+	} catch (SQLException e) {
+		log.error("Error al intentar mostrar el servicio en edicion: " + e.getMessage() + " " + e.getCause());
+		
+	}
+			
+}
+
+
+private static void mostrarServicioEnEditC(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
+		BeanServicio ser, List<ServicioDet> servicioDetalles, Cliente origen, Cliente destino) {
+	List<Cliente>Clientes = new ArrayList<Cliente>();
+	
+  	HttpSession session = req.getSession();
+	session.setAttribute("usuariologin", usuarioLogin);
+	req.setAttribute("servicioCabecera", ser);
+	
+	String jsonListaDetalle = Tools.JsonCadena(servicioDetalles);
+	
+	String comillasDobles = 
+	jsonListaDetalle = jsonListaDetalle.replace("\"", "'");
+	
+	req.setAttribute("listaServDet", servicioDetalles);
+	req.setAttribute("tipoABM", "C");
+	req.setAttribute("attribOrigen", origen);
+	req.setAttribute("attribDestino", destino);
+	req.setAttribute("idUbicacionOrigen",origen.getUsuario().getUbicacion().getIdUbicacion());
+	req.setAttribute("idUbicacionDestino", destino.getUsuario().getUbicacion().getIdUbicacion());
+	
+	try {
+		req.getRequestDispatcher("verservice.jsp").forward(req, resp);
+	} catch (ServletException | IOException e) {
+		log.error("Error al intentar mostrar la lista de servicio " 
+				+ e.getMessage() + " " + e.getCause());
+	}
+	
+	
+	
+}
+
 private static void mostrarServicioEnEdit(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
 		BeanServicio ser, List<ServicioDet> servicioDetalles, Cliente origen, Cliente destino) {
 	List<Cliente>Clientes = new ArrayList<Cliente>();
