@@ -15,7 +15,27 @@
 <body>
 	<h5>Lista de Servicios Agregados</h5>
 	<div class="container">
-		<table id="detalleOrden" class="display" style="width:100%"></table>
+		<table id="principalTabla" class="tableau table datatable" style="width:100%">
+			<thead>
+				<tr>
+					<th>Bulto</th>
+					<th>Cantidad</th>
+					<th>Descripcion</th>
+					<th>Peso</th>
+					<th hidden='true'>SeDespacho</th>
+					<th>Servicio</th>
+					<th>Fecha</th>
+					<th hidden='true'>nombre</th>
+					<th hidden='true'>apellido</th>
+					<th hidden='true'>domicilio</th>
+					<th hidden='true'>seFracciona</th>
+					
+				</tr>
+			
+			</thead>
+		
+		
+		</table>
 	</div>
 </body>
 </html>

@@ -25,12 +25,33 @@ var objChofer = new Object();
 var cargaMaxCamion = 0;
 var cargaMaxSemi = 0;
 
-var arrayListaBultos=[];
-var arrayListaDetalleEnvios=[];
+// Variables para almacenar los arrays de bultos
+const arrayListaBultos = []; // Lista en el modal
+const arrayListaPrincipal = []; // Lista principal en la pantalla madre
+
+var dataTableModal;
+var dataTablePrincipal;
 var pruebaBultos ;
 
 var bultoSelected;
+let listaPrincipalCargada = false;
 
+//var dataTableDetalleEnvio = new DataTable('#detalleOrden', {
+//	columns: [
+//        { title: 'Bulto' },
+//        { title: 'Cantidad' },
+//        { title: 'Descripcion' },
+//        { title: 'Peso' },
+//        { title: 'Se Despacho', visible: false },
+//        { title: 'Servicio' },
+//        { title: 'Fecha' },
+//        { title: 'nombre', visible: false },
+//        { title: 'apellido', visible: false },
+//        { title: 'domicilio', visible: false },
+//        { title: 'seFracciona', visible: false }       
+//    ],
+//    data:arrayListaDetalleEnvios
+//    });
 
 
 function mostrarNuevoFormDespacho(){
@@ -160,67 +181,75 @@ function cargarDatosChofer(obj, data){
 	obj.idEmpresa= data ['idEmpresa'];
 }
 
-async function armarListaBultos(){
-	let strCadena = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=BULTOSPENDIENTES&usuario=' + mnuIdUser;
 
-	let respuesta = await fetch(strCadena);
-	let data = await respuesta.json();
-	
-	
-	data.forEach(item=>{
-		let arrayBulto = [
-		
-		item.idBulto,
-		item.cantidad,
-		item.descripcion,
-		item.peso,
-		item.sedespacho,
-		item.nroServicio,
-		item.fechaSolicitud,
-		item.nombreClienteDestino,
-		item.apellidoClienteDestino,
-		item.domicilioClienteDestino,
-		item.seFracciona
-		
-		];
-//		
-		arrayListaBultos.push(arrayBulto);
-		
-	})
-	
-	var dataTableBusquedaBultos = new DataTable('#findBultos', {
-    columns: [
-        { title: 'Bulto', 
-        "render": function(data,type,row,meta){
-			return '<a href="#" id="nroBulto" data-bs-dismiss="modal">' + data + '</a>'
-			
-		} },
-        { title: 'Cantidad' },
-        { title: 'descripcion' },
-        { title: 'peso' },
-        { title: 'sedespacho', visible: false },
-        { title: 'nroServicio' },
-        { title: 'fecha' },
-        { title: 'nombre', visible: false },
-        { title: 'apellido', visible: false },
-        { title: 'domicilio', visible: false },
-        { title: 'seFracciona', visible: false }       
-    ],
-    data: arrayListaBultos
-});
+// Función para manejar la selección de un bulto
+function seleccionarBulto(idBulto) {
+    const bultoSeleccionado = arrayListaBultos.find(bulto => bulto[0] === idBulto);
 
-	dataTableBusquedaBultos.on('click', 'tr', function(){
-		var dato = dataTableBusquedaBultos.row(this).data();
-		
-		armarListaBultosEnvio(dato);
-		  
-	})		
+    if (bultoSeleccionado) {
+        const index = arrayListaBultos.indexOf(bultoSeleccionado);
+        arrayListaBultos.splice(index, 1);
+        arrayListaPrincipal.push(bultoSeleccionado);
+        actualizarTablas();
+    }
 }
 
+// Función para actualizar las tablas
+function actualizarTablas() {
+    if (dataTableModal) {
+        dataTableModal.clear().rows.add(arrayListaBultos).draw();
+    }
+    if (dataTablePrincipal) {
+        dataTablePrincipal.clear().rows.add(arrayListaPrincipal).draw();
+    }
+}
 
-function armarListaBultosEnvio(arrayBulto){
-	arrayBulto.forEach(item=>{
-		let arrayEnvioDetalle = [
+// Configuración de la tabla en el modal
+
+
+
+// Configuración de la tabla principal en la pantalla madre
+dataTablePrincipal = null; // Inicializado como null
+const principalTablaElement = document.querySelector('#principalTabla');
+if (principalTablaElement) {
+		dataTablePrincipal = new DataTable(principalTablaElement, {
+	    columns: [
+	        { title: 'Bulto', visible: true },
+	        { title: 'Cantidad', visible: true },
+	        { title: 'Descripcion', visible: true },
+	        { title: 'Peso', visible: true },
+	        { title: 'Sedespacho', visible: false },
+	        { title: 'Servicio', visible: true },
+	        { title: 'Fecha', visible: true },
+	        { title: 'nombre', visible: false },
+	        { title: 'apellido', visible: false },
+	        { title: 'domicilio', visible: false },
+	        { title: 'seFracciona', visible: false }       
+	    ],
+	    data: arrayListaPrincipal
+	});
+}
+
+// Configuración del evento de clic en los enlaces de bulto en el modal
+//document.querySelector('#findBultos').addEventListener('click', function(event) {
+//    if (event.target.classList.contains('bulto-link')) {
+//        const idBulto = event.target.getAttribute('data-bulto-id');
+//        seleccionarBulto(idBulto);
+//    }
+//});
+
+
+
+async function armarListaBultos(){
+	 if (!listaPrincipalCargada) {
+		let strCadena = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=BULTOSPENDIENTES&usuario=' + mnuIdUser;
+	
+		let respuesta = await fetch(strCadena);
+		let data = await respuesta.json();
+		
+		data.forEach(item=>{
+			let arrayBulto = [
+			
 			item.idBulto,
 			item.cantidad,
 			item.descripcion,
@@ -232,31 +261,116 @@ function armarListaBultosEnvio(arrayBulto){
 			item.apellidoClienteDestino,
 			item.domicilioClienteDestino,
 			item.seFracciona
-		]
-		arrayListaDetalleEnvios.push(arrayEnvioDetalle);
-	})
-	
-	var dataTableDetalleEnvio = new DataTable('#detalleOrden', {
-	columns: [
-        { title: 'Bulto', 
-        "render": function(data,type,row,meta){
-			return '<a href="#" id="nroBulto" data-bs-dismiss="modal">' + data + '</a>'
 			
-		} },
-        { title: 'Cantidad' },
-        { title: 'descripcion' },
-        { title: 'peso' },
-        { title: 'sedespacho', visible: false },
-        { title: 'nroServicio' },
-        { title: 'fecha' },
-        { title: 'nombre', visible: false },
-        { title: 'apellido', visible: false },
-        { title: 'domicilio', visible: false },
-        { title: 'seFracciona', visible: false }       
-    ],
-    data: arrayListaDetalleEnvios
-	});
-}
+			];
+	//		
+			arrayListaBultos.push(arrayBulto);
+			
+		});
+		
+	
+		dataTableModal = null; // Inicializado como null
+		const modalTablaElement = document.querySelector('#findBultos');
+		if (modalTablaElement) {
+				dataTableModal = new DataTable(modalTablaElement, {
+			    columns: [
+			        { title: 'Bulto', visible: true,
+			            render: function(data, type, row, meta) {
+			                return '<a href="#" class="bulto-link" data-bulto-id="' + row[0] + '">' + data + '</a>';
+			            }
+			        },
+			        { title: 'Cantidad', visible: true },
+			        { title: 'Descripcion', visible: true },
+			        { title: 'Peso', visible: true },
+			        { title: 'Sedespacho', visible: false },
+			        { title: 'Servicio', visible: true },
+			        { title: 'Fecha', visible: true },
+			        { title: 'nombre', visible: false },
+			        { title: 'apellido', visible: false },
+			        { title: 'domicilio', visible: false },
+			        { title: 'seFracciona', visible: false }       
+			    ],
+			    
+			    data: arrayListaBultos
+			});
+			modalTablaElement.addEventListener('click', function(event) {
+		        if (event.target.classList.contains('bulto-link')) {
+		            const idBulto = event.target.getAttribute('data-bulto-id');
+		            seleccionarBulto(idBulto);
+		        }
+	    	});
+		}
+		listaPrincipalCargada = true;
+	}
+}	
+	
+	
+//	
+//
+//		var dataTableBusquedaBultos = new DataTable('#findBultos', {
+//    columns: [
+//        { title: 'Bulto', visible: true, 
+//        "render": function(data,type,row,meta){
+//			return '<a href="#" id="nroBulto" data-bs-dismiss="modal">' + data + '</a>'
+//			
+//		} },
+//        { title: 'Cantidad', visible: true  },
+//        { title: 'Descripcion', visible: true },
+//        { title: 'Peso', visible: true },
+//        { title: 'Sedespacho', visible: false },
+//        { title: 'Servicio', visible: true },
+//        { title: 'Fecha', visible: true },
+//        { title: 'nombre', visible: false },
+//        { title: 'apellido', visible: false },
+//        { title: 'domicilio', visible: false },
+//        { title: 'seFracciona', visible: false }       
+//    ],
+//    data: arrayListaBultos,
+//    retrieve: true
+//});
+//	
+//
+//	dataTableBusquedaBultos.on('click', 'tr', function(){
+//		var dato = dataTableBusquedaBultos.row(this).data();
+//		
+//		dato.counter ++;
+//		
+//		
+//	table
+//		.row(this)
+//		.data(dato)
+//		.draw();
+//		  
+//	})		
+//}
+
+
+//function armarListaBultosEnvio(arrayBulto){
+//	
+	
+	
+	
+//	let counter = 1;
+//	table.row.add( [ {
+//	        "Bulto":arrayBulto[0],
+//	        "Cantidad":arrayBulto[1],
+//	        "Descripcion":arrayBulto[2],
+//	        "Peso": arrayBulto[3],
+//	        "Se Despacho":arrayBulto[4],
+//	        "Servicio": arrayBulto[5],
+//	        "Fecha": arrayBulto[6],
+//	        "nombre": arrayBulto[7],
+//	        "apellido": arrayBulto[8],
+//	        "domicilio":arrayBulto[9],
+//	        "seFracciona": arrayBulto[10]
+//	        }]).draw();
+		
+	
+	
+
+
+//
+//}
 
 
 
