@@ -325,6 +325,7 @@ public class ServicioServicio implements Serializable {
 	        	    String idCabeceraServicio = servicio.getIdServicio();
 	        	    Integer AuxLinea = 0;
 	        	    BultoDAO bultoDAO = new BultoDAO(cnn);
+	        	    //aca nunca entra
 	                if(bultoDAO.BorrarBultosPorIdServDet(idCabeceraServicio, usuarioLogin)) {
 	                	 for (JsonElement detalleElement : detalleServicio) {
 	 	        	        JsonObject detalleObj = detalleElement.getAsJsonObject();
@@ -345,6 +346,8 @@ public class ServicioServicio implements Serializable {
 	 	        	        detalle.setAlto(detalleObj.get(Colecciones.servicioDet.ALTO).getAsDouble());
 	 	        	        detalle.setVolumen(detalleObj.get(Colecciones.servicioDet.VOLUMEN).getAsDouble());
 	 	        	        detalle.setIdListaPrecio(detalleObj.get(Colecciones.servicioDet.IDLISTAPRECIO).getAsString());
+	 	        	        //aca error
+	 	        	        //tira error 500
 	 	        	        detalle.setPrecioEnvio(detalleObj.get(Colecciones.servicioDet.PRECIOENVIO).getAsDouble());
 	 	        	        detalle.setPorcentajeSeguro(detalleObj.get(Colecciones.servicioDet.PORCENTAJESEGURO).getAsDouble());
 	 	        	        detalle.setMontoSeguro(detalleObj.get(Colecciones.servicioDet.MONTOSEGURO).getAsDouble());
@@ -389,10 +392,10 @@ public class ServicioServicio implements Serializable {
 	 	                        bD.AgregarDatos(bulto, usuarioLogin);
 	 	                    }
 	 	        	    }
-	                }
+	                
 
 	        	    
-	        	   
+	                }
 	        	 }
 	        	    // Cerrar transacción
 	        	    cnn.commit();
@@ -635,6 +638,83 @@ public static void editarServicioC(HttpServletRequest req, HttpServletResponse r
 }
 
 
+private static void mostrarServicioEnEditR(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
+		BeanServicio ser, List<ServicioDet> servicioDetalles, Cliente origen, Cliente destino) {
+	List<Cliente>Clientes = new ArrayList<Cliente>();
+	
+  	HttpSession session = req.getSession();
+	session.setAttribute("usuariologin", usuarioLogin);
+	req.setAttribute("servicioCabecera", ser);
+	
+	String jsonListaDetalle = Tools.JsonCadena(servicioDetalles);
+	
+	String comillasDobles = 
+	jsonListaDetalle = jsonListaDetalle.replace("\"", "'");
+	
+	req.setAttribute("listaServDet", servicioDetalles);
+	req.setAttribute("tipoABM", "R");
+	req.setAttribute("attribOrigen", origen);
+	req.setAttribute("attribDestino", destino);
+	req.setAttribute("idUbicacionOrigen",origen.getUsuario().getUbicacion().getIdUbicacion());
+	req.setAttribute("idUbicacionDestino", destino.getUsuario().getUbicacion().getIdUbicacion());
+	
+	try {
+		req.getRequestDispatcher("verserviceR.jsp").forward(req, resp);
+	} catch (ServletException | IOException e) {
+		log.error("Error al intentar mostrar la lista de servicio " 
+				+ e.getMessage() + " " + e.getCause());
+	}
+	
+	
+	
+}
+
+
+
+public static void editarServicioR(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws IOException {
+	String idServicio = req.getParameter("id");
+	BeanServicio ser = new BeanServicio();
+	//Servicio ser = new Servicio();
+	List<ServicioDet>servicioDetalles = new ArrayList<ServicioDet>();
+	Cliente origen = new Cliente();
+	Cliente destino = new Cliente();
+	ClienteDAO cD = new ClienteDAO();
+	ServicioDetalleDAO sdD = new ServicioDetalleDAO();
+	
+	
+//	Servicio serNew = new Servicio();
+	ServicioDAO lD = new ServicioDAO();
+	try {
+//	
+		ser.setIdServicio(idServicio);
+	
+		ser = (BeanServicio) lD.cargarClase(idServicio, usuarioLogin);
+		
+		origen.setIdCliente(ser.getIdclienteremite());
+		
+		destino.setIdCliente(ser.getIdclientedestino());
+		
+		origen=(Cliente) cD.CargarClase(origen, usuarioLogin);
+		destino=(Cliente) cD.CargarClase(destino, usuarioLogin);
+		
+		servicioDetalles = sdD.ListarPorServicio(ser, usuarioLogin);
+		
+		mostrarServicioEnEditR(req, resp, usuarioLogin, ser, servicioDetalles,origen,destino);	
+		//Tools.JsonGenerator(resp, servicioDetalles);
+		
+		
+		
+		
+		
+//
+	} catch (SQLException e) {
+		log.error("Error al intentar mostrar el servicio en edicion: " + e.getMessage() + " " + e.getCause());
+		
+	}
+			
+}
+
+
 private static void mostrarServicioEnEditC(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
 		BeanServicio ser, List<ServicioDet> servicioDetalles, Cliente origen, Cliente destino) {
 	List<Cliente>Clientes = new ArrayList<Cliente>();
@@ -665,6 +745,7 @@ private static void mostrarServicioEnEditC(HttpServletRequest req, HttpServletRe
 	
 	
 }
+
 
 private static void mostrarServicioEnEdit(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
 		BeanServicio ser, List<ServicioDet> servicioDetalles, Cliente origen, Cliente destino) {

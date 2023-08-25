@@ -35,7 +35,7 @@
     <script>
     	var contFilaServ=1;
     </script>
-<title>Lista de Precios</title>
+<title>Servicios</title>
 </head>
 <body>
 	<jsp:include page="/WEB-INF/comunes/menu.jsp"></jsp:include>
@@ -226,8 +226,7 @@
 		        ajax: {
 		        	url:'/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARLISTASERVREALIZADO&uId=' + <%= usuariologin.getIdUsuario()%> ,
 		        	dataSrc:''		
-		        },
-		        columns:[
+		        }, columns:[
 		        	{
 		        		data:null,
 		        		"render": function(){return contFilaServ++}
@@ -248,15 +247,32 @@
 		        		    var idServicio = row.idServicio; // Obtener el valor del ID del servicio de la fila
 		        		    var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=EDITARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
 		        		    var borrarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=BORRARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
-		        		    return "<button type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Editar' id='btnEditarServicio' name='btnEditarServicio' onclick=\"location.href='" + editarHref + "'\"><i class='fa-solid fa-pen-to-square'></i></button>" 
-		        		         + "<button type='button' class='btn btn-light' data-bs-placement='top' title='Borrar' id='btnBorrarServ' name='btnBorrarServ' onclick=\"confirmarBorrar('" + borrarHref + "')\"><i class='fa-solid fa-trash-can'></i></button>";
+		        	        return "<button type='button' class='btn btn-light' data-bs-toggle='modal' data-bs-target='#detalleModalR' data-id='" + idServicio + "' title='Detalle'><i class='fa-solid fa-list-ol'></i></button>";
 		        		  }
 		        		}
 
 		        ]
 		    } )
+		    
+		    $('#detalleModalR').on('show.bs.modal', function(event) {
+			    var button = $(event.relatedTarget); // Botón que activó el modal
+			    var idServicio = button.data('id'); // ID del servicio del botón
+			    var modal = $(this); // El propio modal
+
+			    // Hacer una solicitud AJAX para cargar los detalles del servicio
+			    $.ajax({
+			        url: "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=VERSERVICIOR&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio,
+			        success: function(response) {
+			            modal.find('#detalleContenido').html(response); 
+			            
+			        },
+			        error: function() {
+			            modal.find('#detalleContenido').html("Error al cargar los detalles. Espere unos segundos y vuelva a probar");
+			        }
+			    });
+			});    
+		    
 		});
-		
 		
 		
 	</script>
@@ -276,6 +292,25 @@
         </div>
     </div>
 </div>
-	
+
+
+
+<div class="modal fade" id="detalleModalR" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Detalles del Servicio</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="detalleContenido">
+                    <!-- Aquí se cargarán los detalles del servicio mediante AJAX -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+	<script type="application/javascript"
+	      src="./js/funcionverservicio.js"></script>
 </body>
 </html>

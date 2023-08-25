@@ -70,8 +70,15 @@
 			<input hidden="true" name="listaServDet" id="listaServDet" value = "${requestScope.listaServDet}"/> 
 			<input hidden="true" name="listaCabeceraSer" id="listaCabeceraSer" value ="${requestScope.servicioCabecera}"/>
 			
-			
+			<%
+					if (request.getAttribute("tipoABM") == "R") {
+					%>
+					<p> entregaod </p>
 
+                       <%
+					} else {
+					%>
+					<%} %>
 					
 			
 			<div>
@@ -221,8 +228,7 @@
 	</div>	
 	
 					
-							<script type="application/javascript"
-	      src="./js/funcionverservicio.js"></script>
+							
 						
 	
 		
