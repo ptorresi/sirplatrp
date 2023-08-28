@@ -60,8 +60,12 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 				break;
 			case "NUEVAORDEN":
 				ServicioOrdenesDespacho.abrirNuevaOrden(req,resp,usuarioLogin);
+				break;
 			case "BULTOSPENDIENTES":
 				ServicioOrdenesDespacho.listarBultosPendientes(req,resp, usuarioLogin);
+				break;
+			case "SERVICIOSPENDIENTES":
+				ServicioOrdenesDespacho.ListarServiciosPendientes(req, resp, usuarioLogin);
 				
 			}
 		}

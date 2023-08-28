@@ -29,6 +29,10 @@
 					<th hidden='true'>apellido</th>
 					<th hidden='true'>domicilio</th>
 					<th hidden='true'>seFracciona</th>
+					<th>Valor</th>
+					<th>Monto</th>
+					<th>Seguro</th>
+					<th>Acciones</th>
 					
 				</tr>
 			

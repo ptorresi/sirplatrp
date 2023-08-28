@@ -133,7 +133,7 @@
 				</div>
 		    	<div class="d-grid gap-2 d-md-flex justify-content-md-end">
 	  				<button class="btn btn-primary me-md-1" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalBusquedaBultos" onclick="armarListaBultos()"><i class="fa-solid fa-dolly"></i></button>
-	  				<button class="btn btn-primary me-md-1" type="button"class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalBusquedaServicio"><i class="fa-solid fa-cart-flatbed"></i></button>
+	  				<button class="btn btn-primary me-md-1" type="button"class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalBusquedaServicio" onclick="armarListaServicios()"><i class="fa-solid fa-cart-flatbed"></i></button>
 	  				<button class="btn btn-primary me-md-1" type="button"><i class="fa-solid fa-table"></i></button>
 					
 			

@@ -2,6 +2,7 @@ package servicios;
 
 import java.io.IOException;
 import java.io.Serializable;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,8 +18,10 @@ import colecciones.Colecciones.OrdenCarga;
 import database.BultoDAO;
 import database.ConfiguracionDAO;
 import database.OrdenCargaDAO;
+import database.ServicioDAO;
 import entities.*;
 import entities.beans.BeanBultosDespacho;
+import entities.beans.BeanServicio;
 import tools.Tools;
 
 public class ServicioOrdenesDespacho implements Serializable {
@@ -95,6 +98,23 @@ public class ServicioOrdenesDespacho implements Serializable {
 			log.error("Error al generar el listado de bultos pendientes" + e.getMessage() + " " + e.getCause());
 			e.printStackTrace();
 		}
+	}
+
+
+	public static void ListarServiciosPendientes(HttpServletRequest req, HttpServletResponse resp,
+			Usuario usuarioLogin) {
+		List<BeanServicio> servicios = new ArrayList<BeanServicio>();
+		ServicioDAO sD = new ServicioDAO();
+		try {
+			servicios=sD.Listar(usuarioLogin, "P");
+			Tools.JsonGenerator(resp, servicios);
+		} catch (SQLException e) {
+			log.error("Error al generar el listado de Servicios " + e.getMessage() + " " + e.getCause());
+		} catch (IOException e) {
+			log.error("Error de IO al generar el listado de Servicios " + e.getMessage() + " " + e.getCause());
+			
+		}
+		
 	}
 
 }

@@ -71,7 +71,9 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.PESO + " , " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.SEDESPACHO + " , "
 			+ Colecciones.servicio.NOMBRE_TABLA + "." +  Colecciones.servicio.NROSERVICIO + " , " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.FECHA_SERVICIO + " , "
 			+ Colecciones.servicio.NOMBRE_TABLA + "." +  Colecciones.servicio.SEFRACCIONA + " , " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.NOMBRECLIENTEDESTINO + " , "
-			+ Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.APELLIDOCLIENTEDESTINO + " , " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.DOMICILIOCLIENTEDESTINO 
+			+ Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.APELLIDOCLIENTEDESTINO + " , " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.DOMICILIOCLIENTEDESTINO + " , "
+			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.VALORDECLARADO + " , " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicio.MONTO_TOTAL + " , "
+			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.MONTOSEGURO  
 			+ " FROM " + Colecciones.bultos.NOMBRE_TABLA + " INNER JOIN " + Colecciones.servicioDet.NOMBRE_TABLA 
 			+ " ON " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + " = " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID
 			+ " INNER JOIN " + Colecciones.servicio.NOMBRE_TABLA
@@ -236,7 +238,9 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 				bulto.setNombreClienteDestino(rs.getString(9));
 				bulto.setApellidoClienteDestino(rs.getString(10));
 				bulto.setDomicilioClienteDestino(rs.getString(11));
-				
+				bulto.setValorDeclarado(rs.getDouble(12));
+				bulto.setMontoTotal(rs.getDouble(13));
+				bulto.setMontoSeguro(rs.getDouble(14));
 				bultos.add(bulto);
 				
 			}

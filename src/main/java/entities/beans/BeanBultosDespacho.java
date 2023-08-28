@@ -21,6 +21,9 @@ public class BeanBultosDespacho implements Serializable {
 	private String nombreClienteDestino;
 	private String apellidoClienteDestino;
 	private String domicilioClienteDestino;
+	private Double valorDeclarado;
+	private Double montoTotal;
+	private Double montoSeguro;
 	
 	public BeanBultosDespacho() {
 	}
@@ -113,14 +116,40 @@ public class BeanBultosDespacho implements Serializable {
 		this.domicilioClienteDestino = domicilioClienteDestino;
 	}
 
+	public Double getValorDeclarado() {
+		return valorDeclarado;
+	}
+
+	public void setValorDeclarado(Double valorDeclarado) {
+		this.valorDeclarado = valorDeclarado;
+	}
+
+	public Double getMontoTotal() {
+		return montoTotal;
+	}
+
+	public void setMontoTotal(Double montoTotal) {
+		this.montoTotal = montoTotal;
+	}
+
+	public Double getMontoSeguro() {
+		return montoSeguro;
+	}
+
+	public void setMontoSeguro(Double montoSeguro) {
+		this.montoSeguro = montoSeguro;
+	}
+
 	@Override
 	public String toString() {
 		return "BeanBultosDespacho [idBulto=" + idBulto + ", cantidad=" + cantidad + ", descripcion=" + descripcion
 				+ ", peso=" + peso + ", sedespacho=" + sedespacho + ", nroServicio=" + nroServicio + ", fechaSolicitud="
 				+ fechaSolicitud + ", seFracciona=" + seFracciona + ", nombreClienteDestino=" + nombreClienteDestino
 				+ ", apellidoClienteDestino=" + apellidoClienteDestino + ", domicilioClienteDestino="
-				+ domicilioClienteDestino + "]";
+				+ domicilioClienteDestino + ", valorDeclarado=" + valorDeclarado + ", montoTotal=" + montoTotal
+				+ ", montoSeguro=" + montoSeguro + "]";
 	}
+
 	
 	
 	
