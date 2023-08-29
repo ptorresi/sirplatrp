@@ -904,35 +904,34 @@ public static void nuevoServicio(HttpServletRequest req, HttpServletResponse res
 	
 }
 
-public static void borrarServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,String idser) {
-	// TODO Auto-generated method stub
-	Servicio servicio = new Servicio();
-	
-	ServicioDAO servDao = new ServicioDAO();
-	
-	try {
-		Connection cnn = Conex.getConnection(true);
-		servDao.setConnTrans(cnn);
-		servicio.setIdServicio(idser);
-		
-		if(servDao.BorrarDatos(servicio, usuarioLogin)) {
-		
-				cnn.commit();
-				mostrarListaServicio(req,resp,usuarioLogin);
-			}else {
-				cnn.rollback();
-				mostrarListaServicio(req,resp,usuarioLogin);
-			}
-			
-	} catch (SQLException e) {
-		// TODO Auto-generated catch block
-		e.printStackTrace();
-		mostrarListaServicio(req,resp,usuarioLogin);
-		log.error("Error al borrar servicio");
-	}
-	
-	
+public static void borrarServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String idser) {
+    Servicio servicio = new Servicio();
+    ServicioDAO servDao = new ServicioDAO();
+    BultoDAO bultoDao = new BultoDAO(); // Importa tu BultoDAO y crea una instancia
+    
+    try {
+        Connection cnn = Conex.getConnection(true);
+        servDao.setConnTrans(cnn);
+        bultoDao.setConnTrans(cnn); // Configura la conexión también en el BultoDAO
+        servicio.setIdServicio(idser);
+        
+        // Borra los bultos relacionados con el servicio
+        bultoDao.BorrarBultosPorIdServicio(idser, usuarioLogin);
+        
+        if (servDao.BorrarDatos(servicio, usuarioLogin)) {
+            cnn.commit();
+            mostrarListaServicio(req, resp, usuarioLogin);
+        } else {
+            cnn.rollback();
+            mostrarListaServicio(req, resp, usuarioLogin);
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
+        mostrarListaServicio(req, resp, usuarioLogin);
+        log.error("Error al borrar servicio");
+    }
 }
+
 
 public static void cargarListaServiciosPendientes(HttpServletRequest req, HttpServletResponse resp,
 	String userId) throws IOException, SQLException {
