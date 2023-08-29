@@ -738,13 +738,13 @@ const calcTot = () => {
     let txtCantidadBultos = document.getElementById("txtCantidadBultos").value;
     let txtIva = document.getElementById("txtIva").value;
     let txtMontoIva = document.getElementById("txtMontoIva");
-
+    let txtVDeclarado = document.getElementById("txtVDeclarado").value
     // 2000 20% 1.5%
     // 2000 - 2000 - (2000/(1+(20/100))) + (2000 *(1+(1.5/100)))
     // 2000 = 2000 - (2000/1.20) + (2000*1.015)
 
     let cuentaDesc = (montoParaCalculo * txtDescuento / 100);
-    let cuentaSeg = (montoParaCalculo * txtSeguro / 100);
+    let cuentaSeg = (txtVDeclarado * txtSeguro / 100);
     let cuentaIva = (montoParaCalculo * txtIva / 100);
 
     console.log(cuentaDesc);
@@ -1229,6 +1229,43 @@ function alCargar() {
         obj["total"] = obj["precioEnvio"];
         delete obj["precioEnvio"];
       }
+      
+      if ("precioPeso" in obj) {
+        obj["preciopeso"] = obj["precioPeso"];
+        delete obj["precioPeso"];
+      }
+      if ("precioValor" in obj) {
+        obj["preciovalor"] = obj["precioValor"];
+        delete obj["precioValor"];
+      }
+      if ("precioVol" in obj) {
+        obj["preciovol"] = obj["precioVol"];
+        delete obj["precioVol"];
+      }
+      
+       if ("idListaPeso" in obj) {
+        obj["idlistapeso"] = obj["idListaPeso"];
+        delete obj["idListaPeso"];
+      }
+      if ("idListaVol" in obj) {
+        obj["idlistavol"] = obj["idListaVol"];
+        delete obj["idListaVol"];
+      }
+      if ("idListaValor" in obj) {
+        obj["idlistavalor"] = obj["idListaValor"];
+        delete obj["idListaValor"];
+      }
+      if ("porcentajeiva" in obj) {
+  obj["porcentajeIva"] = obj["porcentajeiva"];
+  delete obj["porcentajeiva"];
+}
+
+if ("montoiva" in obj) {
+  obj["montoIva"] = obj["montoiva"];
+  delete obj["montoiva"];
+}
+
+      
       return obj;
     });
 

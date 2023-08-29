@@ -202,6 +202,38 @@ public class BultoDAO extends FuncionesConex implements Serializable {
         return retorno;
         
         }
+	
+	
+	public boolean BorrarBultosPorIdServicio(String idServicio, Usuario usuario) throws SQLException {
+	    Connection cnn = null;
+	    PreparedStatement ps = null;
+	    Boolean retorno = false;
+	    Integer registrosAfectados;
+
+	    try {
+	        cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
+
+	        String query = "DELETE FROM " + Colecciones.bultos.NOMBRE_TABLA + " WHERE " + Colecciones.bultos.ID_SERVICIO + " = ?";
+	        ps = cnn.prepareStatement(query);
+	        ps.setString(1, idServicio);
+
+	        registrosAfectados = ps.executeUpdate();
+
+	        retorno = registrosAfectados > 0;
+
+	    } catch (SQLException e) {
+	        log.error("Error al borrar bultos por ID de servicio: " + e.getMessage());
+	        throw e;
+	    } finally {
+	        Conex.close(ps);
+	        if (connTrans == null) {
+	            Conex.close(cnn);
+	        }
+	    }
+
+	    return retorno;
+	}
+
 
 	@Override
 	public List<?> Listar(Usuario usuario) throws SQLException {
