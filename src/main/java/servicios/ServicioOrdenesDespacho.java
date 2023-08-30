@@ -117,4 +117,20 @@ public class ServicioOrdenesDespacho implements Serializable {
 		
 	}
 
+
+	public static void agregarBultosPorServicio(HttpServletRequest req, HttpServletResponse resp,
+			Usuario usuarioLogin) {
+		String idServ = req.getParameter("idServ");
+		List<BeanBultosDespacho> bultos = new ArrayList<BeanBultosDespacho>();
+		BultoDAO bD = new BultoDAO();
+		bultos=bD.ListarBultosSinDespachar(usuarioLogin, idServ);
+		try {
+			Tools.JsonGenerator(resp, bultos);
+		} catch (IOException e) {
+			log.error("Error al generar el listado de bultos pendientes" + e.getMessage() + " " + e.getCause());
+			e.printStackTrace();
+		}
+		
+	}
+
 }

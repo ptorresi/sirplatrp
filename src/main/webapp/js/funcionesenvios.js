@@ -26,9 +26,10 @@ var cargaMaxCamion = 0;
 var cargaMaxSemi = 0;
 
 // Variables para almacenar los arrays de bultos
-const arrayListaBultos = []; // Lista en el modal
-const arrayListaPrincipal = []; // Lista principal en la pantalla madre
-const arrayListaServ = [] //Lista en el modal
+let arrayListaBultos = []; // Lista en el modal
+let arrayListaPrincipal = []; // Lista principal en la pantalla madre
+let arrayListaServ = [] //Lista en el modal
+let arrayListaServAux=[]//Lista auxiliar para guardar los seleccionados para facilitar el borrado
 
 var dataTableModal;
 var dataTablePrincipal;
@@ -184,6 +185,43 @@ function cargarDatosChofer(obj, data){
 }
 
 
+//Funcion que carga los bultos del servicio indivisible.
+async function cargarBultosDelServicio(idServicio){
+	let strCadena = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=BULTOSPORSERVICIO&usuario=' + mnuIdUser + '&idServ=' + idServicio ;
+	
+	let respuesta = await fetch(strCadena);
+	let dataBultos = await respuesta.json();
+	
+	dataBultos.forEach(item =>{
+		
+			let arrayBulto = [
+			
+			item.idBulto,
+			item.cantidad,
+			item.descripcion,
+			item.peso,
+			item.sedespacho,
+			item.nroServicio,
+			item.fechaSolicitud,
+			item.nombreClienteDestino,
+			item.apellidoClienteDestino,
+			item.domicilioClienteDestino,
+			item.seFracciona,
+			item.valorDeclarado,
+			item.montoTotal,
+			item.montoSeguro
+			
+			];
+	//		
+			arrayListaPrincipal.push(arrayBulto);
+			dataTablePrincipal.clear().rows.add(arrayListaPrincipal).draw();
+			
+		
+	})
+	
+	
+}
+
 // Función para manejar la selección de un bulto
 function seleccionarBulto(idBulto) {
     const bultoSeleccionado = arrayListaBultos.find(bulto => bulto[0] === idBulto);
@@ -204,9 +242,8 @@ function actualizarTablas() {
     if (dataTablePrincipal) {
         dataTablePrincipal.clear().rows.add(arrayListaPrincipal).draw();
     }
+   
 }
-
-// Configuración de la tabla en el modal
 
 
 
@@ -258,7 +295,7 @@ if (principalTablaElement) {
 	
 }
 
-
+//Funcion que arma la lisa de servicios
 async function armarListaServicios(){
 	if(!validacionListaServicio){
 		let strCadena = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=SERVICIOSPENDIENTES&usuario=' + mnuIdUser;
@@ -303,16 +340,73 @@ async function armarListaServicios(){
 				
 				arrayListaServ.push(arrayServ);
 			}
-			
+			console.log(arrayListaServ);
 		});
 		
 		dataTableServModal = null //Inicializo como null el datatable de la busqueda de servicios
-		
+		const modalServTableElement = document.querySelector('#findServicios');
+		if(modalServTableElement){
+			dataTableServModal = new DataTable(modalServTableElement,{
+				columns:[
+					{title: 'idServicio', visible:false},
+					{title: 'Servicio', visible:true,
+						render: function(data,type,row,meta){
+							return '<a href="#" class="servicio-link" data-servicio-id="' + row[0] + '">' + data + '</a>';
+						}},
+					{title: 'idclienteremite', visible:false},
+					{title: 'Origen Nombre', visible:true},
+					{title: 'Origen Ap.', visible:true},
+					{title: 'domicilioclienteremite', visible:false},
+					{title: 'emailclienteremite', visible:false},
+					{title: 'telefonoclienteremite', visible:false},
+					{title: 'idubicacionclienteremite', visible:false},
+					{title: 'idclientedestino', visible:false},
+					{title: 'Destino Nom.', visible:true},
+					{title: 'Destino Ap.', visible:true},
+					{title: 'Destino Dom.', visible:true},
+					{title: 'emailclientedestino', visible:false},
+					{title: 'telefonoclientedestino', visible:false},
+					{title: 'idubicaciondestino', visible:false},
+					{title: 'estadoDespacho', visible:false},
+					{title: 'estadoCobro', visible:false},
+					{title: 'nota', visible:false},
+					{title: 'seFracciona', visible:false},
+					{title: 'alicDescuento', visible:false},
+					{title: 'montoDescuento', visible:false},
+					{title: 'alicIva', visible:false},
+					{title: 'montoIva', visible:false},
+					{title: 'alicSeguro', visible:false},
+					{title: 'montoSeguro', visible:false},
+					{title: 'montoServicio', visible:false},
+					{title: 'cantidadBultos', visible:false},
+					{title: 'montoTotal', visible:false},
+					{title: 'fecha', visible:true}
+				],
+				
+				data:arrayListaServ
+				
+			});
+			modalServTableElement.addEventListener('click', function(event){
+				if (event.target.classList.contains('servicio-link')) {
+		            const idServicio = event.target.getAttribute('data-servicio-id');
+		            
+		            cargarBultosDelServicio(idServicio);
+		            
+		            const idServSeleccionado = arrayListaServ.find(Serv => Serv[0] === idServicio);
+		            const index = arrayListaServ.indexOf(idServSeleccionado);
+		            arrayListaServAux.push(arrayListaServ[index]);
+        			arrayListaServ.splice(index, 1);
+        			dataTableServModal.clear().rows.add(arrayListaServ).draw();
+		            
+		        }
+			})
+		}
 		
 	}
+	validacionListaServicio=true;
 }
 
-
+//Funcion que arma la lista de la busqueda de bultos
 async function armarListaBultos(){
 	 if (!listaPrincipalCargada) {
 		let strCadena = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=BULTOSPENDIENTES&usuario=' + mnuIdUser;
@@ -387,13 +481,24 @@ async function armarListaBultos(){
 function borrarEnvio(idBulto){
 	
 	 const bultoSeleccionado = arrayListaPrincipal.find(bulto => bulto[0] === idBulto);
-
-    if (bultoSeleccionado) {
-        const index = arrayListaPrincipal.indexOf(bultoSeleccionado);
-        arrayListaPrincipal.splice(index, 1);
-        arrayListaBultos.push(bultoSeleccionado);
-        actualizarTablas();
-    }
+		if(bultoSeleccionado[10]===1){
+			if (bultoSeleccionado) {
+	        	const index = arrayListaPrincipal.indexOf(bultoSeleccionado);
+	        	arrayListaPrincipal.splice(index, 1);
+	        	arrayListaBultos.push(bultoSeleccionado);
+	        }
+		} else {
+			let nroServicio = bultoSeleccionado[5];
+			arrayListaPrincipal = arrayListaPrincipal.filter(array=>array[5]!== nroServicio);
+			
+			const idServSeleccionado = arrayListaServAux.find(serv => serv[1]=== nroServicio);
+			const index = arrayListaServAux.indexOf(idServSeleccionado);
+		    arrayListaServ.push(arrayListaServAux[index]);
+        	arrayListaServAux.splice(index, 1);
+        	dataTableServModal.clear().rows.add(arrayListaServ).draw();
+		}
+		actualizarTablas();
+    
 }
 	
 

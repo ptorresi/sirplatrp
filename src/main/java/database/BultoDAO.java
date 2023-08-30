@@ -49,6 +49,7 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 		}
 		
 	
+		
 	private static final String SQL_INSERT = "INSERT INTO " + Colecciones.bultos.NOMBRE_TABLA + " ( " 
 			+ Colecciones.bultos.ID + " , "
 			+ Colecciones.bultos.ID_EMPRESA + " , "
@@ -81,6 +82,8 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			+ " WHERE " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_EMPRESA + " like ? "
 			+ " AND " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.SEDESPACHO + " = ? "
 			+ " AND " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.SEFRACCIONA + " = ? ";
+	
+	private static final String BY_ID_SERV = Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ID + " = ?";
 	
 	@Override
 	public Boolean AgregarDatos(Object o, Usuario usuario) throws SQLException {
@@ -254,6 +257,58 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			ps.setString(1, usuario.getEmpresa().getIdEmpresa());
 			ps.setInt(2, 0);
 			ps.setInt(3, 1);
+			
+			rs=ps.executeQuery();
+			while(rs.next()) {
+				bulto=new BeanBultosDespacho();
+				
+				bulto.setIdBulto(rs.getString(1));
+				bulto.setCantidad(rs.getInt(2));
+				bulto.setDescripcion(rs.getString(3));
+				bulto.setPeso(rs.getDouble(4));
+				bulto.setSedespacho(rs.getInt(5));
+				bulto.setNroServicio(rs.getString(6));
+				bulto.setFechaSolicitud(rs.getDate(7));
+				bulto.setSeFracciona(rs.getInt(8));
+				bulto.setNombreClienteDestino(rs.getString(9));
+				bulto.setApellidoClienteDestino(rs.getString(10));
+				bulto.setDomicilioClienteDestino(rs.getString(11));
+				bulto.setValorDeclarado(rs.getDouble(12));
+				bulto.setMontoTotal(rs.getDouble(13));
+				bulto.setMontoSeguro(rs.getDouble(14));
+				bultos.add(bulto);
+				
+			}
+			
+		} catch (SQLException e) {
+			log.error("Error al generar una lista de bultos por despacharse " + e.getMessage() + " " + e.getCause());
+			bultos=null;
+		} finally{
+			Conex.close(rs);
+			Conex.close(ps);
+            if (connTrans == null) {
+                Conex.close(cnn);
+            }
+		}
+		
+		
+		return bultos;
+	}
+	
+	public List<BeanBultosDespacho> ListarBultosSinDespachar(Usuario usuario, String idServ){
+		List<BeanBultosDespacho> bultos = new ArrayList<BeanBultosDespacho>();
+		Connection cnn = null;
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    BeanBultosDespacho bulto = null;
+		
+	    try {
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			ps = cnn.prepareStatement(SQL_BULTOS_ENVIADOS + " AND " + BY_ID_SERV);
+			ps.setString(1, usuario.getEmpresa().getIdEmpresa());
+			ps.setInt(2, 0);
+			ps.setInt(3, 0);
+			ps.setString(4, idServ);
 			
 			rs=ps.executeQuery();
 			while(rs.next()) {
