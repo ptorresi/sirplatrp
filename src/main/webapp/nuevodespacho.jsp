@@ -134,8 +134,8 @@
 		    	<div class="d-grid gap-2 d-md-flex justify-content-md-end">
 	  				<button class="btn btn-primary me-md-1" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalBusquedaBultos" onclick="armarListaBultos()"><i class="fa-solid fa-dolly"></i></button>
 	  				<button class="btn btn-primary me-md-1" type="button"class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalBusquedaServicio" onclick="armarListaServicios()"><i class="fa-solid fa-cart-flatbed"></i></button>
-	  				<button class="btn btn-primary me-md-1" type="button"><i class="fa-solid fa-table"></i></button>
-					
+	  				<button class="btn btn-primary me-md-1" type="button" onclick="exportToExcel()"><i class="fa-solid fa-table"></i></button>
+					<button class="btn btn-primary me-md-1" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCrearNota"><i class="fa-solid fa-note-sticky"></i></button>
 			
 				</div>
 		    </div>
@@ -148,7 +148,7 @@
 		   <div class="card-footer">
    			<div class="row">
 		    	<div class="d-grid gap-2 d-md-flex justify-content-md-end">
-	  				<button class="btn btn-primary me-md-1" type="button">Aceptar</button>
+	  				<button class="btn btn-primary me-md-1" type="button" id="grabarDespacho">Aceptar</button>
 	  				<button class="btn btn-primary me-md-1" type="button">Cancelar</button>
 	  				
 				</div>
@@ -180,8 +180,7 @@
 		
 		<!-- Vinculo de responsive Datatables -->
 	<script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
-		
-
-				
+	
+			
 </body>
 </html>

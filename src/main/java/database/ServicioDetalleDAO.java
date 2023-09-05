@@ -86,7 +86,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 					+ " ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )";
 
 	private static final String SQL_UPDATE = 
-			"UPDATE " + Colecciones.servicioDet.NOMBRE_TABLA + " ( "
+			"UPDATE " + Colecciones.servicioDet.NOMBRE_TABLA 
 			+ " SET " + Colecciones.servicioDet.IDSERVICIO  + " = ? , " // "idservicio";
 					+ Colecciones.servicioDet.LINEADETALLE  + " = ? , " //"lineadetalle";
 					+ Colecciones.servicioDet.CANTIDAD  + " = ? , " //"cantidad";
@@ -335,7 +335,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 		
 		ps=cnn.prepareStatement(SQL_BASE + " WHERE "  + BY_ID );
-		ps.setString(1, servicioDet.getIdServicio());
+		ps.setString(1, servicioDet.getIdServDet());
 		rs=ps.executeQuery();
 		
 		while(rs.next()) {

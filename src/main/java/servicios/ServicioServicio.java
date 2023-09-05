@@ -893,6 +893,9 @@ public static void nuevoServicio(HttpServletRequest req, HttpServletResponse res
 	session.setAttribute("usuario", usuarioLogin);
 	session.setAttribute("clientes", Clientes);
 	
+	session.setAttribute("ocultarDto", ServicioConfiguracion.dondeSeMuestra(Colecciones.DESCUENTO,usuarioLogin)=="TO"?"NO":"SI");
+	session.setAttribute("ocultarSeguro", ServicioConfiguracion.dondeSeMuestra(Colecciones.SEGURO, usuarioLogin)=="TO"?"NO":"SI");
+	session.setAttribute("ocultarIva",  ServicioConfiguracion.dondeSeMuestra(Colecciones.IVA, usuarioLogin)=="TO"?"NO":"SI");
 	
 	try {
 		req.getRequestDispatcher("nuevoservice.jsp").forward(req, resp);

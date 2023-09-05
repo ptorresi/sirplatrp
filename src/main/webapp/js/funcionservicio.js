@@ -1210,7 +1210,7 @@ function alCargar() {
 
     // Parsear el JSON reemplazado en un array de objetos JavaScript
     let datosDesdeServidor = JSON.parse(listaDetServReemplazada);
-
+    
     // Modificar las claves "cantbultos" a "bultos" en los objetos obtenidos desde el servidor
     datosDesdeServidor = datosDesdeServidor.map(obj => {
       if ("cantbultos" in obj) {
@@ -1311,5 +1311,9 @@ console.log(alf)
 
     // Parsear el JSON reemplazado en un array de objetos JavaScript
   let datosDesdeServidorr = JSON.parse(listaDetServReemplazadaa);
-  console.log(datosDesdeServidorr)  
+  console.log(datosDesdeServidorr) 
+  
+  
+  
+
     

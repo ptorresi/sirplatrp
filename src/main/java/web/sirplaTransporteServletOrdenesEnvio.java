@@ -78,8 +78,42 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		super.doPost(req, resp);
+		
+		String accion = req.getParameter("accion");
+		String usuarioId = req.getParameter("usuario");
+		
+		Usuario usuarioLogin = new Usuario();
+		UsuarioDAO uD = new UsuarioDAO();
+		
+		usuarioLogin.setIdUsuario(usuarioId);
+		try {
+			usuarioLogin=uD.CargarClase(usuarioLogin);
+			log.info("Se cargo la clase usuario: " + usuarioLogin.toString());
+		} catch (SQLException e) {
+			log.error("Error al cargar la clase de Usuario" + e.getMessage() + " " + e.getCause());
+			e.printStackTrace();
+		}
+
+		if(accion != null) {
+			switch (accion) {
+			case "ALTADESPACHO":
+				try {
+					if(ServicioOrdenesDespacho.altaNuevoDespacho(req,resp,usuarioLogin)) {
+						ServicioOrdenesDespacho.listarOrdenesPendientes(req,resp,usuarioLogin);
+						
+					}
+				} catch (SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				} catch (IOException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+				break;
+				
+			
+			}
+		}
 	}
 	
 	

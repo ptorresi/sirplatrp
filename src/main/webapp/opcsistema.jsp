@@ -78,7 +78,7 @@
 		
 		<div class="row">
 			<div class="col-md-6">
-			<form id="ConfigDto" action="${pageContext.request.contextPath}/sirplaTransporteServletConfiguracion?accion=ALTACONFIGDTO" method="POST">
+			<form id="configDto" action="${pageContext.request.contextPath}/sirplaTransporteServletConfiguracion?accion=ALTACONFIGDTO" method="POST">
 				<input type="hidden" id="tipoSelectDto" name="tipoSelectDto"/>
 				<p><strong>Cargar Descuento:</strong> Seleccione donde desea que se cargue un descuento del servicio</p>
 					<div class="form-check form-check-inline">

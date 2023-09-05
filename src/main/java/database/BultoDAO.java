@@ -49,7 +49,9 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 		}
 		
 	
-		
+	private static final String SQL_BASE = "SELECT * FROM " + Colecciones.bultos.NOMBRE_TABLA;
+	private static final String SQL_COUNT = "SELECT COUNT(" + Colecciones.bultos.ID + ") as cantidad FROM " + Colecciones.bultos.NOMBRE_TABLA;
+	
 	private static final String SQL_INSERT = "INSERT INTO " + Colecciones.bultos.NOMBRE_TABLA + " ( " 
 			+ Colecciones.bultos.ID + " , "
 			+ Colecciones.bultos.ID_EMPRESA + " , "
@@ -83,7 +85,12 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			+ " AND " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.SEDESPACHO + " = ? "
 			+ " AND " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.SEFRACCIONA + " = ? ";
 	
+	private static final String BY_ID_BULTO = Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID + " = ?";
 	private static final String BY_ID_SERV = Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ID + " = ?";
+	private static final String BY_BULTOS_ID_SERV = Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVICIO + " = ?";
+	private static final String BY_ID_SERVDET = Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + " = ?";
+	private static final String BY_SIN_DESPACHO = Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA + " is null";
+			
 	
 	@Override
 	public Boolean AgregarDatos(Object o, Usuario usuario) throws SQLException {
@@ -140,14 +147,15 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 		ps=cnn.prepareStatement(SQL_UPDATE);
 		
 		
-		ps.setString(1, bulto.getIdbultos());
-		ps.setString(2, bulto.getIdempresa());
-		ps.setString(3, bulto.getIdordencarga());
-		ps.setString(4, bulto.getIdordencargadet());
-		ps.setString(5, bulto.getIdservdet());
-		ps.setString(6, bulto.getIdservicio());
-		ps.setString(7, bulto.getIdubicacion());
 		
+		ps.setString(1, bulto.getIdempresa());
+		ps.setString(2, bulto.getIdordencarga());
+		ps.setString(3, bulto.getIdordencargadet());
+		ps.setString(4, bulto.getIdservdet());
+		ps.setString(5, bulto.getIdservicio());
+		ps.setString(6, bulto.getIdubicacion());
+		
+		ps.setString(7, bulto.getIdbultos());
 		registrosAfectados = ps.executeUpdate();
 		
 		if(registrosAfectados>0) {
@@ -170,9 +178,34 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 
 	@Override
 	public Object CargarClase(Object o, Usuario usuario) throws SQLException {
-		// TODO Auto-generated method stub
-		return null;
-	}
+		
+			Bulto bulto = null;
+			Connection cnn = null;
+			PreparedStatement ps = null;
+			ResultSet rs = null;
+			
+			bulto=(Bulto)o;
+			
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			
+			ps=cnn.prepareStatement(SQL_BASE + " WHERE "  + BY_ID_BULTO );
+			ps.setString(1, bulto.getIdbultos());
+			rs=ps.executeQuery();
+			
+			while(rs.next()) {
+				CargarDatos(bulto, rs, usuario);
+			}
+			
+			Conex.close(rs);
+			Conex.close(ps);
+			if(connTrans==null) {
+				Conex.close(cnn);
+			}
+			
+			return (Object) bulto;
+		}
+
+	
 	
 	public boolean BorrarBultosPorIdServDet(String idServDet, Usuario usuario) throws SQLException {
         Connection cnn = null;
@@ -347,4 +380,69 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 		return bultos;
 	}
 
+	public int contarPorDetalleNoEntregado(String idServDet){
+		int cantRegistros = 0;
+		Connection cnn = null;
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    
+	    try {
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			ps = cnn.prepareStatement(SQL_COUNT + " WHERE " + BY_ID_SERVDET + " AND " + BY_SIN_DESPACHO );
+			ps.setString(1, idServDet);
+			rs = ps.executeQuery();
+			
+			while(rs.next()) {
+				cantRegistros = rs.getInt("cantidad");
+			}
+			
+		} catch (SQLException e) {
+			log.error("Error al contar la cantidad de bultos sin entregar de un servicio");
+		} finally{
+			Conex.close(rs);
+			Conex.close(ps);
+            if (connTrans == null) {
+                Conex.close(cnn);
+            }
+		}
+		
+		return cantRegistros;
+	}
+	
+	public int contarPorServicioNoEntregado(String idServicio) {
+		int cantRegistros = 0;
+		Connection cnn = null;
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    
+	    try {
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			ps = cnn.prepareStatement(SQL_COUNT + " WHERE " + BY_BULTOS_ID_SERV + " AND " + BY_SIN_DESPACHO );
+			ps.setString(1, idServicio);
+			rs = ps.executeQuery();
+			
+			cantRegistros = rs.getInt("cantidad");
+			
+		} catch (SQLException e) {
+			log.error("Error al contar la cantidad de bultos sin entregar de un servicio");
+		} finally{
+			Conex.close(rs);
+			Conex.close(ps);
+            if (connTrans == null) {
+                Conex.close(cnn);
+            }
+		}
+		
+		return cantRegistros;
+	}
+	
+	private void CargarDatos(Bulto b, ResultSet rs, Usuario usuario) throws SQLException {
+		b.setIdbultos(rs.getString(Colecciones.bultos.ID)); 
+		b.setIdservicio(rs.getString(Colecciones.bultos.ID_SERVICIO)); 
+		b.setIdservdet(rs.getString(Colecciones.bultos.ID_SERVDET)); 
+		b.setIdordencarga(rs.getString(Colecciones.bultos.ID_ORDEN_CARGA));
+		b.setIdempresa(rs.getString(Colecciones.bultos.ID_EMPRESA));
+		b.setIdubicacion(rs.getString(Colecciones.bultos.ID_UBICACION));
+		
+	}
 }

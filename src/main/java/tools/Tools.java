@@ -1,6 +1,8 @@
 package tools;
 
 import java.io.BufferedReader;
+
+
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
@@ -18,6 +20,12 @@ import javax.servlet.http.HttpServletResponse;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.mysql.cj.log.Log;
+
+import org.apache.poi.ss.usermodel.*;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
 
 public class Tools {
 	/**
@@ -172,5 +180,8 @@ public class Tools {
 		String fuenteJson = gson.toJson(fuente);
 		return fuenteJson.toString();
 	}
+	
+	
+	
 	
 }
