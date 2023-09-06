@@ -270,6 +270,7 @@ public class Colecciones implements Serializable {
 	public static class OrdenCargaDet {
 		public static final String NOMBRE_TABLA = "ordencargadet";
 		public static final String ID = "idordencargadet";
+		public static final String ID_ORDEN_CARGA = "idordencarga";
 		public static final String ID_SERVICIO_DET = "idserviciodet";
 		public static final String CANTIDAD = "cantidad";
 		public static final String ID_SERVICIO = "idservicio";
@@ -300,6 +301,11 @@ public class Colecciones implements Serializable {
 	public static final Integer PESO = 2;
 	public static final Integer VOLUMEN = 1;
 	public static final Integer VALOR = 3;
+	
+	public static final String SEGURO = "SEG";
+	public static final String DESCUENTO = "DES";
+	public static final String IVA = "IVA";
+	
 }
 //let uno = 1  //Volumen
 //let dos = 2 //peso

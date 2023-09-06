@@ -60,6 +60,8 @@ public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
 	
 	private static final String BY_UBICACION = Colecciones.configuracion.ID_UBICACION + " = ? ";
 	
+	private static final String BY_NOT_UBICACION = Colecciones.configuracion.ID_UBICACION + " != ? ";
+	
 	
 	public static final String SQL_INSERT =
 		        "INSERT INTO " + Colecciones.configuracion.NOMBRE_TABLA + " (" +
@@ -303,6 +305,42 @@ public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
 		return configuraciones;
 		
 	}
+	
+
+	
+	public List<Configuracion> ListarFiltrandoDocumentos(Usuario usuario, String codigoConfig) throws SQLException{
+		List<Configuracion>configuraciones = new ArrayList<Configuracion>();
+		Connection cnn = null;
+		PreparedStatement ps=null;
+		ResultSet rs = null;
+		Configuracion configuracion = null;
+		
+		try {
+		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_EMPRESA + " AND " + BY_NOT_UBICACION);
+		ps.setString(1, usuario.getEmpresa().getIdEmpresa());
+		ps.setString(2, codigoConfig);
+		rs=ps.executeQuery();
+		while(rs.next()) {
+			configuracion = new Configuracion();
+			CargarDatosConfiguracion(configuracion,rs,usuario);
+			configuraciones.add(configuracion);
+		}
+		} finally {
+			Conex.close(rs);
+			Conex.close(ps);
+			if(connTrans == null) {
+				Conex.close(cnn);
+			}
+		}
+		
+		
+		return configuraciones;
+		
+	}
+	
+	
+	
 	@Override
 	public List<?> Listar(Usuario usuario) throws SQLException {
 		List<Configuracion>configuraciones = new ArrayList<Configuracion>();

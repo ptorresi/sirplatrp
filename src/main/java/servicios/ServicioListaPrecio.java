@@ -22,6 +22,7 @@ import org.apache.log4j.Logger;
 
 import com.google.gson.Gson;
 
+import colecciones.Colecciones;
 import database.ClienteDAO;
 import database.Conex;
 import database.MovilesDAO;
@@ -53,6 +54,10 @@ public class ServicioListaPrecio implements Serializable {
 		HttpSession session = req.getSession();
 		session.setAttribute("usuario", usuarioLogin);
 		req.setAttribute("listaPrecios", cargarListaPrecio(usuarioLogin)) ;
+		
+		session.setAttribute("ocultarDto", ServicioConfiguracion.dondeSeMuestra(Colecciones.DESCUENTO,usuarioLogin)=="LP"?"NO":"SI");
+		session.setAttribute("ocultarSeguro", ServicioConfiguracion.dondeSeMuestra(Colecciones.SEGURO, usuarioLogin)=="LP"?"NO":"SI");
+		session.setAttribute("ocultarIva",  ServicioConfiguracion.dondeSeMuestra(Colecciones.IVA, usuarioLogin)=="LP"?"NO":"SI");
 		
 		try {
 			req.getRequestDispatcher("listaPrecio.jsp").forward(req, resp);

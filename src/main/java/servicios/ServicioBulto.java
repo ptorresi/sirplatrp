@@ -1,6 +1,7 @@
 package servicios;
 
 import java.io.Serializable;
+import java.sql.Connection;
 import java.sql.SQLException;
 
 import javax.servlet.http.HttpServletRequest;
@@ -30,4 +31,28 @@ public class ServicioBulto implements Serializable {
 		return bDAO.AgregarDatos(bu, usuarioLogin);
 	}
 	
+	
+	//FUNCION QUE ACTUALIZA LOS ID DE DESPACHO Y DESPACHODET EN LA TABLA DE BULTOS
+	public static boolean agregarBultoADespacho(String idDespacho, String idDespachoDet, String idBulto, Usuario usuarioLogin, Connection cnn) throws SQLException {
+		boolean retorno = false;
+		Bulto bult = new Bulto();
+		BultoDAO bD = new BultoDAO();
+		if(cnn!=null) {
+			bD.setConnTrans(cnn);
+		}	
+		
+		
+		bult.setIdbultos(idBulto);
+		bult=(Bulto) bD.CargarClase(bult, usuarioLogin);
+		
+		bult.setIdordencarga(idDespacho);
+		bult.setIdordencargadet(idDespachoDet);
+		
+		if(bD.ModificarDatos(bult, usuarioLogin)) {
+			retorno=true;
+			log.debug("Se actualizaron los id de despacho y despachodet en bultos");
+		}
+		
+		return retorno;
+	}
 }

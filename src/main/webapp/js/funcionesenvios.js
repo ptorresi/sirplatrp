@@ -2,6 +2,7 @@
  * 
  */
 var mnuIdUser = document.getElementById('idUser').value;
+var mnuIdEmpresa = document.getElementById('mnuidEmpresa').value;
 var btnNuevaOrden = document.getElementById('llamadorNuevaOrdenTransporte');
 var tipoABM = document.getElementById('tipoABM');
 var nroEnvio = document.getElementById('nroEnvio');
@@ -24,6 +25,7 @@ var txtEnvioChofer = document.getElementById('txtEnvioChofer')
 var objChofer = new Object();
 var cargaMaxCamion = 0;
 var cargaMaxSemi = 0;
+var btnGrabarDespacho = document.getElementById('grabarDespacho');
 
 // Variables para almacenar los arrays de bultos
 let arrayListaBultos = []; // Lista en el modal
@@ -340,7 +342,7 @@ async function armarListaServicios(){
 				
 				arrayListaServ.push(arrayServ);
 			}
-			console.log(arrayListaServ);
+			
 		});
 		
 		dataTableServModal = null //Inicializo como null el datatable de la busqueda de servicios
@@ -501,7 +503,89 @@ function borrarEnvio(idBulto){
     
 }
 	
+btnGrabarDespacho.addEventListener('click',async (e)=>{
+	//Creo el objeto cabecera
+	let nroEnvio = document.getElementById('nroEnvio').innerText;
+	let fechaEnvio = document.getElementById('fechaEnvio').innerText;
+	
+	
+	let envioCabecera = new Object();
+	envioCabecera.codigoordencarga=nroEnvio;
+	envioCabecera.fechaapertura=fechaEnvio;
+	envioCabecera.idubicacionorigen = objUbicacionOrigen.idUbicacion;
+	envioCabecera.idubicaciondestino = objUbicacionDestino.idUbicacion;
+	envioCabecera.codubicacionorigen = objUbicacionOrigen.codUbicacion;
+	envioCabecera.codubicaciondestino = objUbicacionDestino.codUbicacion;
+	envioCabecera.idmovil = objCamion.idmovil;
+	envioCabecera.idchofer = objChofer.idChoferes;
+	envioCabecera.nombrechofer = objChofer.nombre + " " + objChofer.apellido;
+	envioCabecera.marca = objCamion.marca;
+	envioCabecera.modelo = objCamion.modelo;
+	envioCabecera.patente = objCamion.patente;
+	envioCabecera.nrobien = objCamion.nrobien;
+	envioCabecera.llevasemi = objAcoplado.idmovil!=null?1:0;
+	envioCabecera.idmovilsemi = objAcoplado.idmovil;
+	envioCabecera.marcasemi= objAcoplado.marca;
+	envioCabecera.modelosemi = objAcoplado.modelo;
+	envioCabecera.patentesemi = objAcoplado.patente
+	envioCabecera.nrobiensemi = objAcoplado.nrobien;
+//	envioCabecera.fechacierre = '';
+	envioCabecera.usernameapertura = userName;
+//	envioCabecera.usernamecierre = '';
+	envioCabecera.estado = 'P'
+	envioCabecera.idempresa = mnuIdEmpresa
+	envioCabecera.nota = '';
+	envioCabecera.preciototaldeclarado = 0.0; 
+	envioCabecera.preciototalseguro = 0.0;
+//		
+	let jsonEnvio = {
+		envio: envioCabecera,
+		envioDet: ConstruirArrayDeObjetos(arrayListaPrincipal)
+	};
+	
+	let response = await fetch('/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=ALTADESPACHO&usuario=' + mnuIdUser , {
+		method: 'POST',
+		headers: {
+			'Accept': 'application/json',
+			'Content-type': 'application/json'
+		},
+		body: JSON.stringify(jsonEnvio)
+	});
+	
+	let dato = await response.json();
+	if (dato) {
+		console.log(dato);
+	}
+	
 
+})
 
-
+function ConstruirArrayDeObjetos(r){
+	
+	let lista=[];
+	
+	r.forEach(item=>{
+		let detalleLista=new Object();
+		
+		detalleLista.idBulto = item[0],
+		detalleLista.cantidad =	item[1],
+		detalleLista.descripcion = item[2],
+		detalleLista.peso =	item[3],
+		detalleLista.sedespacho = item[4],
+		detalleLista.nroServicio = item[5],
+		detalleLista.fechaSolicitud = item[6],
+		detalleLista.nombreClienteDestino =	item[7],
+		detalleLista.apellidoClienteDestino = item[8],
+		detalleLista.domicilioClienteDestino = item[9],
+		detalleLista.seFracciona = item[10],
+		detalleLista.valorDeclarado = item[11],
+		detalleLista.montoTotal = item[12],
+		detalleLista.montoSeguro = item[13]
+		
+		lista.push(detalleLista);	
+		
+	})
+	
+	return lista;
+}
 

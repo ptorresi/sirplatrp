@@ -155,23 +155,24 @@ public class OrdenCargaDAO extends FuncionesConex implements Serializable {
 	        ps.setString(12, ordenCarga.getPatentesemi());
 	        ps.setString(13, ordenCarga.getNrobiensemi());
 	        ps.setString(14, ordenCarga.getNombrechofer());
-	        ps.setString(15, usuario.getUserName());
-	        ps.setString(16, ordenCarga.getEstado());
-	        ps.setString(17, usuario.getEmpresa().getIdEmpresa());
-	        ps.setDate(18, ordenCarga.getFechaapertura());
-	        ps.setString(19, ordenCarga.getIdubicacionorigen());
-	        ps.setString(20, ordenCarga.getIdubicaciondestino());
-	        ps.setString(21,ordenCarga.getCodubicacionorigen());
-	        ps.setString(22,ordenCarga.getCodubicaciondestino());
-	        ps.setString(23, ordenCarga.getNota());
-	        ps.setDouble(24, ordenCarga.getPreciototaldeclarado());
-	        ps.setDouble(25, ordenCarga.getPreciototalseguro());
+	        ps.setDate(15,ordenCarga.getFechacierre());
+	        ps.setString(16, (usuario!=null?usuario.getUserName():ordenCarga.getUsernameapertura()));
+	        ps.setString(17, ordenCarga.getEstado());
+	        ps.setString(18, (usuario!=null?usuario.getEmpresa().getIdEmpresa():ordenCarga.getIdempresa()));
+	        ps.setDate(19, ordenCarga.getFechaapertura());
+	        ps.setString(20, ordenCarga.getIdubicacionorigen());
+	        ps.setString(21, ordenCarga.getIdubicaciondestino());
+	        ps.setString(22,ordenCarga.getCodubicacionorigen());
+	        ps.setString(23,ordenCarga.getCodubicaciondestino());
+	        ps.setString(24, ordenCarga.getNota());
+	        ps.setDouble(25, ordenCarga.getPreciototaldeclarado());
+	        ps.setDouble(26, ordenCarga.getPreciototalseguro());
 	      
 			registrosAfectados=ps.executeUpdate();
 			
 			if(registrosAfectados>0) {
 				ordenCarga.setIdordencarga(auxId);
-				ordenCarga.setUsernameapertura(usuario.getUserName());
+				
 			}
         } finally {
             // Cerrar recursos (en este caso, el PreparedStatement y la conexión)

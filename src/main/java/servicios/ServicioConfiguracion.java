@@ -125,7 +125,8 @@ public class ServicioConfiguracion implements Serializable {
 			
 		}
 		try {
-			incrementarSemilla(Colecciones.NUEVO_SERVICIO, u);
+			
+			incrementarSemilla(Colecciones.NUEVO_DESPACHO, u);
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			log.error("Error al actualizar el componente numerico del codigo del documento " + e.getMessage() + " " + e.getCause());
@@ -245,6 +246,7 @@ public class ServicioConfiguracion implements Serializable {
 		
 	}
 	
+	//FUNCION QUE LLAMA A LA PANTALLA DE LA LISTA DE CONFIGURACION
 	public static void mostrarListaConfiguracion(HttpServletRequest req, HttpServletResponse res, Usuario usuario) {
 		
 		HttpSession session = req.getSession();
@@ -266,7 +268,8 @@ public class ServicioConfiguracion implements Serializable {
 		
 	}
 	
-public static void mostrarListaConfiguracionConError(HttpServletRequest req, HttpServletResponse res, Usuario usuario, String msg) {
+	//LLAMA A LA LISTA CON ERROR
+	public static void mostrarListaConfiguracionConError(HttpServletRequest req, HttpServletResponse res, Usuario usuario, String msg) {
 		
 		HttpSession session = req.getSession();
 		session.setAttribute("usuariologin", usuario);
@@ -297,7 +300,7 @@ public static void mostrarListaConfiguracionConError(HttpServletRequest req, Htt
 		
 		try {
 			
-			configuraciones=(List<Configuracion>) cD.Listar(usr);
+			configuraciones=(List<Configuracion>) cD.ListarFiltrandoDocumentos(usr, "XXIV");
 			
 			if(configuraciones!=null) {
 				Tools.JsonGenerator(res, configuraciones);
@@ -446,6 +449,37 @@ public static void mostrarListaConfiguracionConError(HttpServletRequest req, Htt
 			e.printStackTrace();
 		}
 		
+	}
+	
+	public static String dondeSeMuestra(String tipo, Usuario usuario) {
+		String retorno="";
+		Configuracion conf = new Configuracion();
+		ConfiguracionDAO cD = new ConfiguracionDAO();
+		
+		switch(tipo) {
+		case Colecciones.DESCUENTO:
+			conf.setNombreConfiguracion("MUESTRODTO");
+			break;
+		case Colecciones.IVA:
+			conf.setNombreConfiguracion("MUESTROIVA");
+			break;
+		case Colecciones.SEGURO:
+			conf.setNombreConfiguracion("MUESTROSEGURO");
+			break;
+		}
+		conf.setCodUbicacion("XXIV");
+		conf.setIdEmpresa(usuario.getEmpresa().getIdEmpresa());
+		
+		try {
+			conf=cD.CargarClase(conf, conf.getIdEmpresa(), conf.getIdUbicacion());
+			retorno = conf.getValorConfigurable();
+		
+		} catch (SQLException e) {
+			retorno="ERROR";
+			e.printStackTrace();
+		}
+		
+		return retorno;
 	}
 
 	
