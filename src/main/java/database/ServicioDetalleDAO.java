@@ -514,5 +514,5 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		sd.setPorcentajeiva(rs.getDouble(Colecciones.servicioDet.PORCENTAJEIVA));
 		sd.setPreciomanual(rs.getDouble(Colecciones.servicioDet.MONTOMANUAL));
 	}
-
+///pruebo si sube este archivo
 }
