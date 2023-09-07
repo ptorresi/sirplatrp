@@ -350,20 +350,54 @@
 		                  <% if(request.getAttribute("tipoABM")=="M"){ %>
 							
 							<div class="row">
-								<div class="col-md-2">
-									<label for="txtDescuentoPantalla" class="form-label">Descuento</label>
-										<input
+								<c:if test="${sessionScope.ocultarDto == 'SI'}">
+
+<div class="col-md-2">
+									<input
 										id="txtDescuentoPantalla" name="txtDescuentoPantalla" type="number" onblur='forzarDosDecimales(this)'
-										class="form-control"  step="0.01" value=<jsp:getProperty name="servicioCabecera" property="alicDescuento"></jsp:getProperty>>
+										class="form-control d-none" disabled step="0.01" value="0"/>
+								</div>
+	
+								<div class="col-md-2">
+									 <input id="txtMontoDescuentoPantalla"
+										name="txtMontoDescuentoPantalla" type="number" class="form-control d-none"
+										disabled  step="0.01" value="0" />
+								</div>
+
+</c:if>
+
+<c:if test="${sessionScope.ocultarDto == 'NO'}">
+<div class="col-md-2">
+									<label for="txtDescuentoPantalla" class="form-label">Descuento</label> <input
+										id="txtDescuentoPantalla" name="txtDescuentoPantalla" type="number" onblur='forzarDosDecimales(this)'
+										class="form-control"  step="0.01" value="0"/>
 								</div>
 	
 								<div class="col-md-2">
 									<label for="txtMontoDescuentoPantalla" class="form-label">M
 										Descuento</label> <input id="txtMontoDescuentoPantalla"
 										name="txtMontoDescuentoPantalla" type="number" class="form-control"
-										disabled  step="0.01" value=<jsp:getProperty name="servicioCabecera" property="montoDescuento"></jsp:getProperty>>
+										disabled  step="0.01" value="0" />
+								</div>
+								
+								</c:if>
+							
+									<c:if test="${sessionScope.ocultarSeguro == 'SI'}">
+	
+								<div class="col-md-2">
+									<input 
+										id="txtSeguroPantalla" name="txtSeguroPantalla" type="number" onblur='forzarDosDecimales(this)'
+										class="form-control d-none"  step="0.01"  value=<jsp:getProperty name="servicioCabecera" property="alicSeguro"></jsp:getProperty>>
 								</div>
 	
+	
+								<div class="col-md-2">
+									<input id="txtMontoSeguroPantalla" name="txtMontoSeguroPantalla" type="number"
+										class="form-control d-none"  step="0.01" disabled value=<jsp:getProperty name="servicioCabecera" property="montoSeguro"></jsp:getProperty>> 
+								</div>
+								
+								</c:if>
+								<c:if test="${sessionScope.ocultarSeguro == 'NO'}">
 								<div class="col-md-2">
 									<label for="txtSeguroPantalla" class="form-label">Seguro</label> <input
 										id="txtSeguroPantalla" name="txtSeguroPantalla" type="number" onblur='forzarDosDecimales(this)'
@@ -377,50 +411,18 @@
 										class="form-control"  step="0.01" disabled value=<jsp:getProperty name="servicioCabecera" property="montoSeguro"></jsp:getProperty>> 
 								</div>
 								
-								<div class="col-md-2">
-									<label for="txtIvaPantalla" class="form-label">Iva</label> <input
+								</c:if>
+								
+								<c:if test="${sessionScope.ocultarIva == 'SI'}">
+								<input
 										id="txtIvaPantalla" name="txtIvaPantalla" type="number" onblur='forzarDosDecimales(this)'
-										class="form-control"  step="0.01" value=<jsp:getProperty name="servicioCabecera" property="alicIva"></jsp:getProperty>>   
-								</div>
-	
-	
-								<div class="col-md-2">
-									<label for="txtMontoIvaPantalla" class="form-label">M Iva</label>
-									<input id="txtMontoIvaPantalla" name="txtMontoIvaPantalla" type="number"
-										class="form-control"  disabled step="0.01" value=<jsp:getProperty name="servicioCabecera" property="montoIva"></jsp:getProperty>>
-								</div>
-							</div>
-							
-							
-							<%}	 else { %>
-							
-							
-							<div class="row">
-								<div class="col-md-2">
-									<label for="txtDescuentoPantalla" class="form-label">Descuento</label> <input
-										id="txtDescuentoPantalla" name="txtDescuentoPantalla" type="number" onblur='forzarDosDecimales(this)'
-										class="form-control"  step="0.01" value="0"/>
-								</div>
-	
-								<div class="col-md-2">
-									<label for="txtMontoDescuentoPantalla" class="form-label">M
-										Descuento</label> <input id="txtMontoDescuentoPantalla"
-										name="txtMontoDescuentoPantalla" type="number" class="form-control"
-										disabled  step="0.01" value="0" />
-								</div>
-	
-								<div class="col-md-2">
-									<label for="txtSeguroPantalla" class="form-label">Seguro</label> <input
-										id="txtSeguroPantalla" name="txtSeguroPantalla" type="number" onblur='forzarDosDecimales(this)'
-										class="form-control"  step="0.01"  value="0" />
-								</div>
-	
-	
-								<div class="col-md-2">
-									<label for="txtMontoSeguroPantalla" class="form-label">M Seguro</label>
-									<input id="txtMontoSeguroPantalla" name="txtMontoSeguroPantalla" type="number"
-										class="form-control"  disabled value="0"  step="0.01"/>
-								</div>
+										class="form-control d-none"  step="0.01" value="0"  />
+								
+								<input id="txtMontoIvaPantalla" name="txtMontoIvaPantalla" type="number"
+										class="form-control d-none"  disabled value="0"  step="0.01"/>
+																</c:if>
+								
+									<c:if test="${sessionScope.ocultarIva == 'NO'}">
 								
 								<div class="col-md-2">
 									<label for="txtIvaPantalla" class="form-label">Iva</label> <input
@@ -434,6 +436,103 @@
 									<input id="txtMontoIvaPantalla" name="txtMontoIvaPantalla" type="number"
 										class="form-control"  disabled value="0"  step="0.01"/>
 								</div>
+									</c:if>
+							</div>
+							
+							
+							<%}	 else { %>
+							
+							
+							<div class="row">
+							
+							<c:if test="${sessionScope.ocultarDto == 'SI'}">
+
+<div class="col-md-2">
+									<input
+										id="txtDescuentoPantalla" name="txtDescuentoPantalla" type="number" onblur='forzarDosDecimales(this)'
+										class="form-control d-none" disabled step="0.01" value="0"/>
+								</div>
+	
+								<div class="col-md-2">
+									 <input id="txtMontoDescuentoPantalla"
+										name="txtMontoDescuentoPantalla" type="number" class="form-control d-none"
+										disabled  step="0.01" value="0" />
+								</div>
+
+</c:if>
+
+<c:if test="${sessionScope.ocultarDto == 'NO'}">
+<div class="col-md-2">
+									<label for="txtDescuentoPantalla" class="form-label">Descuento</label> <input
+										id="txtDescuentoPantalla" name="txtDescuentoPantalla" type="number" onblur='forzarDosDecimales(this)'
+										class="form-control"  step="0.01" value="0"/>
+								</div>
+	
+								<div class="col-md-2">
+									<label for="txtMontoDescuentoPantalla" class="form-label">M
+										Descuento</label> <input id="txtMontoDescuentoPantalla"
+										name="txtMontoDescuentoPantalla" type="number" class="form-control"
+										disabled  step="0.01" value="0" />
+								</div>
+								
+								</c:if>
+							
+							
+								
+	<c:if test="${sessionScope.ocultarSeguro == 'SI'}">
+	
+								<div class="col-md-2">
+									<input 
+										id="txtSeguroPantalla" name="txtSeguroPantalla" type="number" onblur='forzarDosDecimales(this)'
+										class="form-control d-none"  step="0.01"  value=<jsp:getProperty name="servicioCabecera" property="alicSeguro"></jsp:getProperty>>
+								</div>
+	
+	
+								<div class="col-md-2">
+									<input id="txtMontoSeguroPantalla" name="txtMontoSeguroPantalla" type="number"
+										class="form-control d-none"  step="0.01" disabled value=<jsp:getProperty name="servicioCabecera" property="montoSeguro"></jsp:getProperty>> 
+								</div>
+								
+								</c:if>
+								<c:if test="${sessionScope.ocultarSeguro == 'NO'}">
+								<div class="col-md-2">
+									<label for="txtSeguroPantalla" class="form-label">Seguro</label> <input
+										id="txtSeguroPantalla" name="txtSeguroPantalla" type="number" onblur='forzarDosDecimales(this)'
+										class="form-control"  step="0.01"  value=<jsp:getProperty name="servicioCabecera" property="alicSeguro"></jsp:getProperty>>
+								</div>
+	
+	
+								<div class="col-md-2">
+									<label for="txtMontoSeguroPantalla" class="form-label">M Seguro</label>
+									<input id="txtMontoSeguroPantalla" name="txtMontoSeguroPantalla" type="number"
+										class="form-control"  step="0.01" disabled value=<jsp:getProperty name="servicioCabecera" property="montoSeguro"></jsp:getProperty>> 
+								</div>
+								
+								</c:if>
+									<c:if test="${sessionScope.ocultarIva == 'SI'}">
+								<input
+										id="txtIvaPantalla" name="txtIvaPantalla" type="number" onblur='forzarDosDecimales(this)'
+										class="form-control d-none"  step="0.01" value="0"  />
+								
+								<input id="txtMontoIvaPantalla" name="txtMontoIvaPantalla" type="number"
+										class="form-control d-none"  disabled value="0"  step="0.01"/>
+																</c:if>
+								
+									<c:if test="${sessionScope.ocultarIva == 'NO'}">
+								
+								<div class="col-md-2">
+									<label for="txtIvaPantalla" class="form-label">Iva</label> <input
+										id="txtIvaPantalla" name="txtIvaPantalla" type="number" onblur='forzarDosDecimales(this)'
+										class="form-control"  step="0.01" value="0"  />
+								</div>
+	
+	
+								<div class="col-md-2">
+									<label for="txtMontoIvaPantalla" class="form-label">M Iva</label>
+									<input id="txtMontoIvaPantalla" name="txtMontoIvaPantalla" type="number"
+										class="form-control"  disabled value="0"  step="0.01"/>
+								</div>
+									</c:if>
 							</div>
 							<%} %>
 							
