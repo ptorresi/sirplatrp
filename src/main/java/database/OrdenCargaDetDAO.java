@@ -162,9 +162,7 @@ private static final Logger log = Logger.getLogger(OrdenCargaDetDAO.class);
         }catch(SQLException e) {
         	log.error("Error al intentar guardar el detalle del despacho: " + e.getMessage() + "-" + e.getCause());
         }finally {
-        	if (ps != null) {
-                ps.close();
-            }
+        	Conex.close(ps);
             if(connTrans==null) {
 				Conex.close(cnn);
 			}

@@ -31,7 +31,7 @@ $(document).ready(function(){
 			url:'//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
 		},
 		ajax:{
-			url:'/sirpla-transporte/sirplaTransporteServletCamiones?accion=BUSCARCAMION&usuario=' + mnuIdUser + '&srh=',
+			url:'/sirpla-transporte/sirplaTransporteServletCamiones?accion=BUSCARCAMION&usuario=' + mnuIdUser,
 			dataSrc:''
 		},
 		columns: [

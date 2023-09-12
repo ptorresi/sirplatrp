@@ -77,6 +77,10 @@
 							href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=BAJA&usr=<%=usuariologin.getIdUsuario() %>&id=${OrdenesEnvio.idordencarga}"
 							id="btnBorrarOrden_${orderOd.count}"
 							data-bs-placement="top" title="Borrar"><i class="fa-solid fa-trash-can"></i></a>
+						 	<a type="button" class="btn btn-light"
+						 	href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=ENVIAR&usr=<%=usuariologin.getIdUsuario() %>&id=${OrdenesEnvio.idordencarga}"
+							id="btnEnviarOrden_${orderOd.count}"
+							data-bs-placement="top" title="Enviar"><i class="fa-solid fa-truck-fast"></i></a>
 						 </td>
 					</tr>
 					</c:forEach>

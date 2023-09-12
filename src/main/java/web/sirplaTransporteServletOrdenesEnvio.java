@@ -98,10 +98,8 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 			switch (accion) {
 			case "ALTADESPACHO":
 				try {
-					if(ServicioOrdenesDespacho.altaNuevoDespacho(req,resp,usuarioLogin)) {
-						ServicioOrdenesDespacho.listarOrdenesPendientes(req,resp,usuarioLogin);
-						
-					}
+					ServicioOrdenesDespacho.altaNuevoDespacho(req,resp,usuarioLogin);
+					
 				} catch (SQLException e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();

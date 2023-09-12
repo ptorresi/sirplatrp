@@ -30,7 +30,7 @@
 				url:'//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
 			},
 			ajax: {
-				url:'/sirpla-transporte/sirplaTransporteServletUbicacion?accion=GENERARLISTA&usuario=' + mnuIdUser + '&srh=',
+				url:'/sirpla-transporte/sirplaTransporteServletUbicacion?accion=GENERARLISTA&usuario=' + mnuIdUser ,
 				dataSrc:''
 				       
 	        },

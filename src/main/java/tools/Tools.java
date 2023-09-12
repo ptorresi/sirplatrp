@@ -59,6 +59,22 @@ public class Tools {
 	}
 	
 	
+	
+	public static java.sql.Date FormatearFecha(String fecha) throws ParseException {
+		
+		SimpleDateFormat formatoEntrada = new SimpleDateFormat("dd-MM-yyyy");
+		Date fechaDate=formatoEntrada.parse(fecha);
+		SimpleDateFormat formatoSalida = new SimpleDateFormat("yyyy-MM-dd");
+		String fechaSalida = formatoSalida.format(fechaDate);
+		
+		
+		
+		return java.sql.Date.valueOf((fechaSalida));
+		
+		
+	}
+	
+	
 	/**
 	 * Funcion que retorna el dia de hoy en tipo java.util.date
 	 * 

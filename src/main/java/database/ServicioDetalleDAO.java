@@ -46,6 +46,11 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 	private static final String BY_IDSERVICIO = Colecciones.servicioDet.IDSERVICIO + " = ? ";
 	private static final String BY_IDEMPRESA = Colecciones.servicioDet.IDEMPRESA + " = ? ";
 	
+	private static final String SQL_SE_ENTREGO = "UPDATE " + Colecciones.servicioDet.NOMBRE_TABLA 
+			+ " SET " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.SEDESPACHO + " = ? "
+			+ " WHERE " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID + " = ?";
+	
+	
 	
 	private static final String SQL_INSERT = 
 			"INSERT INTO " + Colecciones.servicioDet.NOMBRE_TABLA + " ( "
@@ -192,6 +197,39 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		return retorno;
 	}
 
+	public boolean SeDespacho(String idServDet) throws SQLException {
+		boolean retorno = false;
+		Connection cnn = null;
+		PreparedStatement ps = null;		
+		Integer registrosAfectados = 0;
+		
+		try {
+			cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);
+		
+			ps = cnn.prepareStatement(SQL_SE_ENTREGO);
+			ps.setBoolean(1, true);
+			ps.setString(2, idServDet);
+			
+			registrosAfectados = ps.executeUpdate();
+			
+			if(registrosAfectados>0) {
+				retorno = true;
+			}
+			
+		} catch (SQLException e) {
+			log.error("Error al indicar el despacho del registro de servicio detalle " + e.getMessage() + " " + e.getCause());
+			throw(e);
+		} finally {
+			Conex.close(ps);
+			if(connTrans==null) {
+				Conex.close(cnn);
+			}
+		}
+		
+		return retorno;
+		
+	}
+	
 	@Override
 	public boolean ModificarDatos(Object o, Usuario usuario) throws SQLException {
 		Connection cnn = null;

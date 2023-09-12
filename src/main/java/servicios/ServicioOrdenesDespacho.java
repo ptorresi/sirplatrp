@@ -5,6 +5,7 @@ import java.io.Serializable;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.SQLException;
+import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -141,7 +142,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 	}
 
 
-	public static boolean altaNuevoDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws SQLException, IOException {
+	public static void altaNuevoDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws SQLException, IOException {
 		boolean retorno = true;
 		JsonObject jDespacho = new JsonObject();
 		Connection cnn = Conex.getConnection(true);
@@ -167,7 +168,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 		// Grabo la cabecera
 		oD.AgregarDatos(ordenCarga, null);
 		if(ordenCarga.getIdordencarga()!=null) {
-			
+			int ia = 0;
 			//comienzo a grabar el detalle del envio
 			for(JsonElement detalle : detalleDespacho) {
 				JsonObject item = detalle.getAsJsonObject();
@@ -175,18 +176,20 @@ public class ServicioOrdenesDespacho implements Serializable {
 				
 				CargarValoresDetalle(ordenCargaDet, item, ordenCarga.getIdordencarga(), usuarioLogin);
 				odtD.AgregarDatos(ordenCargaDet, usuarioLogin);
+				
 				if(ordenCargaDet.getIdOrdenCargaDet()!=null) {
+					ia++;
+					log.debug(ia);
 					//Aqui tengo que actualizar la tabla bultos con el campo correspondiente a envio
-					ServicioBulto.agregarBultoADespacho(ordenCarga.getIdordencarga(), ordenCargaDet.getIdOrdenCargaDet(), ordenCargaDet.getIdBulto(), usuarioLogin, cnn);
+					ServicioBulto.agregarBultoADespacho(ordenCarga.getIdordencarga(), ordenCargaDet.getIdOrdenCargaDet(), ordenCargaDet.getIdBulto(), cnn);
 					// Y tengo que actualizar el detalle del servicio para indicar que el servicio
 					// esta en un despacho vinculado
-					if(actualizarDetalleConEnvio(ordenCargaDet.getIdServicioDet(),cnn,usuarioLogin)==0) {
+					actualizarDetalleConEnvio(ordenCargaDet.getIdServicioDet(),cnn,usuarioLogin);
 						//Aqui tengo que actualizar la cabecera de servicio para saber
 						//si todos los detalles del servicio fueron despachados
-						actualizarServicioConEnvio(ordenCargaDet.getIdServicio(),cnn, usuarioLogin);
+					actualizarServicioConEnvio(ordenCargaDet.getIdServicio(),cnn, usuarioLogin);
 						
 					
-					} 
 				}
 			}
 			
@@ -195,17 +198,19 @@ public class ServicioOrdenesDespacho implements Serializable {
 		} 
 			cnn.commit();
 			retorno=true;
+			
 		} catch (Exception e) {
 			cnn.rollback();
 			retorno=false;
 		} finally {
+			Tools.JsonGenerator(resp, retorno);
 			Conex.close(cnn);
 			
 		}
 		
 		
 				
-		return retorno;
+		
 	}
 
 	private static void actualizarServicioConEnvio(String idServicio, Connection cnn, Usuario usuarioLogin) throws SQLException  {
@@ -223,14 +228,16 @@ public class ServicioOrdenesDespacho implements Serializable {
 			if(cantBultosEnServicio == 0) {
 				serv.setEstadoDespacho("R");
 				log.debug("Se actualizo el estado del servicio a 'R'");
+				sD.ModificarDatos(serv, usuarioLogin);
 			} else {
-				if (serv.getCantidadBultos()>cantBultosEnServicio) {
+				if (serv.getCantidadBultos()>cantBultosEnServicio && serv.getEstadoDespacho()!="C") {
 					serv.setEstadoDespacho("C");
 					log.debug("Se actualizo el estado del servicio a 'C'");
+					sD.ModificarDatos(serv, usuarioLogin);
 				}
 				
 			}
-			sD.ModificarDatos(serv, usuarioLogin);
+			
 		
 		
 		} catch (SQLException e) {
@@ -252,17 +259,14 @@ public class ServicioOrdenesDespacho implements Serializable {
 		try {
 			if(cantBultosSinEntregar == 0) {
 				//Aqui actualizo el detalle del servicio
-				ServicioDet servDet = new ServicioDet();
+				
 				ServicioDetalleDAO sD = new ServicioDetalleDAO(cnn);
-				servDet.setIdServDet(idServicioDet);
-				servDet=(ServicioDet) sD.CargarClase(servDet, user);
-				servDet.setSeDespacho(true);
-				sD.ModificarDatos(servDet, user);
-			
-				log.debug("Se modifico el registro de detalle: " + servDet.toString());
+				if(sD.SeDespacho(idServicioDet){
+					log.debug("Se modifico el registro de detalle: " + idServicioDet);
+				}
 			}
 		} catch (SQLException e) {
-			throw new SQLException("No se pudo cargar la cantidad de bultos sin entregar");
+			throw (e);
 		}
 		return cantBultosSinEntregar;
 	}
@@ -316,7 +320,8 @@ public class ServicioOrdenesDespacho implements Serializable {
 	}
 
 
-	private static void CargarValoresCabecera(OrdenCarga ordenCarga, JsonObject cabeceraDespacho) {
+	private static void CargarValoresCabecera(OrdenCarga ordenCarga, JsonObject cabeceraDespacho) throws ParseException {
+		log.debug(cabeceraDespacho.toString());
 		ordenCarga.setIdmovil(cabeceraDespacho.get(Colecciones.OrdenCarga.ID_MOVIL).getAsString());
 		ordenCarga.setIdchofer(cabeceraDespacho.get(Colecciones.OrdenCarga.ID_CHOFER).getAsString());
 		ordenCarga.setCodigoordencarga(cabeceraDespacho.get(Colecciones.OrdenCarga.CODIGO_ORDENCARGA).getAsString());
@@ -324,7 +329,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 		ordenCarga.setModelo(cabeceraDespacho.get(Colecciones.OrdenCarga.MODELO).getAsString());
 		ordenCarga.setPatente(cabeceraDespacho.get(Colecciones.OrdenCarga.PATENTE).getAsString());
 		ordenCarga.setNrobien(cabeceraDespacho.get(Colecciones.OrdenCarga.NRO_BIEN).getAsString());
-		ordenCarga.setLlevasemi(cabeceraDespacho.get(Colecciones.OrdenCarga.LLEVA_SEMI).getAsBoolean());
+		ordenCarga.setLlevasemi(cabeceraDespacho.get(Colecciones.OrdenCarga.LLEVA_SEMI).getAsInt()==1?true:false);
 		ordenCarga.setIdmovilsemi(cabeceraDespacho.get(Colecciones.OrdenCarga.ID_MOVIL_SEMI).getAsString());
 		ordenCarga.setMarcasemi(cabeceraDespacho.get(Colecciones.OrdenCarga.MARCA_SEMI).getAsString());
 		ordenCarga.setModelosemi(cabeceraDespacho.get(Colecciones.OrdenCarga.MODELO_SEMI).getAsString());
@@ -333,7 +338,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 		ordenCarga.setNombrechofer(cabeceraDespacho.get(Colecciones.OrdenCarga.NOMBRE_CHOFER).getAsString());
 		ordenCarga.setFechacierre(null);
 		ordenCarga.setUsernameapertura(cabeceraDespacho.get(Colecciones.OrdenCarga.USERNAME_APERTURA).getAsString());
-		ordenCarga.setFechaapertura(Tools.DarFormatoFecha(cabeceraDespacho.get(Colecciones.OrdenCarga.FECHA_APERTURA).getAsString()));
+		ordenCarga.setFechaapertura(Tools.FormatearFecha(cabeceraDespacho.get(Colecciones.OrdenCarga.FECHA_APERTURA).getAsString()));
 		ordenCarga.setIdubicacionorigen(cabeceraDespacho.get(Colecciones.OrdenCarga.ID_UBICACION_ORIGEN).getAsString());
 		ordenCarga.setIdubicaciondestino(cabeceraDespacho.get(Colecciones.OrdenCarga.ID_UBICACION_DESTINO).getAsString());
 		ordenCarga.setCodubicacionorigen(cabeceraDespacho.get(Colecciones.OrdenCarga.COD_UBICACION_ORIGEN).getAsString());
@@ -344,7 +349,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 		ordenCarga.setNota(cabeceraDespacho.get(Colecciones.OrdenCarga.NOTA).getAsString());
 		ordenCarga.setPreciototaldeclarado(cabeceraDespacho.get(Colecciones.OrdenCarga.PRECIO_TOTAL_DECLARADO).getAsDouble());
 		ordenCarga.setPreciototalseguro(cabeceraDespacho.get(Colecciones.OrdenCarga.PRECIO_TOTAL_SEGURO).getAsDouble());
-		
+		log.debug(ordenCarga.toString());
 		
 	}
 

@@ -34,8 +34,8 @@ public class Conex {
         ds.setUrl(JDBC_URL);
         ds.setUsername(JDBC_USER);
         ds.setPassword(JDBC_PASSWORD);
-        ds.setInitialSize(0);
-        
+        //ds.setInitialSize(50);
+        ds.setMaxTotal(200);
         return ds;
                
     }

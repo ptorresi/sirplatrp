@@ -136,7 +136,7 @@ public class OrdenCargaDAO extends FuncionesConex implements Serializable {
 		
         
         try {
-		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+        	cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 		
 			ps=cnn.prepareStatement(SQL_INSERT);
 			
@@ -145,17 +145,16 @@ public class OrdenCargaDAO extends FuncionesConex implements Serializable {
 	        ps.setString(3, ordenCarga.getIdchofer());
 	        ps.setString(4, ordenCarga.getCodigoordencarga());
 	        ps.setString(5, ordenCarga.getMarca());
-	        ps.setString(5, ordenCarga.getModelo());
-	        ps.setString(6, ordenCarga.getPatente());
-	        ps.setString(7, ordenCarga.getNrobien());
-	        ps.setBoolean(8, ordenCarga.getLlevasemi());
-	        ps.setString(9, ordenCarga.getIdmovilsemi());
-	        ps.setString(10,ordenCarga.getMarcasemi());
-	        ps.setString(11, ordenCarga.getModelosemi());
-	        ps.setString(12, ordenCarga.getPatentesemi());
-	        ps.setString(13, ordenCarga.getNrobiensemi());
-	        ps.setString(14, ordenCarga.getNombrechofer());
-	        ps.setDate(15,ordenCarga.getFechacierre());
+	        ps.setString(6, ordenCarga.getModelo());
+	        ps.setString(7, ordenCarga.getPatente());
+	        ps.setString(8, ordenCarga.getNrobien());
+	        ps.setBoolean(9, ordenCarga.getLlevasemi());
+	        ps.setString(10, ordenCarga.getIdmovilsemi());
+	        ps.setString(11,ordenCarga.getMarcasemi());
+	        ps.setString(12, ordenCarga.getModelosemi());
+	        ps.setString(13, ordenCarga.getPatentesemi());
+	        ps.setString(14, ordenCarga.getNrobiensemi());
+	        ps.setString(15, ordenCarga.getNombrechofer());
 	        ps.setString(16, (usuario!=null?usuario.getUserName():ordenCarga.getUsernameapertura()));
 	        ps.setString(17, ordenCarga.getEstado());
 	        ps.setString(18, (usuario!=null?usuario.getEmpresa().getIdEmpresa():ordenCarga.getIdempresa()));
@@ -167,6 +166,7 @@ public class OrdenCargaDAO extends FuncionesConex implements Serializable {
 	        ps.setString(24, ordenCarga.getNota());
 	        ps.setDouble(25, ordenCarga.getPreciototaldeclarado());
 	        ps.setDouble(26, ordenCarga.getPreciototalseguro());
+	          
 	      
 			registrosAfectados=ps.executeUpdate();
 			
@@ -176,9 +176,7 @@ public class OrdenCargaDAO extends FuncionesConex implements Serializable {
 			}
         } finally {
             // Cerrar recursos (en este caso, el PreparedStatement y la conexión)
-            if (ps != null) {
-                ps.close();
-            }
+            Conex.close(ps);
             if(connTrans==null) {
 				Conex.close(cnn);
 			}
@@ -189,7 +187,7 @@ public class OrdenCargaDAO extends FuncionesConex implements Serializable {
 	
 
 	@Override
-	public boolean ModificarDatos(Object o, Usuario usuario) throws SQLException {
+	public boolean ModificarDatos(Object o, Usuario usuario)  {
 		Connection cnn = null;
 		PreparedStatement ps = null;		
 		Integer registrosAfectados = 0;
@@ -199,59 +197,59 @@ public class OrdenCargaDAO extends FuncionesConex implements Serializable {
 		//le casteo el objeto o de los parametros
 		ordenCarga = (OrdenCarga) o;
 		Boolean retorno = false;
-//		
-//		//si existe una conexxion transaccional 
-		cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);
+		//si existe una conexxion transaccional 
+		try {
+			cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);
+		
+			ps = cnn.prepareStatement(SQL_UPDATE);
+		    ps.setString(1, ordenCarga.getIdmovil());
+	        ps.setString(2, ordenCarga.getIdchofer());
+	        ps.setString(3, ordenCarga.getCodigoordencarga());
+	        ps.setString(4, ordenCarga.getMarca());
+	        ps.setString(5, ordenCarga.getModelo());
+	        ps.setString(6, ordenCarga.getPatente());
+	        ps.setString(7, ordenCarga.getNrobien());
+	        ps.setBoolean(8, ordenCarga.getLlevasemi());
+	        ps.setString(9, ordenCarga.getIdmovilsemi());
+	        ps.setString(10,ordenCarga.getMarcasemi());
+	        ps.setString(11, ordenCarga.getModelosemi());
+	        ps.setString(12, ordenCarga.getPatentesemi());
+	        ps.setString(13, ordenCarga.getNrobiensemi());
+	        ps.setString(14, ordenCarga.getNombrechofer());
+	        ps.setDate(15, ordenCarga.getFechacierre());
+	        ps.setString(16, ordenCarga.getUsernameapertura());
+	        ps.setString(17, ordenCarga.getUsernamecierre());
+	        ps.setString(18, ordenCarga.getEstado());
+	        ps.setString(19, ordenCarga.getIdempresa());
+	        ps.setDate(20, ordenCarga.getFechaapertura());
+	        ps.setString(21, ordenCarga.getIdubicacionorigen());
+	        ps.setString(22, ordenCarga.getIdubicaciondestino());
+	        ps.setString(23,ordenCarga.getCodubicacionorigen());
+	        ps.setString(24,ordenCarga.getCodubicaciondestino());
+	        ps.setString(25, ordenCarga.getNota());
+	        ps.setDouble(26, ordenCarga.getPreciototaldeclarado());
+	        ps.setDouble(27, ordenCarga.getPreciototalseguro());
+			
+	        ps.setString(1, ordenCarga.getIdordencarga()); 
+	     
+	        registrosAfectados = ps.executeUpdate();
+			
+			retorno=registrosAfectados>0?true:false;
+		
+			log.info("Se realizo la modificacion de la Orden de Transporte " + ordenCarga.toString());
+		
+		} catch (SQLException e) {
+			log.error("Error al modificar la orden de despacho: " + e.getMessage() + " " + e.getCause());
+			retorno = false;
+		} finally {
+			Conex.close(ps);
+			
+			if(connTrans==null) {
+				Conex.close(cnn);
+			}
+		}	
 		
 
-		ps = cnn.prepareStatement(SQL_UPDATE);
-		
-		
-        ps.setString(1, ordenCarga.getIdmovil());
-        ps.setString(2, ordenCarga.getIdchofer());
-        ps.setString(3, ordenCarga.getCodigoordencarga());
-        ps.setString(4, ordenCarga.getMarca());
-        ps.setString(5, ordenCarga.getModelo());
-        ps.setString(6, ordenCarga.getPatente());
-        ps.setString(7, ordenCarga.getNrobien());
-        ps.setBoolean(8, ordenCarga.getLlevasemi());
-        ps.setString(9, ordenCarga.getIdmovilsemi());
-        ps.setString(10,ordenCarga.getMarcasemi());
-        ps.setString(11, ordenCarga.getModelosemi());
-        ps.setString(12, ordenCarga.getPatentesemi());
-        ps.setString(13, ordenCarga.getNrobiensemi());
-        ps.setString(14, ordenCarga.getNombrechofer());
-        ps.setDate(15, ordenCarga.getFechacierre());
-        ps.setString(16, ordenCarga.getUsernameapertura());
-        ps.setString(17, ordenCarga.getUsernamecierre());
-        ps.setString(18, ordenCarga.getEstado());
-        ps.setString(19, ordenCarga.getIdempresa());
-        ps.setDate(20, ordenCarga.getFechaapertura());
-        ps.setString(21, ordenCarga.getIdubicacionorigen());
-        ps.setString(22, ordenCarga.getIdubicaciondestino());
-        ps.setString(23,ordenCarga.getCodubicacionorigen());
-        ps.setString(24,ordenCarga.getCodubicaciondestino());
-        ps.setString(25, ordenCarga.getNota());
-        ps.setDouble(26, ordenCarga.getPreciototaldeclarado());
-        ps.setDouble(27, ordenCarga.getPreciototalseguro());
-		
-        ps.setString(1, ordenCarga.getIdordencarga()); 
-        
-
-       
-        
-        registrosAfectados = ps.executeUpdate();
-		
-		retorno=registrosAfectados>0?true:false;
-		
-		Conex.close(ps);
-		
-		if(connTrans==null) {
-			Conex.close(cnn);
-		}
-//		
-		log.info("Se realizo la modificacion de la Orden de Transporte " + ordenCarga.toString());
-//		
 		return retorno;
 	}
         

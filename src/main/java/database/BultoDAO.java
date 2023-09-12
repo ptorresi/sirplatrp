@@ -61,6 +61,11 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			+ Colecciones.bultos.ID_SERVICIO + " , "
 			+ Colecciones.bultos.ID_UBICACION + " ) VALUES ( ?, ?, ?, ?, ?, ?, ? )";
 	
+	private static final String SQL_ENVIAR = "UPDATE " + Colecciones.bultos.NOMBRE_TABLA + " SET "
+			 + Colecciones.bultos.ID_ORDEN_CARGA + " = ?, "
+		     + Colecciones.bultos.ID_ORDEN_CARGA_DET + " = ? "
+		     + " WHERE " + Colecciones.bultos.ID + " = ?";
+	
 	private static final String SQL_UPDATE = "UPDATE " + Colecciones.bultos.NOMBRE_TABLA + " SET "
 	        + Colecciones.bultos.ID_EMPRESA + " = ?, "
 	        + Colecciones.bultos.ID_ORDEN_CARGA + " = ?, "
@@ -83,7 +88,8 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			+ " ON " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVICIO + " = " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ID
 			+ " WHERE " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_EMPRESA + " like ? "
 			+ " AND " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.SEDESPACHO + " = ? "
-			+ " AND " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.SEFRACCIONA + " = ? ";
+			+ " AND " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.SEFRACCIONA + " = ? "
+			+ " AND " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA + " is null ";
 	
 	private static final String BY_ID_BULTO = Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID + " = ?";
 	private static final String BY_ID_SERV = Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ID + " = ?";
@@ -131,6 +137,39 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 		
 	}
 
+	public boolean ModificarDatos(String IdBulto, String idDespacho, String idDespachoDet) {
+		boolean retorno = false;
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		Integer registrosAfectados = 0;
+		
+		try {
+			cnn	=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			ps=cnn.prepareStatement(SQL_ENVIAR);
+			
+			ps.setString(1, idDespacho);
+			ps.setString(2, idDespachoDet);
+			ps.setString(3, IdBulto);
+			
+			registrosAfectados = ps.executeUpdate();
+			
+			if(registrosAfectados>0) {
+				retorno=true;
+			}
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} finally{
+			Conex.close(ps);
+			if(connTrans==null) {
+				Conex.close(cnn);
+			}
+			
+		}
+		
+		return retorno;
+	}
+	
 	@Override
 	public boolean ModificarDatos(Object o, Usuario usuario) throws SQLException {
 		Connection cnn = null;
@@ -420,8 +459,10 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			ps = cnn.prepareStatement(SQL_COUNT + " WHERE " + BY_BULTOS_ID_SERV + " AND " + BY_SIN_DESPACHO );
 			ps.setString(1, idServicio);
 			rs = ps.executeQuery();
+			if(rs.next()) {
+				cantRegistros = rs.getInt("cantidad");	
+			}
 			
-			cantRegistros = rs.getInt("cantidad");
 			
 		} catch (SQLException e) {
 			log.error("Error al contar la cantidad de bultos sin entregar de un servicio");

@@ -84,6 +84,7 @@
 	  						data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#modalBusquedaUbicacion"
 							onclick="pasarTipoBusqueda('ORI')"
 						>Origen</button>
+						<button class="btn btn-outline-secondary" type="button" id="btnBlanquearOrigen"><i class="fa-solid fa-eraser"></i></button>
 					</div>	
 			    </div>
 			    <div class="col-md-6">
@@ -93,6 +94,7 @@
 	  					data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#modalBusquedaUbicacion"
 	  					onclick="pasarTipoBusqueda('DES')"
 	  					>Destino</button>
+	  					<button class="btn btn-outline-secondary" type="button" id="btnBlanquearDestino"><i class="fa-solid fa-eraser"></i></button>
 					</div>	
 			    </div>
 		    </div>
@@ -104,8 +106,9 @@
 		    			data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#modalBusquedaCamion"
 		    			onclick="pasarTipoBusquedaCamion('CAM')"
 						>Camion</button>
+						<button class="btn btn-outline-secondary" type="button" id="btnBlanquearCamion"><i class="fa-solid fa-eraser"></i></button>
 		    		</div>
-		    		<p id="datoCamion">Marca: Mercedes Benz - Modelo: 1114 - Nro.Motor: 123456487864352 - Nro.Chasis: 12345654846 - Patente: AA-542-KB</p>
+		    		<p class="text-primary" style="display: block ruby;font-size: 13px;" id="datoCamion"></p>
 		    	</div>
 		    	<div class="col-md-4">
 		    		<div class="input-group mb-3">
@@ -114,8 +117,9 @@
 		    			data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#modalBusquedaCamion"
 		    			onclick="pasarTipoBusquedaCamion('ACO')"
 		    			>Semi</button>
+		    			<button class="btn btn-outline-secondary" type="button" id="btnBlanquearSemi"><i class="fa-solid fa-eraser"></i></button>
 		    		</div>
-		    		<p id="datoSemi">Marca: Torresi - Modelo: ad44 - Tara:5000Kg - Nro.Chasis: 12345654846 - Patente: AA-542-KB</p>
+		    		<p class="text-primary" style="display: block ruby;font-size: 13px;" id="datoSemi"></p>
 		    	</div>
 		    	<div class="col-md-4">
 		    		<div class="input-group mb-3">
@@ -123,15 +127,49 @@
 		    			<button class="btn btn-outline-secondary" type="button" id="btnSelectChofer"
 		    			data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#BusquedaChoferesModal"
 		    			>Chofer</button>
+		    			<button class="btn btn-outline-secondary" type="button" id="btnBlanquearChofer"><i class="fa-solid fa-eraser"></i></button>
 		    		</div>
-		    		<p id="datoChofer">Nombre: Pablo - Apellido: Torresi - cel:01159758893 - mail: pmtorresi@gmail.com </p>
+		    		<p class="text-primary" style="display: block ruby;font-size: 13px;" id="datoChofer"></p>
 		    	</div>
 		    </div>
 		    <div class="row">
-		    	<div class="badge bg-primary text-wrap" style="width: 6rem;">
-				  <p id="cargaMax"></p>
-				</div>
-		    	<div class="d-grid gap-2 d-md-flex justify-content-md-end">
+		    	
+		    	<div class="col-md-3 border border-2 rounded-2 bg-light p-1 mb-1" >
+		    		<strong>
+    					<label class="col-xxl-12">Carga Max.(Kg):</label>
+    					<p style="display: block ruby; font-size: 16px; font-weight: bold; color: blue;" id="cargaMax"></p>
+					</strong>
+    			
+		    	</div>
+		    	<div class="col-md-3 border border-2 rounded-2 bg-light p-1 mb-1">
+		    		<strong>
+    					<label class="col-xxl-12">Carga Tot.(Kg):</label>
+    					<p style="display: block ruby; font-size: 16px; font-weight: bold; color: green;" id="cargaTot"></p>
+					</strong>
+    			
+		    	</div>
+		    	
+		    	<div class="col-md-3 border border-2 rounded-2 bg-light p-1 mb-1">
+		    		<strong>
+    					<label class="col-xxl-12">Tot. Declarado:</label>
+    					<p style="display: block ruby; font-size: 16px; font-weight: bold; color: green;" id="lblTotDeclarado"></p>
+					</strong>
+    			
+		    	</div>
+		    	
+		    	<div class="col-md-3 border border-2 rounded-2 bg-light p-1 mb-1">
+		    		<strong>
+    					<label class="col-xxl-12">Tot. Seguro:</label>
+    					<p style="display: block ruby; font-size: 16px; font-weight: bold; color: green;" id="lblTotSeguro"></p>
+					</strong>
+    			
+		    	</div>
+			
+					  
+		    		    	
+		    	<div class="d-grid gap-2 d-md-flex justify-content-md-end mt-1">
+			    
+		    	
 	  				<button class="btn btn-primary me-md-1" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalBusquedaBultos" onclick="armarListaBultos()"><i class="fa-solid fa-dolly"></i></button>
 	  				<button class="btn btn-primary me-md-1" type="button"class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalBusquedaServicio" onclick="armarListaServicios()"><i class="fa-solid fa-cart-flatbed"></i></button>
 	  				<button class="btn btn-primary me-md-1" type="button" onclick="exportToExcel()"><i class="fa-solid fa-table"></i></button>
@@ -181,6 +219,8 @@
 		<!-- Vinculo de responsive Datatables -->
 	<script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
 	
+	<!-- Vinculo de sweetAlert -->
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 			
 </body>
 </html>
