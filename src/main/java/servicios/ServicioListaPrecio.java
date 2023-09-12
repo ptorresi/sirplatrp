@@ -55,9 +55,8 @@ public class ServicioListaPrecio implements Serializable {
 		session.setAttribute("usuario", usuarioLogin);
 		req.setAttribute("listaPrecios", cargarListaPrecio(usuarioLogin)) ;
 		
-		session.setAttribute("ocultarDto", ServicioConfiguracion.dondeSeMuestra(Colecciones.DESCUENTO,usuarioLogin)=="LP"?"NO":"SI");
-		session.setAttribute("ocultarSeguro", ServicioConfiguracion.dondeSeMuestra(Colecciones.SEGURO, usuarioLogin)=="LP"?"NO":"SI");
-		session.setAttribute("ocultarIva",  ServicioConfiguracion.dondeSeMuestra(Colecciones.IVA, usuarioLogin)=="LP"?"NO":"SI");
+		session.setAttribute("ocultarSeguroLP", ServicioConfiguracion.dondeSeMuestra(Colecciones.SEGURO, usuarioLogin)=="LP"?"NO":"SI");
+		session.setAttribute("ocultarIvaLP",  ServicioConfiguracion.dondeSeMuestra(Colecciones.IVA, usuarioLogin)=="LP"?"NO":"SI");
 		
 		try {
 			req.getRequestDispatcher("listaPrecio.jsp").forward(req, resp);

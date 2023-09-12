@@ -769,6 +769,15 @@ private static void mostrarServicioEnEdit(HttpServletRequest req, HttpServletRes
 	req.setAttribute("attribDestino", destino);
 	req.setAttribute("idUbicacionOrigen",origen.getUsuario().getUbicacion().getIdUbicacion());
 	req.setAttribute("idUbicacionDestino", destino.getUsuario().getUbicacion().getIdUbicacion());
+	session.setAttribute("ocultarDto", ServicioConfiguracion.dondeSeMuestra(Colecciones.DESCUENTO,usuarioLogin)=="TO"?"NO":"SI");
+	session.setAttribute("ocultarSeguro", ServicioConfiguracion.dondeSeMuestra(Colecciones.SEGURO, usuarioLogin)=="TO"?"NO":"SI");
+	session.setAttribute("ocultarIva",  ServicioConfiguracion.dondeSeMuestra(Colecciones.IVA, usuarioLogin)=="TO"?"NO":"SI");
+	
+	
+	session.setAttribute("ocultarDtoD", ServicioConfiguracion.dondeSeMuestra(Colecciones.DESCUENTO,usuarioLogin)=="DE"?"NO":"SI");
+	session.setAttribute("ocultarSeguroD", ServicioConfiguracion.dondeSeMuestra(Colecciones.SEGURO, usuarioLogin)=="DE"?"NO":"SI");
+	session.setAttribute("ocultarIvaD",  ServicioConfiguracion.dondeSeMuestra(Colecciones.IVA, usuarioLogin)=="TO"?"DE":"SI");
+	req.setAttribute("ocultarDtoDe", ServicioConfiguracion.dondeSeMuestra(Colecciones.DESCUENTO,usuarioLogin)=="DE"?"NO":"SI");
 	
 	try {
 		req.getRequestDispatcher("nuevoservice.jsp").forward(req, resp);
@@ -904,10 +913,10 @@ public static void nuevoServicio(HttpServletRequest req, HttpServletResponse res
 	session.setAttribute("ocultarDtoD", ServicioConfiguracion.dondeSeMuestra(Colecciones.DESCUENTO,usuarioLogin)=="DE"?"NO":"SI");
 	session.setAttribute("ocultarSeguroD", ServicioConfiguracion.dondeSeMuestra(Colecciones.SEGURO, usuarioLogin)=="DE"?"NO":"SI");
 	session.setAttribute("ocultarIvaD",  ServicioConfiguracion.dondeSeMuestra(Colecciones.IVA, usuarioLogin)=="TO"?"DE":"SI");
+	req.setAttribute("ocultarDtoDe", ServicioConfiguracion.dondeSeMuestra(Colecciones.DESCUENTO,usuarioLogin)=="DE"?"NO":"SI");
 	
 	try {
 		req.getRequestDispatcher("nuevoservice.jsp").forward(req, resp);
-		req.getRequestDispatcher("WEB-INF/modales/modalServicioDet.jsp").forward(req, resp);
 		
 	} catch (ServletException | IOException e) {
 		log.error("Error al intentar mostrar la lista de servicio " 
