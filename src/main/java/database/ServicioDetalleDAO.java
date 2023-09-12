@@ -91,39 +91,40 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 					+ " ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )";
 
 	private static final String SQL_UPDATE = 
-			"UPDATE " + Colecciones.servicioDet.NOMBRE_TABLA 
-			+ " SET " + Colecciones.servicioDet.IDSERVICIO  + " = ? , " // "idservicio";
-					+ Colecciones.servicioDet.LINEADETALLE  + " = ? , " //"lineadetalle";
-					+ Colecciones.servicioDet.CANTIDAD  + " = ? , " //"cantidad";
-					+ Colecciones.servicioDet.REFERENCIA  + " = ? , " //"referencia";
-					+ Colecciones.servicioDet.DESCRIPCIONENVIO  + " = ? , " //"descripcionenvio";
-					+ Colecciones.servicioDet.VALORDECLARADO + " = ? , " //"valordeclarado";
-					+ Colecciones.servicioDet.PESO + " = ? , " //"peso";
-					+ Colecciones.servicioDet.LARGO  + " = ? , " // "largo";
-					+ Colecciones.servicioDet.ANCHO  + " = ? , " // "ancho";
-					+ Colecciones.servicioDet.ALTO  + " = ? , " // "alto";
-					+ Colecciones.servicioDet.VOLUMEN  + " = ? , " // "volumen";
-					+ Colecciones.servicioDet.IDLISTAPRECIO  + " = ? , " // "idlistaprecio";
-					+ Colecciones.servicioDet.PRECIOENVIO  + " = ? , " // "precioenvio";
-					+ Colecciones.servicioDet.PORCENTAJESEGURO  + " = ? , " // "porcentajeseguro";
-					+ Colecciones.servicioDet.MONTOSEGURO  + " = ? , " // "montoseguro";
-					+ Colecciones.servicioDet.PORCENTAJEDTO  + " = ? , " // "porcentajedto";
-					+ Colecciones.servicioDet.MONTODESCUENTO  + " = ? , " // "montodescuento";
-					+ Colecciones.servicioDet.MONTOTOTAL  + " = ? , " // "montototal";
-					+ Colecciones.servicioDet.SEDESPACHO  + " = ? , " // "sedespacho";
-					+ Colecciones.servicioDet.SECOBRO  + " = ? , " // "secobro";
-					+ Colecciones.servicioDet.IDEMPRESA  + " = ? , " // "idempresa";
-					+ Colecciones.servicioDet.ID_LISTA_POR_PESO  + " = ? , " // "idlistapeso";
-					+ Colecciones.servicioDet.ID_LISTA_POR_VOLUMEN  + " = ? , " // "idlistavol";
-					+ Colecciones.servicioDet.ID_LISTA_POR_VALOR  + " = ? , " // "idlistavalor";
-					+ Colecciones.servicioDet.PRECIO_POR_PESO  + " = ? , " // "preciopeso";
-					+ Colecciones.servicioDet.PRECIO_POR_VOLUMEN  + " = ? , " // "preciovol";
-     				+ Colecciones.servicioDet.CANTIDAD_BULTOS  + " = ? , " // "preciovol";
-					+ Colecciones.servicioDet.PRECIO_POR_VALOR  + " = ? , " // "preciovalor";
-					+ Colecciones.servicioDet.MONTOMANUAL + " = ? , " 
-					+ Colecciones.servicioDet.PORCENTAJEIVA + " = ? , " 
-					+ Colecciones.servicioDet.MONTOIVA + " = ?  " 
-					+ " WHERE " + Colecciones.servicioDet.ID + " = ?";					 
+		    "UPDATE " + Colecciones.servicioDet.NOMBRE_TABLA + 
+		    " SET " +
+		    Colecciones.servicioDet.IDSERVICIO  + " = ?, " +
+		    Colecciones.servicioDet.LINEADETALLE  + " = ?, " +
+		    Colecciones.servicioDet.CANTIDAD  + " = ?, " +
+		    Colecciones.servicioDet.REFERENCIA  + " = ?, " +
+		    Colecciones.servicioDet.DESCRIPCIONENVIO  + " = ?, " +
+		    Colecciones.servicioDet.VALORDECLARADO + " = ?, " +
+		    Colecciones.servicioDet.PESO + " = ?, " +
+		    Colecciones.servicioDet.LARGO  + " = ?, " +
+		    Colecciones.servicioDet.ANCHO  + " = ?, " +
+		    Colecciones.servicioDet.ALTO  + " = ?, " +
+		    Colecciones.servicioDet.VOLUMEN  + " = ?, " +
+		    Colecciones.servicioDet.IDLISTAPRECIO  + " = ?, " +
+		    Colecciones.servicioDet.PRECIOENVIO  + " = ?, " +
+		    Colecciones.servicioDet.PORCENTAJESEGURO  + " = ?, " +
+		    Colecciones.servicioDet.MONTOSEGURO  + " = ?, " +
+		    Colecciones.servicioDet.PORCENTAJEDTO  + " = ?, " +
+		    Colecciones.servicioDet.MONTODESCUENTO  + " = ?, " +
+		    Colecciones.servicioDet.MONTOTOTAL  + " = ?, " +
+		    Colecciones.servicioDet.SEDESPACHO  + " = ?, " +
+		    Colecciones.servicioDet.SECOBRO  + " = ?, " +
+		    Colecciones.servicioDet.IDEMPRESA  + " = ?, " +
+		    Colecciones.servicioDet.ID_LISTA_POR_PESO  + " = ?, " +
+		    Colecciones.servicioDet.ID_LISTA_POR_VOLUMEN  + " = ?, " +
+		    Colecciones.servicioDet.ID_LISTA_POR_VALOR  + " = ?, " +
+		    Colecciones.servicioDet.PRECIO_POR_PESO  + " = ?, " +
+		    Colecciones.servicioDet.PRECIO_POR_VOLUMEN  + " = ?, " +
+		    Colecciones.servicioDet.CANTIDAD_BULTOS  + " = ?, " +
+		    Colecciones.servicioDet.PRECIO_POR_VALOR  + " = ?, " +
+		    Colecciones.servicioDet.MONTOMANUAL + " = ?, " +
+		    Colecciones.servicioDet.PORCENTAJEIVA + " = ?, " +
+		    Colecciones.servicioDet.MONTOIVA + " = ? " +
+		    "WHERE " + Colecciones.servicioDet.ID + " = ?";
 
 	private static final String SQL_DELETE = 
 			"DELETE FROM " + Colecciones.servicioDet.NOMBRE_TABLA
@@ -373,7 +374,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 		
 		ps=cnn.prepareStatement(SQL_BASE + " WHERE "  + BY_ID );
-		ps.setString(1, servicioDet.getIdServDet());
+		ps.setString(1, servicioDet.getIdServicio());
 		rs=ps.executeQuery();
 		
 		while(rs.next()) {
@@ -551,5 +552,5 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		sd.setPorcentajeiva(rs.getDouble(Colecciones.servicioDet.PORCENTAJEIVA));
 		sd.setPreciomanual(rs.getDouble(Colecciones.servicioDet.MONTOMANUAL));
 	}
-
+///pruebo si sube este archivo
 }

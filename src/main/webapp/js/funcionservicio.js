@@ -1145,7 +1145,7 @@ async function altaNuevoServicio(){
 				det.alto = element.alto;
 				det.volumen = element.volumen;
 				det.idlistaprecio = element.idListaPrecio;
-				det.precioenvio = element.precioEnvio;
+                det.precioenvio = element.precioEnvio !== undefined ? element.precioEnvio : element.total;
 				det.porcentajeseguro = element.porcentajeSeguro;
 				det.montoseguro = element.montoSeguro;
 				det.porcentajedto = element.porcentajeDto;
