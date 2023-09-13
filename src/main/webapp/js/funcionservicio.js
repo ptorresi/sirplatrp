@@ -1225,9 +1225,9 @@ function alCargar() {
         obj["tmag"] = obj["referencia"];
         delete obj["referencia"];
       }
-      if ("precioEnvio" in obj) {
-        obj["total"] = obj["precioEnvio"];
-        delete obj["precioEnvio"];
+      if ("montoTotal" in obj) {
+        obj["total"] = obj["montoTotal"];
+        delete obj["montoTotal"];
       }
       
       if ("precioPeso" in obj) {

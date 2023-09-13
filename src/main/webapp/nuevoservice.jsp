@@ -834,25 +834,25 @@ table td, table th {
 							<!-- tambien esto de lista de precio, cuando se agregue javascript agregarle cual es la lista llamada -->
 							<div class="row">
 
-								<c:if test="${sessionScope.ocultarDtoD == 'SI'}">
+<%-- 								<c:if test="${sessionScope.ocultarDtoD == 'SI'}"> --%>
 
-									<div class="col-md-2">
-										<label for="txtDescuento" class="form-label d-none">Descuento</label>
-										<input id="txtDescuento" name="txtDescuento" type="number"
-											value="0" class="form-control d-none" />
-									</div>
+<!-- 									<div class="col-md-2"> -->
+<!-- 										<label for="txtDescuento" class="form-label d-none">Descuento</label> -->
+<!-- 										<input id="txtDescuento" name="txtDescuento" type="number" -->
+<!-- 											value="0" class="form-control d-none" /> -->
+<!-- 									</div> -->
 
-									<div class="col-md-2">
-										<label for="txtMontoDescuento" class="form-label d-none">M
-											Descuento</label> <input id="txtMontoDescuento"
-											name="txtMontoDescuento" type="number" class="form-control d-none"
-											value="0"/>
-									</div>
+<!-- 									<div class="col-md-2"> -->
+<!-- 										<label for="txtMontoDescuento" class="form-label d-none">M -->
+<!-- 											Descuento</label> <input id="txtMontoDescuento" -->
+<!-- 											name="txtMontoDescuento" type="number" class="form-control d-none" -->
+<!-- 											value="0"/> -->
+<!-- 									</div> -->
 
-								</c:if>
+<%-- 								</c:if> --%>
 
 
-								<c:if test="${sessionScope.ocultarDtoD == 'NO'}">
+<%-- 								<c:if test="${sessionScope.ocultarDtoD == 'NO'}"> --%>
 
 									<div class="col-md-2">
 								<label for="txtDescuento" class="form-label">Descuento</label> <input
@@ -863,33 +863,33 @@ table td, table th {
 							<div class="col-md-2">
 								<label for="txtMontoDescuento" class="form-label">M
 									Descuento</label> <input id="txtMontoDescuento"
-									name="txtMontoDescuento" type="number" class="form-control" value="0"/>
+									name="txtMontoDescuento" type="number" class="form-control" disabled value="0"/>
 							</div>
 
-								</c:if>
+<%-- 								</c:if> --%>
 
 
-								<c:if test="${sessionScope.ocultarSeguroD == 'SI'}">
+<%-- 								<c:if test="${sessionScope.ocultarSeguroD == 'SI'}"> --%>
 
 
-									<div class="col-md-2">
-										<label for="txtSeguro" class="d-none form-label">Seguro</label>
-										<input id="txtSeguro" name="txtSeguro" type="number" value="0"
-											class="form-control d-none" />
-									</div>
+<!-- 									<div class="col-md-2"> -->
+<!-- 										<label for="txtSeguro" class="d-none form-label">Seguro</label> -->
+<!-- 										<input id="txtSeguro" name="txtSeguro" type="number" value="0" -->
+<!-- 											class="form-control d-none" /> -->
+<!-- 									</div> -->
 
 
-									<div class="col-md-2">
-										<label for="txtMontoSeguro" class="d-none form-label ">M
-											Seguro</label> <input id="txtMontoSeguro" name="txtMontoSeguro"
-											type="number" class="d-none form-control" disabled value="0" />
-									</div>
+<!-- 									<div class="col-md-2"> -->
+<!-- 										<label for="txtMontoSeguro" class="d-none form-label ">M -->
+<!-- 											Seguro</label> <input id="txtMontoSeguro" name="txtMontoSeguro" -->
+<!-- 											type="number" class="d-none form-control" disabled value="0" /> -->
+<!-- 									</div> -->
 
 
-								</c:if>
+<%-- 								</c:if> --%>
 
 
-								<c:if test="${sessionScope.ocultarSeguroD == 'NO'}">
+<%-- 								<c:if test="${sessionScope.ocultarSeguroD == 'NO'}"> --%>
 
 
 									<div class="col-md-2">
@@ -906,26 +906,26 @@ table td, table th {
 									</div>
 
 
-								</c:if>
+<%-- 								</c:if> --%>
 
-								<c:if test="${sessionScope.ocultarIvaD == 'SI'}">
-
-
-									<div class="col-md-2">
-										<label for="txtIva" class="form-label d-none">Iva</label> <input
-											id="txtIva" name="txtIva" type="number" class="d-none form-control"
-											value="0" />
-									</div>
+<%-- 								<c:if test="${sessionScope.ocultarIvaD == 'SI'}"> --%>
 
 
-									<div class="col-md-2">
-										<label for="txtMontoIva" class="form-label d-none">M
-											Iva</label> <input id="txtMontoIva" name="txtMontoIva" type="number"
-											class="form-control d-none" disabled value="0" />
-									</div>
-								</c:if>
+<!-- 									<div class="col-md-2"> -->
+<!-- 										<label for="txtIva" class="form-label d-none">Iva</label> <input -->
+<!-- 											id="txtIva" name="txtIva" type="number" class="d-none form-control" -->
+<!-- 											value="0" /> -->
+<!-- 									</div> -->
 
-								<c:if test="${sessionScope.ocultarIvaD == 'NO'}">
+
+<!-- 									<div class="col-md-2"> -->
+<!-- 										<label for="txtMontoIva" class="form-label d-none">M -->
+<!-- 											Iva</label> <input id="txtMontoIva" name="txtMontoIva" type="number" -->
+<!-- 											class="form-control d-none" disabled value="0" /> -->
+<!-- 									</div> -->
+<%-- 								</c:if> --%>
+
+<%-- 								<c:if test="${sessionScope.ocultarIvaD == 'NO'}"> --%>
 
 
 									<div class="col-md-2">
@@ -940,7 +940,7 @@ table td, table th {
 											id="txtMontoIva" name="txtMontoIva" type="number"
 											class="form-control" disabled value="0" />
 									</div>
-								</c:if>
+<%-- 								</c:if> --%>
 
 
 							</div>
