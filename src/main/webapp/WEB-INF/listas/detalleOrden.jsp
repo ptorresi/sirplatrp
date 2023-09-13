@@ -22,6 +22,8 @@
 					<th>Cantidad</th>
 					<th>Descripcion</th>
 					<th>Peso</th>
+					<th hidden='true'>Volumen</th>
+					<th hidden='true'>idServicio</th>
 					<th hidden='true'>SeDespacho</th>
 					<th>Servicio</th>
 					<th>Fecha</th>
@@ -30,8 +32,9 @@
 					<th hidden='true'>domicilio</th>
 					<th hidden='true'>seFracciona</th>
 					<th>Valor</th>
-					<th>Monto</th>
+					<th hidden='true'>Monto</th>
 					<th>Seguro</th>
+					<th hidden='true'>idServicioDet</th>
 					<th>Acciones</th>
 					
 				</tr>

@@ -224,6 +224,8 @@ async function cargarBultosDelServicio(idServicio){
 			item.cantidad,
 			item.descripcion,
 			item.peso,
+			item.volumen,
+			item.idServicio,
 			item.sedespacho,
 			item.nroServicio,
 			item.fechaSolicitud,
@@ -233,8 +235,8 @@ async function cargarBultosDelServicio(idServicio){
 			item.seFracciona,
 			item.valorDeclarado,
 			item.montoTotal,
-			item.montoSeguro
-			
+			item.montoSeguro,
+			item.idServicioDet
 			];
 	//		
 			arrayListaPrincipal.push(arrayBulto);
@@ -257,19 +259,24 @@ async function cargarBultosDelServicio(idServicio){
 function seleccionarBulto(idBulto) {
     const bultoSeleccionado = arrayListaBultos.find(bulto => bulto[0] === idBulto);
 
+	console.log(bultoSeleccionado);
+	
     if (bultoSeleccionado) {
 
         const index = arrayListaBultos.indexOf(bultoSeleccionado);
         arrayListaBultos.splice(index, 1);
         arrayListaPrincipal.push(bultoSeleccionado);
+        
+        console.log(arrayListaPrincipal);
+        
         //Acumulo peso
         cargaTotal += bultoSeleccionado[3];
         lblcargaTot.textContent = cargaTotal;
         //Acumulo el valor declarado
-       	totalDeclarado += (bultoSeleccionado[11]!=null?Number(bultoSeleccionado[11]):0);
+       	totalDeclarado += (bultoSeleccionado[13]!=null?Number(bultoSeleccionado[13]):0);
        	lblTotDeclarado.textContent = totalDeclarado;
        	//Acumulo el monto del seguro
-       	totalSeguro += (bultoSeleccionado[13]!=null?Number(bultoSeleccionado[13]):0);       	
+       	totalSeguro += (bultoSeleccionado[15]!=null?Number(bultoSeleccionado[15]):0);       	
        	lblTotSeguro.textContent=totalSeguro; 
         
         actualizarTablas();
@@ -301,6 +308,8 @@ if (principalTablaElement) {
 	        { title: 'Cantidad', visible: true },
 	        { title: 'Descripcion', visible: true },
 	        { title: 'Peso', visible: true },
+	        { title: 'Volumen', visible: false},
+	        { title: 'idServicio', visible: false},
 	        { title: 'Sedespacho', visible: false },
 	        { title: 'Servicio', visible: true },
 	        { title: 'Fecha', visible: true },
@@ -309,8 +318,9 @@ if (principalTablaElement) {
 	        { title: 'domicilio', visible: false },
 	        { title: 'seFracciona', visible: false },
 	        { title: 'Valor', visible:true},
-	        { title: 'Monto', visible: true},
-	        { title: 'Seguro', visible:true}, 
+	        { title: 'Monto', visible: false},
+	        { title: 'Seguro', visible:true},
+	        { title: 'idServicioDet', visible:false},
 	        { title: 'Acciones', visible:true,
 	        	render: function(data, type, row, meta) {
 			                return "<button type='button' class='btn btn-light' "
@@ -473,6 +483,8 @@ async function armarListaBultos(){
 			item.cantidad,
 			item.descripcion,
 			item.peso,
+			item.volumen,
+			item.idServicio,
 			item.sedespacho,
 			item.nroServicio,
 			item.fechaSolicitud,
@@ -482,7 +494,8 @@ async function armarListaBultos(){
 			item.seFracciona,
 			item.valorDeclarado,
 			item.montoTotal,
-			item.montoSeguro
+			item.montoSeguro,
+			item.idServicioDet
 			
 			];
 	//		
@@ -504,6 +517,8 @@ async function armarListaBultos(){
 			        { title: 'Cantidad', visible: true },
 			        { title: 'Descripcion', visible: true },
 			        { title: 'Peso', visible: true },
+			        { title: 'Volumen', visible: false},
+			        { title: 'idServicio', visible:false},
 			        { title: 'Sedespacho', visible: false },
 			        { title: 'Servicio', visible: true },
 			        { title: 'Fecha', visible: true },
@@ -513,7 +528,8 @@ async function armarListaBultos(){
 			        { title: 'seFracciona', visible: false },
 			        { title: 'Valor', visible:false},
 	        		{ title: 'Monto', visible: false},
-	        		{ title: 'Seguro', visible:false}              
+	        		{ title: 'Seguro', visible:false},
+	        		{ title: 'idServicioDet', visible:false}              
 			    ],
 			    
 			    data: arrayListaBultos
@@ -536,7 +552,7 @@ async function armarListaBultos(){
 function borrarEnvio(idBulto){
 	
 	 const bultoSeleccionado = arrayListaPrincipal.find(bulto => bulto[0] === idBulto);
-		if(bultoSeleccionado[10]===1){
+		if(bultoSeleccionado[12]===1){
 			if (bultoSeleccionado) {
 	        	const index = arrayListaPrincipal.indexOf(bultoSeleccionado);
 	        	arrayListaPrincipal.splice(index, 1);
@@ -545,23 +561,23 @@ function borrarEnvio(idBulto){
 	        	cargaTotal -= bultoSeleccionado[3]
 	        	lblcargaTot.textContent = cargaTotal;
 	        	
-	        	totalDeclarado -= bultoSeleccionado[11];
+	        	totalDeclarado -= bultoSeleccionado[13];
 	        	lblTotDeclarado.textContent = totalDeclarado;
 	        	
-	        	totalSeguro -= bultoSeleccionado[13];
+	        	totalSeguro -= bultoSeleccionado[15];
 	        	lblTotSeguro.textContent = totalSeguro;
 	        }
 		} else {
-			let nroServicio = bultoSeleccionado[5];
+			let nroServicio = bultoSeleccionado[7];
 			arrayListaPrincipal.forEach(e =>{
-				if(e[5]=== nroServicio){
+				if(e[7]=== nroServicio){
 					cargaTotal -= e[3];
 					lblcargaTot.textContent = cargaTotal;	
 					
-					totalDeclarado -= e[11];
+					totalDeclarado -= e[13];
 					lblTotDeclarado.textContent=totalDeclarado;
 					
-					totalSeguro -= e[13];
+					totalSeguro -= e[15];
 					lblTotSeguro.textContent=totalSeguro;
 				}
 				
@@ -658,16 +674,19 @@ function ConstruirArrayDeObjetos(r){
 		detalleLista.cantidad =	item[1],
 		detalleLista.descripcion = item[2],
 		detalleLista.peso =	item[3],
-		detalleLista.sedespacho = item[4],
-		detalleLista.nroServicio = item[5],
-		detalleLista.fechaSolicitud = item[6],
-		detalleLista.nombreClienteDestino =	item[7],
-		detalleLista.apellidoClienteDestino = item[8],
-		detalleLista.domicilioClienteDestino = item[9],
-		detalleLista.seFracciona = item[10],
-		detalleLista.valorDeclarado = item[11],
-		detalleLista.montoTotal = item[12],
-		detalleLista.montoSeguro = item[13]
+		detalleLista.volumen = item[4],
+		detalleLista.idServicio = item[5],
+		detalleLista.sedespacho = item[6],
+		detalleLista.nroServicio = item[7],
+		detalleLista.fechaSolicitud = item[8],
+		detalleLista.nombreClienteDestino =	item[9],
+		detalleLista.apellidoClienteDestino = item[10],
+		detalleLista.domicilioClienteDestino = item[11],
+		detalleLista.seFracciona = item[12],
+		detalleLista.valorDeclarado = item[13],
+		detalleLista.montoTotal = item[14],
+		detalleLista.montoSeguro = item[15],
+		detalleLista.idServicioDet = item[16]
 		
 		lista.push(detalleLista);	
 		

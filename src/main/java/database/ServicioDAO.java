@@ -60,6 +60,10 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				+ " FROM " + Colecciones.servicio.NOMBRE_TABLA;
 		
 		
+		private static final String SQL_SE_DESPACHO = "UPDATE " + Colecciones.servicio.NOMBRE_TABLA 
+				+ " SET " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ESTADODESPACHO + " = ? "
+				+ " WHERE " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ID + " = ?";
+		
 		private static final String BY_FECHASERVICIO = Colecciones.servicio.FECHA_SERVICIO + " = ? " ;
 		private static final String BY_IDCLIENTEREMITE = Colecciones.servicio.IDCLIENTEREMITE + " = ? ";
 		private static final String BY_NROSERVICIO = Colecciones.servicio.NROSERVICIO + " = ? ";		
@@ -373,6 +377,35 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			}
 			
 			return (Object) servicio;
+		}
+		
+		public boolean cambiarEstado(String id, String estado) throws SQLException {
+			boolean retorno = false;
+			Connection cnn = null;
+			PreparedStatement ps = null;
+			int registrosAfectados = 0;
+			
+			try {
+				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+				ps = cnn.prepareStatement(SQL_SE_DESPACHO);
+				ps.setString(1, estado);
+				ps.setString(2, id);
+				
+				registrosAfectados = ps.executeUpdate();
+				
+				if(registrosAfectados>0) {
+					retorno=true;
+				}
+			} catch (SQLException e) {
+				log.error("Error al actualizar el estado del servicio " + e.getMessage() + " " + e.getCause());
+				throw(e);
+			} finally {
+				Conex.close(ps);
+				if(connTrans==null) {
+					Conex.close(cnn);
+				}
+			}
+			return retorno;
 		}
 		
 		public Servicio CargarClase(String nombre, String nombreCli, Usuario usuario) throws SQLException {

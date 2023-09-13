@@ -39,7 +39,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 	private static final Logger log= Logger.getLogger(ServicioOrdenesDespacho.class);
-	
+	private static String idServicioAuxiliar;
 
 	public ServicioOrdenesDespacho() {
 		
@@ -184,10 +184,10 @@ public class ServicioOrdenesDespacho implements Serializable {
 					ServicioBulto.agregarBultoADespacho(ordenCarga.getIdordencarga(), ordenCargaDet.getIdOrdenCargaDet(), ordenCargaDet.getIdBulto(), cnn);
 					// Y tengo que actualizar el detalle del servicio para indicar que el servicio
 					// esta en un despacho vinculado
-					actualizarDetalleConEnvio(ordenCargaDet.getIdServicioDet(),cnn,usuarioLogin);
+					actualizarDetalleConEnvio(ordenCargaDet.getIdServicioDet(),cnn);
 						//Aqui tengo que actualizar la cabecera de servicio para saber
 						//si todos los detalles del servicio fueron despachados
-					actualizarServicioConEnvio(ordenCargaDet.getIdServicio(),cnn, usuarioLogin);
+					actualizarServicioConEnvio(ordenCargaDet.getIdServicio(),cnn);
 						
 					
 				}
@@ -213,41 +213,42 @@ public class ServicioOrdenesDespacho implements Serializable {
 		
 	}
 
-	private static void actualizarServicioConEnvio(String idServicio, Connection cnn, Usuario usuarioLogin) throws SQLException  {
+	private static void actualizarServicioConEnvio(String idServicio, Connection cnn) throws SQLException  {
 		//Aqui se cuenta la cantidad de bultos no entregados por el id_Servicio.
 		//Y actualizo el estado del servicio en funcion a la cantidad de bultos entregados.
+		
 		BultoDAO bD = new BultoDAO(cnn);
 		int cantBultosEnServicio = 0 ;
 		cantBultosEnServicio = bD.contarPorServicioNoEntregado(idServicio);
-		Servicio serv = new Servicio();
+		
 		ServicioDAO sD = new ServicioDAO(cnn);
 		
-		serv.setIdServicio(idServicio);
+		
 		try {
-			serv = (Servicio) sD.CargarClase(serv, usuarioLogin);
+			
 			if(cantBultosEnServicio == 0) {
-				serv.setEstadoDespacho("R");
+				sD.cambiarEstado(idServicio, "R");
 				log.debug("Se actualizo el estado del servicio a 'R'");
-				sD.ModificarDatos(serv, usuarioLogin);
+				
 			} else {
-				if (serv.getCantidadBultos()>cantBultosEnServicio && serv.getEstadoDespacho()!="C") {
-					serv.setEstadoDespacho("C");
+				if (!idServicio.equals(idServicioAuxiliar)) {
+					idServicioAuxiliar = idServicio;
+					sD.cambiarEstado(idServicio, "C");
 					log.debug("Se actualizo el estado del servicio a 'C'");
-					sD.ModificarDatos(serv, usuarioLogin);
+				
 				}
 				
 			}
 			
-		
-		
 		} catch (SQLException e) {
-			throw new SQLException("No se pudo actualizar el servicio");
+			log.error("No pudo acutalizarce el Servicio " + e.getMessage() + " " + e.getCause() );
+			throw (e);
 		}
 		
 	}
 
 
-	private static int actualizarDetalleConEnvio(String idServicioDet, Connection cnn, Usuario user) throws SQLException {
+	private static int actualizarDetalleConEnvio(String idServicioDet, Connection cnn) throws SQLException {
 		// tengo que traer una lista con todos los bultos de un idServDet
 		// esto es asi porque el sistema permite crear varios bultos en un mismo 
 		// registro del detalle, pero cuando lo guarda lo hace por bultos separados.
@@ -261,7 +262,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 				//Aqui actualizo el detalle del servicio
 				
 				ServicioDetalleDAO sD = new ServicioDetalleDAO(cnn);
-				if(sD.SeDespacho(idServicioDet){
+				if(sD.SeDespacho(idServicioDet)){
 					log.debug("Se modifico el registro de detalle: " + idServicioDet);
 				}
 			}
@@ -274,31 +275,13 @@ public class ServicioOrdenesDespacho implements Serializable {
 
 	private static void CargarValoresDetalle(OrdenCargaDet ocd, JsonObject item, String idOrdenCarga, Usuario usuarioLogin) throws SQLException {
 
-		
-		Bulto bulto = new Bulto();
-		BultoDAO bD = new BultoDAO();
-		ServicioDet servDet = new ServicioDet();
-		ServicioDetalleDAO sD = new ServicioDetalleDAO();
-		
-		log.debug("Item JsonObject: " + item);
-		
-		bulto.setIdbultos(item.get("idBulto").getAsString());
-		bulto=(Bulto) bD.CargarClase(bulto, usuarioLogin);
-		
-		log.debug("Objeto Bulto: " + bulto.toString());
-		
-		servDet.setIdServDet(bulto.getIdservdet());
-		servDet=(ServicioDet) sD.CargarClase(servDet, usuarioLogin);
-		
-		
-		
 		ocd.setIdOrdenCargaDet("");
 		ocd.setIdOrdenCarga(idOrdenCarga);
 		ocd.setIdBulto(item.get("idBulto").getAsString());
-		ocd.setIdServicioDet(bulto.getIdservdet());
+		ocd.setIdServicioDet(item.get("idServicioDet").getAsString());
 		ocd.setCantidad(item.get("cantidad").getAsString());
 		//ocd.setIdServicio(item.get("nroServicio").getAsString());
-		ocd.setIdServicio(bulto.getIdservicio());
+		ocd.setIdServicio(item.get("idServicio").getAsString());
 		ocd.setSeEntrego(0);
 		ocd.setFechaEntrega(null);
 		ocd.setObservaciones("");
@@ -308,7 +291,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 		ocd.setValorDeclarado(item.get("valorDeclarado").getAsDouble());
 		ocd.setIdCliente("");
 		ocd.setPeso(item.get("peso").getAsDouble());
-		ocd.setVolumen(servDet.getVolumen());
+		ocd.setVolumen(item.get("volumen").getAsDouble());
 		ocd.setMontoServicio(item.get("montoTotal").getAsDouble());
 		ocd.setMontoSeguro(item.get("montoSeguro").getAsDouble());
 		ocd.setFechaDespacho(null);

@@ -24,7 +24,34 @@ public class BeanBultosDespacho implements Serializable {
 	private Double valorDeclarado;
 	private Double montoTotal;
 	private Double montoSeguro;
+	private Double volumen;
+	private String idServicio;
+	private String idServicioDet;
 	
+	public String getIdServicioDet() {
+		return idServicioDet;
+	}
+
+	public void setIdServicioDet(String idServicioDet) {
+		this.idServicioDet = idServicioDet;
+	}
+
+	public Double getVolumen() {
+		return volumen;
+	}
+
+	public void setVolumen(Double volumen) {
+		this.volumen = volumen;
+	}
+
+	public String getIdServicio() {
+		return idServicio;
+	}
+
+	public void setIdServicio(String idServicio) {
+		this.idServicio = idServicio;
+	}
+
 	public BeanBultosDespacho() {
 	}
 
