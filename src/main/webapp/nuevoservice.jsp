@@ -380,6 +380,7 @@ table td, table th {
 
 				<div class="row">
 					<c:if test="${sessionScope.ocultarDto == 'SI'}">
+					
 
 						<div class="col-md-2">
 							<input id="txtDescuentoPantalla" name="txtDescuentoPantalla"
@@ -392,7 +393,7 @@ table td, table th {
 								name="txtMontoDescuentoPantalla" type="number"
 								class="form-control d-none" disabled step="0.01" value="0" />
 						</div>
-
+					
 					</c:if>
 
 					<c:if test="${sessionScope.ocultarDto == 'NO'}">

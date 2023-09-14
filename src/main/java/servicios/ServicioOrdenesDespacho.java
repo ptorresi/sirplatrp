@@ -63,7 +63,17 @@ public class ServicioOrdenesDespacho implements Serializable {
 	}
 
 	public static void listarOrdenesEnTransito(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
-		// TODO Auto-generated method stub
+		OrdenCargaDAO ocD = new OrdenCargaDAO();
+		List<entities.OrdenCarga> ordenes = new ArrayList<entities.OrdenCarga>();
+		
+		ordenes = ocD.Listar(usuarioLogin, Colecciones.ESTADO_DESPACHO_CAMINO);
+		
+		try {
+			log.info("ordnes : " + ordenes.toString());
+			Tools.JsonGenerator(resp, ordenes);
+		} catch (IOException e) {
+			log.error("Error al generar el Json de devolucion de la lista de envios ejecutandose " + e.getMessage() + " " + e.getCause());
+		}
 		
 	}
 
@@ -336,6 +346,83 @@ public class ServicioOrdenesDespacho implements Serializable {
 		
 	}
 
+
+	public static void editarDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+//		//String nroDespacho = ServicioConfiguracion.nuevoNumeroDespacho(usuarioLogin);
+//		//String fechaHoy=Tools.FechaDeHoy();
+//		String tipoABM = "M";
+//		
+//		HttpSession session = req.getSession();
+//		//Aqui tengo que pasarle el numero nuevo y la fecha
+//			
+//			try {
+//				req.setAttribute("nuevoDespachoTipoABM", tipoABM);
+//				req.setAttribute("nroDespacho", nroDespacho);
+//				req.setAttribute("fechaHoy",fechaHoy);
+//				req.getRequestDispatcher("nuevodespacho.jsp").forward(req, resp);
+//			} catch (ServletException | IOException e) {
+//				// TODO Auto-generated catch block
+//				e.printStackTrace();
+//			}
+//		
+		
+	}
+
+
+	public static void despacharOrdenesEnvio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		String idOrdenDespacho = req.getParameter("ide");
+		Connection cnn = null;
+		OrdenCargaDetDAO odetD = new OrdenCargaDetDAO();
+		OrdenCargaDAO ocD = new OrdenCargaDAO();
+		boolean retorno = false;
+		try {
+			cnn = Conex.getConnection(true);
+			odetD.setConnTrans(cnn);
+			if(odetD.SeDespacho(idOrdenDespacho, usuarioLogin, Colecciones.TIPO_ENTREGA_TOTAL)) {
+				if(cambiarEstado(idOrdenDespacho, Colecciones.ESTADO_DESPACHO_CAMINO, cnn)) {
+					retorno=true;
+					cnn.commit();
+					Tools.JsonGenerator(resp, retorno);
+					log.info("Envio despachado");
+				}
+			}
+		
+		} catch (SQLException e) {
+			log.error("Error al realizar el despacho " + e.getMessage() + " " + e.getCause());
+			try {
+				cnn.rollback();
+				Tools.JsonGenerator(resp, retorno);
+			} catch (SQLException | IOException e1) {
+				
+				log.error("Error al generar la devolucion del json del despacho " + e.getMessage() + " " + e.getCause());
+			}
+		} catch (IOException e) {
+			log.error("Error al generar la devolucion del json del despacho " + e.getMessage() + " " + e.getCause());
+		}
+		
+		
+	}
+
+
+	private static boolean cambiarEstado(String idOrdenDespacho, String estadoDespacho, Connection cnn) {
+		OrdenCargaDAO oD = new OrdenCargaDAO(cnn);
+		OrdenCarga oCarga = new OrdenCarga();
+		boolean retorno = false;
+		
+		oCarga.setIdordencarga(idOrdenDespacho);
+		try {
+			oCarga=(OrdenCarga) oD.CargarClase(oCarga, null);
+			oCarga.setEstado(estadoDespacho);
+			retorno=oD.ModificarDatos(oCarga, null);
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return retorno;
+	}
+
+
+	
 
 	
 

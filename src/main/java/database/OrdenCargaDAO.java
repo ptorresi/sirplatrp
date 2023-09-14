@@ -57,6 +57,7 @@ public class OrdenCargaDAO extends FuncionesConex implements Serializable {
 	private static final String BY_FECHACIERRE = Colecciones.OrdenCarga.FECHA_CIERRE + " = ? ";
 	
 	
+	
 	private static final String SQL_INSERT = "INSERT INTO " +  Colecciones.OrdenCarga.NOMBRE_TABLA + " ( " +
             Colecciones.OrdenCarga.ID_ORDENCARGA + ", " +
             Colecciones.OrdenCarga.ID_MOVIL + ", " +
@@ -230,7 +231,7 @@ public class OrdenCargaDAO extends FuncionesConex implements Serializable {
 	        ps.setDouble(26, ordenCarga.getPreciototaldeclarado());
 	        ps.setDouble(27, ordenCarga.getPreciototalseguro());
 			
-	        ps.setString(1, ordenCarga.getIdordencarga()); 
+	        ps.setString(28, ordenCarga.getIdordencarga()); 
 	     
 	        registrosAfectados = ps.executeUpdate();
 			

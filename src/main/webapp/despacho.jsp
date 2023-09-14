@@ -49,11 +49,11 @@
 			</div>
 			<div class "m-4">
 				<ul class="nav nav-tabs" id="TabOrdenServicio">
-					<li class="nav-item"><a href="#" class="nav-link active"
+					<li class="nav-item"><a href="#home" class="nav-link active"
 						data-bs-toggle="tab">Pendientes</a></li>
-					<li class="nav-item"><a href="#" class="nav-link"
+					<li class="nav-item"><a href="#profile" class="nav-link"
 						data-bs-toggle="tab">Ejecutandose</a></li>
-					<li class="nav-item"><a href="#" class="nav-link"
+					<li class="nav-item"><a href="#message" class="nav-link"
 						data-bs-toggle="tab">Realizadas</a></li>
 				</ul>
 			</div>
@@ -90,6 +90,9 @@
 	<script
 		src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
 
+	<!-- Vinculo de sweetAlert -->
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+	
 	<!-- Inicializao los Datatables que se utilizan en este modulo -->
 	
 	<script>
@@ -101,6 +104,57 @@
 		        }
 			})
 			});
+		
+		$(document).ready(function(){
+			var table=$('#enviosEjecutandose').DataTable({
+				responsive: true,
+				language: {
+		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
+		        },
+		        ajax: {
+		        	url:'/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARENTRANSITO&usuario=' + <%= usuariologin.getIdUsuario()%> ,
+		        	dataSrc:''		
+		        },
+		        columns:[
+		        	{
+		        		data:null,
+		        		"render": function(){return contFila++}
+		        	},
+		        	{ data: 'idordencarga', visible:false },
+		        	{ data: 'codigoordencarga', visible:true},
+		        	{ data: 'fechaapertura', visible:true},
+		        	{ data: 'idubicacionorigen', visible:false},
+		        	{ data: 'codubicacionorigen', visible:true},
+		        	{ data: 'idubicaciondestino', visible:false},
+		        	{ data: 'codubicaciondestino', visible:true},
+		        	{ data: 'idmovil', visible:false},
+		        	{ data: 'idchofer', visible:false},
+		        	{ data: 'marca', visible:false},
+		        	{ data: 'modelo', visible:false},
+		        	{ data: 'nrobien', visible:true},
+		        	{ data: 'patente', visible:true},
+		        	{ data: 'idmovilsemi', visible:false},
+		        	{ data: 'nrobiensemi', visible:true},
+		        	{ data: 'marcasemi', visible:false},
+		        	{ data: 'modelosemi', visible:false},
+		        	{ data: 'patentesemi', visible:true},
+		        	{ data: 'usernameapertura', visible:true},
+		        	{ data: 'preciototaldeclarado', visible:true},
+		        	{ data: 'preciototalseguro', visible:true},
+		        	{ data: null, 
+						"defaultContent": "<button type='button' class='btn btn-light' data-bs-toggle='modal' "
+							+ "data-bs-placement='top' data-bs-target='#modalCliente'"  
+							+ "title='Editar' id='btnEditarCliente' name='btnEditarCliente'" 
+							+ "><i class='fa-solid fa-pen-to-square'></i></button>" 
+							+ "<button type='button' class='btn btn-light' data-bs-toggle='modal' "
+							+ "data-bs-placement='top' data-bs-target='#modalBorrar' title='Borrar Cliente' "
+							+ "id='btnBorrarCliente' name='btnBorrarCliente'"
+							+ "><i class='fa-solid fa-trash-can'></i></button>"
+		        	}
+		        ]
+		        
+			})
+		});
 	</script>
 	<script src="./js/funcionesenvios.js"></script>
 </body>

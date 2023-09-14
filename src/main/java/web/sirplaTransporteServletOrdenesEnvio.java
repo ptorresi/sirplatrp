@@ -70,7 +70,15 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 			case "BULTOSPORSERVICIO":
 				ServicioOrdenesDespacho.agregarBultosPorServicio(req, resp, usuarioLogin);
 				break;
-				
+			case "DESPACHAR":
+				ServicioOrdenesDespacho.despacharOrdenesEnvio(req,resp,usuarioLogin);
+				break;
+			case "RECEPCIONAR":
+				break;
+			case "ENTREGAR":
+				break;
+			case "EDIT":
+				ServicioOrdenesDespacho.editarDespacho(req, resp, usuarioLogin);
 			}
 		}
 		

@@ -912,7 +912,7 @@ public static void nuevoServicio(HttpServletRequest req, HttpServletResponse res
 	
 	session.setAttribute("ocultarDtoD", ServicioConfiguracion.dondeSeMuestra(Colecciones.DESCUENTO,usuarioLogin)=="DE"?"NO":"SI");
 	session.setAttribute("ocultarSeguroD", ServicioConfiguracion.dondeSeMuestra(Colecciones.SEGURO, usuarioLogin)=="DE"?"NO":"SI");
-	session.setAttribute("ocultarIvaD",  ServicioConfiguracion.dondeSeMuestra(Colecciones.IVA, usuarioLogin)=="TO"?"DE":"SI");
+	session.setAttribute("ocultarIvaD",  ServicioConfiguracion.dondeSeMuestra(Colecciones.IVA, usuarioLogin)=="TO"?"NO":"SI");
 	req.setAttribute("ocultarDtoDe", ServicioConfiguracion.dondeSeMuestra(Colecciones.DESCUENTO,usuarioLogin)=="DE"?"NO":"SI");
 	
 	try {

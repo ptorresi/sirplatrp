@@ -288,7 +288,13 @@ public class Colecciones implements Serializable {
 		public static final String MONTO_SERVICIO = "montoservicio";
 		public static final String MONTO_SEGURO="montoseguro";
 		public static final String FECHA_DESPACHO="fechadespacho";
-		
+		public static final String USUARIO_QUE_RECIBE="usuariorecepcion";
+		public static final String FECHA_RECEPCION = "fecharecepcion";
+		public static final String ID_UBICACION_RECEPCION = "idubicacionrecepcion";
+		public static final String CODIGO_UBICACION_RECEPCION = "codubicacionrecepcion";
+		public static final String USUARIO_QUE_ENVIA="usuariodespacho";
+		public static final String ID_UBICACION_DESPACHO="idubicaciondespacho";
+		public static final String CODIGO_UBICACION_DESPACHO="codubicaciondespacho";
 	}
 	
 	public static final Integer TIPOPERMISO_ADMINISTRADOR = 1;
@@ -305,6 +311,13 @@ public class Colecciones implements Serializable {
 	public static final String SEGURO = "SEG";
 	public static final String DESCUENTO = "DES";
 	public static final String IVA = "IVA";
+	
+	public static final String TIPO_ENTREGA_TOTAL = "TOT";
+	public static final String TIPO_ENTREGA_INDIVIDUAL = "IND";
+	
+	public static final String ESTADO_DESPACHO_PENDIENTE = "P";
+	public static final String ESTADO_DESPACHO_CAMINO = "C";
+	public static final String ESTADO_DESPACHO_RECIBIDO = "R";
 	
 }
 //let uno = 1  //Volumen

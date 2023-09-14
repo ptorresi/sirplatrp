@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
+    pageEncoding="UTF-8"%>
 <jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>	
 
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -77,9 +77,8 @@
 							href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=BAJA&usr=<%=usuariologin.getIdUsuario() %>&id=${OrdenesEnvio.idordencarga}"
 							id="btnBorrarOrden_${orderOd.count}"
 							data-bs-placement="top" title="Borrar"><i class="fa-solid fa-trash-can"></i></a>
-						 	<a type="button" class="btn btn-light"
-						 	href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=ENVIAR&usr=<%=usuariologin.getIdUsuario() %>&id=${OrdenesEnvio.idordencarga}"
-							id="btnEnviarOrden_${orderOd.count}"
+						 	<a type="button" class="btn btn-light" href="#"
+						 	onclick="enviarOrden(this)"	id="btnEnviarOrden_${orderOd.count}"
 							data-bs-placement="top" title="Enviar"><i class="fa-solid fa-truck-fast"></i></a>
 						 </td>
 					</tr>

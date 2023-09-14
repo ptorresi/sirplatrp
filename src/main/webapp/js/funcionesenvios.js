@@ -76,6 +76,9 @@ let btnBlanquearChofer = document.getElementById('btnBlanquearChofer');
 //    });
 
 
+
+
+
 function mostrarNuevoFormDespacho(){
 	
 	tipoABM='A';
@@ -794,3 +797,68 @@ btnBlanquearChofer.addEventListener('click',(e)=>{
 	objChofer=new Object();
 	txtEnvioChofer.value='';
 })
+
+
+function enviarOrden(btn){
+	
+	let indice = btn.id.split("_");
+	let ind = indice[1];
+	
+	let idOrdenDespacho = document.getElementById('idOrdenCarga_' + ind).innerText;
+	let nroDespacho = document.getElementById('nroOrden_' + ind).innerText;
+	
+	
+	const swalWithBootstrapButtons = Swal.mixin({
+	  	customClass: {
+	    	confirmButton: 'btn btn-success',
+	    	cancelButton: 'btn btn-danger'
+	  	},
+	  	buttonsStyling: false
+	})
+
+	swalWithBootstrapButtons.fire({
+	  title: 'Despachar el pedido? ', 
+	  text: nroDespacho,
+	  icon: 'question',
+	  showCancelButton: true,
+	  confirmButtonText: 'Si, despacharlo!',
+	  cancelButtonText: 'No, aun no!',
+	  reverseButtons: true
+	}).then(async (result) => {
+	  if (result.isConfirmed) {
+		
+		let cadenaFetchEnvio =  '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=DESPACHAR&usuario=' + mnuIdUser + '&ide=' + idOrdenDespacho ;  
+		  response = await fetch(cadenaFetchEnvio);
+		  dato = await response.json();
+			 
+		 if(dato){
+			 
+			 
+			 
+			 swalWithBootstrapButtons.fire(
+	      		'Despachado!',
+	      		'El envio ya fue despachado.',
+	      
+	   		 )
+	   		 
+	   		 location.reload();
+
+	   		 
+	   		 
+	   		 
+		 } else{
+			/* Read more about handling dismissals below */
+	    	result.dismiss === Swal.DismissReason.cancel
+			 
+		 }
+		 
+	  } else 
+	   {
+	    swalWithBootstrapButtons.fire(
+	      'Cancelado',
+	      'El Envio aun no sera despachado'
+	    )
+	  }
+	 
+})
+}
