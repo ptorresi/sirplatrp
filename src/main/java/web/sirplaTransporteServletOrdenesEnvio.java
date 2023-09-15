@@ -74,11 +74,20 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 				ServicioOrdenesDespacho.despacharOrdenesEnvio(req,resp,usuarioLogin);
 				break;
 			case "RECEPCIONAR":
+				ServicioOrdenesDespacho.recepcionarDespacho(req,resp,usuarioLogin);
 				break;
 			case "ENTREGAR":
+				ServicioOrdenesDespacho.entregarDespacho(req,resp,usuarioLogin);
 				break;
-			case "EDIT":
+			case "EDIT": //PERMITE BAJAR Y AGREGAR BULTOS
 				ServicioOrdenesDespacho.editarDespacho(req, resp, usuarioLogin);
+				break;
+			case "EDITAR":
+				ServicioOrdenesDespacho.editarDespachoEnEjecucion(req,resp,usuarioLogin);
+				break;					
+			case "DELETE":
+				ServicioOrdenesDespacho.borrarDespacho(req,resp,usuarioLogin);
+				break;
 			}
 		}
 		

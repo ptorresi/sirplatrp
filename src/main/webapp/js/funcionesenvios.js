@@ -1,6 +1,8 @@
 /**
  * 
  */
+
+var tipoMER = document.getElementById('nuevoDespachoTipoABM').value;
 var mnuIdUser = document.getElementById('idUser').value;
 var mnuIdEmpresa = document.getElementById('mnuidEmpresa').value;
 var btnNuevaOrden = document.getElementById('llamadorNuevaOrdenTransporte');
@@ -58,24 +60,9 @@ let btnBlanquearCamion = document.getElementById('btnBlanquearCamion');
 let btnBlanquearSemi = document.getElementById('btnBlanquearSemi');
 let btnBlanquearChofer = document.getElementById('btnBlanquearChofer');
 
-//var dataTableDetalleEnvio = new DataTable('#detalleOrden', {
-//	columns: [
-//        { title: 'Bulto' },
-//        { title: 'Cantidad' },
-//        { title: 'Descripcion' },
-//        { title: 'Peso' },
-//        { title: 'Se Despacho', visible: false },
-//        { title: 'Servicio' },
-//        { title: 'Fecha' },
-//        { title: 'nombre', visible: false },
-//        { title: 'apellido', visible: false },
-//        { title: 'domicilio', visible: false },
-//        { title: 'seFracciona', visible: false }       
-//    ],
-//    data:arrayListaDetalleEnvios
-//    });
 
 
+inicializarPantallaEnEdicion(tipoMER, "0001");
 
 
 
@@ -95,6 +82,26 @@ function mostrarNuevoFormDespacho(){
 	console.log(valorNro);
 	
 }
+
+/**FUNCION QUE ME INICIALIZA LA PANTALLA DEL
+ * DESPACHO CADA VEZ QUE ENTRO EN ALGUN MODO DE EDICION
+ */
+function inicializarPantallaEnEdicion(tipoMER, id){
+	let divTablaComun = document.getElementById('listaEnvioComun');
+	let divTablaRecepcion = document.getElementById('listaEnvioRecepcion');
+	
+	//lanzar fetch para la cabecera
+	//llamar a la carga de datos en DOM
+	
+	// voy a cambiar la lista principal
+	if(tipoMER==='R'){
+			divTablaComun.classList.add('d-none');
+			divTablaRecepcion.classList.remove('d-none');
+	}
+		
+	
+}	
+
 
 
 function pasarTipoBusqueda(tipo){	

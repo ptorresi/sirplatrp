@@ -141,15 +141,17 @@
 		        	{ data: 'usernameapertura', visible:true},
 		        	{ data: 'preciototaldeclarado', visible:true},
 		        	{ data: 'preciototalseguro', visible:true},
-		        	{ data: null, 
-						"defaultContent": "<button type='button' class='btn btn-light' data-bs-toggle='modal' "
-							+ "data-bs-placement='top' data-bs-target='#modalCliente'"  
-							+ "title='Editar' id='btnEditarCliente' name='btnEditarCliente'" 
-							+ "><i class='fa-solid fa-pen-to-square'></i></button>" 
-							+ "<button type='button' class='btn btn-light' data-bs-toggle='modal' "
-							+ "data-bs-placement='top' data-bs-target='#modalBorrar' title='Borrar Cliente' "
-							+ "id='btnBorrarCliente' name='btnBorrarCliente'"
-							+ "><i class='fa-solid fa-trash-can'></i></button>"
+		        	{  data: null,
+	        		  render: function(data, type, row) {
+	        		    var idServicio = row.idordencarga; // Obtener el valor del ID del servicio de la fila
+	        		    var recibirHref = "${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=RECEPCIONAR&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
+	        		    var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=EDITAR&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
+	        		    return "<a type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Recepcionar' id='btnRecepcionarDespacho' name='btnRecepcionarDespacho' href=" + recibirHref + " ><i class='fa-solid fa-people-carry-box'></i></a>" 
+	        		         + "<a type='button' class='btn btn-light' data-bs-placement='top' title='Borrar' id='btnEditarDespacho' name='btnEditarDespacho' href=" + editarHref + "><i class='fa-solid fa-boxes-packing'></i></a>";
+		        	
+	        		  }
+		        	
+		        	
 		        	}
 		        ]
 		        

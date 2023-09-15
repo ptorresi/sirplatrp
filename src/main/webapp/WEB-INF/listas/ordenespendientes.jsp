@@ -70,11 +70,11 @@
 						<td id="valorseguro_${orderOd.count}">${OrdenesEnvio.preciototalseguro}</td>
 						<td>
 							<a type="button" class="btn btn-light"
-							href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=EDIT&usr=<%=usuariologin.getIdUsuario() %>&id=${OrdenesEnvio.idordencarga}"
+							href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=EDIT&usuario=<%=usuariologin.getIdUsuario() %>&id=${OrdenesEnvio.idordencarga}"
 							id="btnEditOrden_${orderOd.count}"
 							data-bs-placement="top" title="Editar"><i class='fa-solid fa-pen-to-square'></i></a>
 							<a type="button" class="btn btn-light"
-							href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=BAJA&usr=<%=usuariologin.getIdUsuario() %>&id=${OrdenesEnvio.idordencarga}"
+							href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=DELETE&usuario=<%=usuariologin.getIdUsuario() %>&id=${OrdenesEnvio.idordencarga}"
 							id="btnBorrarOrden_${orderOd.count}"
 							data-bs-placement="top" title="Borrar"><i class="fa-solid fa-trash-can"></i></a>
 						 	<a type="button" class="btn btn-light" href="#"

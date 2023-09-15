@@ -347,26 +347,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 	}
 
 
-	public static void editarDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
-//		//String nroDespacho = ServicioConfiguracion.nuevoNumeroDespacho(usuarioLogin);
-//		//String fechaHoy=Tools.FechaDeHoy();
-//		String tipoABM = "M";
-//		
-//		HttpSession session = req.getSession();
-//		//Aqui tengo que pasarle el numero nuevo y la fecha
-//			
-//			try {
-//				req.setAttribute("nuevoDespachoTipoABM", tipoABM);
-//				req.setAttribute("nroDespacho", nroDespacho);
-//				req.setAttribute("fechaHoy",fechaHoy);
-//				req.getRequestDispatcher("nuevodespacho.jsp").forward(req, resp);
-//			} catch (ServletException | IOException e) {
-//				// TODO Auto-generated catch block
-//				e.printStackTrace();
-//			}
-//		
-		
-	}
+	
 
 
 	public static void despacharOrdenesEnvio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
@@ -421,8 +402,75 @@ public class ServicioOrdenesDespacho implements Serializable {
 		return retorno;
 	}
 
+	public static void editarDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		//String nroDespacho = ServicioConfiguracion.nuevoNumeroDespacho(usuarioLogin);
+		//String fechaHoy=Tools.FechaDeHoy();
+		String tipoABM = "M";
+		
+		HttpSession session = req.getSession();
+		//Aqui tengo que pasarle el numero nuevo y la fecha
+			
+			try {
+				req.setAttribute("nuevoDespachoTipoABM", tipoABM);
+				req.getRequestDispatcher("nuevodespacho.jsp").forward(req, resp);
+			} catch (ServletException | IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		
+		
+	}
+
+	public static void borrarDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		// TODO Auto-generated method stub
+		
+	}
+
 
 	
+
+	public static void recepcionarDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		String tipoABM = "R";
+		
+		HttpSession session = req.getSession();
+		//Aqui tengo que pasarle el numero nuevo y la fecha
+			
+			try {
+				req.setAttribute("nuevoDespachoTipoABM", tipoABM);
+				req.getRequestDispatcher("nuevodespacho.jsp").forward(req, resp);
+			} catch (ServletException | IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		
+		
+	}
+
+
+	public static void editarDespachoEnEjecucion(HttpServletRequest req, HttpServletResponse resp,
+			Usuario usuarioLogin) {
+		String tipoABM = "E";
+		
+		HttpSession session = req.getSession();
+		//Aqui tengo que pasarle el numero nuevo y la fecha
+			
+			try {
+				req.setAttribute("nuevoDespachoTipoABM", tipoABM);
+				req.getRequestDispatcher("nuevodespacho.jsp").forward(req, resp);
+			} catch (ServletException | IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		
+		
+	}
+
+
+	public static void entregarDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		// TODO Auto-generated method stub
+		
+	}
+
 
 	
 

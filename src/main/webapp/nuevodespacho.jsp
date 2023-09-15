@@ -177,9 +177,12 @@
 			
 				</div>
 		    </div>
-		    <div class="row">
+		    <div id='listaEnvioComun' class="row">
 		    	<jsp:include page="/WEB-INF/listas/detalleOrden.jsp"></jsp:include>
 		    	
+		    </div>
+		    <div id='listaEnvioRecepcion' class="row d-none">
+		    	"Aqui va la lista de recepcion"
 		    </div>
 		    
 		  </div>
