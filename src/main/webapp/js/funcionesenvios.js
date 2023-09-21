@@ -3,6 +3,7 @@
  */
 
 var tipoMER = document.getElementById('nuevoDespachoTipoABM').value;
+var idDespacho = document.getElementById('idDespacho').value;
 var mnuIdUser = document.getElementById('idUser').value;
 var mnuIdEmpresa = document.getElementById('mnuidEmpresa').value;
 var btnNuevaOrden = document.getElementById('llamadorNuevaOrdenTransporte');
@@ -35,11 +36,46 @@ let arrayListaBultos = []; // Lista en el modal
 let arrayListaPrincipal = []; // Lista principal en la pantalla madre
 let arrayListaServ = [] //Lista en el modal
 let arrayListaServAux=[]//Lista auxiliar para guardar los seleccionados para facilitar el borrado
+let arrayRecibidos=[] //Array para guardar los recibidos
+
+
 
 var dataTableModal;
 var dataTablePrincipal;
 var pruebaBultos ;
 var dataTableServModal;
+
+var objCabeceraDespacho = new Object(
+		idordencarga = '',
+		idmovil = '',
+		idchofer = '',
+		codigoordencarga= '',
+		marca = '',
+		modelo = '',
+		patente = '',
+		nrobien = '',
+		llevasemi = '',
+		idmovilsemi = '',
+		marcasemi = '',
+		modelosemi = '',
+		patentesemi = '',
+		nrobiensemi = '',
+		nombrechofer = '',
+		fechacierre = '',
+		usernameapertura = '',
+		usernamecierre = '',
+		estado = '',
+		idempresa = '',
+		fechaapertura = '',
+		idubicacionorigen = '',
+		idubicaciondestino = '',
+		codubicacionorigen = '',
+		codubicaciondestino = '',
+		nota = '',
+		preciototaldeclarado = '',
+		preciototalseguro = ''
+	);
+
 
 var bultoSelected;
 let listaPrincipalCargada = false;
@@ -62,7 +98,7 @@ let btnBlanquearChofer = document.getElementById('btnBlanquearChofer');
 
 
 
-inicializarPantallaEnEdicion(tipoMER, "0001");
+inicializarPantallaEnEdicion(tipoMER, idDespacho);
 
 
 
@@ -83,24 +119,6 @@ function mostrarNuevoFormDespacho(){
 	
 }
 
-/**FUNCION QUE ME INICIALIZA LA PANTALLA DEL
- * DESPACHO CADA VEZ QUE ENTRO EN ALGUN MODO DE EDICION
- */
-function inicializarPantallaEnEdicion(tipoMER, id){
-	let divTablaComun = document.getElementById('listaEnvioComun');
-	let divTablaRecepcion = document.getElementById('listaEnvioRecepcion');
-	
-	//lanzar fetch para la cabecera
-	//llamar a la carga de datos en DOM
-	
-	// voy a cambiar la lista principal
-	if(tipoMER==='R'){
-			divTablaComun.classList.add('d-none');
-			divTablaRecepcion.classList.remove('d-none');
-	}
-		
-	
-}	
 
 
 
@@ -150,7 +168,7 @@ function seleccionMovil(data){
 			cargaMaxCamion=0;
 			cargaMaxCamion=objCamion.cargamax;
 			datoCamion.innerText = "Marca: " + objCamion.marca + " - Modelo: " + objCamion.modelo
-			+ " - Patente: " + objCamion.patente + " - Tara: " + objCamion.tara
+			+ " - Patente: " + objCamion.patente + " - Tara: " + objCamion.tara + " - Carga.Max: " + objCamion.cargaMax
 			
 			break;
 		case "ACO":
@@ -160,7 +178,7 @@ function seleccionMovil(data){
 			cargaMaxSemi=0;
 			cargaMaxSemi = objAcoplado.cargamax
 			datoSemi.innerText = "Marca: " + objAcoplado.marca + " - Modelo: " + objAcoplado.modelo
-			+ " - Patente: " + objAcoplado.patente + " - Tara: " + objAcoplado.tara
+			+ " - Patente: " + objAcoplado.patente + " - Tara: " + objAcoplado.tara + " - Carga.Max: " + objCamion.cargaMax
 			
 			break;
 	}
@@ -555,6 +573,12 @@ async function armarListaBultos(){
 	}
 }	
 	
+	
+/**
+ * FUNCION QUE ARMA LA TABLA DE ENTREGA DE BULTOS
+ */
+
+	
 
 /**
  * FUNCION QUE ELIMINA EL DETALLE DEL ENVIO
@@ -609,68 +633,102 @@ function borrarEnvio(idBulto){
     
 }
 	
+/**
+ * FUNCION QUE SE LLAMA AL HACER CLICK EN ACEPTAR
+ * (Graba el Despacho)
+ */
 btnGrabarDespacho.addEventListener('click',async (e)=>{
 	
-	if (seGraba()){
 	
-		//Creo el objeto cabecera
-		let nroEnvio = document.getElementById('nroEnvio').innerText;
-		let fechaEnvio = document.getElementById('fechaEnvio').innerText;
-		
-		
-		let envioCabecera = new Object();
-		envioCabecera.codigoordencarga=nroEnvio;
-		envioCabecera.fechaapertura=fechaEnvio;
-		envioCabecera.idubicacionorigen = objUbicacionOrigen.idUbicacion;
-		envioCabecera.idubicaciondestino = objUbicacionDestino.idUbicacion;
-		envioCabecera.codubicacionorigen = objUbicacionOrigen.codUbicacion;
-		envioCabecera.codubicaciondestino = objUbicacionDestino.codUbicacion;
-		envioCabecera.idmovil = objCamion.idmovil;
-		envioCabecera.idchofer = objChofer.idChoferes;
-		envioCabecera.nombrechofer = objChofer.nombre + " " + objChofer.apellido;
-		envioCabecera.marca = objCamion.marca;
-		envioCabecera.modelo = objCamion.modelo;
-		envioCabecera.patente = objCamion.patente;
-		envioCabecera.nrobien = objCamion.nrobien;
-		envioCabecera.llevasemi = objAcoplado.idmovil!=null?1:0;
-		envioCabecera.idmovilsemi = objAcoplado.idmovil!=null?objAcoplado.idmovil:'';
-		envioCabecera.marcasemi= objAcoplado.marca!=null?objAcoplado.marca:'';
-		envioCabecera.modelosemi = objAcoplado.modelo!=null?objAcoplado.modelo:'';
-		envioCabecera.patentesemi = objAcoplado.patente!=null?objAcoplado.patente:'';
-		envioCabecera.nrobiensemi = objAcoplado.nrobien!=null?objAcoplado.nrobien:'';
-	//	envioCabecera.fechacierre = '';
-		envioCabecera.usernameapertura = userName;
-	//	envioCabecera.usernamecierre = '';
-		envioCabecera.estado = 'P'
-		envioCabecera.idempresa = mnuIdEmpresa
-		envioCabecera.nota = '';
-		envioCabecera.preciototaldeclarado = totalDeclarado; 
-		envioCabecera.preciototalseguro = totalSeguro;
-	//		
-		let jsonEnvio = {
-			envio: envioCabecera,
-			envioDet: ConstruirArrayDeObjetos(arrayListaPrincipal)
-		};
-		
-		let response = await fetch('/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=ALTADESPACHO&usuario=' + mnuIdUser , {
-			method: 'POST',
-			headers: {
-				'Accept': 'application/json',
-				'Content-type': 'application/json'
-			},
-			body: JSON.stringify(jsonEnvio)
-		});
-		
-		let dato = await response.json();
-		if (dato) {
-			console.log(dato);
-		
-				setTimeout(function() {
-					window.location.href = "/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESPENDIENTES&usuario=" + mnuIdUser
-				}, 2000)
+	switch(tipoMER){
+		case 'R':
+			if(arrayRecibidos.length>1){
+				let response = await fetch('/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=RECIBIRDESPACHO&usuario=' + mnuIdUser + '&id=' + idDespacho, {
+				method: 'POST',
+				headers: {
+					'Accept': 'application/json',
+					'Content-type': 'application/json'
+				},
+				body: JSON.stringify(arrayRecibidos)
+				})
+			}else{
+				Swal.fire({
+		      		icon: "error",
+		      		title: "Recepcion de Bultos",
+		      		text: "Debe recibir un bulto para grabar.",
+		    	});
 			}
+			break;
+		case 'E':
+			break;
+	}
+	
+	
+	
+	if(tipoABM=='A'|| tipoABM=='M'){
 		
-}
+	
+		if (seGraba()){
+		
+			//Creo el objeto cabecera'
+			let nroEnvio = document.getElementById('nroEnvio').innerText;
+			let fechaEnvio = document.getElementById('fechaEnvio').innerText;
+			
+			
+			let envioCabecera = new Object();
+			envioCabecera.codigoordencarga=nroEnvio;
+			envioCabecera.fechaapertura=fechaEnvio;
+			envioCabecera.idubicacionorigen = objUbicacionOrigen.idUbicacion;
+			envioCabecera.idubicaciondestino = objUbicacionDestino.idUbicacion;
+			envioCabecera.codubicacionorigen = objUbicacionOrigen.codUbicacion;
+			envioCabecera.codubicaciondestino = objUbicacionDestino.codUbicacion;
+			envioCabecera.idmovil = objCamion.idmovil;
+			envioCabecera.idchofer = objChofer.idChoferes;
+			envioCabecera.nombrechofer = objChofer.nombre + " " + objChofer.apellido;
+			envioCabecera.marca = objCamion.marca;
+			envioCabecera.modelo = objCamion.modelo;
+			envioCabecera.patente = objCamion.patente;
+			envioCabecera.nrobien = objCamion.nrobien;
+			envioCabecera.llevasemi = objAcoplado.idmovil!=null?1:0;
+			envioCabecera.idmovilsemi = objAcoplado.idmovil!=null?objAcoplado.idmovil:'';
+			envioCabecera.marcasemi= objAcoplado.marca!=null?objAcoplado.marca:'';
+			envioCabecera.modelosemi = objAcoplado.modelo!=null?objAcoplado.modelo:'';
+			envioCabecera.patentesemi = objAcoplado.patente!=null?objAcoplado.patente:'';
+			envioCabecera.nrobiensemi = objAcoplado.nrobien!=null?objAcoplado.nrobien:'';
+		//	envioCabecera.fechacierre = '';
+			envioCabecera.usernameapertura = userName;
+		//	envioCabecera.usernamecierre = '';
+			envioCabecera.estado = 'P'
+			envioCabecera.idempresa = mnuIdEmpresa
+			envioCabecera.nota = '';
+			envioCabecera.preciototaldeclarado = totalDeclarado; 
+			envioCabecera.preciototalseguro = totalSeguro;
+		//		
+			let jsonEnvio = {
+				envio: envioCabecera,
+				envioDet: ConstruirArrayDeObjetos(arrayListaPrincipal)
+			};
+			
+			let response = await fetch('/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=ALTADESPACHO&usuario=' + mnuIdUser , {
+				method: 'POST',
+				headers: {
+					'Accept': 'application/json',
+					'Content-type': 'application/json'
+				},
+				body: JSON.stringify(jsonEnvio)
+			});
+			
+			let dato = await response.json();
+			if (dato) {
+				console.log(dato);
+			
+					setTimeout(function() {
+						window.location.href = "/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESPENDIENTES&usuario=" + mnuIdUser
+					}, 2000)
+			}
+			
+		}
+	}
 })
 
 function ConstruirArrayDeObjetos(r){
@@ -705,6 +763,10 @@ function ConstruirArrayDeObjetos(r){
 	return lista;
 }
 
+
+/**
+ * FUNCION QUE REALIZA LA VALIDACION ANTES DE GRABAR
+ */
 function seGraba(){
 	let retorno = true;
 	
@@ -774,6 +836,10 @@ function seGraba(){
 	return retorno;
 }
 
+
+/**
+ * ==== FUNCIONES QUE BLANQUEAN LOS CAMPOS =====
+ */
 btnBlanquearOrigen.addEventListener('click',(e)=>{
 	objUbicacionOrigen=new Object();
 	envioOrigen.value = '';
@@ -804,8 +870,15 @@ btnBlanquearChofer.addEventListener('click',(e)=>{
 	objChofer=new Object();
 	txtEnvioChofer.value='';
 })
+/**
+ * ==== FIN DE FUNCIONES QUE BLANQUEAN LOS CAMPOS =====
+ */
 
 
+
+/**
+ * FUNCION QUE REALIZA EL DESPACHO DE LA ORDEN
+ */
 function enviarOrden(btn){
 	
 	let indice = btn.id.split("_");
@@ -869,3 +942,155 @@ function enviarOrden(btn){
 	 
 })
 }
+
+
+
+/**
+ * FUNCION QUE ASIGNA EL CONTENIDO DE LA CABECERA DEL DESPACHO
+ * A LA PANTALLA DE EDICION DE LA ORDEN DE DESPACHO
+ */
+function cargarArrayDeBultos(dato){
+	dato.forEach(item=>{
+				let arrayBulto = [
+				
+				item.idBulto,
+				item.cantidad,
+				item.descripcion,
+				item.peso,
+				item.volumen,
+				item.idServicio,
+				item.sedespacho,
+				item.nroServicio,
+				item.fechaSolicitud,
+				item.nombreClienteDestino,
+				item.apellidoClienteDestino,
+				item.domicilioClienteDestino,
+				item.seFracciona,
+				item.valorDeclarado,
+				item.montoTotal,
+				item.montoSeguro,
+				item.idServicioDet
+				
+				];
+				
+
+				arrayListaPrincipal.push(arrayBulto);
+			});
+			
+	dataTablePrincipal = null; // Inicializado como null
+	const recepcionTableElement = document.querySelector('#recepcionTabla');
+	if (recepcionTableElement) {
+		dataTablePrincipal = new DataTable(recepcionTableElement, {
+	    columns: [
+//			{ title: 'Recibido', visible:true,
+//				render: function(data,type,row,meta){
+//					return "<input type='checkbox' name='chkRecibido'"
+//				}
+//			},
+	        { title: 'Bulto', visible: true },
+	        { title: 'Cantidad', visible: true },
+	        { title: 'Descripcion', visible: true },
+	        { title: 'Peso', visible: true },
+	        { title: 'Volumen', visible: false},
+	        { title: 'idServicio', visible: false},
+	        { title: 'Sedespacho', visible: false },
+	        { title: 'Servicio', visible: true },
+	        { title: 'Fecha', visible: true },
+	        { title: 'nombre', visible: false },
+	        { title: 'apellido', visible: false },
+	        { title: 'domicilio', visible: false },
+	        { title: 'seFracciona', visible: false },
+	        { title: 'Valor', visible:true},
+	        { title: 'Monto', visible: false},
+	        { title: 'Seguro', visible:true},
+	        { title: 'idServicioDet', visible:false},
+	        { title: 'Acciones', visible:true,
+	        	render: function(data, type, row, meta) {
+						return "<div class='form-check'>" + 
+						"<input class='form-check-input' type='checkbox' value='' id='flexCheckDefault' name='recibirBulto'>" + 
+						"<label class='form-check-label' for='flexCheckDefault'>" + 
+						" Recibir " + "</label></div>"
+						
+						}
+			}
+//			                   
+	    ],                //'<a href="#" class="bulto-link" data-bulto-id="' + row[0] + '">' + data + '</a>';
+			
+	    data: arrayListaPrincipal
+	    
+	});
+		
+	}
+	
+	recepcionTableElement.addEventListener('click', function(event) {
+        const check=event.target.closest('input'); //El elemento que recibio el click
+        if(check && check.closest('td')){
+			const fila = check.closest('tr'); // Obtiene la fila
+    		let bultoRecibido = fila.querySelector('td:first-child').textContent;//fila.find('td:eq(0)').text(); // Contenido de la primera columna
+    		
+    		if(check.checked){
+				arrayRecibidos.push(bultoRecibido);
+			}else{
+				const idBultoRecibido = arrayRecibidos.find(Serv => Serv[0] === bultoRecibido);
+		        const index = arrayRecibidos.indexOf(idBultoRecibido);
+		        arrayRecibidos.splice(index, 1);
+			}
+    		
+		}
+        
+	});
+	
+}
+
+
+
+
+
+/**FUNCION QUE ME INICIALIZA LA PANTALLA DEL
+ * DESPACHO CADA VEZ QUE ENTRO EN ALGUN MODO DE EDICION
+ */
+async function inicializarPantallaEnEdicion(tipoMER, id){
+	let divTablaComun = document.getElementById('listaEnvioComun');
+	let divTablaRecepcion = document.getElementById('listaEnvioRecepcion');
+	let strCadenaCabecera='';
+	let strCaenaDetalle='';
+	
+	
+	
+	
+	//lanzar fetch para la cabecera
+	//llamar a la carga de datos en DOM
+	let cadenaCabecera = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=CARGARORDENCABECERA&id=' + id + '&usuario=' + mnuIdUser;
+	let cadenaDetalle = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=CARGARORDENDETALLE&id=' + id + '&usuario=' + mnuIdUser;
+	
+	
+	
+	//Cargo el json con el detalle del envio
+	let response = await fetch(cadenaDetalle);
+	let dato = await response.json();
+	console.log(dato);
+	
+	//cargarCabeceraEnvio(dato, objCabeceraDespacho);	
+	//asignarCabecera(objCabeceraDespacho);
+	switch(tipoMER){
+		case 'R':
+			cargarArrayDeBultos(dato);
+			break;
+		case 'E':
+			break;
+	}
+	
+	
+	
+	
+	console.log(objCabeceraDespacho)
+	
+	// voy a cambiar la lista principal
+	if(tipoMER==='R'){
+			divTablaComun.classList.add('d-none');
+			divTablaRecepcion.classList.remove('d-none');
+	}
+		
+	
+}	
+

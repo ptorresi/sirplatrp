@@ -1,6 +1,10 @@
 <jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>
 <jsp:useBean id="despacho" class="entities.OrdenCarga" scope="request"></jsp:useBean>
-
+<jsp:useBean id="origen" class="entities.Ubicacion" scope="request"></jsp:useBean>
+<jsp:useBean id="destino" class="entities.Ubicacion" scope="request"></jsp:useBean>
+<jsp:useBean id="camion" class="entities.Movil" scope="request"></jsp:useBean>
+<jsp:useBean id="semi" class="entities.Movil" scope="request"></jsp:useBean>
+<jsp:useBean id="chofer" class="entities.Chofer" scope="request"></jsp:useBean>
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
     
@@ -39,6 +43,12 @@
 <body>
 	<jsp:include page="/WEB-INF/comunes/menu.jsp"></jsp:include>
 	<input hidden="true" id="nuevoDespachoTipoABM" name="nuevoDespachoTipoABM" value="${requestScope.nuevoDespachoTipoABM}"></input>
+	<input hidden="true" id="idDespacho" name="idDespacho" value="${requestScope.idDespacho}"></input>
+	<input hidden="true" id="idOrigen" name="idOrigen" value="${requestScope.idOrigen}"></input>
+	<input hidden="true" id="idDestino" name="idDestino" value="${requestScope.idDestino}"></input>
+	<input hidden="true" id="idCamion" name="idCamion" value="${requestScope.idCamion}"></input>
+	<input hidden="true" id="idSemi" name="idSemi" value="${requestScope.idSemi}"></input>
+	<input hidden="true" id="idChofer" name="idChofer" value="${requestScope.idchofer}"></input>
 	<div class="container">
 		<div class="card" id="">
 		  <div class="card-header">
@@ -47,11 +57,12 @@
 		    		<strong>
     					<label class="col-sm-4"># Despacho:</label>
     					<label class="col-sm-8" id="nroEnvio">
-	    					<% if (request.getAttribute("nuevoDespachoTipoABM") != "M") { %> 
+	    					<% if (request.getAttribute("nuevoDespachoTipoABM") == "A") { %> 
 								 <c:out value="${requestScope.nroDespacho}" />
-							<% } else { %> 
+							<% } else {%>
 								<jsp:getProperty name="despacho" property="codigoordencarga"></jsp:getProperty>
-							<%}%>
+							<%} %> 
+								
 						</label>
 					</strong>
     			
@@ -60,13 +71,11 @@
 		    		<strong>
     					<label class="col-sm-4">Fecha: </label>
     					<label class="col-sm-8" id="fechaEnvio">
-    						<% if (request.getAttribute("nuevoDespachoTipoABM") != "M") { %> 
+    						<% if (request.getAttribute("nuevoDespachoTipoABM") == "A") { %> 
 								 <c:out value="${requestScope.fechaHoy}" />
-							<% } else { %> 
+							<% } else { %>
 								<jsp:getProperty name="despacho" property="fechaapertura"></jsp:getProperty>
-							<%}%>
-    					
-    					
+							<%} %>
     					</label>
     				</strong>
 		    	</div>
@@ -79,57 +88,187 @@
 		    <div class="row">
 		        <div class="col-md-6">
 		        	<div class="input-group mb-3">
-			    		<input type="text" id="envioOrigen" class="form-control" placeholder="Ubicacion Origen" aria-describedby="btnSelectOrigen">
+			    		<input type="text" id="envioOrigen" class="form-control" placeholder="Ubicacion Origen" aria-describedby="btnSelectOrigen"
+	  						<%if(request.getAttribute("nuevoDespachoTipoABM")!="A"){ %>
+								value="<c:out value="${origen.codUbicacion}"/> - <c:out value="${origen.nombreUbicacion}"/>"							
+								<% if(request.getAttribute("nuevoDespachoTipoABM")=="E"){ %>
+									readonly 
+								<%} %>
+								<% if(request.getAttribute("nuevoDespachoTipoABM")=="R"){ %>
+									readonly 
+								<%} %>
+							<%} %>
+						/>						
 	  					<button class="btn btn-outline-secondary" type="button" id="btnSelectOrigen"
 	  						data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#modalBusquedaUbicacion"
 							onclick="pasarTipoBusqueda('ORI')"
-						>Origen</button>
-						<button class="btn btn-outline-secondary" type="button" id="btnBlanquearOrigen"><i class="fa-solid fa-eraser"></i></button>
+								<% if(request.getAttribute("nuevoDespachoTipoABM")=="E"){ %>
+									disabled
+								<%} %>
+								<% if(request.getAttribute("nuevoDespachoTipoABM")=="R"){ %>
+									disabled 
+								<%} %>
+							>Origen</button>
+						<button class="btn btn-outline-secondary" type="button" id="btnBlanquearOrigen"
+							<% if(request.getAttribute("nuevoDespachoTipoABM")=="E"){ %>
+									disabled
+							<%} %>
+							<% if(request.getAttribute("nuevoDespachoTipoABM")=="R"){ %>
+									disabled 
+								<%} %>
+						><i class="fa-solid fa-eraser"></i></button>
 					</div>	
 			    </div>
 			    <div class="col-md-6">
 			    	<div class="input-group mb-3">
-			    		<input type="text" id="envioDestino" class="form-control" placeholder="Ubicacion Destino" aria-describedby="btnSelectDestino">
+			    		<input type="text" id="envioDestino" class="form-control" placeholder="Ubicacion Destino" aria-describedby="btnSelectDestino"
+	  						<%if(request.getAttribute("nuevoDespachoTipoABM")!="A") { %>
+	  							value="<c:out value="${destino.codUbicacion}"/> - <c:out value="${destino.nombreUbicacion}"/>"
+	  							<% if(request.getAttribute("nuevoDespachoTipoABM")=="E"){ %>
+									readonly 
+								<%} %>
+								<% if(request.getAttribute("nuevoDespachoTipoABM")=="R"){ %>
+									readonly 
+								<%} %>
+	  						<%} %>
+	  					/>
 	  					<button class="btn btn-outline-secondary" type="button" id="btnSelectDestino"
 	  					data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#modalBusquedaUbicacion"
 	  					onclick="pasarTipoBusqueda('DES')"
+	  						<% if(request.getAttribute("nuevoDespachoTipoABM")=="E"){ %>
+								disabled
+							<%} %>
+							<% if(request.getAttribute("nuevoDespachoTipoABM")=="R"){ %>
+								disabled
+							<%} %>
 	  					>Destino</button>
-	  					<button class="btn btn-outline-secondary" type="button" id="btnBlanquearDestino"><i class="fa-solid fa-eraser"></i></button>
+	  					<button class="btn btn-outline-secondary" type="button" id="btnBlanquearDestino"
+	  						<% if(request.getAttribute("nuevoDespachoTipoABM")=="E"){ %>
+								disabled
+							<%} %>
+							<% if(request.getAttribute("nuevoDespachoTipoABM")=="R"){ %>
+								disabled
+							<%} %>
+	  					><i class="fa-solid fa-eraser"></i></button>
 					</div>	
 			    </div>
 		    </div>
 		    <div class="row">
 		    	<div class="col-md-4">
 		    		<div class="input-group mb-3">
-		    			<input type="text" id="txtEnvioCamion" class="form-control" placeholder="Camion" aria-describedby="btnSelectCamion">
+		    			<input type="text" id="txtEnvioCamion" class="form-control" placeholder="Camion" aria-describedby="btnSelectCamion"
+		    				<%if(request.getAttribute("nuevoDespachoTipoABM")!="A"){ %>
+		    					value="<c:out value="${camion.descripcion}"/>"
+		    					<% if(request.getAttribute("nuevoDespachoTipoABM")=="E"){ %>
+									readonly 
+								<%} %>
+								<% if(request.getAttribute("nuevoDespachoTipoABM")=="R"){ %>
+									readonly 
+								<%} %>
+		    				<%} %>
+		    			>
 		    			<button class="btn btn-outline-secondary" type="button" id="btnSelectCamion"
 		    			data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#modalBusquedaCamion"
-		    			onclick="pasarTipoBusquedaCamion('CAM')"
+		    			onclick="pasarTipoBusquedaCamion('CAM')"		    			
+		    			<% if(request.getAttribute("nuevoDespachoTipoABM")=="E"){ %>
+							disabled
+						<%} %>
+		    			<% if(request.getAttribute("nuevoDespachoTipoABM")=="R"){ %>
+							disabled
+						<%} %>
 						>Camion</button>
-						<button class="btn btn-outline-secondary" type="button" id="btnBlanquearCamion"><i class="fa-solid fa-eraser"></i></button>
+						<button class="btn btn-outline-secondary" type="button" id="btnBlanquearCamion"
+						<% if(request.getAttribute("nuevoDespachoTipoABM")=="E"){ %>
+							disabled
+						<%} %>
+						<% if(request.getAttribute("nuevoDespachoTipoABM")=="R"){ %>
+							disabled
+						<%} %>
+						><i class="fa-solid fa-eraser"></i></button>
 		    		</div>
-		    		<p class="text-primary" style="display: block ruby;font-size: 13px;" id="datoCamion"></p>
+		    		<p class="text-primary" style="display: block ruby;font-size: 13px;" id="datoCamion">
+		    			<%if(request.getAttribute("nuevoDespachoTipoABM")!="A"){ %>
+		    				"Marca: <c:out value="${camion.marca}"/> - Modelo: <c:out value="${camion.modelo}" /> - Patente: <c:out value="${camion.patente}" />   
+		    				- Tara: <c;out value="${camion.tara}"/> - Carga.Max: <c:out value="${camion.cargaMax}"/>"
+		    			<%} %>
+		    		</p>
 		    	</div>
 		    	<div class="col-md-4">
 		    		<div class="input-group mb-3">
-		    			<input type="text" id="txtEnvioAcoplado" class="form-control" placeholder="Semi" aria-describedby="btnSelectSemi">
+		    			<input type="text" id="txtEnvioAcoplado" class="form-control" placeholder="Semi" aria-describedby="btnSelectSemi"
+		    				<%if(request.getAttribute("nuevoDespachoTipoABM")!="A"){ %>
+		    					value="<c:out value="${semi.descripcion}"/>"
+		    					<% if(request.getAttribute("nuevoDespachoTipoABM")=="E"){ %>
+									readonly 
+								<%} %>
+								<% if(request.getAttribute("nuevoDespachoTipoABM")=="R"){ %>
+									readonly 
+								<%} %>
+		    				<%} %>
+		    			>
 		    			<button class="btn btn-outline-secondary" type="button" id="btnSelectSemi"
 		    			data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#modalBusquedaCamion"
 		    			onclick="pasarTipoBusquedaCamion('ACO')"
+			    			<% if(request.getAttribute("nuevoDespachoTipoABM")=="E"){ %>
+								disabled
+							<%} %>
+							<% if(request.getAttribute("nuevoDespachoTipoABM")=="R"){ %>
+								disabled
+							<%} %>
 		    			>Semi</button>
-		    			<button class="btn btn-outline-secondary" type="button" id="btnBlanquearSemi"><i class="fa-solid fa-eraser"></i></button>
+		    			<button class="btn btn-outline-secondary" type="button" id="btnBlanquearSemi"
+			    			<% if(request.getAttribute("nuevoDespachoTipoABM")=="E"){ %>
+								disabled
+							<%} %>
+							<% if(request.getAttribute("nuevoDespachoTipoABM")=="R"){ %>
+								disabled
+							<%} %>
+		    			><i class="fa-solid fa-eraser"></i></button>
 		    		</div>
-		    		<p class="text-primary" style="display: block ruby;font-size: 13px;" id="datoSemi"></p>
+		    		<p class="text-primary" style="display: block ruby;font-size: 13px;" id="datoSemi">
+		    			<%if(request.getAttribute("nuevoDespachoTipoABM")!="A"){ %>
+		    				"Marca: <c:out value="${semi.marca}"/> - Modelo: <c:out value="${semi.modelo}" /> - Patente: <c:out value="${semi.patente}" />   
+		    				- Tara: <c:out value="${semi.tara}"/> - Carga.Max: <c:out value="${semi.cargaMax}"/>"
+		    			<%} %>
+		    		</p>
 		    	</div>
 		    	<div class="col-md-4">
 		    		<div class="input-group mb-3">
-		    			<input type="text" id="txtEnvioChofer" class="form-control" placeholder="Chofer" aria-describedby="btnSelectChofer">
+		    			<input type="text" id="txtEnvioChofer" class="form-control" placeholder="Chofer" aria-describedby="btnSelectChofer"
+		    				<%if(request.getAttribute("nuevoDespachoTipoABM")!="A"){ %>
+		    					value="<c:out value="${chofer.nombre}" />  <c:out value="${chofer.apellido}" />"
+		    					<% if(request.getAttribute("nuevoDespachoTipoABM")=="E"){ %>
+									readonly 
+								<%} %>
+								<% if(request.getAttribute("nuevoDespachoTipoABM")=="R"){ %>
+									readonly 
+								<%} %>
+		    				<%} %>
+		    			>
 		    			<button class="btn btn-outline-secondary" type="button" id="btnSelectChofer"
 		    			data-bs-toggle="modal" data-bs-placement="top" data-bs-target="#BusquedaChoferesModal"
+		    				<% if(request.getAttribute("nuevoDespachoTipoABM")=="E"){ %>
+								disabled
+							<%} %>
+							<% if(request.getAttribute("nuevoDespachoTipoABM")=="R"){ %>
+								disabled
+							<%} %>
 		    			>Chofer</button>
-		    			<button class="btn btn-outline-secondary" type="button" id="btnBlanquearChofer"><i class="fa-solid fa-eraser"></i></button>
+		    			<button class="btn btn-outline-secondary" type="button" id="btnBlanquearChofer"
+		    				<% if(request.getAttribute("nuevoDespachoTipoABM")=="E"){ %>
+								disabled
+							<%} %>
+							<% if(request.getAttribute("nuevoDespachoTipoABM")=="R"){ %>
+								disabled
+							<%} %>
+		    			><i class="fa-solid fa-eraser"></i></button>
 		    		</div>
-		    		<p class="text-primary" style="display: block ruby;font-size: 13px;" id="datoChofer"></p>
+		    		<p class="text-primary" style="display: block ruby;font-size: 13px;" id="datoChofer">
+		    			<%if(request.getAttribute("nuevoDespachoTipoABM")!="A"){ %>
+		    				"Nro. Registro: <c:out value="${chofer.nroRegistro }"/> - Categoria: <c:out value="${chofer.categoria}" /> 
+							vto: <c:out value="${chofer.vencimiento}" />"
+		    			<%} %>
+		    		</p>
 		    	</div>
 		    </div>
 		    <div class="row">
@@ -137,7 +276,17 @@
 		    	<div class="col-md-3 border border-2 rounded-2 bg-light p-1 mb-1" >
 		    		<strong>
     					<label class="col-xxl-12">Carga Max.(Kg):</label>
-    					<p style="display: block ruby; font-size: 16px; font-weight: bold; color: blue;" id="cargaMax"></p>
+    					<p style="display: block ruby; font-size: 16px; font-weight: bold; color: blue;" id="cargaMax">
+    						<%if(request.getAttribute("nuevoDespachoTipoABM")!="A"){ %>
+    							
+    							<c:set var="valor1" value="${camion.cargaMax}" />
+    							<c:set var="valor2" value="${semi.cargaMax}" />
+    							<c:set var="resultado" value="${valor1 + valor2 }" />
+    							
+    							<c:out value="${resultado}"/>
+    							
+    						<%} %>
+    					</p>
 					</strong>
     			
 		    	</div>
@@ -152,7 +301,11 @@
 		    	<div class="col-md-3 border border-2 rounded-2 bg-light p-1 mb-1">
 		    		<strong>
     					<label class="col-xxl-12">Tot. Declarado:</label>
-    					<p style="display: block ruby; font-size: 16px; font-weight: bold; color: green;" id="lblTotDeclarado"></p>
+    					<p style="display: block ruby; font-size: 16px; font-weight: bold; color: green;" id="lblTotDeclarado">
+    						<%if(request.getAttribute("nuevoDespachoTipoABM")!="A"){ %>
+    							<c:out value="${despacho.preciototaldeclarado}"/> 
+    						<%} %>
+    					</p>
 					</strong>
     			
 		    	</div>
@@ -160,7 +313,11 @@
 		    	<div class="col-md-3 border border-2 rounded-2 bg-light p-1 mb-1">
 		    		<strong>
     					<label class="col-xxl-12">Tot. Seguro:</label>
-    					<p style="display: block ruby; font-size: 16px; font-weight: bold; color: green;" id="lblTotSeguro"></p>
+    					<p style="display: block ruby; font-size: 16px; font-weight: bold; color: green;" id="lblTotSeguro">
+    						<%if(request.getAttribute("nuevoDespachoTipoABM")!="A"){ %>
+    							<c:out value="${despacho.preciototalseguro}"/> 
+    						<%} %>
+    					</p>
 					</strong>
     			
 		    	</div>
@@ -170,8 +327,16 @@
 		    	<div class="d-grid gap-2 d-md-flex justify-content-md-end mt-1">
 			    
 		    	
-	  				<button class="btn btn-primary me-md-1" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalBusquedaBultos" onclick="armarListaBultos()"><i class="fa-solid fa-dolly"></i></button>
-	  				<button class="btn btn-primary me-md-1" type="button"class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalBusquedaServicio" onclick="armarListaServicios()"><i class="fa-solid fa-cart-flatbed"></i></button>
+	  				<button class="btn btn-primary me-md-1" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalBusquedaBultos" onclick="armarListaBultos()"
+		  				<% if(request.getAttribute("nuevoDespachoTipoABM")=="R"){ %>
+							disabled
+						<%} %>
+	  				><i class="fa-solid fa-dolly"></i></button>
+	  				<button class="btn btn-primary me-md-1" type="button"class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalBusquedaServicio" onclick="armarListaServicios()"
+		  				<% if(request.getAttribute("nuevoDespachoTipoABM")=="R"){ %>
+							disabled
+						<%} %>
+	  				><i class="fa-solid fa-cart-flatbed"></i></button>
 	  				<button class="btn btn-primary me-md-1" type="button" onclick="exportToExcel()"><i class="fa-solid fa-table"></i></button>
 					<button class="btn btn-primary me-md-1" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCrearNota"><i class="fa-solid fa-note-sticky"></i></button>
 			
@@ -182,7 +347,7 @@
 		    	
 		    </div>
 		    <div id='listaEnvioRecepcion' class="row d-none">
-		    	"Aqui va la lista de recepcion"
+		    	<jsp:include page="/WEB-INF/listas/recepcionbultos.jsp"></jsp:include>
 		    </div>
 		    
 		  </div>

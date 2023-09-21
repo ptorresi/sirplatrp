@@ -3,6 +3,8 @@ package web;
 import java.io.IOException;
 import java.io.Serializable;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -12,9 +14,13 @@ import javax.servlet.http.HttpServletResponse;
 
 import org.apache.log4j.Logger;
 
+import colecciones.Colecciones.OrdenCargaDet;
 import database.UsuarioDAO;
+import entities.OrdenCarga;
 import entities.Usuario;
+import entities.beans.BeanBultosDespacho;
 import servicios.ServicioOrdenesDespacho;
+import tools.Tools;
 
 @WebServlet("/sirplaTransporteServletOrdenesEnvio")
 public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements Serializable {
@@ -49,44 +55,66 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 
 		if(accion != null) {
 			switch (accion) {
-			case "LISTARORDENESPENDIENTES":
+			case "LISTARORDENESPENDIENTES": //Hace la llamada al listado de Ordenes de despacho pendientes
 				ServicioOrdenesDespacho.listarOrdenesPendientes(req,resp,usuarioLogin);
 				break;
-			case "LISTARENTRANSITO":
+			case "LISTARENTRANSITO": //Hace la llamada al listado de ordenes despachadas
 				ServicioOrdenesDespacho.listarOrdenesEnTransito(req,resp,usuarioLogin);
 				break;
-			case "LISTARREALIZADAS":
+			case "LISTARREALIZADAS": //Hace la llamada al listado de ordenes recibidas en totalidad
 				ServicioOrdenesDespacho.listarOrdenesRealizadas(req,resp,usuarioLogin);
 				break;
-			case "NUEVAORDEN":
+			case "NUEVAORDEN": //llama a la pantalla de nueva orden
 				ServicioOrdenesDespacho.abrirNuevaOrden(req,resp,usuarioLogin);
 				break;
-			case "BULTOSPENDIENTES":
+			case "BULTOSPENDIENTES": //Access Point de bultos independientes pendientes de despacho
 				ServicioOrdenesDespacho.listarBultosPendientes(req,resp, usuarioLogin);
 				break;
-			case "SERVICIOSPENDIENTES":
+			case "SERVICIOSPENDIENTES": //Access Point de servicios indivisos pendientes de despacho
 				ServicioOrdenesDespacho.ListarServiciosPendientes(req, resp, usuarioLogin);
 				break;
-			case "BULTOSPORSERVICIO":
+			case "BULTOSPORSERVICIO": //Access Point que trae los Bultos de los Servicios Indivisos
 				ServicioOrdenesDespacho.agregarBultosPorServicio(req, resp, usuarioLogin);
 				break;
-			case "DESPACHAR":
+			case "DESPACHAR": //Access Point que despacha los envios pendientes
 				ServicioOrdenesDespacho.despacharOrdenesEnvio(req,resp,usuarioLogin);
 				break;
-			case "RECEPCIONAR":
+			case "RECEPCIONAR": //Hace la llamada a los servicios despachados para hacer la recepcion
 				ServicioOrdenesDespacho.recepcionarDespacho(req,resp,usuarioLogin);
 				break;
-			case "ENTREGAR":
+			case "ENTREGAR": //Hace la llamada en los despachos recibidos para comenzar a entregar los bultos
 				ServicioOrdenesDespacho.entregarDespacho(req,resp,usuarioLogin);
 				break;
 			case "EDIT": //PERMITE BAJAR Y AGREGAR BULTOS
 				ServicioOrdenesDespacho.editarDespacho(req, resp, usuarioLogin);
 				break;
-			case "EDITAR":
+			case "EDITAR": //Permite agregar bultos, ya que el envio esta despachado
 				ServicioOrdenesDespacho.editarDespachoEnEjecucion(req,resp,usuarioLogin);
 				break;					
-			case "DELETE":
+			case "DELETE": //Elimina el despacho
 				ServicioOrdenesDespacho.borrarDespacho(req,resp,usuarioLogin);
+				break;
+			case "CARGARORDENCABECERA": //Access Point que carga la cabecera del envio en la edicion y en la recepcion.
+				OrdenCarga ordenCarga = new OrdenCarga();
+				
+				ordenCarga=ServicioOrdenesDespacho.cargarCabecera(req,resp,usuarioLogin);
+				if(ordenCarga!=null) {
+					Tools.JsonGenerator(resp, ordenCarga);
+				}
+				break;
+			case "CARGARORDENDETALLE": //Access Point que carga el vector de las listas de detalle
+				
+				List<BeanBultosDespacho>ordenes = new ArrayList<BeanBultosDespacho>();
+				
+				
+				ordenes=ServicioOrdenesDespacho.cargarBultosDespachados(req, resp, usuarioLogin);
+				if(ordenes!=null) {
+					Tools.JsonGenerator(resp, ordenes);
+				} else {
+					boolean retorno = false;
+					Tools.JsonGenerator(resp, retorno);
+				}
+					
 				break;
 			}
 		}
@@ -126,7 +154,9 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 				}
 				break;
 				
-			
+			case "RECIBIRDESPACHO":
+				ServicioOrdenesDespacho.recibirDespacho(req,resp,usuarioLogin)
+				break;
 			}
 		}
 	}

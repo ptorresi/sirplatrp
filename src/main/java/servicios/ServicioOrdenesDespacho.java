@@ -1,6 +1,9 @@
 package servicios;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.Serializable;
 import java.sql.Connection;
 import java.sql.Date;
@@ -14,6 +17,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+import org.apache.jasper.tagplugins.jstl.core.ForEach;
 import org.apache.log4j.Logger;
 
 import com.google.gson.*;
@@ -21,12 +25,15 @@ import com.google.gson.*;
 import colecciones.Colecciones;
 
 import database.BultoDAO;
+import database.ChoferDAO;
 import database.Conex;
 import database.ConfiguracionDAO;
+import database.MovilesDAO;
 import database.OrdenCargaDAO;
 import database.OrdenCargaDetDAO;
 import database.ServicioDAO;
 import database.ServicioDetalleDAO;
+import database.UbicacionDAO;
 import entities.*;
 import entities.beans.BeanBultosDespacho;
 import entities.beans.BeanServicio;
@@ -405,13 +412,65 @@ public class ServicioOrdenesDespacho implements Serializable {
 	public static void editarDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 		//String nroDespacho = ServicioConfiguracion.nuevoNumeroDespacho(usuarioLogin);
 		//String fechaHoy=Tools.FechaDeHoy();
+		
+		OrdenCarga ordenCarga = new OrdenCarga();
+		Ubicacion origen = new Ubicacion();
+		Ubicacion destino = new Ubicacion();
+		Movil camion = new Movil();
+		Movil semi = new Movil();
+		Chofer chofer = new Chofer();
+		
+		OrdenCargaDAO ocD = new OrdenCargaDAO();
+		UbicacionDAO uD = new UbicacionDAO();
+		MovilesDAO mD = new MovilesDAO();
+		ChoferDAO chD = new ChoferDAO();
+		
 		String tipoABM = "M";
+		String idDespacho = req.getParameter("id");
+		
+		ordenCarga.setIdordencarga(idDespacho);
+		
+		try {
+			ordenCarga=(OrdenCarga) ocD.CargarClase(ordenCarga, usuarioLogin);
+			origen.setIdUbicacion(ordenCarga.getIdubicacionorigen());
+			destino.setIdUbicacion(ordenCarga.getIdubicaciondestino());
+			camion.setIdMovil(ordenCarga.getIdmovil());
+			semi.setIdMovil(ordenCarga.getIdmovilsemi());
+			chofer.setIdChoferes(ordenCarga.getIdchofer());
+			
+			origen=(Ubicacion) uD.CargarClase(origen, usuarioLogin);
+			destino=(Ubicacion) uD.CargarClase(destino, usuarioLogin);
+			camion=(Movil) mD.CargarClase(camion, usuarioLogin);
+			semi=(Movil) mD.CargarClase(semi, usuarioLogin);
+			chofer=(Chofer) chD.CargarClase(chofer, usuarioLogin);
+			
+			
+			
+		} catch (SQLException e) {
+			log.error("Error al cargar la cabecera del despacho " + e.getMessage() + " " + e.getCause());
+		}
+		
+		
+		
+		
 		
 		HttpSession session = req.getSession();
 		//Aqui tengo que pasarle el numero nuevo y la fecha
 			
 			try {
 				req.setAttribute("nuevoDespachoTipoABM", tipoABM);
+				req.setAttribute("idDespacho", idDespacho);
+				req.setAttribute("despacho", ordenCarga);
+				req.setAttribute("origen", origen);
+				req.setAttribute("destino", destino);
+				req.setAttribute("camion", camion);
+				req.setAttribute("semi", semi);
+				req.setAttribute("chofer", chofer);
+				req.setAttribute("idOrigen", origen.getIdUbicacion());
+				req.setAttribute("idDestino",destino.getIdUbicacion());
+				req.setAttribute("idCamion", camion.getIdMovil());
+				req.setAttribute("idSemi", camion.getIdMovil());
+				req.setAttribute("idChofer", chofer.getIdChofer());
 				req.getRequestDispatcher("nuevodespacho.jsp").forward(req, resp);
 			} catch (ServletException | IOException e) {
 				// TODO Auto-generated catch block
@@ -431,12 +490,61 @@ public class ServicioOrdenesDespacho implements Serializable {
 
 	public static void recepcionarDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 		String tipoABM = "R";
+		OrdenCarga ordenCarga = new OrdenCarga();
+		Ubicacion origen = new Ubicacion();
+		Ubicacion destino = new Ubicacion();
+		Movil camion = new Movil();
+		Movil semi = new Movil();
+		Chofer chofer = new Chofer();
+		
+		OrdenCargaDAO ocD = new OrdenCargaDAO();
+		UbicacionDAO uD = new UbicacionDAO();
+		MovilesDAO mD = new MovilesDAO();
+		ChoferDAO chD = new ChoferDAO();
+		
+		
+		String idDespacho = req.getParameter("id");
+		
+		ordenCarga.setIdordencarga(idDespacho);
+		
+		try {
+			ordenCarga=(OrdenCarga) ocD.CargarClase(ordenCarga, usuarioLogin);
+			origen.setIdUbicacion(ordenCarga.getIdubicacionorigen());
+			destino.setIdUbicacion(ordenCarga.getIdubicaciondestino());
+			camion.setIdMovil(ordenCarga.getIdmovil());
+			semi.setIdMovil(ordenCarga.getIdmovilsemi());
+			chofer.setIdChoferes(ordenCarga.getIdchofer());
+			
+			origen=(Ubicacion) uD.CargarClase(origen, usuarioLogin);
+			destino=(Ubicacion) uD.CargarClase(destino, usuarioLogin);
+			camion=(Movil) mD.CargarClase(camion, usuarioLogin);
+			semi=(Movil) mD.CargarClase(semi, usuarioLogin);
+			chofer=(Chofer) chD.CargarClase(chofer, usuarioLogin);
+			
+			
+			
+		} catch (SQLException e) {
+			log.error("Error al cargar la cabecera del despacho " + e.getMessage() + " " + e.getCause());
+		}
+		
 		
 		HttpSession session = req.getSession();
 		//Aqui tengo que pasarle el numero nuevo y la fecha
 			
 			try {
 				req.setAttribute("nuevoDespachoTipoABM", tipoABM);
+				req.setAttribute("idDespacho", idDespacho);
+				req.setAttribute("despacho", ordenCarga);
+				req.setAttribute("origen", origen);
+				req.setAttribute("destino", destino);
+				req.setAttribute("camion", camion);
+				req.setAttribute("semi", semi);
+				req.setAttribute("chofer", chofer);
+				req.setAttribute("idOrigen", origen.getIdUbicacion());
+				req.setAttribute("idDestino",destino.getIdUbicacion());
+				req.setAttribute("idCamion", camion.getIdMovil());
+				req.setAttribute("idSemi", camion.getIdMovil());
+				req.setAttribute("idChofer", chofer.getIdChofer());
 				req.getRequestDispatcher("nuevodespacho.jsp").forward(req, resp);
 			} catch (ServletException | IOException e) {
 				// TODO Auto-generated catch block
@@ -451,11 +559,61 @@ public class ServicioOrdenesDespacho implements Serializable {
 			Usuario usuarioLogin) {
 		String tipoABM = "E";
 		
+		OrdenCarga ordenCarga = new OrdenCarga();
+		Ubicacion origen = new Ubicacion();
+		Ubicacion destino = new Ubicacion();
+		Movil camion = new Movil();
+		Movil semi = new Movil();
+		Chofer chofer = new Chofer();
+		
+		OrdenCargaDAO ocD = new OrdenCargaDAO();
+		UbicacionDAO uD = new UbicacionDAO();
+		MovilesDAO mD = new MovilesDAO();
+		ChoferDAO chD = new ChoferDAO();
+		
+		
+		String idDespacho = req.getParameter("id");
+		
+		ordenCarga.setIdordencarga(idDespacho);
+		
+		try {
+			ordenCarga=(OrdenCarga) ocD.CargarClase(ordenCarga, usuarioLogin);
+			origen.setIdUbicacion(ordenCarga.getIdubicacionorigen());
+			destino.setIdUbicacion(ordenCarga.getIdubicaciondestino());
+			camion.setIdMovil(ordenCarga.getIdmovil());
+			semi.setIdMovil(ordenCarga.getIdmovilsemi());
+			chofer.setIdChoferes(ordenCarga.getIdchofer());
+			
+			origen=(Ubicacion) uD.CargarClase(origen, usuarioLogin);
+			destino=(Ubicacion) uD.CargarClase(destino, usuarioLogin);
+			camion=(Movil) mD.CargarClase(camion, usuarioLogin);
+			semi=(Movil) mD.CargarClase(semi, usuarioLogin);
+			chofer=(Chofer) chD.CargarClase(chofer, usuarioLogin);
+			
+			
+			
+		} catch (SQLException e) {
+			log.error("Error al cargar la cabecera del despacho " + e.getMessage() + " " + e.getCause());
+		}
+		
+		
 		HttpSession session = req.getSession();
 		//Aqui tengo que pasarle el numero nuevo y la fecha
 			
 			try {
 				req.setAttribute("nuevoDespachoTipoABM", tipoABM);
+				req.setAttribute("idDespacho", idDespacho);
+				req.setAttribute("despacho", ordenCarga);
+				req.setAttribute("origen", origen);
+				req.setAttribute("destino", destino);
+				req.setAttribute("camion", camion);
+				req.setAttribute("semi", semi);
+				req.setAttribute("chofer", chofer);
+				req.setAttribute("idOrigen", origen.getIdUbicacion());
+				req.setAttribute("idDestino",destino.getIdUbicacion());
+				req.setAttribute("idCamion", camion.getIdMovil());
+				req.setAttribute("idSemi", camion.getIdMovil());
+				req.setAttribute("idChofer", chofer.getIdChofer());
 				req.getRequestDispatcher("nuevodespacho.jsp").forward(req, resp);
 			} catch (ServletException | IOException e) {
 				// TODO Auto-generated catch block
@@ -471,6 +629,111 @@ public class ServicioOrdenesDespacho implements Serializable {
 		
 	}
 
+
+	public static OrdenCarga  cargarCabecera(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		String id = req.getParameter("id");
+		OrdenCarga ordenCarga = new OrdenCarga();
+		OrdenCargaDAO ocD = new OrdenCargaDAO();
+		
+		ordenCarga.setIdordencarga(id);
+		
+		
+		try {
+			ordenCarga = (OrdenCarga) ocD.CargarClase(ordenCarga, usuarioLogin);
+			
+		} catch (SQLException e) {
+			log.error("Error al generar la consulta de la cabecera del despacho" + e.getMessage() + " " + e.getCause());
+			ordenCarga=null;
+		}
+		
+		return ordenCarga;
+		
+	}
+
+
+	public static List<BeanBultosDespacho> cargarBultosDespachados(HttpServletRequest req,
+			HttpServletResponse resp, Usuario usuarioLogin) {
+		
+		List<BeanBultosDespacho>detalles = new ArrayList<BeanBultosDespacho>();
+		String id = req.getParameter("id");
+		
+		BultoDAO bD = new BultoDAO();
+		detalles=bD.ListarBultosDespachados(usuarioLogin, id);
+		
+		return detalles;
+	}
+
+
+	public static void recibirDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		String[] bultosEntregados;
+		String nroDespachoDet;
+		Bulto bulto = new Bulto();
+		BultoDAO bD = new BultoDAO();
+		OrdenCargaDetDAO ocdD = new OrdenCargaDetDAO();
+		
+		bultosEntregados=(String[]) leerJsonParaRecibir( req, resp, usuarioLogin );
+		
+		for (String nroEntrega : bultosEntregados) {
+			
+			bulto.setIdbultos(nroEntrega);
+			try {
+				bulto=(Bulto) bD.CargarClase(bulto, usuarioLogin);
+				nroDespachoDet = bulto.getIdordencargadet();
+				
+				ocdD.SeRecepciono(nroDespachoDet, usuarioLogin, Colecciones.TIPO_ENTREGA_INDIVIDUAL);
+				
+				
+			} catch (SQLException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			
+			
+			
+			
+		}
+		
+		if(ocdD.contarSinRecepcion(bulto.getIdordencarga())==0) {
+			//Se recepciono todo el pedido
+		}
+		
+		
+		
+		
+	}
+
+
+	private static Object leerJsonParaRecibir(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		Gson gson = new Gson();
+		String jsonCampo = "";
+		String[] nroBultosEntregados = null;
+		
+		try {
+			BufferedReader brBuffer = new BufferedReader(new InputStreamReader(req.getInputStream()));
+			if (brBuffer!=null) {
+			
+				jsonCampo = brBuffer.readLine();
+				
+				JsonArray jsonArray=gson.fromJson(jsonCampo, JsonArray.class);
+			
+				nroBultosEntregados = new String[jsonArray.size()];
+				
+				for(int i=0;i<jsonArray.size(); i++) {
+					nroBultosEntregados[i] = jsonArray.get(i).getAsString();
+				}
+			}	
+				
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		return nroBultosEntregados;
+	}
+
+	
+
+	
 
 	
 
