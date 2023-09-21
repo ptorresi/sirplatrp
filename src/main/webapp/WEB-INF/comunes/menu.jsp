@@ -18,49 +18,53 @@
 	
 	
 	<nav class="navbar navbar-expand-lg navbar-light bg-light" style="background-color:#fd7e14">
-		<div class="container-fluid">
+    <div class="container-fluid">
 
-			<button class="navbar-toggler" type="button"
-				data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
-				aria-controls="navbarSupportedContent" aria-expanded="false"
-				aria-label="Toggle navigation">
-				<span class="navbar-toggler-icon"></span>
-			</button>
-			<div class="collapse navbar-collapse" id="navbarSupportedContent">
-				<ul class="navbar-nav me-auto mb-2 mb-lg-0">
-					<li class="nav-item dropdown elqsemueve"><a
-						class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
-						role="button" data-bs-toggle="dropdown" aria-expanded="false">
-							Archivos </a>
-						<ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-							<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletUbicacion?accion=LISTARUBICACIONES&usuario=<%= usuariologin.getIdUsuario()%>">Ubicacion</a></li>
-							<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletCamiones?accion=LISTARCAMIONES&usuario=<%= usuariologin.getIdUsuario()%>">Camiones</a></li>
-							<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletChofer?accion=LISTARCHOFERES&usuario=<%= usuariologin.getIdUsuario()%>">Choferes</a></li>
-							<li><a class="dropdown-item" href="#">Empresa</a></li>
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item dropdown elqsemueve"><a
+                    class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+                    role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Archivos </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletUbicacion?accion=LISTARUBICACIONES&usuario=<%= usuariologin.getIdUsuario()%>">Ubicacion</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletCamiones?accion=LISTARCAMIONES&usuario=<%= usuariologin.getIdUsuario()%>">Camiones</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletChofer?accion=LISTARCHOFERES&usuario=<%= usuariologin.getIdUsuario()%>">Choferes</a></li>
+                        <li class="d-none"><a class="dropdown-item" href="#">Empresa</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown"><a
+                    class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+                    role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Servicios </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletClientes?accion=LISTARCLIENTES&usuario=<%= usuariologin.getIdUsuario()%>">Clientes</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=LISTARLISTAPRECIO&usuario=<%= usuariologin.getIdUsuario()%>">Lista Precio</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=LISTARSERVICIOS&usuario=<%= usuariologin.getIdUsuario()%>">Servicios</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESPENDIENTES&usuario=<%= usuariologin.getIdUsuario()%>">Orden de transporte</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <!-- Mover el elemento "Usuario" a la derecha -->
+            <ul class="navbar-nav ml-auto" style="margin-right: 64px;">
+                <li class="nav-item dropdown"><a
+                    class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+                    role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                         <%= usuariologin.getUserName()%>
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletConfiguracion?accion=LISTARCONFIGURACION&usuario=<%= usuariologin.getIdUsuario()%>">Configuracion</a></li>
+                        <li><a class="dropdown-item" href="#">Salir</a></li>							
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
 
-						</ul></li>
-					<!-- </div> -->
-					<li class="nav-item dropdown"><a
-						class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
-						role="button" data-bs-toggle="dropdown" aria-expanded="false">
-							Servicios </a>
-						<ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-							<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletClientes?accion=LISTARCLIENTES&usuario=<%= usuariologin.getIdUsuario()%>">Clientes</a></li>
-							<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=LISTARLISTAPRECIO&usuario=<%= usuariologin.getIdUsuario()%>">Lista Precio</a></li>
-							<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=LISTARSERVICIOS&usuario=<%= usuariologin.getIdUsuario()%>">Servicios</a></li>
-							<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESPENDIENTES&usuario=<%= usuariologin.getIdUsuario()%>">Orden de transporte</a></li>
-						</ul></li>
-					<li class="nav-item dropdown"><a
-						class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
-						role="button" data-bs-toggle="dropdown" aria-expanded="false">
-							Usuario
-							 </a>
-						<ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-							<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletConfiguracion?accion=LISTARCONFIGURACION&usuario=<%= usuariologin.getIdUsuario()%>">Configuracion</a></li>
-							<li><a class="dropdown-item" href="#">Salir</a></li>							
-						</ul></li>
-				</ul>
-			</div>
-		</div>
-		</div>
-	</nav>
