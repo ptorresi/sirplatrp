@@ -157,7 +157,7 @@
 		    	var data = table.row($(this).parents('tr')).data();
 		    	switch(e.currentTarget.id){
 		    	case 'btnEditarConfig':
-		    		mostrarConfiguracion(data['idConfiguracion'], <%= usuariologin.getIdUsuario()%>);
+		    	    mostrarConfiguracionEnModal(data['idConfiguracion'], <%= usuariologin.getIdUsuario()%>);
 		    		break;
 		    	case 'btnBorrarConfig':
 		    		mostrarFuncionAEliminar(data,<%= usuariologin.getIdUsuario()%>);

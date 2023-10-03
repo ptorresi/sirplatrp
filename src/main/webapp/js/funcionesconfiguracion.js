@@ -73,6 +73,7 @@ function mostrarHelpers(helper){
 function ocultarHelpers(helper){
 	helper.style.display="none";
 }
+// encontre bug en esta funcion. por cada vez que tocaba el boton se renderizaban de vuelta los elementos de la lista
 
 btnNuevaConfiguracion.addEventListener('click', async (e)=>{
 	tipoABM = "A";
@@ -94,6 +95,22 @@ btnNuevaConfiguracion.addEventListener('click', async (e)=>{
 			
 	}
 })
+
+btnNuevaConfiguracion.addEventListener('click', async (e)=>{
+	document.getElementById('idConfiguracionModalDet').value = '';
+  document.getElementById('modConfidEmpresa').value = '';
+  document.getElementById('modConfValorConfigurable').value = '';
+  document.getElementById('cmbModConfUbicacion').value = 'Seleccione una Ubicacion';
+  document.getElementById('cmbModConfComprobante').value = 'Seleccione un Comprobante';
+  document.getElementById('txtModalConfiguracionComponente1').value = '';
+  document.getElementById('txtModalConfiguracionComponente2').value = '';
+  document.getElementById('txtModalConfiguracionComponente3').value = '';
+  document.getElementById('txtModalConfiguracionSemilla').value = '';
+  document.getElementById('txtPruebaMascara').value = '';
+  document.getElementById('txtPruebaMascaraValor').value = '';
+})
+
+
 
 //Funcion que arma el desplegable de ubicaciones
 function armarComboUbicacion(dato,lista){
@@ -402,6 +419,76 @@ function seGraba(){
 function mostrarConfiguracion(idConfiguracion, idUsuario){
 	
 }
+
+async function mostrarConfiguracionEnModal(idConfiguracion, usuarioLogin) {
+	ocultarBtnEnviar()
+	const resultado= await fetch('/sirpla-transporte/sirplaTransporteServletUbicacion?accion=GENERARLISTA&usuario=' + mnuIdUser);
+	
+	const ubicaciones = await resultado.json();
+	ocultarHelpers(helperCmbUbicacion);
+	ocultarHelpers(helperCmbComprobante);
+	ocultarHelpers(helperComponente1);
+	ocultarHelpers(helperComponente2);
+	ocultarHelpers(helperComponente3);
+	ocultarHelpers(helperSemilla);
+	
+	if (ubicaciones!=null){
+		ubicaciones.forEach (element => (armarComboUbicacion(element,cmbModConfUbicacion)));
+			
+	}
+  ocultarHelpers(helperCmbUbicacion)
+  ocultarHelpers(helperCmbComprobante)
+  ocultarHelpers(helperComponente1);
+  ocultarHelpers(helperComponente2);
+  ocultarHelpers(helperComponente3);
+  ocultarHelpers(helperSemilla);
+
+
+	
+	let modificarFichaConfiguracion = document.getElementById("modificarFichaConfiguracion")
+    let url = `/sirpla-transporte/sirplaTransporteServletConfiguracion?accion=MODIFICARCONFIGURACION&idConfiguracion=${idConfiguracion}&usuariologin=${usuarioLogin}`;
+    let response = await fetch(url);
+
+    if (response.ok) {
+        let data = await response.json();
+        console.log(data);
+        
+        let datoASplit = data.valorConfigurable
+        const partes = datoASplit.split('-');
+
+        
+        // Asigna los valores a los campos del modal
+        document.getElementById('idConfiguracionModalDet').value = data.idConfiguracion;
+        document.getElementById('cmbModConfUbicacion').value = data.codUbicacion;
+        document.getElementById('cmbModConfComprobante').value = data.nombreConfiguracion;
+        document.getElementById('txtModalConfiguracionComponente1').value =partes[0]
+        document.getElementById('txtModalConfiguracionComponente2').value =partes[1]
+        document.getElementById('txtModalConfiguracionComponente3').value = partes[2]
+        document.getElementById('txtModalConfiguracionSemilla').value = data.codigoConfiguracion;
+        
+        
+
+// Luego, puedes llamar a esta función al hacer clic en un botón, por ejemplo:
+modificarFichaConfiguracion.addEventListener('click', (e) => {
+    
+    
+      const formulario = document.getElementById('frmmodalFichaConfiguracion');
+      //FALTA CREAR LA RUTA PARA Q MODIFIQUE 
+  formulario.action = '/sirpla-transporte/sirplaTransporteServletConfiguracion?accion=LISTARCONFIGURACION&usuario=1'; 
+  formulario.method = 'POST'
+  formulario.submit();
+    
+});
+
+        
+     
+        // Abre el modal
+        $('#modalConfig').modal('show');
+    } else {
+        console.error('Error al obtener los datos de configuración existentes');
+    }
+}
+
 
 
 
