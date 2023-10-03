@@ -358,6 +358,38 @@ public class ServicioConfiguracion implements Serializable {
 			
 		}
 	}
+	
+	
+	public static void editarConfig(HttpServletRequest req, HttpServletResponse resp, String idConfiguracion, Usuario usuariologin) throws SQLException {
+		req.setAttribute("tipoABM", "M");
+
+		Configuracion config = new Configuracion();
+		//Configuracion configNew = new Configuracion();
+
+		ConfiguracionDAO cfgD = new ConfiguracionDAO();
+		config.setIdConfiguracion(idConfiguracion);
+		
+		config = (Configuracion) cfgD.CargarClase(config, usuariologin);
+		
+		try {
+			Tools.JsonGenerator(resp, config);
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		
+		
+//		if (!config.equals(configNew)) {
+//			cfgD.ModificarDatos(configNew, usuariologin);
+//			mostrarListaConfiguracion(req, resp, usuariologin);
+//		}
+//		resp.setContentType("application/json");
+//		resp.setCharacterEncoding("UTF-8");
+
+	}
+
+	
 
 	public static void configurarMuestraIva(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 		String selectIva = req.getParameter("tsi");
