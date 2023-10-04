@@ -469,14 +469,18 @@ async function mostrarConfiguracionEnModal(idConfiguracion, usuarioLogin) {
         
 
 // Luego, puedes llamar a esta función al hacer clic en un botón, por ejemplo:
-modificarFichaConfiguracion.addEventListener('click', (e) => {
+	modificarFichaConfiguracion.addEventListener('click', (e) => {
     
     
       const formulario = document.getElementById('frmmodalFichaConfiguracion');
       //FALTA CREAR LA RUTA PARA Q MODIFIQUE 
-  formulario.action = '/sirpla-transporte/sirplaTransporteServletConfiguracion?accion=LISTARCONFIGURACION&usuario=1'; 
-  formulario.method = 'POST'
-  formulario.submit();
+	  formulario.action = '/sirpla-transporte/sirplaTransporteServletConfiguracion?accion=EDITARCONF&usuario='+mnuIdUser; 
+	  formulario.method = 'POST'
+	  formulario.submit();
+	  
+	  setTimeout(function() {
+				window.location.href = "/sirpla-transporte/sirplaTransporteServletConfiguracion?accion=LISTARCONFIGURACION&usuario=" + mnuIdUser
+			}, 2000)
     
 });
 

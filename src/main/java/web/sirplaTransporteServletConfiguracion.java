@@ -106,6 +106,17 @@ public class sirplaTransporteServletConfiguracion extends HttpServlet implements
 			
 			case "BORRARMODIFICACION":
 				break;
+				
+				
+			case "EDITARCONF":
+				try {
+					ServicioConfiguracion.editConfig(req, resp, usuarioLogin);
+				} catch (SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+					log.error("Error al intentar dar de alta una configuracion" + e.getMessage() + " " + e.getCause());
+				}
+				break;
 			
 			
 			
