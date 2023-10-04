@@ -388,6 +388,60 @@ public class ServicioConfiguracion implements Serializable {
 //		resp.setCharacterEncoding("UTF-8");
 
 	}
+	public static void editConfig(HttpServletRequest req, HttpServletResponse resp, Usuario usuariologin) throws SQLException {
+		
+		Configuracion config = new Configuracion();
+		Configuracion configNew = new Configuracion();
+		
+		ConfiguracionDAO cfgD = new ConfiguracionDAO();
+		
+		Ubicacion ubi = new Ubicacion();
+		UbicacionDAO uD = new UbicacionDAO();
+		
+		config.setIdConfiguracion(req.getParameter("idConfiguracion"));
+		config = (Configuracion) cfgD.CargarClase(config, usuariologin);
+		
+		configNew.setCodigoConfiguracion( Integer.parseInt(req.getParameter("txtModalConfiguracionSemilla")));
+		configNew.setCodUbicacion(req.getParameter("cmbModConfUbicacion"));		
+		configNew.setNombreConfiguracion(req.getParameter("cmbModConfComprobante"));
+		
+		switch(req.getParameter("cmbModConfComprobante")) {
+		case "NUEVOSERVICIO":
+			configNew.setDescripcion("Mascara de Numeracion del servicio");
+			
+			break;
+		case "ORDENDESPACHO":
+			configNew.setDescripcion("Mascara de Numeracion del despacho");
+			
+			break;
+		}
+		configNew.setIdEmpresa(usuariologin.getEmpresa().getIdEmpresa());
+		
+		ubi=uD.CargarClaseByCodigo(req.getParameter("cmbModConfUbicacion"), usuariologin.getEmpresa().getIdEmpresa());
+		configNew.setIdUbicacion(ubi.getIdUbicacion());
+		
+		configNew.setValorConfigurable(req.getParameter("modConfValorConfigurable"));
+		log.debug(req.getParameter("modConfValorConfigurable"));
+		
+		//cfgD.AgregarDatos(config, usuarioLogin);
+		
+		if(!config.getIdConfiguracion().equals("")) {
+			
+		}
+		
+
+		configNew.setIdConfiguracion(config.getIdConfiguracion());
+		
+		//config.setIdConfiguracion(idConfiguracion);
+		
+		
+		
+		if (!config.equals(configNew)) {
+			cfgD.ModificarDatos(configNew, usuariologin);
+//			mostrarListaConfiguracion(req, resp, usuariologin);
+		}
+
+	}
 
 	
 
