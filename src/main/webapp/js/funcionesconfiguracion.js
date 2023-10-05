@@ -3,6 +3,7 @@
  */
 var mnuIdUser = document.getElementById('idUser').value;
 
+let entroFuncion = 0;
 
 var contFilaConf = 1;
 let cmbModConfUbicacion = document.getElementById('cmbModConfUbicacion');
@@ -75,9 +76,12 @@ function ocultarHelpers(helper){
 }
 // encontre bug en esta funcion. por cada vez que tocaba el boton se renderizaban de vuelta los elementos de la lista
 
+let cantidadDeClics = 0;
+
 btnNuevaConfiguracion.addEventListener('click', async (e)=>{
 	tipoABM = "A";
-	
+	  cantidadDeClics++;
+ if (cantidadDeClics == 1 && entroFuncion==0) {
 	ocultarBtnModificar();
 	
 	const resultado= await fetch('/sirpla-transporte/sirplaTransporteServletUbicacion?accion=GENERARLISTA&usuario=' + mnuIdUser);
@@ -94,8 +98,10 @@ btnNuevaConfiguracion.addEventListener('click', async (e)=>{
 		ubicaciones.forEach (element => (armarComboUbicacion(element,cmbModConfUbicacion)));
 			
 	}
-})
-
+	else{
+		console.log("Ya renderizada la lista")
+	}
+}})
 btnNuevaConfiguracion.addEventListener('click', async (e)=>{
 	document.getElementById('idConfiguracionModalDet').value = '';
   document.getElementById('modConfidEmpresa').value = '';
@@ -420,8 +426,12 @@ function mostrarConfiguracion(idConfiguracion, idUsuario){
 	
 }
 
+
 async function mostrarConfiguracionEnModal(idConfiguracion, usuarioLogin) {
+	entroFuncion++
 	ocultarBtnEnviar()
+	
+	if(entroFuncion==1 &&cantidadDeClics==0){
 	const resultado= await fetch('/sirpla-transporte/sirplaTransporteServletUbicacion?accion=GENERARLISTA&usuario=' + mnuIdUser);
 	
 	const ubicaciones = await resultado.json();
@@ -442,7 +452,7 @@ async function mostrarConfiguracionEnModal(idConfiguracion, usuarioLogin) {
   ocultarHelpers(helperComponente2);
   ocultarHelpers(helperComponente3);
   ocultarHelpers(helperSemilla);
-
+}
 
 	
 	let modificarFichaConfiguracion = document.getElementById("modificarFichaConfiguracion")
