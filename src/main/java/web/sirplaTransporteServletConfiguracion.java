@@ -35,6 +35,7 @@ public class sirplaTransporteServletConfiguracion extends HttpServlet implements
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 		String accion = req.getParameter("accion");
+	    String idConfiguracion = req.getParameter("idConfiguracion");
 		Usuario usuarioLogin = new Usuario();
 		
 		try {
@@ -64,6 +65,13 @@ public class sirplaTransporteServletConfiguracion extends HttpServlet implements
 				ServicioConfiguracion.retornarNuevoNumeroDespacho(req,resp,usuarioLogin);
 			case "NUEVAFECHA":
 				ServicioConfiguracion.retornarNuevaFecha(req,resp,usuarioLogin);
+			case "MODIFICARCONFIGURACION":
+				try {
+                    ServicioConfiguracion.editarConfig(req, resp, idConfiguracion, usuarioLogin);
+				} catch (SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
 			
 			}
 			
@@ -95,9 +103,19 @@ public class sirplaTransporteServletConfiguracion extends HttpServlet implements
 				}
 				
 				break;
-			case "MODIFICARCONFIGURACION":
-				break;
+			
 			case "BORRARMODIFICACION":
+				break;
+				
+				
+			case "EDITARCONF":
+				try {
+					ServicioConfiguracion.editConfig(req, resp, usuarioLogin);
+				} catch (SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+					log.error("Error al intentar dar de alta una configuracion" + e.getMessage() + " " + e.getCause());
+				}
 				break;
 			
 			

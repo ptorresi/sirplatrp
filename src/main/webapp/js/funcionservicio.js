@@ -457,12 +457,12 @@ const btnNuevoServiceModal = () => {
 	let txtCantidadBultos = document.getElementById("txtCantidadBultos").value = "1"
 	let txtDescripcionEnvio = document.getElementById("txtDescripcionEnvio").value = ""
 	let txtVolumen = document.getElementById("txtVolumen").value = ""
-	let txtAlto = document.getElementById("txtAlto").value = ""
-	let txtAncho = document.getElementById("txtAncho").value = ""
-	let txtLargo = document.getElementById("txtLargo").value = ""
+	let txtAlto = document.getElementById("txtAlto").value = 0
+	let txtAncho = document.getElementById("txtAncho").value = 0
+	let txtLargo = document.getElementById("txtLargo").value =0
 	let txtVDeclarado = document.getElementById("txtVDeclarado").value = ""
 	let txtCobrarPeso = document.getElementById("txtCobrarPeso").value = ""
-	let txtPeso = document.getElementById("txtPeso").value = ""
+	let txtPeso = document.getElementById("txtPeso").value = 0
 	let txtCobrarVol = document.getElementById("txtCobrarVol").value = ""
 	let txtDescuento = document.getElementById("txtDescuento").value = 0
 	let txtMontoDescuento = document.getElementById("txtMontoDescuento").value = 0
@@ -853,35 +853,52 @@ function validarQueHayaDatosModal() {
   let txtIva = document.getElementById("txtIva").value;
   let txtMontoIva = document.getElementById("txtMontoIva").value;
 
-  if (
-    txtCantidad === "" ||
-    txtCantidadBultos === "" ||
-    txtDescripcionEnvio === "" ||
-    txtVolumen === "" ||
-    txtAlto === "" ||
-    txtAncho === "" ||
-    txtLargo === "" ||
-    txtVDeclarado === "" ||
-    txtPeso === "" ||
-    txtDescuento === "" ||
-    txtMontoDescuento === "" ||
-    txtSeguro === "" ||
-    txtMontoSeguro === "" ||
-    txtTotal === "" ||
-    txtIva === "" ||
-    txtMontoIva === ""
-  ) {
-    Swal.fire({
-      icon: "error",
-      title: "Faltan datos",
-      text: "No se va a guardar este servicio",
-    });
+ if (txtCantidad === "") {
+    mostrarMensajeError("cantidad");
+  } else if (txtCantidadBultos === "") {
+    mostrarMensajeError("cantidad de bultos");
+  } else if (txtDescripcionEnvio === "") {
+    mostrarMensajeError("descripcion del envio");
+  } else if (txtVolumen === "") {
+    mostrarMensajeError("volumen");
+  } else if (txtAlto === "") {
+    mostrarMensajeError("alto");
+  } else if (txtAncho === "") {
+    mostrarMensajeError("ancho");
+  } else if (txtLargo === "") {
+    mostrarMensajeError("largo");
+  } else if (txtVDeclarado === "") {
+    mostrarMensajeError("valor declarado");
+  } else if (txtPeso === "") {
+    mostrarMensajeError("peso");
+  } else if (txtDescuento === "") {
+    mostrarMensajeError("descuento");
+  } else if (txtMontoDescuento === "") {
+    mostrarMensajeError("monto de descuento");
+  } else if (txtSeguro === "") {
+    mostrarMensajeError("seguro");
+  } else if (txtMontoSeguro === "") {
+    mostrarMensajeError("monto de seguro");
+  } else if (txtTotal === "") {
+    mostrarMensajeError("total");
+  } else if (txtIva === "") {
+    mostrarMensajeError("iva");
+  } else if (txtMontoIva === "") {
+    mostrarMensajeError("monto de iva");
   } else {
     accederAcamposParaGuardar();
     const modal = document.getElementById("modalServicioDetalle");
     const bootstrapModal = bootstrap.Modal.getInstance(modal);
     bootstrapModal.hide();
   }
+}
+
+function mostrarMensajeError(campo) {
+  Swal.fire({
+    icon: "error",
+    title: "Faltan datos",
+    text: `El campo ${campo} no puede estar vacio.`,
+  });
 }
 
 

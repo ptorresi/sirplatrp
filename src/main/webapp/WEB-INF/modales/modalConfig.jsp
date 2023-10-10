@@ -1,3 +1,6 @@
+
+	<input hidden="true" id="tipoAbm" value="${requestScope.tipoABM}" />
+
 <div class="modal" id="modalConfig" tabindex="-1" aria-labelledby="modalConfigTittle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content">
