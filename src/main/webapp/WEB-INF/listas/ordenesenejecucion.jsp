@@ -21,23 +21,23 @@
 			<thead>
 				<tr>
 					<th data-priority="1">#</th>
-					<th hidden="true">idOrdenCarga</th>
+					<th hidden='true'>idOrdenCarga</th>					
 					<th data-priority="1"># Orden</th>
 					<th data-priority="1">Fecha</th>
-					<th hidden="true">idUbicacionOrigen</th>
+					<th hidden='true'>idUbicacionOrigen</th>
 					<th data-priority="1">Ori.</th>
-					<th hidden="true">idUbicacionDestino</th>
+					<th hidden='true'>idUbicacionDestino</th>
 					<th data-priority="1">Des.</th>
-					<th hidden="true">idmovil</th>
-					<th hidden="true">idchofer</th>
-					<th hidden="true">marca</th>
-					<th hidden="true">modelo</th>
-					<th data-priority="2"># Bien</th>
+					<th hidden='true'>idmovil</th>
+					<th hidden='true'>idchofer</th>
+					<th hidden='true'>marca</th>
+					<th hidden='true'>modelo</th>
+					<th hidden='true'># Bien</th>
 					<th data-priority="2">Patente</th>
-					<th hidden="true">idmovilsemi</th>
-					<th data-priority="3"># Semi</th>
-					<th hidden="true">marcasemi</th>
-					<th hidden="true">modelosemi</th>
+					<th hidden='true'>idmovilsemi</th>
+					<th hidden='true'># Semi</th>
+					<th hidden='true'>marcasemi</th>
+					<th hidden='true'>modelosemi</th>
 					<th data-priority="3">Pat. Semi</th>
 					<th data-priority="3">Usuario</th>
 					<th data-priority="2">$ Declarado</th>
@@ -54,6 +54,7 @@
 	<!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script> -->
 	<script src="https://code.jquery.com/jquery-3.5.1.js"> </script>
 		
+	
 	<!-- Vinculo de jquery DAtatables -->
 	<script src="https://cdn.datatables.net/1.11.4/js/jquery.dataTables.min.js"></script>
 	

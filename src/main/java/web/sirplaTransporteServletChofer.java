@@ -81,22 +81,33 @@ public class sirplaTransporteServletChofer extends HttpServlet implements Serial
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		
+//		Usuario usuarioLogin = new Usuario();
+//		String accion = req.getParameter("accion");
+//		String usuarioId = req.getParameter("usuario");
+//		UsuarioDAO uD = new UsuarioDAO();
+//		
+//		usuarioLogin.setIdUsuario(usuarioId);
+//		
+//		try {
+//			usuarioLogin=uD.CargarClase(usuarioLogin);
+//			log.info("Se cargo el usuario logineado " + usuarioLogin.toString());
+//		} catch (SQLException e) {
+//			// TODO Auto-generated catch block
+//			log.error("Error al intentar cargar el usuario logienado");
+//			e.printStackTrace();
+//		}
+//		
+		String accion = req.getParameter("accion");
 		Usuario usuarioLogin = new Usuario();
 		
 		try {
-			usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
-			log.info("Se cargo el usuario logineado " + usuarioLogin.toString());
+			 usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
+			
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			log.error("Error al intentar cargar el usuario logienado");
-			e.printStackTrace();
+			log.error("Error al cargar la clase de usuarios" + e.getMessage() + " " + e.getCause());
+			
 		}
-		
-		String accion = req.getParameter("accion");
-		
-		log.debug(accion);
-		
-		
+				
 		if(accion!=null) {
 			
 			if(accion.equals("ALTACHOFER")) {

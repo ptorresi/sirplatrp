@@ -36,6 +36,7 @@ import database.ServicioDetalleDAO;
 import database.UbicacionDAO;
 import entities.*;
 import entities.beans.BeanBultosDespacho;
+import entities.beans.BeanBultosRecepcion;
 import entities.beans.BeanServicio;
 import tools.Tools;
 
@@ -85,7 +86,20 @@ public class ServicioOrdenesDespacho implements Serializable {
 	}
 
 	public static void listarOrdenesRealizadas(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
-		// TODO Auto-generated method stub
+		OrdenCargaDAO ocD = new OrdenCargaDAO();
+		List<entities.OrdenCarga> ordenes = new ArrayList<entities.OrdenCarga>();
+		
+		ordenes = ocD.Listar(usuarioLogin, Colecciones.ESTADO_DESPACHO_RECIBIDO);
+		
+		try {
+			log.info("ordenes ejecutadas : " + ordenes.toString());
+			Tools.JsonGenerator(resp, ordenes);
+		} catch (IOException e) {
+			log.error("Error al generar el Json de devolucion de la lista de envios ejecutadas " + e.getMessage() + " " + e.getCause());
+		}
+		
+		
+		
 		
 	}
 
@@ -663,45 +677,111 @@ public class ServicioOrdenesDespacho implements Serializable {
 		return detalles;
 	}
 
-
-	public static void recibirDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
-		String[] bultosEntregados;
-		String nroDespachoDet;
-		Bulto bulto = new Bulto();
+	public static List<BeanBultosRecepcion> cargarBultosConRecepcion(HttpServletRequest req, HttpServletResponse resp,
+			Usuario usuarioLogin) {
+		List<BeanBultosRecepcion> detalles = new ArrayList<BeanBultosRecepcion>();
+		String id = req.getParameter("id");
+		
 		BultoDAO bD = new BultoDAO();
-		OrdenCargaDetDAO ocdD = new OrdenCargaDetDAO();
+		detalles = bD.ListarBultosConRecepcion(usuarioLogin,id);
+		
+		log.debug("Listado de bultos con recepcion a retornar " + detalles.toString());
+		
+		return detalles;
+	}
+
+	public static boolean recibirDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		String[] bultosEntregados;
+		String nroDespachoDet, idDespachoCabecera="";
+		String idServicio, idServicioAnterior="";
+		Bulto bulto = new Bulto();
+		boolean retorno = true;
+		
+		
+		boolean primeraPosicion=true;
+		int i=0;
+		int cant=0;
+		Connection cnn = null;		
 		
 		bultosEntregados=(String[]) leerJsonParaRecibir( req, resp, usuarioLogin );
 		
-		for (String nroEntrega : bultosEntregados) {
+		try {
+			//abro conexion transaccional
+			cnn=Conex.getConnection(true);
 			
-			bulto.setIdbultos(nroEntrega);
-			try {
-				bulto=(Bulto) bD.CargarClase(bulto, usuarioLogin);
-				nroDespachoDet = bulto.getIdordencargadet();
+			BultoDAO bD = new BultoDAO();
+			OrdenCargaDetDAO ocdD = new OrdenCargaDetDAO(cnn);
+			ServicioDAO sD = new ServicioDAO(cnn);
+		
+		
+			for (String nroEntrega : bultosEntregados) {
 				
-				ocdD.SeRecepciono(nroDespachoDet, usuarioLogin, Colecciones.TIPO_ENTREGA_INDIVIDUAL);
+				bulto.setIdbultos(nroEntrega);
 				
-				
-			} catch (SQLException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
+					bulto=(Bulto) bD.CargarClase(bulto, usuarioLogin);
+					nroDespachoDet = bulto.getIdordencargadet();
+					idServicio = bulto.getIdservicio();
+					//Se realiza la recepcion del bulto
+					ocdD.SeRecepciono(nroDespachoDet, usuarioLogin, Colecciones.TIPO_ENTREGA_INDIVIDUAL);
+					
+					//Cuando estoy en la primera posicion del array
+					if(primeraPosicion) {
+						primeraPosicion=false;
+						idDespachoCabecera = bulto.getIdordencarga();
+						idServicioAnterior=idServicio;
+						
+					} else {
+						
+						//Si el servicio anterior es distinto al actual, 
+						//quiere decir que cambio el idServicio en el bloque
+						//de bultos en el array
+						if(!idServicio.equals(idServicioAnterior)) {
+						//Hago la consulta a cantidad de bultos sin entregar del idServicio
+						//anterior
+							cant = ocdD.contarSinRecepcionPorServicio(idServicioAnterior);
+							if(cant==0) {
+								sD.cambiarEstado(idServicioAnterior, "C");
+							}
+						}
+					
+						idServicioAnterior = idServicio;
+					
+					}
+					//Si estoy en la ultima posicion
+					if(i==bultosEntregados.length - 1) {
+						cant = ocdD.contarSinRecepcionPorServicio(idServicio);
+						if(cant==0) {
+							sD.cambiarEstado(idServicio, "C");
+						}
+					}
+					
+					i++;
 			}
 			
+			if(ocdD.contarSinRecepcionPorEnvio(idDespachoCabecera)==0) {
+				//Se recepciono todo el pedido
+				//Cambio estado orden de despacho cabecera
+				cambiarEstado(idDespachoCabecera, Colecciones.ESTADO_DESPACHO_RECIBIDO, cnn);
+			}
+			cnn.commit();
 			
-			
-			
+		} catch (SQLException e) {
+				retorno=false;
+				log.error("Error al intentar recibir el despacho " + e.getMessage() + e.getCause());
+				try {
+					cnn.rollback();
+				} catch (SQLException e1) {
+					log.error("Error al intentar hacer el rollback en la funcion de recepcionar el despacho " + e.getMessage() + " " + e.getCause());
+				}
+		} finally {
+			Conex.close(cnn);
 		}
 		
-		if(ocdD.contarSinRecepcion(bulto.getIdordencarga())==0) {
-			//Se recepciono todo el pedido
-		}
-		
-		
-		
+		return retorno;
 		
 	}
 
+	
 
 	private static Object leerJsonParaRecibir(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 		Gson gson = new Gson();
@@ -730,6 +810,9 @@ public class ServicioOrdenesDespacho implements Serializable {
 		
 		return nroBultosEntregados;
 	}
+
+
+
 
 	
 

@@ -10,7 +10,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>Envios Pendientes</title>
 </head>
 <body>
 	<h5>Envios Abiertos Pendientes</h5>
@@ -19,7 +19,7 @@
 			<thead>
 				<tr>
 					<th data-priority="1">#</th>
-					<th hidden="true">idOrdenCarga</th>
+					<th hidden="true">idOrdenCarga</th>					
 					<th data-priority="1"># Orden</th>
 					<th data-priority="1">Fecha</th>
 					<th hidden="true">idUbicacionOrigen</th>

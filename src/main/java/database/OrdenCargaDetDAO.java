@@ -6,6 +6,7 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -69,13 +70,16 @@ private static final Logger log = Logger.getLogger(OrdenCargaDetDAO.class);
 			Colecciones.OrdenCargaDet.OBSERVACIONES + " = ? " ;
 			
 	
-	private static final String SQL_COUNT_SIN_RECEPCION = "SELECT count(" + Colecciones.OrdenCargaDet.ID_ORDEN_CARGA + " ) as Cantidad FROM " + Colecciones.OrdenCargaDet.NOMBRE_TABLA 
-			+ " WHERE " + Colecciones.OrdenCargaDet.ID_ORDEN_CARGA + " LIKE  ?  AND " + Colecciones.OrdenCargaDet.USUARIO_QUE_RECIBE  + " is null ";
+	private static final String SQL_COUNT_SIN_RECEPCION = "SELECT count(" + Colecciones.OrdenCargaDet.ID_ORDEN_CARGA + " ) as Cantidad FROM " + Colecciones.OrdenCargaDet.NOMBRE_TABLA;  
+			
 	
 	private static final String BY_IDBULTO = Colecciones.OrdenCargaDet.ID_BULTO + " = ? "; 
 	private static final String BY_IDCARGA = Colecciones.OrdenCargaDet.ID_ORDEN_CARGA + " = ? ";
 	private static final String BY_ID = Colecciones.OrdenCargaDet.ID + " = ? ";
-			
+	private static final String BY_IDUSUARIO_NULL = Colecciones.OrdenCargaDet.USUARIO_QUE_RECIBE + " = ''";
+	private static final String BY_IDSERV = Colecciones.OrdenCargaDet.ID_SERVICIO + " = ? ";
+	
+	
 	private static final String SQL_INSERT = "INSERT INTO " + Colecciones.OrdenCargaDet.NOMBRE_TABLA + " ( " +
 			Colecciones.OrdenCargaDet.ID + ", " +
 			Colecciones.OrdenCargaDet.ID_ORDEN_CARGA + ", " +
@@ -390,7 +394,7 @@ private static final Logger log = Logger.getLogger(OrdenCargaDetDAO.class);
 			ps=cnn.prepareStatement(Cadena);
 			
 			ps.setString(1, usuarioLogin.getUserName());
-			ps.setDate(2, Tools.DarFormatoFecha(Tools.FechaDeHoy()));
+			ps.setDate(2, Tools.FormatearFecha(Tools.FechaDeHoy()));
 			ps.setString(3, usuarioLogin.getUbicacion().getIdUbicacion());
 			ps.setString(4,  usuarioLogin.getUbicacion().getCodUbicacion());
 			
@@ -403,6 +407,9 @@ private static final Logger log = Logger.getLogger(OrdenCargaDetDAO.class);
 			
 		} catch (SQLException e) {
 			log.error("Error al intentar recepcionar el servicio" + e.getMessage() + " " + e.getCause());
+		} catch (ParseException e) {
+			log.error("Error al intentar agregar la fecha " + e.getMessage() + " " + e.getCause());
+			
 		}finally {
 			Conex.close(ps);
 			if(connTrans == null) {
@@ -414,7 +421,12 @@ private static final Logger log = Logger.getLogger(OrdenCargaDetDAO.class);
 		return retorno;
 	}
 	
-	public int contarSinRecepcion(String id) {
+	/**
+	 * Funcion que retorna la cantidad de bultos que quedan por ser recibidos para un Despacho 
+	 * @param id Es el id del Servicio
+	 * @return la cantidad de itemas que no fueron recepcionados
+	 */
+	public int contarSinRecepcionPorEnvio(String id) {
 		
 		int cantRegistros = 0;
 		Connection cnn = null;
@@ -423,14 +435,13 @@ private static final Logger log = Logger.getLogger(OrdenCargaDetDAO.class);
 	    
 	    try {
 			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
-			ps = cnn.prepareStatement(SQL_COUNT_SIN_RECEPCION );
+			ps = cnn.prepareStatement(SQL_COUNT_SIN_RECEPCION + " WHERE " + BY_IDCARGA + " AND " + BY_IDUSUARIO_NULL );
 			ps.setString(1, id);
 			rs = ps.executeQuery();
 			
 			while(rs.next()) {
 				cantRegistros = rs.getInt("cantidad");
 			}
-			
 		} catch (SQLException e) {
 			log.error("Error al contar la cantidad de bultos sin recibir de un despacho");
 		} finally{
@@ -440,11 +451,41 @@ private static final Logger log = Logger.getLogger(OrdenCargaDetDAO.class);
                 Conex.close(cnn);
             }
 		}
-		
 		return cantRegistros;
+	}
+	
+	/**
+	 * Funcion que retorna la cantidad de bultos sin recepcion de un servicio
+	 * @param id Id del servicio
+	 * @return un entero que es la cantidad de bultos. Si el retorno es 0 quiere decir
+	 * que todos los bultos fueron entregados.
+	 */
+	public int contarSinRecepcionPorServicio(String id) {
 		
-		
-		
+		int cantRegistros = 0;
+		Connection cnn = null;
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    
+	    try {
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			ps = cnn.prepareStatement(SQL_COUNT_SIN_RECEPCION + " WHERE " + BY_IDSERV + " AND " + BY_IDUSUARIO_NULL );
+			ps.setString(1, id);
+			rs = ps.executeQuery();
+			
+			while(rs.next()) {
+				cantRegistros = rs.getInt("cantidad");
+			}
+		} catch (SQLException e) {
+			log.error("Error al contar la cantidad de bultos sin recibir de un despacho");
+		} finally{
+			Conex.close(rs);
+			Conex.close(ps);
+            if (connTrans == null) {
+                Conex.close(cnn);
+            }
+		}
+		return cantRegistros;
 	}
 	
 	private void CargarDatos(OrdenCargaDet o, ResultSet rs, Usuario usuario) throws SQLException {

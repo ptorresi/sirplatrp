@@ -6,8 +6,10 @@
 <jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>
 <jsp:useBean id="empresaUsuario" class="entities.Empresa" scope="session"></jsp:useBean>	
 <jsp:useBean id="beanConfiguracion" class="entities.beans.BeanConfiguracion" scope="session"></jsp:useBean>
+<jsp:useBean id="ubicacionUsuario" class="entities.Ubicacion" scope="session"></jsp:useBean>
 <input hidden = "true" name="idUser" id="idUser" value= <jsp:getProperty name="usuariologin" property="idUsuario"></jsp:getProperty>>
 <input hidden = "true" name="userName" id="userName" value = <jsp:getProperty name="usuariologin" property="userName"></jsp:getProperty>>
+<input hidden = "true" name="idUbicacion" id="idUbicacion" value=<jsp:getProperty name="ubicacionUsuario" property="idUbicacion"></jsp:getProperty>>
 <input hidden = "true" name="mnuidEmpresa" id="mnuidEmpresa" value = <jsp:getProperty name="empresaUsuario" property="idEmpresa"></jsp:getProperty>>
 <input hidden = "true" name="muestroIva" id="muestroIva" value = <jsp:getProperty name="beanConfiguracion" property="mostrarIva"></jsp:getProperty>>
 <input hidden = "true" name="muestroSeguro" id="muestroSeguro" value = <jsp:getProperty name="beanConfiguracion" property="mostrarSeguro"></jsp:getProperty>/>
@@ -48,6 +50,7 @@
                         <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=LISTARLISTAPRECIO&usuario=<%= usuariologin.getIdUsuario()%>">Lista Precio</a></li>
                         <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=LISTARSERVICIOS&usuario=<%= usuariologin.getIdUsuario()%>">Servicios</a></li>
                         <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESPENDIENTES&usuario=<%= usuariologin.getIdUsuario()%>">Orden de transporte</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletEntrega?accion=LISTARBULTOSRECIBIDOS&usuario=<%= usuariologin.getIdUsuario()%>">Entrega</a></li>
                     </ul>
                 </li>
             </ul>
@@ -56,7 +59,9 @@
                 <li class="nav-item dropdown"><a
                     class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
                     role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                         <%= usuariologin.getUserName()%>
+                         <%= usuariologin.getNombre()%>
+                          <%= usuariologin.getApellido()%>
+
                     </a>
                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                         <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletConfiguracion?accion=LISTARCONFIGURACION&usuario=<%= usuariologin.getIdUsuario()%>">Configuracion</a></li>
@@ -67,4 +72,3 @@
         </div>
     </div>
 </nav>
-

@@ -1,3 +1,5 @@
+<!-- Bean de Usuario -->
+<jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>	
 <!-- Modal -->
 <div class="modal" id="modalChofer" tabindex="-1"
 	aria-labelledby="modalFichaChoferesTitle" aria-hidden="true">

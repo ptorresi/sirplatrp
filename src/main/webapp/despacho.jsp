@@ -68,7 +68,7 @@
  				<jsp:include page="/WEB-INF/listas/ordenesenejecucion.jsp"></jsp:include> 
 
 			</div>
-			<div class="tab-pane fade" id="messages">
+			<div class="tab-pane fade" id="message">
  				<jsp:include page="/WEB-INF/listas/ordenesejecutadas.jsp"></jsp:include> 
 			
 			</div>
@@ -117,10 +117,10 @@
 		        },
 		        columns:[
 		        	{
-		        		data:null,
-		        		"render": function(){return contFila++}
-		        	},
-		        	{ data: 'idordencarga', visible:false },
+						data: null,
+						"render": function() { return contFilaEnEjecucion++ }
+					},
+					{ data: 'idordencarga', visible:false},
 		        	{ data: 'codigoordencarga', visible:true},
 		        	{ data: 'fechaapertura', visible:true},
 		        	{ data: 'idubicacionorigen', visible:false},
@@ -131,14 +131,63 @@
 		        	{ data: 'idchofer', visible:false},
 		        	{ data: 'marca', visible:false},
 		        	{ data: 'modelo', visible:false},
-		        	{ data: 'nrobien', visible:true},
+		        	{ data: 'nrobien', visible:false},
 		        	{ data: 'patente', visible:true},
 		        	{ data: 'idmovilsemi', visible:false},
-		        	{ data: 'nrobiensemi', visible:true},
+		        	{ data: 'nrobiensemi', visible:false},
 		        	{ data: 'marcasemi', visible:false},
 		        	{ data: 'modelosemi', visible:false},
 		        	{ data: 'patentesemi', visible:true},
 		        	{ data: 'usernameapertura', visible:true},
+		        	{ data: 'preciototaldeclarado', visible:true},
+		        	{ data: 'preciototalseguro', visible:true},
+		        	{  data: null,
+	        		  render: function(data, type, row) {
+	        		    var idServicio = row.idordencarga; // Obtener el valor del ID del servicio de la fila
+	        		    var recibirHref = "${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=RECEPCIONAR&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
+	        		    var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=EDITAR&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
+	        		    return "<a type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Recepcionar' id='btnRecepcionarDespacho' name='btnRecepcionarDespacho' href=" + recibirHref + " ><i class='fa-solid fa-people-carry-box'></i></a>" 
+	        		         + "<a type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Agregar Bultos' id='btnEditarDespacho' name='btnEditarDespacho' href=" + editarHref + "><i class='fa-solid fa-boxes-packing'></i></a>";
+		        	
+	        		  }
+		        	
+		        	
+		        	}
+		        ]
+		        
+			})
+		});
+		
+		$(document).ready(function(){
+			var table=$('#enviosEjecutados').DataTable({
+				responsive: true,
+				language: {
+		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
+		        },
+		        ajax: {
+		        	url:'/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARREALIZADAS&usuario=' + <%= usuariologin.getIdUsuario()%> ,
+		        	dataSrc:''		
+		        },
+		        columns:[		        	
+					{ data: 'idordencarga', visible:false},
+		        	{ data: 'codigoordencarga', visible:true},
+		        	{ data: 'fechaapertura', visible:true},
+		        	{ data: 'idubicacionorigen', visible:false},
+		        	{ data: 'codubicacionorigen', visible:true},
+		        	{ data: 'idubicaciondestino', visible:false},
+		        	{ data: 'codubicaciondestino', visible:true},
+		        	{ data: 'idmovil', visible:false},
+		        	{ data: 'idchofer', visible:false},
+		        	{ data: 'marca', visible:false},
+		        	{ data: 'modelo', visible:false},
+		        	{ data: 'nrobien', visible:false},
+		        	{ data: 'patente', visible:true},
+		        	{ data: 'idmovilsemi', visible:false},
+		        	{ data: 'nrobiensemi', visible:false},
+		        	{ data: 'marcasemi', visible:false},
+		        	{ data: 'modelosemi', visible:false},
+		        	{ data: 'patentesemi', visible:true},
+		        	{ data: 'usernameapertura', visible:false},
 		        	{ data: 'preciototaldeclarado', visible:true},
 		        	{ data: 'preciototalseguro', visible:true},
 		        	{  data: null,

@@ -35,6 +35,7 @@
 					<th hidden='true'>Monto</th>
 					<th>Seguro</th>
 					<th hidden='true'>idServicioDet</th>
+					<th>Destino</th>
 					<th>Acciones</th>
 					
 				</tr>

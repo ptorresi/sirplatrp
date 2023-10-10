@@ -349,6 +349,9 @@
 		    <div id='listaEnvioRecepcion' class="row d-none">
 		    	<jsp:include page="/WEB-INF/listas/recepcionbultos.jsp"></jsp:include>
 		    </div>
+		    <div id='editarEnTransito' class="row d-none">
+		    	<jsp:include page="/WEB-INF/listas/editarentransito.jsp"></jsp:include>
+		    </div>
 		    
 		  </div>
 		   <div class="card-footer">

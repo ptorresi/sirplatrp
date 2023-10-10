@@ -157,9 +157,6 @@ public class ChoferDAO extends FuncionesConex implements Serializable {
 			
 			if(registrosAfectados>0) {
 				chofer.setIdChoferes(auxId);
-				chofer.setUserName(usuario.getUserName());
-				chofer.setIdEmpresa(usuario.getEmpresa().getIdEmpresa());
-				chofer.setIdUbicacion(usuario.getUbicacion().getIdUbicacion());
 				
 				retorno = chofer;
 			}

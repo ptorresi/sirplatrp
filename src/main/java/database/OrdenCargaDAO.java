@@ -355,7 +355,12 @@ public class OrdenCargaDAO extends FuncionesConex implements Serializable {
 //		
 		try {
 			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
-			ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_IDEMPRESA + " AND " + BY_ESTADO);
+			String cadena = SQL_BASE + " WHERE " + BY_IDEMPRESA + " AND " + BY_ESTADO;
+				if(estado==Colecciones.ESTADO_DESPACHO_RECIBIDO) {
+					cadena = cadena + " LIMIT 300 ";
+				}
+			
+			ps=cnn.prepareStatement(cadena);
 			ps.setString(1, usuario.getEmpresa().getIdEmpresa());
 			ps.setString(2, estado);
 			rs=ps.executeQuery();

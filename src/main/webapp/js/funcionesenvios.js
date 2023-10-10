@@ -2,16 +2,21 @@
  * 
  */
 
-var tipoMER = document.getElementById('nuevoDespachoTipoABM').value;
-var idDespacho = document.getElementById('idDespacho').value;
+
+var tipoMER = document.getElementById('nuevoDespachoTipoABM');
+var idDespacho = document.getElementById('idDespacho');
+
 var mnuIdUser = document.getElementById('idUser').value;
 var mnuIdEmpresa = document.getElementById('mnuidEmpresa').value;
+const mnuIdUbicacion = document.getElementById('idUbicacion').value;
 var btnNuevaOrden = document.getElementById('llamadorNuevaOrdenTransporte');
 var tipoABM = document.getElementById('tipoABM');
 var nroEnvio = document.getElementById('nroEnvio');
 var fechaEnvio = document.getElementById('fechaEnvio');
 var cardDetDespacho = document.getElementById('cardDetDespacho');
-var contFila = 1
+var contFilaEnEjecucion = 1;
+var contFilaEjecutadas = 1;
+var contFila=1;
 var userName = document.getElementById("userName").value
 var tipoBusquedaUbi = document.getElementById('modTipoBusquedaUbi');
 var tipoBusquedaMovil = document.getElementById('modTipoBusquedaMovil');
@@ -101,7 +106,10 @@ let btnBlanquearChofer = document.getElementById('btnBlanquearChofer');
 inicializarPantallaEnEdicion(tipoMER, idDespacho);
 
 
-
+/**
+ * FUNCION QUE SE LLAMA ANTES DE CARGAR UN NUEVO FORMULARIO DE
+ * ORDEN DE DESPACHO
+ */
 function mostrarNuevoFormDespacho(){
 	
 	tipoABM='A';
@@ -134,6 +142,10 @@ function pasarTipoBusquedaChofer(tipo){
 	tipoBusquedaChofer.value=tipo;
 }
 
+/**
+ * FUNCION QUE SELECCIONA QUE TIPO DE UBICACION SE
+ * SELECCIONA
+ */
 function seleccionUbicacion(data){
 	
 	switch(tipoBusquedaUbi.value){
@@ -148,6 +160,10 @@ function seleccionUbicacion(data){
 	}
 }
 
+
+/**
+ * FUNCION QUE CARGA LOS DATOS DE LA UBICACION
+ */
 function cargarDatosUbicacion(obj,data){
 	obj.idUbicacion = data['idUbicacion'];
 	obj.nombreUbicacion = data['nombreUbicacion'] ;
@@ -156,10 +172,11 @@ function cargarDatosUbicacion(obj,data){
 
 }
 
+
+/**
+ * FUNCION QUE SELECCIONA QUE TIPO DE MOVIL SE SELECCIONA
+ */
 function seleccionMovil(data){
-	
-	
-	
 	switch(tipoBusquedaMovil.value){
 		case "CAM":
 			let datoCamion = document.getElementById('datoCamion');
@@ -186,6 +203,10 @@ function seleccionMovil(data){
 	lblcargaMax.textContent = cargaMaxima;
 }
 
+
+/**
+ * FUNCION QUE CARGA LOS DATOS DEL MOVIL QUE SE SELECCIONA
+ */
 function cargarDatosCamion(obj, data){
 	
 	obj.idmovil = data['idMovil'];
@@ -203,6 +224,9 @@ function cargarDatosCamion(obj, data){
 
 
 
+/**
+ * FUNCION QUE SELECCIONA EL CHOFER.
+ */
 function seleccionChofer(data){
 	
 		cargarDatosChofer(objChofer, data)
@@ -214,6 +238,10 @@ function seleccionChofer(data){
 	
 }
 
+
+/**
+ * FUNCION QUE CARGA LOS DATOS DEL CHOFER
+ */
 function cargarDatosChofer(obj, data){
 	obj.idChoferes = data ['idChoferes'];
 	obj.nombre= data ['nombre'];
@@ -295,7 +323,7 @@ function seleccionarBulto(idBulto) {
         arrayListaBultos.splice(index, 1);
         arrayListaPrincipal.push(bultoSeleccionado);
         
-        console.log(arrayListaPrincipal);
+//        console.log(arrayListaPrincipal);
         
         //Acumulo peso
         cargaTotal += bultoSeleccionado[3];
@@ -573,10 +601,6 @@ async function armarListaBultos(){
 	}
 }	
 	
-	
-/**
- * FUNCION QUE ARMA LA TABLA DE ENTREGA DE BULTOS
- */
 
 	
 
@@ -640,10 +664,11 @@ function borrarEnvio(idBulto){
 btnGrabarDespacho.addEventListener('click',async (e)=>{
 	
 	
-	switch(tipoMER){
+	switch(tipoMER.value){
 		case 'R':
-			if(arrayRecibidos.length>1){
-				let response = await fetch('/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=RECIBIRDESPACHO&usuario=' + mnuIdUser + '&id=' + idDespacho, {
+			if(arrayRecibidos.length>0){
+				try{
+				let response = await fetch('/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=RECIBIRDESPACHO&usuario=' + mnuIdUser + '&id=' + idDespacho.value, {
 				method: 'POST',
 				headers: {
 					'Accept': 'application/json',
@@ -651,6 +676,13 @@ btnGrabarDespacho.addEventListener('click',async (e)=>{
 				},
 				body: JSON.stringify(arrayRecibidos)
 				})
+				setTimeout(function() {
+						window.location.href = "/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESPENDIENTES&usuario=" + mnuIdUser
+					}, 2000)
+					}catch(error){
+						console.log(error)
+						alert("error al grabar")
+					}
 			}else{
 				Swal.fire({
 		      		icon: "error",
@@ -661,13 +693,15 @@ btnGrabarDespacho.addEventListener('click',async (e)=>{
 			break;
 		case 'E':
 			break;
+		case 'A':
+			await grabarNuevoDespacho()
+			break;
+		case 'M':
+			break;
 	}
 	
 	
-	
-	if(tipoABM=='A'|| tipoABM=='M'){
-		
-	
+	async function grabarNuevoDespacho(){
 		if (seGraba()){
 		
 			//Creo el objeto cabecera'
@@ -707,6 +741,7 @@ btnGrabarDespacho.addEventListener('click',async (e)=>{
 			let jsonEnvio = {
 				envio: envioCabecera,
 				envioDet: ConstruirArrayDeObjetos(arrayListaPrincipal)
+				
 			};
 			
 			let response = await fetch('/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=ALTADESPACHO&usuario=' + mnuIdUser , {
@@ -728,7 +763,9 @@ btnGrabarDespacho.addEventListener('click',async (e)=>{
 			}
 			
 		}
+		
 	}
+		
 })
 
 function ConstruirArrayDeObjetos(r){
@@ -944,12 +981,116 @@ function enviarOrden(btn){
 }
 
 
+function cargarArrayDeBultosConEntregas(dato){
+	console.log(dato);
+	dato.forEach(item => {
+		let arrayBulto = [				
+				item.idBulto,
+				item.cantidad,
+				item.descripcion,
+				item.peso,
+				item.volumen,
+				item.idServicio,
+				item.sedespacho,
+				item.nroServicio,
+				item.fechaSolicitud,
+				item.nombreClienteDestino,
+				item.apellidoClienteDestino,
+				item.domicilioClienteDestino,
+				item.seFracciona,
+				item.valorDeclarado,
+				item.montoTotal,
+				item.montoSeguro,
+				item.idServicioDet,
+				item.codUbicacionDespacho,
+				item.idUbicacionDespacho,
+				item.fechaDespacho,
+				item.usuarioDespacho,
+				item.codUbicacionRecepcion,
+				item.idUbicacionRecepcion,
+				item.fechaRecepcion,
+				item.usuarioRecepcion				
+				];
+				arrayListaPrincipal.push(arrayBulto);
+				
+				cargaTotal += item.peso;
+				lblcargaTot.textContent = cargaTotal;
+		});
+		dataTablePrincipal = null; // Inicializado como null
+	const enTransitoTableElement = document.querySelector('#editarEnTransitoTable');
+	if (enTransitoTableElement) {
+		dataTablePrincipal = new DataTable(enTransitoTableElement, {
+	    columns: [
+			{ title: 'Bulto', visible: true },
+	        { title: 'Cantidad', visible: true },
+	        { title: 'Descripcion', visible: true },
+	        { title: 'Peso', visible: true },
+	        { title: 'Volumen', visible: false},
+	        { title: 'idServicio', visible: false},
+	        { title: 'Sedespacho', visible: false },
+	        { title: 'Servicio', visible: true },
+	        { title: 'Fecha', visible: true },
+	        { title: 'nombre', visible: false },
+	        { title: 'apellido', visible: false },
+	        { title: 'domicilio', visible: false },
+	        { title: 'seFracciona', visible: false },
+	        { title: 'Valor', visible:true},
+	        { title: 'Monto', visible: false},
+	        { title: 'Seguro', visible:true},
+	        { title: 'idServicioDet', visible:false},	        
+	        { title: 'codUbicacionDespacho', visible:false},
+			{ title: 'idUbicacionDespacho', visible:false},
+			{ title: 'fechadespacho', visible:false},
+			{ title: 'usuariodespacho', visible:false},
+			{ title: 'codubicacionrecepcion', visible:false},
+			{ title: 'idubicacionrecepcion', visible:false},
+			{ title: 'fechaRecepcion', visible:false},
+			{ title: 'usuariorecepcion', visible:false},
+	        { title: 'Estado', visible:true, 
+	        	render: function(data, type, row, meta){
+					if(row[24]!==''){
+						return 'Recibido ' + row[21];
+					} else {
+						return '';
+					}
+//
+			}},
+	        { title: 'Accion', visible:true, data:null,
+	        	render: function(data, type, row, meta){
+					if(row[24]!==''){
+						return ''
+					} else {
+						if(row[18] === mnuIdUbicacion){
+								return "<button type='button' class='btn btn-light' "
+								+ "data-bs-placement='top' title='Borrar Bulto' "
+								+ "name='btnBorrarEnvio'"
+								+ "><i class='fa-solid fa-trash-can'></i></button>"   
+
+							
+						} else{ 
+								return ""	
+						}
+						    
+					}
+//
+			}},
+//	        	
+			
+//			                   
+	    ],                //'<a href="#" class="bulto-link" data-bulto-id="' + row[0] + '">' + data + '</a>';
+			
+	    data: arrayListaPrincipal
+	    
+	});
+}
+}
 
 /**
  * FUNCION QUE ASIGNA EL CONTENIDO DE LA CABECERA DEL DESPACHO
  * A LA PANTALLA DE EDICION DE LA ORDEN DE DESPACHO
  */
 function cargarArrayDeBultos(dato){
+	console.log(dato);
 	dato.forEach(item=>{
 				let arrayBulto = [
 				
@@ -969,12 +1110,15 @@ function cargarArrayDeBultos(dato){
 				item.valorDeclarado,
 				item.montoTotal,
 				item.montoSeguro,
-				item.idServicioDet
-				
+				item.idServicioDet,
+				item.destino
 				];
 				
 
 				arrayListaPrincipal.push(arrayBulto);
+				
+				cargaTotal += item.peso;
+				lblcargaTot.textContent = cargaTotal;
 			});
 			
 	dataTablePrincipal = null; // Inicializado como null
@@ -1004,6 +1148,7 @@ function cargarArrayDeBultos(dato){
 	        { title: 'Monto', visible: false},
 	        { title: 'Seguro', visible:true},
 	        { title: 'idServicioDet', visible:false},
+	        { title: 'destino', visible:true},
 	        { title: 'Acciones', visible:true,
 	        	render: function(data, type, row, meta) {
 						return "<div class='form-check'>" + 
@@ -1045,38 +1190,45 @@ function cargarArrayDeBultos(dato){
 
 
 
-
 /**FUNCION QUE ME INICIALIZA LA PANTALLA DEL
  * DESPACHO CADA VEZ QUE ENTRO EN ALGUN MODO DE EDICION
  */
-async function inicializarPantallaEnEdicion(tipoMER, id){
+async function inicializarPantallaEnEdicion(tipo, id){
 	let divTablaComun = document.getElementById('listaEnvioComun');
 	let divTablaRecepcion = document.getElementById('listaEnvioRecepcion');
+	let divTablaEdicionEnTransito = document.getElementById('editarEnTransito');
 	let strCadenaCabecera='';
-	let strCaenaDetalle='';
+	let strCadenaDetalle='';
 	
 	
 	
 	
 	//lanzar fetch para la cabecera
 	//llamar a la carga de datos en DOM
-	let cadenaCabecera = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=CARGARORDENCABECERA&id=' + id + '&usuario=' + mnuIdUser;
-	let cadenaDetalle = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=CARGARORDENDETALLE&id=' + id + '&usuario=' + mnuIdUser;
+	//let cadenaCabecera = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=CARGARORDENCABECERA&id=' + id.value + '&usuario=' + mnuIdUser;
 	
 	
 	
-	//Cargo el json con el detalle del envio
-	let response = await fetch(cadenaDetalle);
-	let dato = await response.json();
-	console.log(dato);
 	
 	//cargarCabeceraEnvio(dato, objCabeceraDespacho);	
 	//asignarCabecera(objCabeceraDespacho);
-	switch(tipoMER){
+	switch(tipo.value){
 		case 'R':
-			cargarArrayDeBultos(dato);
+			strCadenaDetalle = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=CARGARORDENDETALLE&id=' + id.value + '&usuario=' + mnuIdUser;
+			//Cargo el json con el detalle del envio
+			let responseR = await fetch(strCadenaDetalle);
+			let datoR = await responseR.json();
+			console.log(datoR);
+					
+			cargarArrayDeBultos(datoR);
 			break;
 		case 'E':
+			strCadenaDetalle = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=MODIFICARENVIAJE&id=' + id.value + '&usuario=' + mnuIdUser;
+			let responseE = await fetch(strCadenaDetalle);
+			let datoE = await responseE.json();
+			console.log(datoE);
+			
+			cargarArrayDeBultosConEntregas(datoE)
 			break;
 	}
 	
@@ -1086,9 +1238,14 @@ async function inicializarPantallaEnEdicion(tipoMER, id){
 	console.log(objCabeceraDespacho)
 	
 	// voy a cambiar la lista principal
-	if(tipoMER==='R'){
+	if(tipoMER.value==='R'){
 			divTablaComun.classList.add('d-none');
 			divTablaRecepcion.classList.remove('d-none');
+			divTablaEdicionEnTransito.classList.add('d-none');
+	}
+	if(tipoMER.value==='E'){
+		divTablaComun.classList.add('d-none');
+		divTablaEdicionEnTransito.classList.remove('d-none');
 	}
 		
 	

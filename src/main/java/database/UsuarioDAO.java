@@ -303,15 +303,21 @@ public class UsuarioDAO  {
 	       Ubicacion ubicacion = new Ubicacion();
 	       UbicacionDAO uD = new UbicacionDAO();
 	        
-	        empresa = eD.cargarClase(r.getString(Colecciones.Usuarios.EMPRESA),Colecciones.Empresas.ID);
+	       String idUbicacion = r.getString(Colecciones.Usuarios.UBICACION);
+	       String idEmpresa = r.getString(Colecciones.Usuarios.EMPRESA);
+	       log.debug("ResultSet "+ idUbicacion);
 	       
+	       
+	        empresa = eD.cargarClase(idEmpresa,Colecciones.Empresas.ID);
+	        ubicacion = uD.CargarClase(idUbicacion, idEmpresa);
+	        
 		 	u.setNombre(r.getString(Colecciones.Usuarios.NOMBRE)); 
 	        u.setApellido(r.getString(Colecciones.Usuarios.APELLIDO));  	        	        
 	        u.setEmail(r.getString(Colecciones.Usuarios.EMAIL));
 	        u.setIdUsuario(r.getString(Colecciones.Usuarios.ID));
 	        u.setEmpresa(empresa);
 	        
-	        u.setUbicacion(uD.CargarClase(r.getString(Colecciones.Usuarios.UBICACION),empresa.getIdEmpresa()));
+	        u.setUbicacion(ubicacion);
 	        u.setTipoPermiso(r.getInt(Colecciones.Usuarios.PERMISO));
 	        u.setUserName(r.getString(Colecciones.Usuarios.USERNAME));
 	        

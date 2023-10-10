@@ -19,6 +19,8 @@ import database.UsuarioDAO;
 import entities.OrdenCarga;
 import entities.Usuario;
 import entities.beans.BeanBultosDespacho;
+import entities.beans.BeanBultosRecepcion;
+import servicios.ServicioLogin;
 import servicios.ServicioOrdenesDespacho;
 import tools.Tools;
 
@@ -46,11 +48,11 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 		
 		usuarioLogin.setIdUsuario(usuarioId);
 		try {
-			usuarioLogin=uD.CargarClase(usuarioLogin);
-			log.info("Se cargo la clase usuario: " + usuarioLogin.toString());
+			 usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
+			
 		} catch (SQLException e) {
-			log.error("Error al cargar la clase de Usuario" + e.getMessage() + " " + e.getCause());
-			e.printStackTrace();
+			log.error("Error al cargar la clase de usuarios" + e.getMessage() + " " + e.getCause());
+			
 		}
 
 		if(accion != null) {
@@ -116,6 +118,22 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 				}
 					
 				break;
+			case "MODIFICARENVIAJE": //Access point que carga el vector que se va a mostrar en el detalle del despacho
+										//que permite la modificacion cuando esta en viaje.
+				
+				List<BeanBultosRecepcion>ordenesConRecepcion = new ArrayList<BeanBultosRecepcion>();
+				
+				ordenesConRecepcion=ServicioOrdenesDespacho.cargarBultosConRecepcion(req,resp,usuarioLogin);
+				
+				log.debug("Lista ordenesConRecepcion recibida: " + ordenesConRecepcion.toString());
+				
+				if(ordenesConRecepcion!=null) {
+					Tools.JsonGenerator(resp, ordenesConRecepcion);
+				} else {
+					boolean retornoModificarEnViaje = false;
+					Tools.JsonGenerator(resp, retornoModificarEnViaje);
+				}
+				
 			}
 		}
 		
@@ -155,7 +173,9 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 				break;
 				
 			case "RECIBIRDESPACHO":
-				ServicioOrdenesDespacho.recibirDespacho(req,resp,usuarioLogin)
+				ServicioOrdenesDespacho.recibirDespacho(req,resp,usuarioLogin);
+				
+				
 				break;
 			}
 		}

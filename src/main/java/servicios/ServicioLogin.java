@@ -44,20 +44,14 @@ public class ServicioLogin {
 	}
 
 	
-
-	
-	
-	
 	public static Usuario usuarioLogineado(HttpServletRequest req, HttpServletResponse res) throws SQLException {
 		
-		//String usuarioId = ;   //req.getParameter("usuario");
-		
 		Usuario usuarioLogin = (Usuario) req.getSession().getAttribute("usuariologin");
-//		UsuarioDAO uD = new UsuarioDAO();
-//		
-//		usuarioLogin.setIdUsuario(usuarioId);
-//		usuarioLogin = new Usuario();
-//		usuarioLogin = uD.CargarClase(usuarioLogin);
+		UsuarioDAO uD = new UsuarioDAO();
+		
+		usuarioLogin.setIdUsuario(usuarioLogin.getIdUsuario());
+		
+		usuarioLogin = uD.CargarClase(usuarioLogin);
 		log.info("Se cargo la clase usuario: " + usuarioLogin.toString());
 		
 		return usuarioLogin;

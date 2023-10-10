@@ -157,7 +157,7 @@ public ServicioChofer() {
             }}
        catch (SQLException ex) {
            //throw new SQLException("Se ha producido un error al intentar grabar los datos del usuario",ex);
-       	log.error("Error al intentar guardar un camion " + ex.getMessage() + " " + ex.getCause());
+       	log.error("Error al intentar guardar un Chofer " + ex.getMessage() + " " + ex.getCause());
        
        }
        
@@ -192,17 +192,7 @@ private static Chofer AsignarDatosChoferes (HttpServletRequest request, HttpServ
 		chof.setUserName(userLogin.getUserName()); 
 		chof.setIdEmpresa(userLogin.getEmpresa().getIdEmpresa()); 
 		
-        String tipoAbm=request.getParameter("tipoABM");
-		
-		if (tipoAbm=="A"){
-			chof.setIdChoferes(Tools.newId());
-		} else {
-			chof.setIdChoferes(request.getParameter("idChofer"));
-		}
-		
-		
-		
-		return chof;
+        return chof;
 		
 }
 private static boolean ExisteChofer(HttpServletRequest request, HttpServletResponse response, Chofer chofer) throws ServletException, IOException, SQLException {

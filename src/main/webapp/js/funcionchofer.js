@@ -1,5 +1,5 @@
 
-var camionTipoABM = document.getElementById('tipoABM').value;
+var choferTipoABM = document.getElementById('tipoABM');
 
 function ocultarBtnEnviar (){
 	let btnSubmit = document.getElementById("submitChoferAlta");
@@ -101,32 +101,42 @@ const detectarChofer = (idd)  =>{
 
 function mostrarNuevo(){
 	
-	if(camionTipoABM=="M"){
+	if(choferTipoABM.value=="M"){
 	
-		document.getElementById('txtNombre').value = "";
-		document.getElementById('txtApellido').value="";
-		document.getElementById('txtNroRegistro').value="";
-        document.getElementById("txtVencimiento").value="";
-        document.getElementById("txtTelefono").value="";
-        document.getElementById("txtMail").value="";
-        document.getElementById("txtCalle").value="";
-        document.getElementById("txtPiso").value="";        
-        document.getElementById("txtDto").value="";        
-        document.getElementById("txtCodPost").value="";        
-        document.getElementById("txtLocalidad").value="";        
-        document.getElementById("txtProvincia").value="";        
-        document.getElementById("txtPais").value="";        
-        document.getElementById("txtNumero").value=""
-        document.getElementById("txtCategoria").value=""
+		blanquear();
 
 
+	} else {
+		
+		
+		
+		choferTipoABM.value = "A";
+		blanquear();
+		formularioAgregar()
+		ocultarBtnModificar()
 	}
 	
-	camionTipoABM = "A";
 	
-	formularioAgregar()
-	ocultarBtnModificar()
+	
+	
 	// agregar 
 }
 
+function blanquear(){
+	document.getElementById('txtNombre').value = "";
+	document.getElementById('txtApellido').value="";
+	document.getElementById('txtNroRegistro').value="";
+    document.getElementById("txtVencimiento").value="";
+    document.getElementById("txtTelefono").value="";
+    document.getElementById("txtMail").value="";
+    document.getElementById("txtCalle").value="";
+    document.getElementById("txtPiso").value="";        
+    document.getElementById("txtDto").value="";        
+    document.getElementById("txtCodPost").value="";        
+    document.getElementById("txtLocalidad").value="";        
+    document.getElementById("txtProvincia").value="";        
+    document.getElementById("txtPais").value="";        
+    document.getElementById("txtNumero").value=""
+    document.getElementById("txtCategoria").value=""
+}
 
