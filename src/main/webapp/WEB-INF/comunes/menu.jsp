@@ -10,6 +10,7 @@
 <input hidden = "true" name="idUser" id="idUser" value= <jsp:getProperty name="usuariologin" property="idUsuario"></jsp:getProperty>>
 <input hidden = "true" name="userName" id="userName" value = <jsp:getProperty name="usuariologin" property="userName"></jsp:getProperty>>
 <input hidden = "true" name="idUbicacion" id="idUbicacion" value=<jsp:getProperty name="ubicacionUsuario" property="idUbicacion"></jsp:getProperty>>
+<input hidden = "true" name="mnuTipoPermiso" id="mnuTipoPermiso" value=<jsp:getProperty name="usuariologin" property="tipoPermiso"></jsp:getProperty>>
 <input hidden = "true" name="mnuidEmpresa" id="mnuidEmpresa" value = <jsp:getProperty name="empresaUsuario" property="idEmpresa"></jsp:getProperty>>
 <input hidden = "true" name="muestroIva" id="muestroIva" value = <jsp:getProperty name="beanConfiguracion" property="mostrarIva"></jsp:getProperty>>
 <input hidden = "true" name="muestroSeguro" id="muestroSeguro" value = <jsp:getProperty name="beanConfiguracion" property="mostrarSeguro"></jsp:getProperty>/>

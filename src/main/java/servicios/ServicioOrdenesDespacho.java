@@ -10,7 +10,9 @@ import java.sql.Date;
 import java.sql.SQLException;
 import java.text.ParseException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
@@ -168,6 +170,257 @@ public class ServicioOrdenesDespacho implements Serializable {
 		} catch (IOException e) {
 			log.error("Error al generar el listado de bultos pendientes" + e.getMessage() + " " + e.getCause());
 			e.printStackTrace();
+		}
+		
+	}
+
+
+	public static void editarEnTransito(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws Exception {
+		boolean retorno = true;
+		boolean actualizarCabecera = false;
+		
+		JsonObject jDespacho = new JsonObject();
+		
+		OrdenCargaDAO oD = new OrdenCargaDAO();
+		OrdenCarga oCarga = new OrdenCarga();
+		OrdenCarga oCargaAux = new OrdenCarga();
+		OrdenCargaDetDAO odtD = new OrdenCargaDetDAO();
+		OrdenCargaDet oDetalle = new OrdenCargaDet();
+		Bulto bulto = new Bulto();
+		BultoDAO bD = new BultoDAO();
+		Double montoTotalDeclarado, montoTotalSeguro;
+		String codOrdenCarga, idOrdenCarga;
+		//Leer los json
+		jDespacho = Tools.JsonReciber(req, resp);
+		JsonObject cabeceraDespacho = jDespacho.getAsJsonObject("envio");
+		JsonArray detalleDespacho = jDespacho.getAsJsonArray("nuevoDetalle");
+		JsonArray bajaDespacho = jDespacho.getAsJsonArray("detalleBaja");
+		
+		JsonArray detalleNuevoAGrabar= null;
+		//Abrir transaccion
+		
+		Connection cnn = Conex.getConnection(true);
+			
+			try {
+			//Actualizar la cabecera
+			codOrdenCarga=cabeceraDespacho.get(Colecciones.OrdenCarga.CODIGO_ORDENCARGA).getAsString();
+			oCarga.setCodigoordencarga(codOrdenCarga);
+			
+			oD.setConnTrans(cnn);
+			
+			oCarga=oD.CargarClasePorCodigo(oCarga, usuarioLogin);
+			if(oCarga==null) {
+				log.error("Error al cargar el objeto de orden de carga");
+				throw new Exception("Orden de Carga no encontrada");
+				
+			}else {
+				idOrdenCarga = oCarga.getIdordencarga();
+				montoTotalDeclarado = cabeceraDespacho.get(Colecciones.OrdenCarga.PRECIO_TOTAL_DECLARADO).getAsDouble();
+				montoTotalSeguro = cabeceraDespacho.get(Colecciones.OrdenCarga.PRECIO_TOTAL_SEGURO).getAsDouble();
+				
+				
+				if(oCarga.getPreciototaldeclarado() != montoTotalDeclarado ){
+					oCarga.setPreciototaldeclarado(montoTotalDeclarado);
+					actualizarCabecera=true;
+				}
+				if(oCarga.getPreciototalseguro()!= montoTotalSeguro ) {
+					oCarga.setPreciototalseguro(montoTotalSeguro);
+					actualizarCabecera=true;
+				}
+				
+				if(actualizarCabecera) {
+					oD.ModificarDatos(oCarga, usuarioLogin);
+					log.debug("Orden Envio Cabecera Modificada: " + oD.toString());
+				}
+				
+			}
+			
+			
+			//Dar de baja los bultos del envio
+			
+			if(bajaDespacho.size()>0) {
+				borrarDetalleEnTransito(cnn,bajaDespacho ,usuarioLogin);
+				
+			}
+			
+			
+			//Agregar los datos de los envios nuevos.
+			
+			detalleNuevoAGrabar=modificarDetalleEnvio(cnn,detalleDespacho,idOrdenCarga, usuarioLogin);
+			
+			if(detalleNuevoAGrabar != null){
+				
+				for(JsonElement bul: detalleNuevoAGrabar) {
+					JsonObject item=bul.getAsJsonObject();
+					
+					//Grabar detalle de bultos nuevos.
+					oDetalle = new OrdenCargaDet();
+					asignarNuevoBultoEnEdicion( oDetalle, item, idOrdenCarga);
+					oDetalle = (OrdenCargaDet) odtD.AgregarDatos(oDetalle, usuarioLogin);
+					
+					//Actualizar la tabla Bultos
+					if(ServicioBulto.agregarBultoADespacho(idOrdenCarga, oDetalle.getIdOrdenCargaDet(), oDetalle.getIdBulto(), cnn)) {
+						
+						if(!ServicioBulto.existenBultosPendientesEnServicio(oDetalle.getIdServicio(), oDetalle.getIdServicioDet(), cnn, usuarioLogin)) {
+							ServicioServicio.CambiarEnEjecucion(oDetalle.getIdServicio(), usuarioLogin);
+						}
+						
+					}
+						
+				}
+				
+				
+			}
+			
+			
+			cnn.commit();
+		} catch (Exception e) {
+			cnn.rollback();
+			log.error("No se pudo completar la transaccion al modificar un envio en transito. " + e.getMessage() + " " + e.getCause() );
+			
+		}
+		
+		
+		
+		//comitear		
+	}
+	
+	private static void asignarNuevoBultoEnEdicion(OrdenCargaDet oDetalle, JsonObject item,String idOrdenCarga) {
+		oDetalle.setIdOrdenCarga(idOrdenCarga);
+		oDetalle.setIdServicio(item.get(Colecciones.OrdenCargaDet.ID_SERVICIO).getAsString());
+		oDetalle.setIdServicioDet(item.get(Colecciones.OrdenCargaDet.ID_SERVICIO_DET).getAsString());
+		oDetalle.setIdBulto(item.get(Colecciones.OrdenCargaDet.ID_BULTO).getAsString());
+		oDetalle.setCantidad(item.get(Colecciones.OrdenCargaDet.CANTIDAD).getAsString());
+		oDetalle.setSeEntrego(item.get(Colecciones.OrdenCargaDet.SE_ENTREGO).getAsInt());
+		oDetalle.setFechaEntrega(Tools.DarFormatoFecha(item.get(Colecciones.OrdenCargaDet.FECHA_ENTREGA).getAsString()));
+		oDetalle.setObservaciones(item.get(Colecciones.OrdenCargaDet.OBSERVACIONES).getAsString());
+		oDetalle.setValorDeclarado(item.get(Colecciones.OrdenCargaDet.VALOR_DECLARADO).getAsDouble());
+		oDetalle.setIdCliente(item.get(Colecciones.OrdenCargaDet.ID_CIENTE).getAsString());
+		oDetalle.setPeso(item.get(Colecciones.OrdenCargaDet.PESO).getAsDouble());
+		oDetalle.setVolumen(item.get(Colecciones.OrdenCargaDet.VOLUMEN).getAsDouble());
+		oDetalle.setMontoServicio(item.get(Colecciones.OrdenCargaDet.MONTO_SERVICIO).getAsDouble());
+		oDetalle.setMontoSeguro(item.get(Colecciones.OrdenCargaDet.MONTO_SEGURO).getAsDouble());
+		oDetalle.setFechaDespacho(Tools.DarFormatoFecha(item.get(Colecciones.OrdenCargaDet.FECHA_DESPACHO).getAsString()));
+
+
+
+
+
+		
+	}
+
+
+	private static JsonArray modificarDetalleEnvio(Connection cnn, JsonArray detalleDespacho, String idOrdenCarga, Usuario usuarioLogin) throws SQLException {
+		
+		JsonArray retorno = null;
+		
+		List<Bulto> bultos = new ArrayList<Bulto>();
+		bultos=ServicioBulto.bultosDeDespacho(idOrdenCarga, usuarioLogin);
+		
+		retorno=filtrarBultosNuevos(cnn,detalleDespacho,bultos);
+		
+		return retorno;
+	}
+	
+	
+	private static boolean contieneIdBulto(List<Bulto> bultos, String idBulto) {
+		boolean retorno = false;
+		
+		for(Bulto item:bultos) {
+			if(item.getIdbultos().equals(idBulto)) {
+				retorno = true;
+			}
+		}
+		
+		
+		return retorno;
+	}
+	
+	
+	@SuppressWarnings("null")
+	private static JsonArray filtrarBultosNuevos(Connection cnn, JsonArray detalleDespacho, List<Bulto> bultos) {
+		
+		JsonArray retorno=null;
+		
+		for(JsonElement detalle: detalleDespacho) {
+			JsonObject item = detalle.getAsJsonObject();
+			String idBulto = item.get("idBulto").getAsString();
+			
+			if (!contieneIdBulto(bultos, idBulto)) {
+                retorno.add(item);
+            }
+			
+			
+		}
+		
+		return retorno;
+		
+	}
+
+
+
+
+	
+
+
+	/**
+	 * PROCEDIMIENTO QUE ADMINISTRA EL BORRADO DE LOS BULTOS DEL DESPACHO EN TRAMITE:
+	 * - Elimina el bulto del detalle del despacho
+	 * - Limpia los datos del despacho de la tabla de bultos
+	 * - cambia el estado del servicio si corresponde
+	 * @param cnn : CONEXION TRANSACCIONAL
+	 * @param bajaDespacho : ARRAY CON LOS BULTOS A DARSE DE BAJA
+	 * @param usuarioLogin : USUARIO CONECTADO
+	 * @throws SQLException
+	 */
+	private static void borrarDetalleEnTransito(Connection cnn, JsonArray bajaDespacho, Usuario usuarioLogin) throws SQLException {
+		Bulto bulto = null;
+		BultoDAO bD = new BultoDAO(cnn);
+		
+		//Recorro el vector
+		for(JsonElement baja : bajaDespacho) {
+			//Elmino de Bultos los datos del detalle de despacho
+			JsonObject item = baja.getAsJsonObject();
+			bulto = new Bulto();
+			bulto.setIdbultos(item.get("idBulto").getAsString());
+			bulto=(Bulto) bD.CargarClase(bulto, usuarioLogin);
+			
+			String idDespachoDet = bulto.getIdordencargadet();
+			ServicioOrdenesDespacho.quitarBultoDeDespacho(idDespachoDet, cnn, usuarioLogin);
+			
+			
+			//Elimina el despacho del bulto, liberando el bulto para otro despacho
+			
+			ServicioBulto.quitarBultoDeDespacho(bulto.getIdbultos(), cnn, usuarioLogin);
+			
+			ServicioServicio.cambiarEstadoRecepcion(bulto.getIdservdet(), cnn, usuarioLogin, false);
+		
+			String idServ = item.get("idServicio").getAsString();
+			
+						
+			//Consultar el servicio si quedo con bultos remanentes., 
+			if(bD.contarPorServicioNoEntregado(idServ) > 0) {
+				ServicioServicio.CambiarEnEjecucion(idServ, usuarioLogin);
+			}
+			
+		}	
+	}
+
+	/**
+	 * FUNCION QUE DA DE BAJA EL BULTO DE LA TABLA DETALLE DEL DESPACHO
+	 * @param idDespachoDet: ID DE LA TABLA DETALLE
+	 * @param cnn: CONEXION TRANSACCIONAL
+	 * @param usuarioLogin: USUARIO QUE ESTA CONECTADO AL SISTEMA.
+	 * @throws SQLException 
+	 */
+	private static void quitarBultoDeDespacho(String idDespachoDet, Connection cnn, Usuario usuarioLogin) throws SQLException {
+		OrdenCargaDetDAO ocdD = new OrdenCargaDetDAO(cnn);
+		OrdenCargaDet ocd = new OrdenCargaDet();
+		
+		ocd.setIdOrdenCargaDet(idDespachoDet);
+		
+		if(!ocdD.BorrarDatos(ocd, usuarioLogin)) {
+			throw new SQLException("Sin datos para quitar");
 		}
 		
 	}
@@ -812,6 +1065,40 @@ public class ServicioOrdenesDespacho implements Serializable {
 	}
 
 
+	public static BeanServicio traerServicioVinculado(HttpServletRequest req, HttpServletResponse resp,
+			Usuario usuarioLogin) throws SQLException {
+		BeanServicio retorno = new BeanServicio();
+		
+		String idServicio = req.getParameter("idServ");
+		retorno=ServicioServicio.cargarClase(idServicio, usuarioLogin);
+		
+		return retorno;
+	}
+
+
+	public static void mostrarListaOrdenesEnTransito(HttpServletRequest req, HttpServletResponse resp,
+			Usuario usuarioLogin) {
+		OrdenCargaDAO ocD = new OrdenCargaDAO();
+		List<entities.OrdenCarga> ordenes = new ArrayList<entities.OrdenCarga>();
+		
+		ordenes = ocD.Listar(usuarioLogin, Colecciones.ESTADO_DESPACHO_CAMINO);
+		
+		HttpSession session = req.getSession();
+		session.setAttribute("tipoLista", "E");
+		
+		try {
+			Tools.JsonGenerator(resp, ordenes);
+			req.getRequestDispatcher("despacho.jsp").forward(req,resp);
+		} catch (ServletException | IOException e) {
+			log.error("Error al intentar mostrar la lista de Envios Pendientes " + e.getMessage() + " " + e.getCause());
+		}
+		
+		
+	}
+
+
+
+	
 
 
 	

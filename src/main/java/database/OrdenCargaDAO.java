@@ -308,6 +308,34 @@ public class OrdenCargaDAO extends FuncionesConex implements Serializable {
 		
 		return (Object) ordenCarga;
 	}
+	
+	public OrdenCarga CargarClasePorCodigo(OrdenCarga o, Usuario usuario) throws SQLException {
+		OrdenCarga ordenCarga = null;
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		
+		ordenCarga=o;
+		
+		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		
+		ps=cnn.prepareStatement(SQL_BASE + " WHERE "  + BY_CODIGO + " AND " + BY_IDEMPRESA );
+		ps.setString(1, ordenCarga.getCodigoordencarga());
+		ps.setString(2, usuario.getEmpresa().getIdEmpresa());
+		rs=ps.executeQuery();
+		
+		while(rs.next()) {
+			CargarDatos(ordenCarga, rs, usuario);
+		}
+		
+		Conex.close(rs);
+		Conex.close(ps);
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+		
+		return ordenCarga;
+	}
 
 	
 	@Override

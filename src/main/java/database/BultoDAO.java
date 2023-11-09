@@ -181,15 +181,17 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			+ " WHERE " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_EMPRESA + " like ? "
 			+ " AND " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.SEDESPACHO + " = ? "
 			+ " AND " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.SEFRACCIONA + " = ? "
-			+ " AND " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA + " is null ";
+			+ " AND ( " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA + " is null OR " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA + " = '' ) ";
 	
 	private static final String BY_ID_BULTO = Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID + " = ?";
 	private static final String BY_ID_SERV = Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ID + " = ?";
 	private static final String BY_BULTOS_ID_SERV = Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVICIO + " = ?";
 	private static final String BY_ID_SERVDET = Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + " = ?";
-	private static final String BY_SIN_DESPACHO = Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA + " is null";
+	private static final String BY_SIN_DESPACHO = " ( " +  Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA + " is null OR " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA + " = '' )" ;
 	private static final String BY_DESTINO_UBICACION = Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.IDUBICACIONDESTINO + " = ?";
 	private static final String BY_NO_ENTREGADOS = Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.USUARIO_QUE_RECIBE + " = '' ";		
+	private static final String BY_ID_ORDEN_CARGA = Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA + " = ? ";
+	private static final String BY_ID_EMPRESA = Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_EMPRESA + " = ? ";
 	
 	@Override
 	public Boolean AgregarDatos(Object o, Usuario usuario) throws SQLException {
@@ -413,9 +415,65 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 
 	@Override
 	public List<?> Listar(Usuario usuario) throws SQLException {
-		// TODO Auto-generated method stub
 		return null;
 	}
+	
+	
+	/**
+	 * FUNCION QUE RETORNA UN ARRAY DE BULTOS POR ID_DESPACHO
+	 * @param idEnvio
+	 * @param usuarioLogin
+	 * @return
+	 * @throws SQLException
+	 */
+	public List<?> Listar(String idEnvio, Usuario usuarioLogin) throws SQLException{
+		List<Bulto> bultos=new ArrayList<Bulto>();
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		Bulto bulto = null;
+
+		try {
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		
+			ps= cnn.prepareStatement(SQL_BASE + " WHERE " + BY_ID_ORDEN_CARGA + " AND " + BY_ID_EMPRESA);
+		
+			ps.setString(1, idEnvio);
+			ps.setString(2, usuarioLogin.getEmpresa().getIdEmpresa());
+			
+			rs=ps.executeQuery();
+			while(rs.next()) {
+				bulto=new Bulto();
+				
+				bulto.setIdbultos(rs.getString(Colecciones.bultos.ID));
+				bulto.setIdempresa(rs.getString(Colecciones.bultos.ID_EMPRESA));
+				bulto.setIdordencarga(rs.getString(Colecciones.bultos.ID_ORDEN_CARGA));
+				bulto.setIdordencargadet(rs.getString(Colecciones.bultos.ID_ORDEN_CARGA_DET));
+				bulto.setIdservdet(rs.getString(Colecciones.bultos.ID_SERVDET));
+				bulto.setIdservicio(rs.getString(Colecciones.bultos.ID_SERVICIO));
+				bulto.setIdubicacion(rs.getString(Colecciones.bultos.ID_UBICACION));
+				
+				bultos.add(bulto);
+			}
+			
+		
+		} catch (SQLException e) {
+			log.error("Error al generar un vector con los bultos incluidos en un despacho " + e.getMessage() + " " + e.getCause());
+			bultos = null;
+			throw new SQLException("Error al generar un vector con los bultos incluidos en un despacho");
+			
+		} finally {
+			
+			Conex.close(rs);
+			Conex.close(ps);
+            if (connTrans == null) {
+                Conex.close(cnn);
+            }
+		}
+		
+		return bultos;
+	}
+	
 	
 	public List<BeanBultosDespacho> ListarBultosSinDespachar(Usuario usuario){
 		List<BeanBultosDespacho> bultos = new ArrayList<BeanBultosDespacho>();

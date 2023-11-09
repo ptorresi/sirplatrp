@@ -5,6 +5,7 @@
 
 var tipoMER = document.getElementById('nuevoDespachoTipoABM');
 var idDespacho = document.getElementById('idDespacho');
+const tipoPermiso = document.getElementById('mnuTipoPermiso');
 
 var mnuIdUser = document.getElementById('idUser').value;
 var mnuIdEmpresa = document.getElementById('mnuidEmpresa').value;
@@ -42,7 +43,7 @@ let arrayListaPrincipal = []; // Lista principal en la pantalla madre
 let arrayListaServ = [] //Lista en el modal
 let arrayListaServAux=[]//Lista auxiliar para guardar los seleccionados para facilitar el borrado
 let arrayRecibidos=[] //Array para guardar los recibidos
-
+let arrayBorrados=[] // Array que guarda los bultos borrados en las ediciones del despacho
 
 
 var dataTableModal;
@@ -272,6 +273,8 @@ async function cargarBultosDelServicio(idServicio){
 	let respuesta = await fetch(strCadena);
 	let dataBultos = await respuesta.json();
 	
+	inicializarTotales();
+	
 	dataBultos.forEach(item =>{
 		
 			let arrayBulto = [
@@ -294,6 +297,20 @@ async function cargarBultosDelServicio(idServicio){
 			item.montoSeguro,
 			item.idServicioDet
 			];
+			
+			if(tipoMER.value=='E'){
+				arrayBulto.push('');
+				arrayBulto.push('');
+				arrayBulto.push('');
+				arrayBulto.push('');
+				arrayBulto.push('');
+				arrayBulto.push('');
+				arrayBulto.push('');
+				arrayBulto.push('');
+					
+			}
+			
+			
 	//		
 			arrayListaPrincipal.push(arrayBulto);
 			dataTablePrincipal.clear().rows.add(arrayListaPrincipal).draw();
@@ -301,10 +318,10 @@ async function cargarBultosDelServicio(idServicio){
 			cargaTotal += item.peso;
 			lblcargaTot.textContent = cargaTotal;
 			
-			totalDeclarado += item.valorDeclarado;
+			totalDeclarado += (item.valorDeclarado!=null? Number(item.valorDeclarado):0);
 			lblTotDeclarado.textContent = totalDeclarado;
 			
-			totalSeguro += item.montoSeguro;
+			totalSeguro += (item.montoSeguro!=null? Number(item.montoSeguro):0);
 			lblTotSeguro.textContent = totalSeguro;
 	})
 	
@@ -317,11 +334,16 @@ function seleccionarBulto(idBulto) {
 
 	console.log(bultoSeleccionado);
 	
+	inicializarTotales();
+	
     if (bultoSeleccionado) {
 
         const index = arrayListaBultos.indexOf(bultoSeleccionado);
         arrayListaBultos.splice(index, 1);
-        arrayListaPrincipal.push(bultoSeleccionado);
+        
+			arrayListaPrincipal.push(bultoSeleccionado);	
+		
+        
         
 //        console.log(arrayListaPrincipal);
         
@@ -347,6 +369,11 @@ function actualizarTablas() {
     if (dataTablePrincipal) {
         dataTablePrincipal.clear().rows.add(arrayListaPrincipal).draw();
     }
+    
+    if(dataTableServModal) {
+		dataTableServModal.clear().rows.add(arrayListaServ).draw();	
+	}
+    
    
 }
 
@@ -505,7 +532,33 @@ async function armarListaServicios(){
 				if (event.target.classList.contains('servicio-link')) {
 		            const idServicio = event.target.getAttribute('data-servicio-id');
 		            
-		            cargarBultosDelServicio(idServicio);
+		            if(tipoMER.value=='E' || tipoMER.value == 'M'){
+						//Aqui filtro el array de borrados para ver si existen el servicio
+						//seleccionado de la lista
+						let arrayAuxBorradosFiltrados = arrayBorrados.filter(array=>array[5] == idServicio);
+						
+						if(arrayAuxBorradosFiltrados.length > 0){
+							// Si existe hago un push en la lista principal y reemplazo la lista de borrados por
+							// una listara filtrada con los bultos que se quitaron
+						
+							arrayAuxBorradosFiltrados.forEach(e =>{
+								arrayListaPrincipal.push(e);
+								
+							});
+						
+							
+							arrayBorrados = arrayBorrados.filter(array=>array[5] !== idServicio)
+							
+							actualizarTablas();
+						} else {
+							//Si no existe en el array de borrados llamo a la funcion cargarBultosDelServicio
+							cargarBultosDelServicio(idServicio);	
+						}
+						
+					}else{
+						cargarBultosDelServicio(idServicio);	
+					}
+		            
 		            
 		            const idServSeleccionado = arrayListaServ.find(Serv => Serv[0] === idServicio);
 		            const index = arrayListaServ.indexOf(idServSeleccionado);
@@ -531,31 +584,45 @@ async function armarListaBultos(){
 	
 		let respuesta = await fetch(strCadena);
 		let data = await respuesta.json();
+		let arrayBulto = [];
 		
 		data.forEach(item=>{
-			let arrayBulto = [
+			arrayBulto = [			
+					item.idBulto,
+					item.cantidad,
+					item.descripcion,
+					item.peso,
+					item.volumen,
+					item.idServicio,
+					item.sedespacho,
+					item.nroServicio,
+					item.fechaSolicitud,
+					item.nombreClienteDestino,
+					item.apellidoClienteDestino,
+					item.domicilioClienteDestino,
+					item.seFracciona,
+					item.valorDeclarado,
+					item.montoTotal,
+					item.montoSeguro,
+					item.idServicioDet
+					
+				];
 			
-			item.idBulto,
-			item.cantidad,
-			item.descripcion,
-			item.peso,
-			item.volumen,
-			item.idServicio,
-			item.sedespacho,
-			item.nroServicio,
-			item.fechaSolicitud,
-			item.nombreClienteDestino,
-			item.apellidoClienteDestino,
-			item.domicilioClienteDestino,
-			item.seFracciona,
-			item.valorDeclarado,
-			item.montoTotal,
-			item.montoSeguro,
-			item.idServicioDet
+				if(tipoMER.value=='E'){
+						arrayBulto.push('');
+						arrayBulto.push('');
+						arrayBulto.push('');
+						arrayBulto.push('');
+						arrayBulto.push('');
+						arrayBulto.push('');
+						arrayBulto.push('');
+						arrayBulto.push('');
+						
+						
+					}
+					
+				arrayListaBultos.push(arrayBulto);	
 			
-			];
-	//		
-			arrayListaBultos.push(arrayBulto);
 			
 		});
 		
@@ -563,7 +630,9 @@ async function armarListaBultos(){
 		dataTableModal = null; // Inicializado como null
 		const modalTablaElement = document.querySelector('#findBultos');
 		if (modalTablaElement) {
-				dataTableModal = new DataTable(modalTablaElement, {
+			
+				if(tipoMER.value !='E'){
+					dataTableModal = new DataTable(modalTablaElement, {
 			    columns: [
 			        { title: 'Bulto', visible: true,
 			            render: function(data, type, row, meta) {
@@ -590,6 +659,46 @@ async function armarListaBultos(){
 			    
 			    data: arrayListaBultos
 			});
+				} else {
+					dataTableModal = new DataTable(modalTablaElement, {
+					columns: [
+						{ title: 'Bulto', visible: true,
+			            render: function(data, type, row, meta) {
+			                return '<a href="#" class="bulto-link" data-bulto-id="' + row[0] + '">' + data + '</a>';
+				            }
+				        },
+				        { title: 'Cantidad', visible: true },
+				        { title: 'Descripcion', visible: true },
+				        { title: 'Peso', visible: true },
+				        { title: 'Volumen', visible: false},
+				        { title: 'idServicio', visible: false},
+				        { title: 'Sedespacho', visible: false },
+				        { title: 'Servicio', visible: true },
+				        { title: 'Fecha', visible: true },
+				        { title: 'nombre', visible: false },
+				        { title: 'apellido', visible: false },
+				        { title: 'domicilio', visible: false },
+				        { title: 'seFracciona', visible: false },
+				        { title: 'Valor', visible:true},
+				        { title: 'Monto', visible: false},
+				        { title: 'Seguro', visible:true},
+				        { title: 'idServicioDet', visible:false},	        
+				        { title: 'codUbicacionDespacho', visible:false},
+						{ title: 'idUbicacionDespacho', visible:false},
+						{ title: 'fechadespacho', visible:false},
+						{ title: 'usuariodespacho', visible:false},
+						{ title: 'codubicacionrecepcion', visible:false},
+						{ title: 'idubicacionrecepcion', visible:false},
+						{ title: 'fechaRecepcion', visible:false},
+						{ title: 'usuariorecepcion', visible:false},
+				            
+				    ],            
+					data: arrayListaBultos
+					});
+					
+				}
+				
+				
 			modalTablaElement.addEventListener('click', function(event) {
 		        if (event.target.classList.contains('bulto-link')) {
 		            const idBulto = event.target.getAttribute('data-bulto-id');
@@ -601,17 +710,31 @@ async function armarListaBultos(){
 	}
 }	
 	
+function inicializarTotales(){
+	cargaTotal = (lblcargaTot!=null ? Number(lblcargaTot.textContent):0);
 
+	totalDeclarado = (lblTotDeclarado.textContent!=null ? Number(lblTotDeclarado.textContent):0);
+	
+	totalSeguro = (lblTotSeguro.textContent!=null ? Number(lblTotSeguro.textContent):0);
+}
 	
 
 /**
  * FUNCION QUE ELIMINA EL DETALLE DEL ENVIO
  */
-function borrarEnvio(idBulto){
+async function borrarEnvio(idBulto){
+	
+	inicializarTotales();
 	
 	 const bultoSeleccionado = arrayListaPrincipal.find(bulto => bulto[0] === idBulto);
 		if(bultoSeleccionado[12]===1){
 			if (bultoSeleccionado) {
+				
+				if(tipoMER.value == 'E' || tipoMER.value=='M'){
+					arrayBorrados.push(bultoSeleccionado);	
+				}
+				
+				
 	        	const index = arrayListaPrincipal.indexOf(bultoSeleccionado);
 	        	arrayListaPrincipal.splice(index, 1);
 	        	arrayListaBultos.push(bultoSeleccionado);
@@ -622,11 +745,15 @@ function borrarEnvio(idBulto){
 	        	totalDeclarado -= bultoSeleccionado[13];
 	        	lblTotDeclarado.textContent = totalDeclarado;
 	        	
-	        	totalSeguro -= bultoSeleccionado[15];
+	        	totalSeguro -= (bultoSeleccionado[15]!=null ? Number(bultoSeleccionado[15]):0);
 	        	lblTotSeguro.textContent = totalSeguro;
 	        }
 		} else {
+			console.log(bultoSeleccionado);
 			let nroServicio = bultoSeleccionado[7];
+			
+			
+			
 			arrayListaPrincipal.forEach(e =>{
 				if(e[7]=== nroServicio){
 					cargaTotal -= e[3];
@@ -635,23 +762,82 @@ function borrarEnvio(idBulto){
 					totalDeclarado -= e[13];
 					lblTotDeclarado.textContent=totalDeclarado;
 					
-					totalSeguro -= e[15];
+					totalSeguro -= (e[15]!=null? Number(e[15]):0);
 					lblTotSeguro.textContent=totalSeguro;
+					
+					if(tipoMER.value == 'E' || tipoMER.value =='M'){
+						
+						arrayBorrados.push(e);	
+					}
+					
+					
 				}
 				
 			})
 			
-			arrayListaPrincipal = arrayListaPrincipal.filter(array=>array[5]!== nroServicio);
+			console.log(arrayBorrados);
+			arrayListaPrincipal = arrayListaPrincipal.filter(array=>array[7]!== nroServicio);
 			
 			// descuento el peso de cada bulto del servicio
 			
-			
-			
+		
 			const idServSeleccionado = arrayListaServAux.find(serv => serv[1]=== nroServicio);
 			const index = arrayListaServAux.indexOf(idServSeleccionado);
-		    arrayListaServ.push(arrayListaServAux[index]);
-        	arrayListaServAux.splice(index, 1);
-        	dataTableServModal.clear().rows.add(arrayListaServ).draw();
+		    
+		    if(tipoMER.value=='E' || tipoMER.value=='M'){
+				
+				let resp = await fetch('/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=SERVICIOVINCULADO&usuario=' + mnuIdUser + '&idServ=' + bultoSeleccionado[5]);
+				dato = await resp.json();
+				
+				console.log(dato);
+				
+				if(arrayListaServ){
+					let arrayServ = [
+						dato.idServicio,
+						dato.nroservicio,
+						dato.idclienteremite,
+						dato.nombreclienteremite,
+						dato.apellidoclienteremite,
+						dato.domicilioclienteremite,
+						dato.emailclienteremite,
+						dato.telefonoclienteremite,
+						dato.idubicacionclienteremite,
+						dato.idclientedestino,
+						dato.nombreclientedestino,
+						dato.apellidoclientedestino,
+						dato.domicilioclientedestino,
+						dato.emailclientedestino,
+						dato.telefonoclientedestino,
+						dato.idubicaciondestino,
+						dato.estadoDespacho,
+						dato.estadoCobro,
+						dato.nota,
+						dato.seFracciona,
+						dato.alicDescuento,
+						dato.montoDescuento,
+						dato.alicIva,
+						dato.montoIva,
+						dato.alicSeguro,
+						dato.montoSeguro,
+						dato.montoServicio,
+						dato.cantidadBultos,
+						dato.montoTotal,
+						dato.fecha
+					]
+					
+					arrayListaServ.push(arrayServ);
+				}
+//				arrayListaServ.push(arrayListaServAux[index]);
+//    	    	arrayListaServAux.splice(index, 1);
+			
+			} else {
+				arrayListaServ.push(arrayListaServAux[index]);
+    	    	arrayListaServAux.splice(index, 1);
+    	    	
+			}
+		            	
+        	
+        	
 		}
 		actualizarTablas();
     
@@ -692,6 +878,10 @@ btnGrabarDespacho.addEventListener('click',async (e)=>{
 			}
 			break;
 		case 'E':
+			await editarEnTransito()
+			setTimeout(function() {
+						window.location.href = "/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=MOSTRARLISTAENTRANSITO&usuario=" + mnuIdUser
+					}, 2000)
 			break;
 		case 'A':
 			await grabarNuevoDespacho()
@@ -700,6 +890,43 @@ btnGrabarDespacho.addEventListener('click',async (e)=>{
 			break;
 	}
 	
+	async function editarEnTransito(){
+		let nroEnvio = document.getElementById('nroEnvio').innerText;
+		let fechaEnvio = document.getElementById('fechaEnvio').innerText;
+		
+		let envioCabeceraEdicionEnTransito = new Object();
+		envioCabeceraEdicionEnTransito.codigoordencarga = nroEnvio;
+		envioCabeceraEdicionEnTransito.fechaenvio = fechaEnvio;
+		envioCabeceraEdicionEnTransito.cargamaxima = totalCargado;
+		envioCabeceraEdicionEnTransito.preciototaldeclarado = totalDeclarado;
+		envioCabeceraEdicionEnTransito.preciototalseguro = totalSeguro;
+		
+		
+		let jsonEnvioEdicionEnTransito = {
+			envio: envioCabeceraEdicionEnTransito,
+			nuevoDetalle: ConstruirArrayDeObjetos(arrayListaPrincipal),
+			detalleBaja: ConstruirArrayDeObjetos(arrayBorrados)
+		};
+		
+		let response = await fetch('/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=EDITARENTRANSITO&usuario=' + mnuIdUser , {
+				method: 'POST',
+				headers: {
+					'Accept': 'application/json',
+					'Content-type': 'application/json'
+				},
+				body: JSON.stringify(jsonEnvioEdicionEnTransito)
+			});
+			
+			let dato = await response.json();
+			if (dato) {
+				console.log(dato);
+			
+					setTimeout(function() {
+						window.location.href = "/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESPENDIENTES&usuario=" + mnuIdUser
+					}, 2000)
+			}
+		
+	}
 	
 	async function grabarNuevoDespacho(){
 		if (seGraba()){
@@ -792,6 +1019,18 @@ function ConstruirArrayDeObjetos(r){
 		detalleLista.montoTotal = item[14],
 		detalleLista.montoSeguro = item[15],
 		detalleLista.idServicioDet = item[16]
+		
+		if(tipoMER == 'E'){
+			detalleLista.codUbicacionDespacho = item[17],
+			detalleLista.idUbicacionDespacho = item[18],
+			detalleLista.fechaDespacho = item[19],
+			detalleLista.usuarioDespacho = item[20],
+			detalleLista.codUbicacionRecepcion = item[21],
+			detalleLista.idUbicacionRecepcion = item[22],
+			detalleLista.fechaRecepcion = item[23],
+			detalleLista.usuarioRecepcion = item[24]
+		}
+	
 		
 		lista.push(detalleLista);	
 		
@@ -950,18 +1189,11 @@ function enviarOrden(btn){
 			 
 		 if(dato){
 			 
-			 
-			 
 			 swalWithBootstrapButtons.fire(
 	      		'Despachado!',
-	      		'El envio ya fue despachado.',
-	      
-	   		 )
-	   		 
+	      		'El envio ya fue despachado.',	      
+	   		 )	   		 
 	   		 location.reload();
-
-	   		 
-	   		 
 	   		 
 		 } else{
 			/* Read more about handling dismissals below */
@@ -981,8 +1213,15 @@ function enviarOrden(btn){
 }
 
 
+
+/**
+ * FUNCION QUE CARGA LA LISTA DE ENVIOS EN LA EDICION EN TRANSITO
+ */
 function cargarArrayDeBultosConEntregas(dato){
 	console.log(dato);
+	
+	inicializarTotales();
+	
 	dato.forEach(item => {
 		let arrayBulto = [				
 				item.idBulto,
@@ -1009,13 +1248,17 @@ function cargarArrayDeBultosConEntregas(dato){
 				item.codUbicacionRecepcion,
 				item.idUbicacionRecepcion,
 				item.fechaRecepcion,
-				item.usuarioRecepcion				
+				item.usuarioRecepcion
+							
 				];
 				arrayListaPrincipal.push(arrayBulto);
 				
 				cargaTotal += item.peso;
 				lblcargaTot.textContent = cargaTotal;
-		});
+				
+		}
+		
+		);
 		dataTablePrincipal = null; // Inicializado como null
 	const enTransitoTableElement = document.querySelector('#editarEnTransitoTable');
 	if (enTransitoTableElement) {
@@ -1046,7 +1289,7 @@ function cargarArrayDeBultosConEntregas(dato){
 			{ title: 'idubicacionrecepcion', visible:false},
 			{ title: 'fechaRecepcion', visible:false},
 			{ title: 'usuariorecepcion', visible:false},
-	        { title: 'Estado', visible:true, 
+			{ title: 'Estado', visible:true, 
 	        	render: function(data, type, row, meta){
 					if(row[24]!==''){
 						return 'Recibido ' + row[21];
@@ -1068,7 +1311,16 @@ function cargarArrayDeBultosConEntregas(dato){
 
 							
 						} else{ 
-								return ""	
+							if(row[18]===''){
+								return "<button type='button' class='btn btn-light' "
+								+ "data-bs-placement='top' title='Borrar Bulto' "
+								+ "name='btnBorrarEnvio'"
+								+ "><i class='fa-solid fa-trash-can'></i></button>"   
+
+							}else{
+								return ""
+							}
+									
 						}
 						    
 					}
@@ -1080,9 +1332,57 @@ function cargarArrayDeBultosConEntregas(dato){
 	    ],                //'<a href="#" class="bulto-link" data-bulto-id="' + row[0] + '">' + data + '</a>';
 			
 	    data: arrayListaPrincipal
-	    
 	});
 }
+
+ 	enTransitoTableElement.addEventListener('click', function(event) {
+        
+        const boton=event.target.closest('button'); //El elemento que recibio el click
+        
+        if(boton && boton.closest('td')){
+			const fila = boton.closest('tr'); // Obtiene la fila
+    		let bultoSeleccionado = fila.querySelector('td:first-child').textContent;//fila.find('td:eq(0)').text(); // Contenido de la primera columna
+    		borrarEnvio(bultoSeleccionado);	
+		}
+        
+        
+	});
+
+}
+
+
+function cargarArrayDeBultosParaModificar(dato){
+	console.log(dato);
+	dato.forEach(item=>{
+		let arrayBulto=[
+			item.idBulto,
+			item.cantidad,
+			item.descripcion,
+			item.peso,
+			item.volumen,
+			item.idServicio,
+			item.sedespacho,
+			item.nroServicio,
+			item.fechaSolicitud,
+			item.nombreClienteDestino,
+			item.apellidoClienteDestino,
+			item.domicilioClienteDestino,
+			item.seFracciona,
+			item.valorDeclarado,
+			item.montoTotal,
+			item.montoSeguro,
+			item.idServicioDet,
+			item.destino
+			];
+			
+			arrayListaPrincipal.push(arrayBulto);
+			
+			cargaTotal += item.peso;
+			lblcargaTot.textContent = cargaTotal;
+	});
+	dataTablePrincipal = null; // Inicializado como null
+	const editTableElement = document.querySelector('#principalTabla');
+	//TODO 
 }
 
 /**
@@ -1200,18 +1500,7 @@ async function inicializarPantallaEnEdicion(tipo, id){
 	let strCadenaCabecera='';
 	let strCadenaDetalle='';
 	
-	
-	
-	
-	//lanzar fetch para la cabecera
-	//llamar a la carga de datos en DOM
-	//let cadenaCabecera = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=CARGARORDENCABECERA&id=' + id.value + '&usuario=' + mnuIdUser;
-	
-	
-	
-	
-	//cargarCabeceraEnvio(dato, objCabeceraDespacho);	
-	//asignarCabecera(objCabeceraDespacho);
+
 	switch(tipo.value){
 		case 'R':
 			strCadenaDetalle = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=CARGARORDENDETALLE&id=' + id.value + '&usuario=' + mnuIdUser;
@@ -1230,6 +1519,16 @@ async function inicializarPantallaEnEdicion(tipo, id){
 			
 			cargarArrayDeBultosConEntregas(datoE)
 			break;
+		case 'M':
+			strCadenaDetalle = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=EDIT&id=' + id.value + '&usuario=' + mnuIdUser;	
+			//Cargo el Json con lo datos del envio para editar sin Despacho
+			let responseM = await fetch(strCadenaDetalle);
+			let datoM=await responseM.json();
+			console.log(datoM);
+			
+			cargarArrayDeBultosParaModificar(datoM);
+			break;
+		
 	}
 	
 	

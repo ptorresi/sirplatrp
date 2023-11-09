@@ -42,6 +42,7 @@
 	
 	<div class="container">
 		<div class="header">
+			
 			<br>
 			<div style="display: flex; justify-content: end; margin-botton: -62px;">
 				<a class="btn btn-primary" id="llamadorNuevaOrdenTransporte" name="llamadorNuevaOrdenTransporte"
@@ -51,7 +52,15 @@
 				<ul class="nav nav-tabs" id="TabOrdenServicio">
 					<li class="nav-item"><a href="#home" class="nav-link active"
 						data-bs-toggle="tab">Pendientes</a></li>
-					<li class="nav-item"><a href="#profile" class="nav-link"
+												
+					<li 
+						<%if(request.getAttribute("tipoLista")=="E") { %>
+							class="nav-item active"
+						<%} else { %>
+							class="nav-item"
+						<%} %>
+						
+					><a href="#profile" class="nav-link"
 						data-bs-toggle="tab">Ejecutandose</a></li>
 					<li class="nav-item"><a href="#message" class="nav-link"
 						data-bs-toggle="tab">Realizadas</a></li>

@@ -597,6 +597,49 @@ public static void editarServicio(HttpServletRequest req, HttpServletResponse re
 }
 
 
+
+/**
+ * FUNCION QUE MODIFICA EL ESTADO DE DESPACHO DEL DETALLE DEL SERVICIO.
+ * @param idServicioDet IDENTIFICADOR DEL SERVICIO
+ * @param cnn CONEXION TRANSACCIONAL
+ * @param usuarioLogin USUARIO QUE ESTA CONECTADO AL SISTEMA
+ * @param estadoRecepcion ESTADO DE DESPACHO POR EL QUE QUIERO CAMBIAR
+ * @return RETORNA VERDADERO
+ * @throws SQLException
+ */
+public static boolean cambiarEstadoRecepcion(String idServicioDet,Connection cnn, Usuario usuarioLogin, Boolean estadoRecepcion) throws SQLException {
+	
+	Boolean retorno = false ;
+	
+	ServicioDetalleDAO sD = new ServicioDetalleDAO(cnn);
+	
+	ServicioDet sDet = new ServicioDet();
+	
+	sDet.setIdServDet(idServicioDet);
+	try {
+		sDet = (ServicioDet) sD.CargarClase(sDet, usuarioLogin);
+		
+		if(sDet.getSeDespacho() != estadoRecepcion) {
+			sDet.setSeDespacho(estadoRecepcion);
+			
+			retorno = sD.ModificarDatos(sDet, usuarioLogin);
+			
+		} else {
+			retorno = true;
+		}
+		
+		
+	} catch (SQLException e) {
+		String cadenaError = "Error al cambiar el estado de despacho del detalle del servicio "; 
+		log.error(cadenaError + e.getMessage() + " " + e.getCause());
+		throw new SQLException(cadenaError);
+			
+	}
+	
+	return retorno;
+	
+}
+
 public static void editarServicioC(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws IOException {
 	String idServicio = req.getParameter("id");
 	BeanServicio ser = new BeanServicio();
@@ -791,7 +834,19 @@ private static void mostrarServicioEnEdit(HttpServletRequest req, HttpServletRes
 	
 }
 
-
+public static boolean  CambiarEnEjecucion(String idServicio, Usuario usuarioLogin)throws SQLException {
+	ServicioDAO sD = new ServicioDAO();
+	boolean retorno = false;
+	
+		try {
+			retorno=sD.cambiarEstado(idServicio, "P");
+		} catch (SQLException e) {
+			retorno=false;
+			log.error("No se grabo el cambio de estado del servicio");
+		}
+	
+	return (retorno);
+}
 
 
 //private static Servicio AsignarDatosSer(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, Servicio serNew) {
@@ -893,6 +948,7 @@ public static void editarServicioDet (HttpServletRequest req, HttpServletRespons
     
 
 }
+
 @SuppressWarnings("unchecked")
 public static void nuevoServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 	
@@ -1036,6 +1092,15 @@ public static void cargarListaServiciosRealizados(HttpServletRequest req, HttpSe
 		}
 			
 		}
+
+public static BeanServicio cargarClase(String idServicio, Usuario usuarioLogin) throws SQLException {
+	BeanServicio retorno = new BeanServicio();
+	ServicioDAO sD = new ServicioDAO();
+	
+	retorno = sD.cargarClase(idServicio, usuarioLogin);
+	
+	return retorno;
+}
 
 
 
