@@ -17,9 +17,11 @@ import org.apache.log4j.Logger;
 import colecciones.Colecciones.OrdenCargaDet;
 import database.UsuarioDAO;
 import entities.OrdenCarga;
+import entities.Servicio;
 import entities.Usuario;
 import entities.beans.BeanBultosDespacho;
 import entities.beans.BeanBultosRecepcion;
+import entities.beans.BeanServicio;
 import servicios.ServicioLogin;
 import servicios.ServicioOrdenesDespacho;
 import tools.Tools;
@@ -63,6 +65,9 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 			case "LISTARENTRANSITO": //Hace la llamada al listado de ordenes despachadas
 				ServicioOrdenesDespacho.listarOrdenesEnTransito(req,resp,usuarioLogin);
 				break;
+			case "MOSTRARLISTAENTRANSITO":
+				ServicioOrdenesDespacho.mostrarListaOrdenesEnTransito(req,resp,usuarioLogin);
+				break;
 			case "LISTARREALIZADAS": //Hace la llamada al listado de ordenes recibidas en totalidad
 				ServicioOrdenesDespacho.listarOrdenesRealizadas(req,resp,usuarioLogin);
 				break;
@@ -103,6 +108,18 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 				if(ordenCarga!=null) {
 					Tools.JsonGenerator(resp, ordenCarga);
 				}
+				break;
+			case "SERVICIOVINCULADO": //Access Point que carga los datos del servicio vinculado al bulto despachado.
+				BeanServicio servicio = new BeanServicio();
+				try {
+					servicio = ServicioOrdenesDespacho.traerServicioVinculado(req,resp,usuarioLogin);
+					Tools.JsonGenerator(resp, servicio);
+					log.debug("respuesta generada por point SERVICIOVINCULADO: " + Tools.JsonCadena(servicio) );
+				} catch (SQLException e) {
+					log.error("Error al generar la respuesta del point SERVICIOVINCULADO " + e.getMessage() + " " + e.getCause());
+					Tools.JsonGenerator(resp, e);
+				}
+				
 				break;
 			case "CARGARORDENDETALLE": //Access Point que carga el vector de las listas de detalle
 				
@@ -174,10 +191,20 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 				
 			case "RECIBIRDESPACHO":
 				ServicioOrdenesDespacho.recibirDespacho(req,resp,usuarioLogin);
-				
+				break;
+			
+			
+			case "EDITARENTRANSITO":
+				try {
+					ServicioOrdenesDespacho.editarEnTransito(req, resp, usuarioLogin);
+					
+				} catch (Exception e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
 				
 				break;
-			}
+			}	
 		}
 	}
 	

@@ -127,7 +127,7 @@ private static final Logger log = Logger.getLogger(OrdenCargaDetDAO.class);
 	
 	private static final String SQL_DELETE = 
 			"DELETE FROM " + Colecciones.OrdenCargaDet.NOMBRE_TABLA
-			+ " WHERE " + Colecciones.OrdenCargaDet.ID + " = ?" ;
+			+ " WHERE " + Colecciones.OrdenCargaDet.ID + " = ? ";
 	
 	
 	
@@ -213,8 +213,40 @@ private static final Logger log = Logger.getLogger(OrdenCargaDetDAO.class);
 
 	@Override
 	public boolean BorrarDatos(Object o, Usuario usuario) throws SQLException {
-		// TODO Auto-generated method stub
-		return false;
+		boolean retorno = false;
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		
+		OrdenCargaDet ordenCargaDet = (OrdenCargaDet)o;
+		int registrosAfectados = 0;
+		
+		
+			try {
+				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			
+				
+				ps=cnn.prepareStatement(SQL_DELETE);
+				
+				ps.setString(1, ordenCargaDet.getIdOrdenCargaDet());
+				
+				registrosAfectados=ps.executeUpdate();
+			
+				if(registrosAfectados>0) {
+					retorno=true;
+				}
+			
+			} catch (SQLException e) {
+				log.error("Error al borrar registro de detalle de despacho " + e.getMessage() + " " + e.getCause());
+				throw new SQLException("Error al borrar el bulto del detalle del despacho");
+			} finally {
+				Conex.close(ps);
+				
+				if(connTrans == null) {
+					Conex.close(cnn);
+				}
+			}
+			
+			return retorno;
 	}
 
 	

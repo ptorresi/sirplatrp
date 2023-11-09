@@ -3,6 +3,8 @@ package servicios;
 import java.io.Serializable;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -45,4 +47,48 @@ public class ServicioBulto implements Serializable {
 		
 		return retorno;
 	}
+
+	/**
+	 * FUNCION QUE BORRA EL DATO DEL DESPACHO EN LA TABLA DE BULTO
+	 * 
+	 */
+	public static boolean quitarBultoDeDespacho(String idBulto, Connection cnn, Usuario usuarioLogin) throws SQLException {
+		
+		return ServicioBulto.agregarBultoADespacho("","",idBulto,cnn);
+		
+		
+	}
+	
+	@SuppressWarnings("unchecked")
+	public static List<Bulto> bultosDeDespacho(String idDespacho, Usuario usuarioLogin) throws SQLException {
+		List<Bulto> bultos = new ArrayList<Bulto>();
+		BultoDAO bD = new BultoDAO();
+		Bulto bulto = new Bulto();
+		
+		try {
+			bultos=(List<Bulto>) bD.Listar(idDespacho, usuarioLogin);
+		} catch (SQLException e) {
+			log.error("Error al generar el array de Bultos " + e.getMessage() + " " + e.getCause());
+			bultos=null;
+			throw new SQLException("Error al generar el array de Bultos");
+		}
+		
+		return bultos;
+	}
+
+	public static boolean existenBultosPendientesEnServicio(String idServicio, String idServicioDet, Connection cnn,
+			Usuario usuarioLogin) {
+		
+		boolean retorno = false;
+		BultoDAO bD = new BultoDAO();
+		
+		if(bD.contarPorDetalleNoEntregado(idServicioDet)>0 && bD.contarPorServicioNoEntregado(idServicio)>0) {
+			retorno = true;
+		}
+		
+		return retorno;
+		
+	}
+	
+	 
 }
