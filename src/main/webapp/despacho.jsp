@@ -39,7 +39,6 @@
 </head>
 <body>
 	<jsp:include page="/WEB-INF/comunes/menu.jsp"></jsp:include>
-	
 	<div class="container">
 		<div class="header">
 			
@@ -48,27 +47,63 @@
 				<a class="btn btn-primary" id="llamadorNuevaOrdenTransporte" name="llamadorNuevaOrdenTransporte"
 				href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=NUEVAORDEN&usuario=<%= usuariologin.getIdUsuario()%>">Nuevo Orden</a>
 			</div>
-			<div class "m-4">
+			
+				<%if(request.getAttribute("tipoO")=="E") { %>
+				
+				<div class "m-4">
+				<ul class="nav nav-tabs" id="TabOrdenServicio">
+				<li 						
+					><a href="#profile" class="nav-link active"
+						data-bs-toggle="tab">Ejecutandose</a></li>
+					<li class="nav-item"><a href="#home" class="nav-link"
+						data-bs-toggle="tab">Pendientes</a></li>
+					
+					<li class="nav-item"><a href="#message" class="nav-link"
+						data-bs-toggle="tab">Realizadas</a></li>
+				</ul>
+			</div>
+
+						<%} else { %>
+							<div class "m-4">
 				<ul class="nav nav-tabs" id="TabOrdenServicio">
 					<li class="nav-item"><a href="#home" class="nav-link active"
 						data-bs-toggle="tab">Pendientes</a></li>
 												
-					<li 
-						<%if(request.getAttribute("tipoLista")=="E") { %>
-							class="nav-item active"
-						<%} else { %>
-							class="nav-item"
-						<%} %>
-						
+					<li 						
 					><a href="#profile" class="nav-link"
 						data-bs-toggle="tab">Ejecutandose</a></li>
 					<li class="nav-item"><a href="#message" class="nav-link"
 						data-bs-toggle="tab">Realizadas</a></li>
 				</ul>
 			</div>
+						<%} %>
+						
+						
+						
+			
 		</div>
 		<div class="tab-content"> 
-			<div class="tab-pane fade show active" id="home">
+		
+						<%if(request.getAttribute("tipoO")=="E") { %>
+		
+		<div class="tab-pane fade show active" id="profile">
+
+ 				<jsp:include page="/WEB-INF/listas/ordenesenejecucion.jsp"></jsp:include> 
+
+			</div>
+			
+			<div class="tab-pane fade" id="home">
+ 				<jsp:include page="/WEB-INF/listas/ordenespendientes.jsp"></jsp:include>
+
+			</div>
+			
+			<div class="tab-pane fade" id="message">
+ 				<jsp:include page="/WEB-INF/listas/ordenesejecutadas.jsp"></jsp:include> 
+			
+			</div>
+			
+									<%} else { %>
+									<div class="tab-pane fade show active" id="home">
  				<jsp:include page="/WEB-INF/listas/ordenespendientes.jsp"></jsp:include>
 
 			</div>
@@ -81,6 +116,10 @@
  				<jsp:include page="/WEB-INF/listas/ordenesejecutadas.jsp"></jsp:include> 
 			
 			</div>
+			
+															<%} %>
+									
+			
  		</div> 
 	</div>
 	<!-- BootsTrap -->
@@ -216,6 +255,8 @@
 			})
 		});
 	</script>
+	
+	
 	<script src="./js/funcionesenvios.js"></script>
 </body>
 </html>

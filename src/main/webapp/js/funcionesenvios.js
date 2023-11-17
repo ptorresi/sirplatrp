@@ -879,9 +879,7 @@ btnGrabarDespacho.addEventListener('click',async (e)=>{
 			break;
 		case 'E':
 			await editarEnTransito()
-			setTimeout(function() {
-						window.location.href = "/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=MOSTRARLISTAENTRANSITO&usuario=" + mnuIdUser
-					}, 2000)
+			
 			break;
 		case 'A':
 			await grabarNuevoDespacho()
@@ -917,20 +915,20 @@ btnGrabarDespacho.addEventListener('click',async (e)=>{
 				body: JSON.stringify(jsonEnvioEdicionEnTransito)
 			});
 			
-			let dato = await response.json();
-			if (dato) {
-				console.log(dato);
 			
 					setTimeout(function() {
-						window.location.href = "/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESPENDIENTES&usuario=" + mnuIdUser
+						window.location.href = "/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESEJEC&usuario=" + mnuIdUser
 					}, 2000)
-			}
+			
 		
 	}
 	
 	async function grabarNuevoDespacho(){
 		if (seGraba()){
-		
+		    document.getElementById('spinner').style.display = 'grid';
+		          document.getElementById('overlay').style.display = 'flex';
+
+
 			//Creo el objeto cabecera'
 			let nroEnvio = document.getElementById('nroEnvio').innerText;
 			let fechaEnvio = document.getElementById('fechaEnvio').innerText;
@@ -983,8 +981,12 @@ btnGrabarDespacho.addEventListener('click',async (e)=>{
 			let dato = await response.json();
 			if (dato) {
 				console.log(dato);
-			
+			            
+
+
 					setTimeout(function() {
+						document.getElementById('spinner').style.display = 'none';
+			                  document.getElementById('overlay').style.display = 'none';
 						window.location.href = "/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESPENDIENTES&usuario=" + mnuIdUser
 					}, 2000)
 			}

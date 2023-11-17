@@ -39,8 +39,50 @@
  
   
 	<title>Detalle de Despacho</title>
+	<style>
+  /* Agrega este código en la sección <head> o en tu archivo de estilos */
+  .overlay {
+      position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            display:none;
+            
+    }
+
+    /* Estilo del spinner */
+    .spinner {
+      border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid #007BFF; /* Color del spinner */
+            width: 69px;
+            height: 69px;
+            animation: spin 5s linear infinite; /* Animación de rotación */
+            display:none;
+            justify-content: center;
+            align-items: center;
+    }
+    @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+</style>
+	
 </head>
 <body>
+<!-- Agrega este código al final del body -->
+
+<div class="overlay" id="overlay">
+        <div class="spinner" id="spinner"></div>
+    </div>
+ 
+
 	<jsp:include page="/WEB-INF/comunes/menu.jsp"></jsp:include>
 	<input hidden="true" id="nuevoDespachoTipoABM" name="nuevoDespachoTipoABM" value="${requestScope.nuevoDespachoTipoABM}"></input>
 	<input hidden="true" id="idDespacho" name="idDespacho" value="${requestScope.idDespacho}"></input>

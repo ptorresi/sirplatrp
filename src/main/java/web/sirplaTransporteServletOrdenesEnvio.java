@@ -62,6 +62,12 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 			case "LISTARORDENESPENDIENTES": //Hace la llamada al listado de Ordenes de despacho pendientes
 				ServicioOrdenesDespacho.listarOrdenesPendientes(req,resp,usuarioLogin);
 				break;
+				
+			case "LISTARORDENESEJEC": //Hace la llamada al listado de Ordenes de despacho pendientes
+				ServicioOrdenesDespacho.listarOrdenesejec(req,resp,usuarioLogin);
+				break;
+				
+				
 			case "LISTARENTRANSITO": //Hace la llamada al listado de ordenes despachadas
 				ServicioOrdenesDespacho.listarOrdenesEnTransito(req,resp,usuarioLogin);
 				break;

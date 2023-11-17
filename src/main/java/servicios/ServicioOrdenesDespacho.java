@@ -71,6 +71,23 @@ public class ServicioOrdenesDespacho implements Serializable {
 			log.error("Error al intentar mostrar la lista de Envios Pendientes " + e.getMessage() + " " + e.getCause());
 		}
 	}
+	
+	public static void listarOrdenesejec(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		OrdenCargaDAO ocD = new OrdenCargaDAO();
+		List<entities.OrdenCarga> ordenesCarga = new ArrayList<entities.OrdenCarga>();
+		
+		ordenesCarga=ocD.Listar(usuarioLogin, "P");
+		
+		HttpSession session = req.getSession();
+		session.setAttribute("listaOrdenes", ordenesCarga);
+		
+		try {
+			req.setAttribute("tipoO", "E");
+			req.getRequestDispatcher("despacho.jsp").forward(req,resp);
+		} catch (ServletException | IOException e) {
+			log.error("Error al intentar mostrar la lista de Envios Pendientes " + e.getMessage() + " " + e.getCause());
+		}
+	}
 
 	public static void listarOrdenesEnTransito(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 		OrdenCargaDAO ocD = new OrdenCargaDAO();
