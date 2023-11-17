@@ -156,7 +156,12 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 					boolean retornoModificarEnViaje = false;
 					Tools.JsonGenerator(resp, retornoModificarEnViaje);
 				}
+				break;
+			case "DETALLEENVIO": //Access Point que carga el detalle del despacho para modificar antes de enviarse
 				
+				
+				
+				break;
 			}
 		}
 		

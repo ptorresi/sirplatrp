@@ -84,6 +84,7 @@ public class ServicioBulto implements Serializable {
 		
 		if(bD.contarPorDetalleNoEntregado(idServicioDet)>0 && bD.contarPorServicioNoEntregado(idServicio)>0) {
 			retorno = true;
+			
 		}
 		
 		return retorno;

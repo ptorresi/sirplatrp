@@ -43,6 +43,7 @@
 					<th hidden='true'>idubicacionrecepcion</th>
 					<th hidden='true'>fecharecepcion</th>
 					<th hidden='true'>usuariorecepcion</th>
+					<th hidden='true'>idCliente</th>
 					<th>Estado</th>
 					<th>Accion</th>
 					
