@@ -602,6 +602,9 @@ btnGrabarDespacho.addEventListener('click',async (e)=>{
 	}
 	
 	async function editarEnTransito(){
+		 document.getElementById('spinner').style.display = 'grid';
+		          document.getElementById('overlay').style.display = 'flex';
+		          
 		let nroEnvio = document.getElementById('nroEnvio').innerText;
 		let fechaEnvio = document.getElementById('fechaEnvio').innerText;
 		
@@ -630,6 +633,8 @@ btnGrabarDespacho.addEventListener('click',async (e)=>{
 			
 			
 					setTimeout(function() {
+						document.getElementById('spinner').style.display = 'none';
+			                  document.getElementById('overlay').style.display = 'none';
 						window.location.href = "/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESEJEC&usuario=" + mnuIdUser
 					}, 2000)
 			

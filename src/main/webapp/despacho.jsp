@@ -52,11 +52,13 @@
 				
 				<div class "m-4">
 				<ul class="nav nav-tabs" id="TabOrdenServicio">
+				
+					<li class="nav-item"><a href="#home" class="nav-link"
+						data-bs-toggle="tab">Pendientes</a></li>
+				
 				<li 						
 					><a href="#profile" class="nav-link active"
 						data-bs-toggle="tab">Ejecutandose</a></li>
-					<li class="nav-item"><a href="#home" class="nav-link"
-						data-bs-toggle="tab">Pendientes</a></li>
 					
 					<li class="nav-item"><a href="#message" class="nav-link"
 						data-bs-toggle="tab">Realizadas</a></li>
@@ -86,14 +88,16 @@
 		
 						<%if(request.getAttribute("tipoO")=="E") { %>
 		
-		<div class="tab-pane fade show active" id="profile">
-
- 				<jsp:include page="/WEB-INF/listas/ordenesenejecucion.jsp"></jsp:include> 
-
-			</div>
+		
 			
 			<div class="tab-pane fade" id="home">
  				<jsp:include page="/WEB-INF/listas/ordenespendientes.jsp"></jsp:include>
+
+			</div>
+			
+			<div class="tab-pane fade show active" id="profile">
+
+ 				<jsp:include page="/WEB-INF/listas/ordenesenejecucion.jsp"></jsp:include> 
 
 			</div>
 			
