@@ -38,41 +38,8 @@ public class BeanBultosRecepcion implements Serializable {
 	private String idUbicacionDespacho;
 	private String codUbicacionDespacho;
 	private String usuarioDespacho;
+	private String idCliente;
 	
-	public BeanBultosRecepcion(String idBulto, Integer cantidad, String descripcion, Double peso, Integer sedespacho,
-			String nroServicio, Date fechaSolicitud, Integer seFracciona, String nombreClienteDestino,
-			String apellidoClienteDestino, String domicilioClienteDestino, Double valorDeclarado, Double montoTotal,
-			Double montoSeguro, Double volumen, String idServicio, String idServicioDet, String destino,
-			Date fechaRecepcion, String idUbicacionRecepcion, String codUbicacionRecepcion, String usuarioRecepcion,
-			Date fechaDespacho, String idUbicacionDespacho, String codUbicacionDespacho, String usuarioDespacho) {
-		this.idBulto = idBulto;
-		this.cantidad = cantidad;
-		this.descripcion = descripcion;
-		this.peso = peso;
-		this.sedespacho = sedespacho;
-		this.nroServicio = nroServicio;
-		this.fechaSolicitud = fechaSolicitud;
-		this.seFracciona = seFracciona;
-		this.nombreClienteDestino = nombreClienteDestino;
-		this.apellidoClienteDestino = apellidoClienteDestino;
-		this.domicilioClienteDestino = domicilioClienteDestino;
-		this.valorDeclarado = valorDeclarado;
-		this.montoTotal = montoTotal;
-		this.montoSeguro = montoSeguro;
-		this.volumen = volumen;
-		this.idServicio = idServicio;
-		this.idServicioDet = idServicioDet;
-		this.destino = destino;
-		this.fechaRecepcion = fechaRecepcion;
-		this.idUbicacionRecepcion = idUbicacionRecepcion;
-		this.codUbicacionRecepcion = codUbicacionRecepcion;
-		this.usuarioRecepcion = usuarioRecepcion;
-		this.fechaDespacho = fechaDespacho;
-		this.idUbicacionDespacho = idUbicacionDespacho;
-		this.codUbicacionDespacho = codUbicacionDespacho;
-		this.usuarioDespacho = usuarioDespacho;
-	}
-
 	public BeanBultosRecepcion() {
 	}
 
@@ -284,6 +251,14 @@ public class BeanBultosRecepcion implements Serializable {
 		this.usuarioDespacho = usuarioDespacho;
 	}
 
+	public String getIdCliente() {
+		return idCliente;
+	}
+
+	public void setIdCliente(String idCliente) {
+		this.idCliente = idCliente;
+	}
+
 	@Override
 	public String toString() {
 		return "BeanBultosRecepcion [idBulto=" + idBulto + ", cantidad=" + cantidad + ", descripcion=" + descripcion
@@ -296,7 +271,7 @@ public class BeanBultosRecepcion implements Serializable {
 				+ ", idUbicacionRecepcion=" + idUbicacionRecepcion + ", codUbicacionRecepcion=" + codUbicacionRecepcion
 				+ ", usuarioRecepcion=" + usuarioRecepcion + ", fechaDespacho=" + fechaDespacho
 				+ ", idUbicacionDespacho=" + idUbicacionDespacho + ", codUbicacionDespacho=" + codUbicacionDespacho
-				+ ", usuarioDespacho=" + usuarioDespacho + "]";
+				+ ", usuarioDespacho=" + usuarioDespacho + ", idCliente=" + idCliente + "]";
 	}
 	
 	

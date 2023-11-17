@@ -834,8 +834,8 @@ private static void mostrarServicioEnEdit(HttpServletRequest req, HttpServletRes
 	
 }
 
-public static boolean  CambiarEnEjecucion(String idServicio, Usuario usuarioLogin)throws SQLException {
-	ServicioDAO sD = new ServicioDAO();
+public static boolean  CambiarEnEjecucion(String idServicio, Usuario usuarioLogin, Connection cnn)throws SQLException {
+	ServicioDAO sD = new ServicioDAO(cnn);
 	boolean retorno = false;
 	
 		try {

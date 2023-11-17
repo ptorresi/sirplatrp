@@ -170,6 +170,7 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			+ Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.NOMBRECLIENTEDESTINO + " , "
 			+ Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.APELLIDOCLIENTEDESTINO + " , " 
 			+ Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.DOMICILIOCLIENTEDESTINO + " , "
+			+ Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.IDCLIENTEDESTINO + " , "
 			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.VALORDECLARADO + " , " 
 			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicio.MONTO_TOTAL + " , "
 			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.MONTOSEGURO  + " , "
@@ -493,26 +494,25 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			while(rs.next()) {
 				bulto=new BeanBultosDespacho();
 				
-				bulto.setIdBulto(rs.getString(1));
-				bulto.setCantidad(rs.getInt(2));
-				bulto.setDescripcion(rs.getString(3));
-				bulto.setPeso(rs.getDouble(4));
-				bulto.setSedespacho(rs.getInt(5));
-				bulto.setVolumen(rs.getDouble(6));
-				bulto.setIdServicio(rs.getString(7));
-				bulto.setNroServicio(rs.getString(8));
-				bulto.setFechaSolicitud(rs.getDate(9));
-				bulto.setSeFracciona(rs.getInt(10));
-				bulto.setNombreClienteDestino(rs.getString(11));
-				bulto.setApellidoClienteDestino(rs.getString(12));
-				bulto.setDomicilioClienteDestino(rs.getString(13));
-				bulto.setValorDeclarado(rs.getDouble(14));
-				bulto.setMontoTotal(rs.getDouble(15));
-				bulto.setMontoSeguro(rs.getDouble(16));
-				bulto.setIdServicioDet(rs.getString(17));
+				bulto.setIdBulto(rs.getString(Colecciones.bultos.ID));
+				bulto.setCantidad(rs.getInt(Colecciones.servicioDet.CANTIDAD));
+				bulto.setDescripcion(rs.getString(Colecciones.servicioDet.DESCRIPCIONENVIO));
+				bulto.setPeso(rs.getDouble(Colecciones.servicioDet.PESO));
+				bulto.setSedespacho(rs.getInt(Colecciones.servicioDet.SEDESPACHO));
+				bulto.setVolumen(rs.getDouble(Colecciones.servicioDet.VOLUMEN));
+				bulto.setIdServicio(rs.getString(Colecciones.servicio.ID));
+				bulto.setNroServicio(rs.getString(Colecciones.servicio.NROSERVICIO));
+				bulto.setFechaSolicitud(rs.getDate(Colecciones.servicio.FECHA_SERVICIO));
+				bulto.setSeFracciona(rs.getInt(Colecciones.servicio.SEFRACCIONA));
+				bulto.setNombreClienteDestino(rs.getString(Colecciones.servicio.NOMBRECLIENTEDESTINO));
+				bulto.setApellidoClienteDestino(rs.getString(Colecciones.servicio.APELLIDOCLIENTEDESTINO));
+				bulto.setDomicilioClienteDestino(rs.getString(Colecciones.servicio.DOMICILIOCLIENTEDESTINO));
+				bulto.setValorDeclarado(rs.getDouble(Colecciones.servicioDet.VALORDECLARADO));
+				bulto.setMontoTotal(rs.getDouble(Colecciones.servicio.MONTO_TOTAL));
+				bulto.setMontoSeguro(rs.getDouble(Colecciones.servicioDet.MONTOSEGURO));
+				bulto.setIdServicioDet(rs.getString(Colecciones.servicioDet.ID));
+				bulto.setIdCliente(rs.getString(Colecciones.servicio.IDCLIENTEDESTINO));
 				bultos.add(bulto);
-				
-
 			}
 			
 		} catch (SQLException e) {
@@ -649,7 +649,7 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 					bulto.setIdUbicacionRecepcion(rs.getString(Colecciones.OrdenCargaDet.ID_UBICACION_RECEPCION));
 					bulto.setFechaRecepcion(rs.getDate(Colecciones.OrdenCargaDet.FECHA_RECEPCION));
 					bulto.setUsuarioRecepcion(rs.getString(Colecciones.OrdenCargaDet.USUARIO_QUE_RECIBE));
-					
+					bulto.setIdCliente(rs.getString(Colecciones.servicio.IDCLIENTEDESTINO));
 					bultos.add(bulto);
 					
 				}
@@ -797,6 +797,7 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 		bulto.setMontoTotal(rs.getDouble(Colecciones.servicioDet.MONTOTOTAL));
 		bulto.setMontoSeguro(rs.getDouble(Colecciones.servicioDet.MONTOSEGURO));
 		bulto.setIdServicioDet(rs.getString(Colecciones.servicioDet.ID));
+		bulto.setIdCliente(rs.getString(Colecciones.servicio.IDCLIENTEDESTINO));
 		
 	}
 

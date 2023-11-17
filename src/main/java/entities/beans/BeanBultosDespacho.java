@@ -28,6 +28,7 @@ public class BeanBultosDespacho implements Serializable {
 	private String idServicio;
 	private String idServicioDet;
 	private String destino;
+	private String idCliente;
 	
 	
 	
@@ -251,6 +252,19 @@ public class BeanBultosDespacho implements Serializable {
 	}
 
 
+	
+
+	public String getIdCliente() {
+		return idCliente;
+	}
+
+
+
+	public void setIdCliente(String idCliente) {
+		this.idCliente = idCliente;
+	}
+
+
 
 	@Override
 	public String toString() {
@@ -260,8 +274,21 @@ public class BeanBultosDespacho implements Serializable {
 				+ ", apellidoClienteDestino=" + apellidoClienteDestino + ", domicilioClienteDestino="
 				+ domicilioClienteDestino + ", valorDeclarado=" + valorDeclarado + ", montoTotal=" + montoTotal
 				+ ", montoSeguro=" + montoSeguro + ", volumen=" + volumen + ", idServicio=" + idServicio
-				+ ", idServicioDet=" + idServicioDet + ", destino=" + destino + "]";
+				+ ", idServicioDet=" + idServicioDet + ", destino=" + destino + ", idCliente=" + idCliente
+				+ ", getIdBulto()=" + getIdBulto() + ", getCantidad()=" + getCantidad() + ", getDescripcion()="
+				+ getDescripcion() + ", getPeso()=" + getPeso() + ", getSedespacho()=" + getSedespacho()
+				+ ", getNroServicio()=" + getNroServicio() + ", getFechaSolicitud()=" + getFechaSolicitud()
+				+ ", getSeFracciona()=" + getSeFracciona() + ", getNombreClienteDestino()=" + getNombreClienteDestino()
+				+ ", getApellidoClienteDestino()=" + getApellidoClienteDestino() + ", getDomicilioClienteDestino()="
+				+ getDomicilioClienteDestino() + ", getValorDeclarado()=" + getValorDeclarado() + ", getMontoTotal()="
+				+ getMontoTotal() + ", getMontoSeguro()=" + getMontoSeguro() + ", getVolumen()=" + getVolumen()
+				+ ", getIdServicio()=" + getIdServicio() + ", getIdServicioDet()=" + getIdServicioDet()
+				+ ", getDestino()=" + getDestino() + ", getIdCliente()=" + getIdCliente() + ", getClass()=" + getClass()
+				+ ", hashCode()=" + hashCode() + ", toString()=" + super.toString() + "]";
 	}
+
+
+
 	
 
 	

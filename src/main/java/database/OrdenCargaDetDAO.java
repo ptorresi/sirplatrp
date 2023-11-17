@@ -352,6 +352,15 @@ private static final Logger log = Logger.getLogger(OrdenCargaDetDAO.class);
 			
 	}
 	
+	
+	/**
+	 * Funcion que actualiza el detalle del despacho para indicar que se despacho dicho detalle
+	 * @param id Id del detalle del despacho
+	 * @param usuarioLogin Usuario que realiza la carga en el sistema
+	 * @param tipoEntrega El tipo de entrega indica si es individual se hace por id del detalle
+	 * o general se hace por idOrdenCarga (depende de esto el tipo de Id que se pase)
+	 * @return Verdadero si se logeo el despacho.
+	 */
 	public boolean SeDespacho(String id, Usuario usuarioLogin, String tipoEntrega) {
 		boolean retorno = false;
 		Connection cnn = null;

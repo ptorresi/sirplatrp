@@ -196,7 +196,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 		JsonArray detalleDespacho = jDespacho.getAsJsonArray("nuevoDetalle");
 		JsonArray bajaDespacho = jDespacho.getAsJsonArray("detalleBaja");
 		
-		JsonArray detalleNuevoAGrabar= null;
+		JsonArray detalleNuevoAGrabar= new JsonArray();
 		//Abrir transaccion
 		
 		Connection cnn = Conex.getConnection(true);
@@ -250,19 +250,23 @@ public class ServicioOrdenesDespacho implements Serializable {
 			
 			if(detalleNuevoAGrabar != null){
 				
+				odtD.setConnTrans(cnn);
+				
 				for(JsonElement bul: detalleNuevoAGrabar) {
 					JsonObject item=bul.getAsJsonObject();
 					
 					//Grabar detalle de bultos nuevos.
 					oDetalle = new OrdenCargaDet();
-					asignarNuevoBultoEnEdicion( oDetalle, item, idOrdenCarga);
+					
+					asignarNuevoBultoEnEdicion( oDetalle, item, idOrdenCarga, usuarioLogin);
 					oDetalle = (OrdenCargaDet) odtD.AgregarDatos(oDetalle, usuarioLogin);
+					odtD.SeDespacho(oDetalle.getIdOrdenCargaDet(), usuarioLogin, Colecciones.TIPO_ENTREGA_INDIVIDUAL);
 					
 					//Actualizar la tabla Bultos
 					if(ServicioBulto.agregarBultoADespacho(idOrdenCarga, oDetalle.getIdOrdenCargaDet(), oDetalle.getIdBulto(), cnn)) {
 						
 						if(!ServicioBulto.existenBultosPendientesEnServicio(oDetalle.getIdServicio(), oDetalle.getIdServicioDet(), cnn, usuarioLogin)) {
-							ServicioServicio.CambiarEnEjecucion(oDetalle.getIdServicio(), usuarioLogin);
+							ServicioServicio.CambiarEnEjecucion(oDetalle.getIdServicio(), usuarioLogin, cnn);
 						}
 						
 					}
@@ -285,22 +289,32 @@ public class ServicioOrdenesDespacho implements Serializable {
 		//comitear		
 	}
 	
-	private static void asignarNuevoBultoEnEdicion(OrdenCargaDet oDetalle, JsonObject item,String idOrdenCarga) {
+	private static void asignarNuevoBultoEnEdicion(OrdenCargaDet oDetalle, JsonObject item,String idOrdenCarga, Usuario usuarioLogin) throws SQLException {
+		
+		
+		BeanServicio servicioAux = new BeanServicio();
+		ServicioDAO sDAO = new ServicioDAO();
+		
+		servicioAux.setIdServicio(item.get("idServicio").getAsString());
+		
+		servicioAux = ServicioServicio.cargarClase(item.get("idServicio").getAsString(), usuarioLogin);
+		
 		oDetalle.setIdOrdenCarga(idOrdenCarga);
-		oDetalle.setIdServicio(item.get(Colecciones.OrdenCargaDet.ID_SERVICIO).getAsString());
-		oDetalle.setIdServicioDet(item.get(Colecciones.OrdenCargaDet.ID_SERVICIO_DET).getAsString());
-		oDetalle.setIdBulto(item.get(Colecciones.OrdenCargaDet.ID_BULTO).getAsString());
+		oDetalle.setIdServicio(item.get("idServicio").getAsString());
+		oDetalle.setIdServicioDet(item.get("idServicioDet").getAsString());
+		oDetalle.setIdBulto(item.get("idBulto").getAsString());
 		oDetalle.setCantidad(item.get(Colecciones.OrdenCargaDet.CANTIDAD).getAsString());
-		oDetalle.setSeEntrego(item.get(Colecciones.OrdenCargaDet.SE_ENTREGO).getAsInt());
-		oDetalle.setFechaEntrega(Tools.DarFormatoFecha(item.get(Colecciones.OrdenCargaDet.FECHA_ENTREGA).getAsString()));
-		oDetalle.setObservaciones(item.get(Colecciones.OrdenCargaDet.OBSERVACIONES).getAsString());
-		oDetalle.setValorDeclarado(item.get(Colecciones.OrdenCargaDet.VALOR_DECLARADO).getAsDouble());
-		oDetalle.setIdCliente(item.get(Colecciones.OrdenCargaDet.ID_CIENTE).getAsString());
+		oDetalle.setSeEntrego(0);
+		oDetalle.setFechaEntrega(null);
+		oDetalle.setObservaciones("");
+		oDetalle.setValorDeclarado(item.get("valorDeclarado").getAsDouble());
+		oDetalle.setIdCliente(item.get("idCliente").getAsString());
 		oDetalle.setPeso(item.get(Colecciones.OrdenCargaDet.PESO).getAsDouble());
 		oDetalle.setVolumen(item.get(Colecciones.OrdenCargaDet.VOLUMEN).getAsDouble());
-		oDetalle.setMontoServicio(item.get(Colecciones.OrdenCargaDet.MONTO_SERVICIO).getAsDouble());
-		oDetalle.setMontoSeguro(item.get(Colecciones.OrdenCargaDet.MONTO_SEGURO).getAsDouble());
-		oDetalle.setFechaDespacho(Tools.DarFormatoFecha(item.get(Colecciones.OrdenCargaDet.FECHA_DESPACHO).getAsString()));
+		oDetalle.setMontoServicio(servicioAux.getMontoServicio());
+		oDetalle.setMontoSeguro(item.get("montoSeguro").getAsDouble());
+		oDetalle.setFechaDespacho(Tools.FechaHoy());
+		
 
 
 
@@ -312,7 +326,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 
 	private static JsonArray modificarDetalleEnvio(Connection cnn, JsonArray detalleDespacho, String idOrdenCarga, Usuario usuarioLogin) throws SQLException {
 		
-		JsonArray retorno = null;
+		JsonArray retorno = new JsonArray();
 		
 		List<Bulto> bultos = new ArrayList<Bulto>();
 		bultos=ServicioBulto.bultosDeDespacho(idOrdenCarga, usuarioLogin);
@@ -329,6 +343,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 		for(Bulto item:bultos) {
 			if(item.getIdbultos().equals(idBulto)) {
 				retorno = true;
+				break;
 			}
 		}
 		
@@ -337,10 +352,10 @@ public class ServicioOrdenesDespacho implements Serializable {
 	}
 	
 	
-	@SuppressWarnings("null")
+	
 	private static JsonArray filtrarBultosNuevos(Connection cnn, JsonArray detalleDespacho, List<Bulto> bultos) {
 		
-		JsonArray retorno=null;
+		JsonArray retorno= new JsonArray();
 		
 		for(JsonElement detalle: detalleDespacho) {
 			JsonObject item = detalle.getAsJsonObject();
@@ -400,7 +415,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 						
 			//Consultar el servicio si quedo con bultos remanentes., 
 			if(bD.contarPorServicioNoEntregado(idServ) > 0) {
-				ServicioServicio.CambiarEnEjecucion(idServ, usuarioLogin);
+				ServicioServicio.CambiarEnEjecucion(idServ, usuarioLogin, cnn);
 			}
 			
 		}	
