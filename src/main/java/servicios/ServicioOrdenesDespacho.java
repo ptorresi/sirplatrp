@@ -245,6 +245,16 @@ public class ServicioOrdenesDespacho implements Serializable {
 					actualizarCabecera=true;
 				}
 				
+				if(oCarga.getIdubicacionorigen()!=cabeceraDespacho.get("idubicacionorigen").getAsString()) {
+					oCarga.setIdubicacionorigen(cabeceraDespacho.get("idubicacionorigen").getAsString());
+					actualizarCabecera=true;
+				}
+				
+				if(oCarga.getIdubicaciondestino()!=cabeceraDespacho.get("idubicaciondestino").getAsString()) {
+					oCarga.setIdubicaciondestino(cabeceraDespacho.get("idubicaciondestino").getAsString());
+					actualizarCabecera=true;
+				}
+				
 				if(actualizarCabecera) {
 					oD.ModificarDatos(oCarga, usuarioLogin);
 					log.debug("Orden Envio Cabecera Modificada: " + oD.toString());
@@ -418,22 +428,27 @@ public class ServicioOrdenesDespacho implements Serializable {
 			bulto=(Bulto) bD.CargarClase(bulto, usuarioLogin);
 			
 			String idDespachoDet = bulto.getIdordencargadet();
-			ServicioOrdenesDespacho.quitarBultoDeDespacho(idDespachoDet, cnn, usuarioLogin);
 			
+			if(ServicioOrdenesDespacho.quitarBultoDeDespacho(idDespachoDet, cnn, usuarioLogin)) {
+				//Elimina el despacho del bulto, liberando el bulto para otro despacho
+				
+				ServicioBulto.quitarBultoDeDespacho(bulto.getIdbultos(), cnn, usuarioLogin);
+				
+				ServicioServicio.cambiarEstadoRecepcion(bulto.getIdservdet(), cnn, usuarioLogin, false);
 			
-			//Elimina el despacho del bulto, liberando el bulto para otro despacho
-			
-			ServicioBulto.quitarBultoDeDespacho(bulto.getIdbultos(), cnn, usuarioLogin);
-			
-			ServicioServicio.cambiarEstadoRecepcion(bulto.getIdservdet(), cnn, usuarioLogin, false);
-		
-			String idServ = item.get("idServicio").getAsString();
-			
-						
-			//Consultar el servicio si quedo con bultos remanentes., 
-			if(bD.contarPorServicioNoEntregado(idServ) > 0) {
-				ServicioServicio.CambiarEnEjecucion(idServ, usuarioLogin, cnn);
+				String idServ = item.get("idServicio").getAsString();
+				
+							
+				//Consultar el servicio si quedo con bultos remanentes., 
+				if(bD.contarPorServicioNoEntregado(idServ) > 0) {
+					ServicioServicio.CambiarEnEjecucion(idServ, usuarioLogin, cnn);
+				}
 			}
+			
+			
+			
+			
+
 			
 		}	
 	}
@@ -445,18 +460,20 @@ public class ServicioOrdenesDespacho implements Serializable {
 	 * @param usuarioLogin: USUARIO QUE ESTA CONECTADO AL SISTEMA.
 	 * @throws SQLException 
 	 */
-	private static void quitarBultoDeDespacho(String idDespachoDet, Connection cnn, Usuario usuarioLogin) throws SQLException {
+	private static boolean quitarBultoDeDespacho(String idDespachoDet, Connection cnn, Usuario usuarioLogin) throws SQLException {
 		OrdenCargaDetDAO ocdD = new OrdenCargaDetDAO(cnn);
 		OrdenCargaDet ocd = new OrdenCargaDet();
+		boolean retorno = true;
 		
 		ocd.setIdOrdenCargaDet(idDespachoDet);
 		
 		if(!ocdD.BorrarDatos(ocd, usuarioLogin)) {
-			throw new SQLException("Sin datos para quitar");
+			retorno=false;
 		}
+
+		return retorno;
 		
 	}
-
 
 	public static void altaNuevoDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws SQLException, IOException {
 		boolean retorno = true;
@@ -1124,6 +1141,34 @@ public class ServicioOrdenesDespacho implements Serializable {
 		} catch (ServletException | IOException e) {
 			log.error("Error al intentar mostrar la lista de Envios Pendientes " + e.getMessage() + " " + e.getCause());
 		}
+		
+		
+	}
+
+
+	public static List<BeanBultosDespacho> cargarBultosDeDespacho(HttpServletRequest req, HttpServletResponse resp,
+			 Usuario usuarioLogin) {
+		
+		List<BeanBultosDespacho>detalles = new ArrayList<BeanBultosDespacho>();
+		String id = req.getParameter("id");
+		
+		
+		BultoDAO bD = new BultoDAO();
+		detalles=bD.ListarBultosParaEditar(usuarioLogin, id);
+		
+		return detalles;
+	}
+
+
+	public static void grabarModificacion(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws Exception {
+		
+		try {
+			editarEnTransito(req,resp,usuarioLogin);
+		}catch(Exception e){
+			log.error("Error al querer grabar la modificacion de los envios sin despachar");
+			throw new Exception("Error al intentar graar el dao");
+		}
+		
 		
 		
 	}

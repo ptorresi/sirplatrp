@@ -601,6 +601,67 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 	    return bultos;
 	}
 	
+	public List<BeanBultosDespacho> ListarBultosParaEditar(Usuario usuario, String idEnvio){
+		List<BeanBultosDespacho> bultos = new ArrayList<BeanBultosDespacho>();
+		Connection cnn = null;
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    BeanBultosDespacho bulto = null;
+	    try {
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			
+			ps = cnn.prepareStatement(SQL_BULTOS_DESPACHADOS);
+			
+			ps.setString(1, idEnvio);
+			ps.setString(2, usuario.getEmpresa().getIdEmpresa());
+			
+//			if(usuario.getTipoPermiso()!=Colecciones.TIPOPERMISO_ADMINISTRADOR) {
+//				ps.setString(3, usuario.getUbicacion().getIdUbicacion());
+//			}
+			
+			
+			rs=ps.executeQuery();
+			while(rs.next()) {
+				bulto=new BeanBultosDespacho();
+				
+				bulto.setIdBulto(rs.getString(Colecciones.bultos.ID));
+				bulto.setCantidad(rs.getInt(Colecciones.OrdenCargaDet.CANTIDAD));
+				bulto.setDescripcion(rs.getString(Colecciones.servicioDet.DESCRIPCIONENVIO));
+				bulto.setPeso(rs.getDouble(Colecciones.OrdenCargaDet.PESO));
+				bulto.setSedespacho(rs.getInt(Colecciones.servicioDet.SEDESPACHO));
+				bulto.setVolumen(rs.getDouble(Colecciones.OrdenCargaDet.VOLUMEN));
+				bulto.setIdServicio(rs.getString(Colecciones.bultos.ID_SERVICIO));
+				bulto.setNroServicio(rs.getString(Colecciones.servicio.NROSERVICIO));
+				bulto.setFechaSolicitud(rs.getDate(Colecciones.servicio.FECHA_SERVICIO));
+				bulto.setSeFracciona(rs.getInt(Colecciones.servicio.SEFRACCIONA));
+				bulto.setNombreClienteDestino(rs.getString(Colecciones.servicio.NOMBRECLIENTEDESTINO));
+				bulto.setApellidoClienteDestino(rs.getString(Colecciones.servicio.APELLIDOCLIENTEDESTINO));
+				bulto.setDomicilioClienteDestino(rs.getString(Colecciones.servicio.DOMICILIOCLIENTEDESTINO));
+				bulto.setValorDeclarado(rs.getDouble(Colecciones.OrdenCargaDet.VALOR_DECLARADO));
+				bulto.setMontoTotal(rs.getDouble(Colecciones.OrdenCargaDet.MONTO_SERVICIO));
+				bulto.setMontoSeguro(rs.getDouble(Colecciones.OrdenCargaDet.MONTO_SEGURO));
+				bulto.setIdServicioDet(rs.getString(Colecciones.bultos.ID_SERVDET));
+				bulto.setIdCliente(rs.getString(Colecciones.servicio.IDCLIENTEDESTINO));
+				bulto.setDestino(rs.getString(Colecciones.servicio.IDUBICACIONDESTINO));
+				bultos.add(bulto);
+		
+				
+			}
+			
+		} catch (SQLException e) {
+			log.error("Error al generar una lista de bultos despachados " + e.getMessage() + " " + e.getCause());
+			bultos=null;
+		} finally{
+			Conex.close(rs);
+			Conex.close(ps);
+            if (connTrans == null) {
+                Conex.close(cnn);
+            }
+		}
+		
+	    return bultos;
+	}
+	
 	
 	/**
 	 * Esta funcion genera un listado con todos los bultos de un despacho. 

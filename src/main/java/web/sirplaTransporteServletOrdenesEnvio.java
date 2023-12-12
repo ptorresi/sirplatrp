@@ -51,119 +51,129 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 		usuarioLogin.setIdUsuario(usuarioId);
 		try {
 			 usuarioLogin = ServicioLogin.usuarioLogineado(req, resp);
+			 
+				if(accion != null) {
+					switch (accion) {
+					case "LISTARORDENESPENDIENTES": //Hace la llamada al listado de Ordenes de despacho pendientes
+						ServicioOrdenesDespacho.listarOrdenesPendientes(req,resp,usuarioLogin);
+						break;
+						
+					case "LISTARORDENESEJEC": //Hace la llamada al listado de Ordenes de despacho pendientes
+						ServicioOrdenesDespacho.listarOrdenesejec(req,resp,usuarioLogin);
+						break;
+						
+						
+					case "LISTARENTRANSITO": //Hace la llamada al listado de ordenes despachadas
+						ServicioOrdenesDespacho.listarOrdenesEnTransito(req,resp,usuarioLogin);
+						break;
+					case "MOSTRARLISTAENTRANSITO":
+						ServicioOrdenesDespacho.mostrarListaOrdenesEnTransito(req,resp,usuarioLogin);
+						break;
+					case "LISTARREALIZADAS": //Hace la llamada al listado de ordenes recibidas en totalidad
+						ServicioOrdenesDespacho.listarOrdenesRealizadas(req,resp,usuarioLogin);
+						break;
+					case "NUEVAORDEN": //llama a la pantalla de nueva orden
+						ServicioOrdenesDespacho.abrirNuevaOrden(req,resp,usuarioLogin);
+						break;
+					case "BULTOSPENDIENTES": //Access Point de bultos independientes pendientes de despacho
+						ServicioOrdenesDespacho.listarBultosPendientes(req,resp, usuarioLogin);
+						break;
+					case "SERVICIOSPENDIENTES": //Access Point de servicios indivisos pendientes de despacho
+						ServicioOrdenesDespacho.ListarServiciosPendientes(req, resp, usuarioLogin);
+						break;
+					case "BULTOSPORSERVICIO": //Access Point que trae los Bultos de los Servicios Indivisos
+						ServicioOrdenesDespacho.agregarBultosPorServicio(req, resp, usuarioLogin);
+						break;
+					case "DESPACHAR": //Access Point que despacha los envios pendientes
+						ServicioOrdenesDespacho.despacharOrdenesEnvio(req,resp,usuarioLogin);
+						break;
+					case "RECEPCIONAR": //Hace la llamada a los servicios despachados para hacer la recepcion
+						ServicioOrdenesDespacho.recepcionarDespacho(req,resp,usuarioLogin);
+						break;
+					case "ENTREGAR": //Hace la llamada en los despachos recibidos para comenzar a entregar los bultos
+						ServicioOrdenesDespacho.entregarDespacho(req,resp,usuarioLogin);
+						break;
+					case "EDIT": //PERMITE BAJAR Y AGREGAR BULTOS
+						ServicioOrdenesDespacho.editarDespacho(req, resp, usuarioLogin);
+						break;
+					case "EDITAR": //Permite agregar bultos, ya que el envio esta despachado
+						ServicioOrdenesDespacho.editarDespachoEnEjecucion(req,resp,usuarioLogin);
+						break;					
+					case "DELETE": //Elimina el despacho
+						ServicioOrdenesDespacho.borrarDespacho(req,resp,usuarioLogin);
+						break;
+					case "CARGARORDENCABECERA": //Access Point que carga la cabecera del envio en la edicion y en la recepcion.
+						OrdenCarga ordenCarga = new OrdenCarga();
+						
+						ordenCarga=ServicioOrdenesDespacho.cargarCabecera(req,resp,usuarioLogin);
+						if(ordenCarga!=null) {
+							Tools.JsonGenerator(resp, ordenCarga);
+						}
+						break;
+					case "SERVICIOVINCULADO": //Access Point que carga los datos del servicio vinculado al bulto despachado.
+						BeanServicio servicio = new BeanServicio();
+						try {
+							servicio = ServicioOrdenesDespacho.traerServicioVinculado(req,resp,usuarioLogin);
+							Tools.JsonGenerator(resp, servicio);
+							log.debug("respuesta generada por point SERVICIOVINCULADO: " + Tools.JsonCadena(servicio) );
+						} catch (SQLException e) {
+							log.error("Error al generar la respuesta del point SERVICIOVINCULADO " + e.getMessage() + " " + e.getCause());
+							Tools.JsonGenerator(resp, e);
+						}
+						
+						break;
+					case "CARGARORDENDETALLE": //Access Point que carga el vector de las listas de detalle
+						
+						List<BeanBultosDespacho>ordenes = new ArrayList<BeanBultosDespacho>();
+						
+						
+						ordenes=ServicioOrdenesDespacho.cargarBultosDespachados(req, resp, usuarioLogin);
+						if(ordenes!=null) {
+							Tools.JsonGenerator(resp, ordenes);
+						} else {
+							boolean retorno = false;
+							Tools.JsonGenerator(resp, retorno);
+						}
+							
+						break;
+					case "MODIFICARENVIAJE": //Access point que carga el vector que se va a mostrar en el detalle del despacho
+												//que permite la modificacion cuando esta en viaje.
+						
+						List<BeanBultosRecepcion>ordenesConRecepcion = new ArrayList<BeanBultosRecepcion>();
+						
+						ordenesConRecepcion=ServicioOrdenesDespacho.cargarBultosConRecepcion(req,resp,usuarioLogin);
+						
+						log.debug("Lista ordenesConRecepcion recibida: " + ordenesConRecepcion.toString());
+						
+						if(ordenesConRecepcion!=null) {
+							Tools.JsonGenerator(resp, ordenesConRecepcion);
+						} 
+						break;
+					case "DETALLEENVIO": //Access Point que carga el detalle del despacho para modificar antes de enviarse
+						List<BeanBultosDespacho>detalles = new ArrayList<BeanBultosDespacho>();
+						detalles=ServicioOrdenesDespacho.cargarBultosDeDespacho(req,resp,usuarioLogin);
+						
+						log.debug("Detalle de una Orden de Despacho: " + detalles.toString());
+						
+						if(detalles!=null) {
+							Tools.JsonGenerator(resp, detalles);
+						} 
+						
+						
+						break;
+					
+					
+						
+					}
+					
+				}
 			
 		} catch (SQLException e) {
 			log.error("Error al cargar la clase de usuarios" + e.getMessage() + " " + e.getCause());
 			
 		}
 
-		if(accion != null) {
-			switch (accion) {
-			case "LISTARORDENESPENDIENTES": //Hace la llamada al listado de Ordenes de despacho pendientes
-				ServicioOrdenesDespacho.listarOrdenesPendientes(req,resp,usuarioLogin);
-				break;
-				
-			case "LISTARORDENESEJEC": //Hace la llamada al listado de Ordenes de despacho pendientes
-				ServicioOrdenesDespacho.listarOrdenesejec(req,resp,usuarioLogin);
-				break;
-				
-				
-			case "LISTARENTRANSITO": //Hace la llamada al listado de ordenes despachadas
-				ServicioOrdenesDespacho.listarOrdenesEnTransito(req,resp,usuarioLogin);
-				break;
-			case "MOSTRARLISTAENTRANSITO":
-				ServicioOrdenesDespacho.mostrarListaOrdenesEnTransito(req,resp,usuarioLogin);
-				break;
-			case "LISTARREALIZADAS": //Hace la llamada al listado de ordenes recibidas en totalidad
-				ServicioOrdenesDespacho.listarOrdenesRealizadas(req,resp,usuarioLogin);
-				break;
-			case "NUEVAORDEN": //llama a la pantalla de nueva orden
-				ServicioOrdenesDespacho.abrirNuevaOrden(req,resp,usuarioLogin);
-				break;
-			case "BULTOSPENDIENTES": //Access Point de bultos independientes pendientes de despacho
-				ServicioOrdenesDespacho.listarBultosPendientes(req,resp, usuarioLogin);
-				break;
-			case "SERVICIOSPENDIENTES": //Access Point de servicios indivisos pendientes de despacho
-				ServicioOrdenesDespacho.ListarServiciosPendientes(req, resp, usuarioLogin);
-				break;
-			case "BULTOSPORSERVICIO": //Access Point que trae los Bultos de los Servicios Indivisos
-				ServicioOrdenesDespacho.agregarBultosPorServicio(req, resp, usuarioLogin);
-				break;
-			case "DESPACHAR": //Access Point que despacha los envios pendientes
-				ServicioOrdenesDespacho.despacharOrdenesEnvio(req,resp,usuarioLogin);
-				break;
-			case "RECEPCIONAR": //Hace la llamada a los servicios despachados para hacer la recepcion
-				ServicioOrdenesDespacho.recepcionarDespacho(req,resp,usuarioLogin);
-				break;
-			case "ENTREGAR": //Hace la llamada en los despachos recibidos para comenzar a entregar los bultos
-				ServicioOrdenesDespacho.entregarDespacho(req,resp,usuarioLogin);
-				break;
-			case "EDIT": //PERMITE BAJAR Y AGREGAR BULTOS
-				ServicioOrdenesDespacho.editarDespacho(req, resp, usuarioLogin);
-				break;
-			case "EDITAR": //Permite agregar bultos, ya que el envio esta despachado
-				ServicioOrdenesDespacho.editarDespachoEnEjecucion(req,resp,usuarioLogin);
-				break;					
-			case "DELETE": //Elimina el despacho
-				ServicioOrdenesDespacho.borrarDespacho(req,resp,usuarioLogin);
-				break;
-			case "CARGARORDENCABECERA": //Access Point que carga la cabecera del envio en la edicion y en la recepcion.
-				OrdenCarga ordenCarga = new OrdenCarga();
-				
-				ordenCarga=ServicioOrdenesDespacho.cargarCabecera(req,resp,usuarioLogin);
-				if(ordenCarga!=null) {
-					Tools.JsonGenerator(resp, ordenCarga);
-				}
-				break;
-			case "SERVICIOVINCULADO": //Access Point que carga los datos del servicio vinculado al bulto despachado.
-				BeanServicio servicio = new BeanServicio();
-				try {
-					servicio = ServicioOrdenesDespacho.traerServicioVinculado(req,resp,usuarioLogin);
-					Tools.JsonGenerator(resp, servicio);
-					log.debug("respuesta generada por point SERVICIOVINCULADO: " + Tools.JsonCadena(servicio) );
-				} catch (SQLException e) {
-					log.error("Error al generar la respuesta del point SERVICIOVINCULADO " + e.getMessage() + " " + e.getCause());
-					Tools.JsonGenerator(resp, e);
-				}
-				
-				break;
-			case "CARGARORDENDETALLE": //Access Point que carga el vector de las listas de detalle
-				
-				List<BeanBultosDespacho>ordenes = new ArrayList<BeanBultosDespacho>();
-				
-				
-				ordenes=ServicioOrdenesDespacho.cargarBultosDespachados(req, resp, usuarioLogin);
-				if(ordenes!=null) {
-					Tools.JsonGenerator(resp, ordenes);
-				} else {
-					boolean retorno = false;
-					Tools.JsonGenerator(resp, retorno);
-				}
-					
-				break;
-			case "MODIFICARENVIAJE": //Access point que carga el vector que se va a mostrar en el detalle del despacho
-										//que permite la modificacion cuando esta en viaje.
-				
-				List<BeanBultosRecepcion>ordenesConRecepcion = new ArrayList<BeanBultosRecepcion>();
-				
-				ordenesConRecepcion=ServicioOrdenesDespacho.cargarBultosConRecepcion(req,resp,usuarioLogin);
-				
-				log.debug("Lista ordenesConRecepcion recibida: " + ordenesConRecepcion.toString());
-				
-				if(ordenesConRecepcion!=null) {
-					Tools.JsonGenerator(resp, ordenesConRecepcion);
-				} else {
-					boolean retornoModificarEnViaje = false;
-					Tools.JsonGenerator(resp, retornoModificarEnViaje);
-				}
-				break;
-			case "DETALLEENVIO": //Access Point que carga el detalle del despacho para modificar antes de enviarse
-				
-				
-				
-				break;
-			}
-		}
+
 		
 	}
 
@@ -180,43 +190,57 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 		try {
 			usuarioLogin=uD.CargarClase(usuarioLogin);
 			log.info("Se cargo la clase usuario: " + usuarioLogin.toString());
+			
+			if(accion != null) {
+				switch (accion) {
+				case "ALTADESPACHO":
+					try {
+						ServicioOrdenesDespacho.altaNuevoDespacho(req,resp,usuarioLogin);
+						
+					} catch (SQLException e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					} catch (IOException e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+					break;
+					
+				case "RECIBIRDESPACHO":
+					ServicioOrdenesDespacho.recibirDespacho(req,resp,usuarioLogin);
+					break;
+				
+				
+				case "EDITARENTRANSITO":
+					try {
+						ServicioOrdenesDespacho.editarEnTransito(req, resp, usuarioLogin);
+						
+					} catch (Exception e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+					
+					break;
+					
+				case "GRABARMODIFICACION":
+					
+					try {
+						ServicioOrdenesDespacho.grabarModificacion(req,resp,usuarioLogin);
+					} catch (Exception e) {
+						// TODO Auto-generated catch block
+						log.error(e.getMessage());
+						
+					}
+					
+					break;
+				}	
+			}
 		} catch (SQLException e) {
 			log.error("Error al cargar la clase de Usuario" + e.getMessage() + " " + e.getCause());
 			e.printStackTrace();
 		}
 
-		if(accion != null) {
-			switch (accion) {
-			case "ALTADESPACHO":
-				try {
-					ServicioOrdenesDespacho.altaNuevoDespacho(req,resp,usuarioLogin);
-					
-				} catch (SQLException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				} catch (IOException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
-				break;
-				
-			case "RECIBIRDESPACHO":
-				ServicioOrdenesDespacho.recibirDespacho(req,resp,usuarioLogin);
-				break;
-			
-			
-			case "EDITARENTRANSITO":
-				try {
-					ServicioOrdenesDespacho.editarEnTransito(req, resp, usuarioLogin);
-					
-				} catch (Exception e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
-				
-				break;
-			}	
-		}
+		
 	}
 	
 	
