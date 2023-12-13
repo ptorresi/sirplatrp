@@ -91,6 +91,12 @@
 	<input hidden="true" id="idCamion" name="idCamion" value="${requestScope.idCamion}"></input>
 	<input hidden="true" id="idSemi" name="idSemi" value="${requestScope.idSemi}"></input>
 	<input hidden="true" id="idChofer" name="idChofer" value="${requestScope.idchofer}"></input>
+	<input hidden="true" id="codigoOrigen" name="codigoOrigen" value="${origen.codUbicacion}"></input>
+	<input hidden="true" id="codigoDestino" name="codigoDestino" value="${destino.codUbicacion}"></input>
+	<input hidden="true" id="nombreOrigen" name="nombreOrigen" value="${origen.nombreUbicacion}"></input>
+	<input hidden="true" id="nombreDestino" name="nombreDestino" value="${destino.nombreUbicacion}"></input>
+	<input hidden="true" id="auxNota" name="auxNota" value="${despacho.nota}"></input>
+	
 	<div class="container">
 		<div class="card" id="">
 		  <div class="card-header">
@@ -380,7 +386,7 @@
 						<%} %>
 	  				><i class="fa-solid fa-cart-flatbed"></i></button>
 	  				<button class="btn btn-primary me-md-1" type="button" onclick="exportToExcel()"><i class="fa-solid fa-table"></i></button>
-					<button class="btn btn-primary me-md-1" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCrearNota"><i class="fa-solid fa-note-sticky"></i></button>
+					<button class="btn btn-primary me-md-1" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalNota"><i class="fa-solid fa-note-sticky"></i></button>
 			
 				</div>
 		    </div>
@@ -393,6 +399,9 @@
 		    </div>
 		    <div id='editarEnTransito' class="row d-none">
 		    	<jsp:include page="/WEB-INF/listas/editarentransito.jsp"></jsp:include>
+		    </div>
+		    <div id='editarListaPrincipal' class="row d-none">
+		    	<jsp:include page="/WEB-INF/listas/editarDetalleOrden.jsp"></jsp:include>
 		    </div>
 		    
 		  </div>
@@ -413,7 +422,7 @@
 	<jsp:include page="/WEB-INF/modales/BusquedaChoferesModal.jsp"></jsp:include>
 	<jsp:include page="/WEB-INF/modales/modalBusquedaBultos.jsp"></jsp:include>	
 	<jsp:include page="/WEB-INF/modales/modalBusquedaServicio.jsp"></jsp:include>
-	
+	<jsp:include page="/WEB-INF/modales/modalCrearNota.jsp"></jsp:include>
 	
 	  <script src="./js/funcionesenvios.js"></script>
 
