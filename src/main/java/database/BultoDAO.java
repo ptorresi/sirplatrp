@@ -17,6 +17,7 @@ import entities.Bulto;
 import entities.Servicio;
 import entities.Usuario;
 import entities.beans.BeanBultosDespacho;
+import entities.beans.BeanBultosEstado;
 import entities.beans.BeanBultosRecepcion;
 import tools.Tools;
 
@@ -156,6 +157,61 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			+ " = " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ID
 			+ " WHERE " + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.ID_ORDEN_CARGA + " = ? "
 			+ " AND " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_EMPRESA + " = ? ";
+	
+	//nueva funcion
+	private static final String SQL_BULTOS_ESTADO = 
+		    "SELECT "
+		    + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID + ", "
+		    + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVICIO + ", "
+		    + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + ", "
+		    + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA_DET + ", "
+		    + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_EMPRESA + ", "
+		    + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_UBICACION + ", "
+		    + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA + ", "
+		    + Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.CODIGO_ORDENCARGA + ", "
+   		    + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.SE_ENTREGO + ", "
+		    + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.CANTIDAD + ", "
+		    + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.VALOR_DECLARADO + ", "
+		    + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.MONTO_SERVICIO + " as montototal, "
+		    + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.MONTO_SEGURO + ", "
+		    + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.PESO + ", "
+		    + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.VOLUMEN + ", "
+		    + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.USUARIO_QUE_RECIBE + ", "
+		    + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.ID_UBICACION_RECEPCION + ", "
+		    + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.CODIGO_UBICACION_RECEPCION + ", "
+		    + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.FECHA_RECEPCION + ", "
+		    + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.USUARIO_QUE_ENVIA + ", "
+		    + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.ID_UBICACION_DESPACHO + ", "
+		    + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.CODIGO_UBICACION_DESPACHO + ", "
+		    + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.FECHA_DESPACHO + ", "
+		    + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.DESCRIPCIONENVIO + ", "
+		    + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.SEDESPACHO + ", "
+		    + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.NROSERVICIO + ", "
+		    + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.FECHA_SERVICIO + ", "
+		    + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.NOMBRECLIENTEDESTINO + ", "
+		    + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.APELLIDOCLIENTEDESTINO + ", "
+		    + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.DOMICILIOCLIENTEDESTINO + ", "
+		    + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.IDCLIENTEDESTINO + ", "
+		    + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.SEFRACCIONA + ", "
+		    + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.IDUBICACIONDESTINO
+		    + " FROM " + Colecciones.bultos.NOMBRE_TABLA
+		    + " INNER JOIN " + Colecciones.OrdenCarga.NOMBRE_TABLA
+		    + " ON " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA
+		    + " = " + Colecciones.OrdenCarga.NOMBRE_TABLA +"."+ Colecciones.OrdenCarga.ID_ORDENCARGA		    
+		    + " INNER JOIN " + Colecciones.OrdenCargaDet.NOMBRE_TABLA
+		    + " ON " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA_DET 
+		    + " = " + Colecciones.OrdenCargaDet.NOMBRE_TABLA +"."+ Colecciones.OrdenCargaDet.ID
+		    + " INNER JOIN " + Colecciones.servicioDet.NOMBRE_TABLA
+		    + " ON " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET
+		    + " = " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID
+		    + " INNER JOIN " + Colecciones.servicio.NOMBRE_TABLA 
+		    + " ON " + Colecciones.bultos.NOMBRE_TABLA +"." + Colecciones.bultos.ID_SERVICIO
+		    + " = " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ID
+		    + " WHERE " + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.CODIGO_UBICACION_RECEPCION + " <> '' "
+		    + " AND " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_EMPRESA + " = ? "
+		    + " AND " + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.SE_ENTREGO + " = 0 ";
+	//flitarr entregados tmb
+
 	
 	private static final String SQL_BULTOS_ENVIADOS ="SELECT " + Colecciones.bultos.NOMBRE_TABLA + "." +Colecciones.bultos.ID + " , "
 			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.CANTIDAD + " , " 
@@ -669,6 +725,82 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 		    return bultos;
 		
 	}
+	
+	
+	
+	//nueva funcion
+	public List<BeanBultosEstado> ListarBultosEstado(Usuario usuarioLogin, String id) {
+	    List<BeanBultosEstado> bultos = new ArrayList<BeanBultosEstado>();
+	    Connection cnn = null;
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    BeanBultosEstado bulto = null;
+
+	    try {
+	        cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
+
+	        ps = cnn.prepareStatement(SQL_BULTOS_ESTADO);
+	        ps.setString(1, usuarioLogin.getEmpresa().getIdEmpresa());
+
+	        rs = ps.executeQuery();
+	        while (rs.next()) {
+	            bulto = new BeanBultosEstado();
+
+	            bulto.setIdBulto(rs.getString(Colecciones.bultos.ID));
+	            bulto.setCantidad(rs.getInt(Colecciones.OrdenCargaDet.CANTIDAD));
+	            bulto.setDescripcion(rs.getString(Colecciones.servicioDet.DESCRIPCIONENVIO));
+	            bulto.setPeso(rs.getDouble(Colecciones.OrdenCargaDet.PESO));
+	            bulto.setSedespacho(rs.getInt(Colecciones.servicioDet.SEDESPACHO));
+	            bulto.setVolumen(rs.getDouble(Colecciones.OrdenCargaDet.VOLUMEN));
+	            bulto.setIdServicio(rs.getString(Colecciones.bultos.ID_SERVICIO));
+	            bulto.setNroServicio(rs.getString(Colecciones.servicio.NROSERVICIO));
+	            bulto.setFechaSolicitud(rs.getDate(Colecciones.servicio.FECHA_SERVICIO));
+	            bulto.setSeFracciona(rs.getInt(Colecciones.servicio.SEFRACCIONA));
+	            bulto.setNombreClienteDestino(rs.getString(Colecciones.servicio.NOMBRECLIENTEDESTINO));
+	            bulto.setApellidoClienteDestino(rs.getString(Colecciones.servicio.APELLIDOCLIENTEDESTINO));
+	            bulto.setDomicilioClienteDestino(rs.getString(Colecciones.servicio.DOMICILIOCLIENTEDESTINO));
+	            bulto.setValorDeclarado(rs.getDouble(Colecciones.servicioDet.VALORDECLARADO));
+	            bulto.setMontoTotal(rs.getDouble(Colecciones.servicioDet.MONTOTOTAL));
+	            bulto.setMontoSeguro(rs.getDouble(Colecciones.servicioDet.MONTOSEGURO));
+	            bulto.setIdServicioDet(rs.getString(Colecciones.servicioDet.ID));
+	            bulto.setCodUbicacionDespacho(rs.getString(Colecciones.OrdenCargaDet.CODIGO_UBICACION_DESPACHO));
+	            bulto.setIdUbicacionDespacho(rs.getString(Colecciones.OrdenCargaDet.ID_UBICACION_DESPACHO));
+	            bulto.setFechaDespacho(rs.getDate(Colecciones.OrdenCargaDet.FECHA_DESPACHO));
+	            bulto.setUsuarioDespacho(rs.getString(Colecciones.OrdenCargaDet.USUARIO_QUE_ENVIA));
+	            bulto.setCodUbicacionRecepcion(rs.getString(Colecciones.OrdenCargaDet.CODIGO_UBICACION_RECEPCION));
+	            bulto.setIdUbicacionRecepcion(rs.getString(Colecciones.OrdenCargaDet.ID_UBICACION_RECEPCION));
+	            bulto.setFechaRecepcion(rs.getDate(Colecciones.OrdenCargaDet.FECHA_RECEPCION));
+	            bulto.setUsuarioRecepcion(rs.getString(Colecciones.OrdenCargaDet.USUARIO_QUE_RECIBE));
+	            bulto.setIdCliente(rs.getString(Colecciones.servicio.IDCLIENTEDESTINO));
+	            bulto.setSeEntrego(rs.getInt(Colecciones.OrdenCargaDet.SE_ENTREGO));
+	            bulto.setCodigoEnvio(rs.getString(Colecciones.OrdenCarga.CODIGO_ORDENCARGA));
+	            
+	            //creo que faltaria usuario  que crea servicio
+	            //falta nro envio
+	            //falta camion
+	            //falta etado despacho(esta se despacho en el bean, no lo voy a poner en el bean)
+	            //falta orden transporte
+	            //falta se entrego
+	            //falta estado (esta se despacho en el bean, no lo voy a poner en el bean)
+	            //falta tipo dni y n doc
+	            bultos.add(bulto);
+	        }
+
+	        log.debug("Listado con bultos recibidos generado: " + bultos.toString());
+	    } catch (SQLException e) {
+	        bultos = null;
+	        log.error("Error al generar el listado de bultos totales despachados: " + e.getMessage() + " " + e.getCause());
+	    } finally {
+	        Conex.close(rs);
+	        Conex.close(ps);
+	        if (connTrans == null) {
+	            Conex.close(cnn);
+	        }
+	    }
+
+	    return bultos;
+	}
+
 	
 	public List<BeanBultosDespacho> ListarBultosSinDespachar(Usuario usuario, String idServ){
 		List<BeanBultosDespacho> bultos = new ArrayList<BeanBultosDespacho>();
