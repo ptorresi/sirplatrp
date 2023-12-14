@@ -8,8 +8,12 @@ var idDespacho = document.getElementById('idDespacho');
 const tipoPermiso = document.getElementById('mnuTipoPermiso');
 
 let txtNota = document.getElementById('nota');
+
 let Nota;
 let auxNota = document.getElementById('auxNota').value;
+
+	txtNota.value = auxNota;
+	Nota = auxNota;
 
 var btnGuardarNota = document.getElementById('btnGuardarNota');
 var mnuIdUser = document.getElementById('idUser').value;
@@ -154,7 +158,7 @@ btnBlanquearChofer.addEventListener('click',(e)=>{
 
 btnGuardarNota.addEventListener('click', (e)=>{
 	Nota = txtNota.value;
-	auxNota.value = Nota;
+	
 })
 
 /**
@@ -681,9 +685,19 @@ btnGrabarDespacho.addEventListener('click',async (e)=>{
 			
 			
 		setTimeout(function() {
+			let cadena;
+			
 			document.getElementById('spinner').style.display = 'none';
                   document.getElementById('overlay').style.display = 'none';
-			window.location.href = "/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESEJEC&usuario=" + mnuIdUser
+			
+			if (tipo == 'E'){
+				cadena = "/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESEJEC&usuario="
+			} else if(tipo=='M'){
+				cadena = "/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESPENDIENTES&usuario="
+			}
+			
+			
+			window.location.href = cadena + mnuIdUser
 		}, 2000)
 			
 		

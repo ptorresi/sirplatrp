@@ -245,15 +245,22 @@ public class ServicioOrdenesDespacho implements Serializable {
 					actualizarCabecera=true;
 				}
 				
-				if(oCarga.getIdubicacionorigen()!=cabeceraDespacho.get("idubicacionorigen").getAsString()) {
+							
+				if(!oCarga.getIdubicacionorigen().equals(cabeceraDespacho.get("idubicacionorigen").getAsString())) {
 					oCarga.setIdubicacionorigen(cabeceraDespacho.get("idubicacionorigen").getAsString());
 					actualizarCabecera=true;
 				}
 				
-				if(oCarga.getIdubicaciondestino()!=cabeceraDespacho.get("idubicaciondestino").getAsString()) {
+				if(!oCarga.getIdubicaciondestino().equals(cabeceraDespacho.get("idubicaciondestino").getAsString())) {
 					oCarga.setIdubicaciondestino(cabeceraDespacho.get("idubicaciondestino").getAsString());
 					actualizarCabecera=true;
 				}
+				
+				if(!oCarga.getNota().equals(cabeceraDespacho.get("nota").getAsString())) {
+					oCarga.setNota(cabeceraDespacho.get("nota").getAsString());
+					actualizarCabecera=true;
+				}
+				
 				
 				if(actualizarCabecera) {
 					oD.ModificarDatos(oCarga, usuarioLogin);
