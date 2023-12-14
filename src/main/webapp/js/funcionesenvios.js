@@ -6,10 +6,10 @@
 var tipoMER = document.getElementById('nuevoDespachoTipoABM');
 var idDespacho = document.getElementById('idDespacho');
 const tipoPermiso = document.getElementById('mnuTipoPermiso');
-var txtNota = document.getElementById('nota');
 
-var Nota;
-var auxNota = document.getElementById('auxNota');
+let txtNota = document.getElementById('nota');
+let Nota;
+let auxNota = document.getElementById('auxNota').value;
 
 var btnGuardarNota = document.getElementById('btnGuardarNota');
 var mnuIdUser = document.getElementById('idUser').value;
@@ -153,7 +153,7 @@ btnBlanquearChofer.addEventListener('click',(e)=>{
 })
 
 btnGuardarNota.addEventListener('click', (e)=>{
-	Nota = txtNota.innerText;
+	Nota = txtNota.value;
 	auxNota.value = Nota;
 })
 
