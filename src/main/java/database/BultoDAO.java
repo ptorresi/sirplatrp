@@ -213,6 +213,33 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 	//flitarr entregados tmb
 
 	
+	private static final String SQL_CONSULTA_BASE_ESTADOS = "Select "
+			   + Colecciones.bultos.NOMBRE_TABLA + ".* ,"
+			   + Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.CODIGO_ORDENCARGA + ", " 
+			   + Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.FECHA_APERTURA + ", "
+			   + Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.NOMBRE_CHOFER + ", "
+			   + Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.PATENTE + ", "
+			   + Colecciones.OrdenCargaDet.NOMBRE_TABLA + ".* ,"
+			   + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.DESCRIPCIONENVIO + ", "
+			   + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.SEDESPACHO + ". "
+			   + Colecciones.servicio.NOMBRE_TABLA + ".* "
+			   + "FROM " + Colecciones.bultos.NOMBRE_TABLA 
+			   + " INNER JOIN " + Colecciones.OrdenCarga.NOMBRE_TABLA 
+			   + " ON " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA
+			   + " = " + Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.ID_ORDENCARGA 
+			   + " INNER JOIN " + Colecciones.OrdenCargaDet.NOMBRE_TABLA
+			   + " ON " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA_DET
+			   + " = " + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.ID
+			   + " INNER JOIN " + Colecciones.servicioDet.NOMBRE_TABLA
+			   +  " ON " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET
+			   + " = " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID
+			   + " INNER JOIN " + Colecciones.servicio.NOMBRE_TABLA
+			   + " ON " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVICIO
+			   + " = " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ID
+			   + " WHERE " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_EMPRESA + " like ? ";
+			   
+			
+	
 	private static final String SQL_BULTOS_ENVIADOS ="SELECT " + Colecciones.bultos.NOMBRE_TABLA + "." +Colecciones.bultos.ID + " , "
 			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.CANTIDAD + " , " 
 			+ Colecciones.servicioDet.NOMBRE_TABLA + "." +Colecciones.servicioDet.DESCRIPCIONENVIO + " , " 
