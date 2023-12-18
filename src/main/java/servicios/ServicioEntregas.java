@@ -34,6 +34,7 @@ import entities.Ubicacion;
 import entities.Usuario;
 import entities.beans.BeanBultosEstado;
 import entities.beans.BeanBultosRecepcion;
+import entities.beans.BeanConsultaBultos;
 import tools.Tools;
 
 public class ServicioEntregas implements Serializable {
@@ -149,13 +150,19 @@ public class ServicioEntregas implements Serializable {
 	}
 
 	public static void buscarBultos(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String tipoBusqueda, String valorBusqueda) {
-		// Definir lista de  bean
-		//Inicializar DAO Bultos
-		// Cargas la lista llamando al DAO y pasandole los parametros de busqueda
-		
-		Tools.JsonGenerator(resp, listaQueCargasteArriba);
-		
+	    List<BeanConsultaBultos> listaBultos = null;
+	    BultoDAO bDAO = new BultoDAO();
+
+	    try {
+	        listaBultos = bDAO.ListarBultosPorEstado(usuarioLogin, tipoBusqueda, valorBusqueda);
+
+	        Tools.JsonGenerator(resp, listaBultos);
+
+	    } catch (Exception e) {
+	        log.error("Error al buscar bultos: " + e.getMessage(), e);
+
 	}
 
+	}
 
 }

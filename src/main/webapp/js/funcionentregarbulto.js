@@ -74,7 +74,7 @@ btnrecibir.addEventListener("click", async function() {
 			}, 2000)
 });
 
-document.getElementById('btnBuscar').addEventListener('click', function() {
+document.getElementById('btnBuscar').addEventListener('click', async function() {
     // Obtener los valores seleccionados
     let tipoBusqueda = document.getElementById('tdp').value;
     let busqueda = document.getElementById('busqueda').value;
@@ -86,6 +86,7 @@ document.getElementById('btnBuscar').addEventListener('click', function() {
 	
 	let arrayBusqueda=[];
 	
+	console.log(resultado)
 	
 	resultado.forEach(item =>{
 		
