@@ -19,6 +19,7 @@ import entities.Usuario;
 import entities.beans.BeanBultosDespacho;
 import entities.beans.BeanBultosEstado;
 import entities.beans.BeanBultosRecepcion;
+import entities.beans.BeanConsultaBultos;
 import tools.Tools;
 
 public class BultoDAO extends FuncionesConex implements Serializable {
@@ -276,6 +277,9 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 	private static final String BY_NO_ENTREGADOS = Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.USUARIO_QUE_RECIBE + " = '' ";		
 	private static final String BY_ID_ORDEN_CARGA = Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA + " = ? ";
 	private static final String BY_ID_EMPRESA = Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_EMPRESA + " = ? ";
+	private static final String BY_COD_SERVICIO = Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.NROSERVICIO + " = ? ";
+	private static final String BY_COD_DESPACHO = Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.CODIGO_ORDENCARGA + " = ? ";
+	
 	
 	@Override
 	public Boolean AgregarDatos(Object o, Usuario usuario) throws SQLException {
@@ -1021,4 +1025,96 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 		
 	}
 
+	
+	
+	
+	
+	private void CargarDatosBeanDeEstado(BeanConsultaBultos bulto, ResultSet rs, Usuario usu) throws SQLException {
+	    bulto.setIdBulto(rs.getString(Colecciones.bultos.ID));
+	    bulto.setCantidad(rs.getInt(Colecciones.OrdenCargaDet.CANTIDAD));
+	    bulto.setDescripcion(rs.getString(Colecciones.servicioDet.DESCRIPCIONENVIO));
+	    bulto.setPeso(rs.getDouble(Colecciones.OrdenCargaDet.PESO));
+	    bulto.setSedespacho(rs.getInt(Colecciones.servicioDet.SEDESPACHO));
+	    bulto.setVolumen(rs.getDouble(Colecciones.OrdenCargaDet.VOLUMEN));
+	    bulto.setIdServicio(rs.getString(Colecciones.bultos.ID_SERVICIO));
+	    bulto.setNroServicio(rs.getString(Colecciones.servicio.NROSERVICIO));
+	    bulto.setFechaSolicitud(rs.getDate(Colecciones.servicio.FECHA_SERVICIO));
+	    bulto.setSeFracciona(rs.getInt(Colecciones.servicio.SEFRACCIONA));
+	    bulto.setNombreClienteDestino(rs.getString(Colecciones.servicio.NOMBRECLIENTEDESTINO));
+	    bulto.setApellidoClienteDestino(rs.getString(Colecciones.servicio.APELLIDOCLIENTEDESTINO));
+	    bulto.setDomicilioClienteDestino(rs.getString(Colecciones.servicio.DOMICILIOCLIENTEDESTINO));
+	    bulto.setValorDeclarado(rs.getDouble(Colecciones.servicioDet.VALORDECLARADO));
+	    bulto.setMontoTotal(rs.getDouble(Colecciones.servicioDet.MONTOTOTAL));
+	    bulto.setMontoSeguro(rs.getDouble(Colecciones.servicioDet.MONTOSEGURO));
+	    bulto.setIdServicioDet(rs.getString(Colecciones.servicioDet.ID));
+	    bulto.setIdCliente(rs.getString(Colecciones.servicio.IDCLIENTEDESTINO));
+	    bulto.setIdOrdenCarga(rs.getString(Colecciones.OrdenCarga.ID_ORDENCARGA));
+	    bulto.setCodigoOrdenCarga(rs.getString(Colecciones.OrdenCarga.CODIGO_ORDENCARGA));
+	    bulto.setFechaAperturaOrdenCarga(rs.getDate(Colecciones.OrdenCarga.FECHA_APERTURA));
+	    bulto.setNombreChoferOrdenCarga(rs.getString(Colecciones.OrdenCarga.NOMBRE_CHOFER));
+	    bulto.setPatenteOrdenCarga(rs.getString(Colecciones.OrdenCarga.PATENTE));
+	    bulto.setIdOrdenCargaDet(rs.getString(Colecciones.OrdenCargaDet.ID));
+	    bulto.setDescripcionEnvioOrdenCargaDet(rs.getString(Colecciones.servicioDet.DESCRIPCIONENVIO));
+	    bulto.setSeDespachoOrdenCargaDet(rs.getInt(Colecciones.servicioDet.SEDESPACHO));
+	    bulto.setDescripcionEnvioServicioDet(rs.getString(Colecciones.servicioDet.DESCRIPCIONENVIO));
+	    bulto.setSedeDespachoServicioDet(rs.getString(Colecciones.servicioDet.SEDESPACHO));
+	    bulto.setIdServicioDetOrdenCargaDet(rs.getString(Colecciones.servicioDet.ID));
+	    bulto.setIdServicioOrdenCargaDet(rs.getString(Colecciones.servicio.ID));
+	    bulto.setIdServicioDetServicioDet(rs.getString(Colecciones.servicioDet.ID));
+	    bulto.setIdServicioServicioDet(rs.getString(Colecciones.servicio.ID));
+	    bulto.setIdEmpresa(rs.getString(Colecciones.bultos.ID_EMPRESA));
+	}
+
+	
+	///funcion nueva 14-12
+	public List<BeanConsultaBultos> ListarBultosPorEstado(Usuario usuario, String tipoBusqueda, String valorBusqueda) {
+	    List<BeanConsultaBultos> bultos = new ArrayList<>();
+	    Connection cnn = null;
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    BeanConsultaBultos bulto = null;
+	    String strCadena = SQL_CONSULTA_BASE_ESTADOS;
+	    
+	    try {
+	        cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
+
+	        switch(tipoBusqueda) {
+	        case "bulto":
+	        	strCadena = strCadena + " WHERE " + BY_ID_BULTO;
+	        	break;
+	        case "servicio":
+	        	strCadena = strCadena + " WHERE " + BY_COD_SERVICIO;
+	        	break;
+	        case "ordendespacho":
+	        	strCadena = strCadena + " WHERE " + BY_COD_DESPACHO;
+	        	break;
+	        }
+	        
+	        ps = cnn.prepareStatement(strCadena);
+	        ps.setString(1, usuario.getEmpresa().getIdEmpresa());
+	        ps.setString(2, valorBusqueda);
+
+	        rs = ps.executeQuery();
+	        while (rs.next()) {
+	            bulto = new BeanConsultaBultos();
+	            CargarDatosBeanDeEstado(bulto, rs, usuario);
+	            bultos.add(bulto);
+	        }
+
+	    } catch (SQLException e) {
+	        log.error("Error al generar una lista de bultos por estado " + e.getMessage() + " " + e.getCause());
+	        bultos = null;
+	    } finally {
+	        Conex.close(rs);
+	        Conex.close(ps);
+	        if (connTrans == null) {
+	            Conex.close(cnn);
+	        }
+	    }
+
+	    return bultos;
+	}
+
+	
+	
 }

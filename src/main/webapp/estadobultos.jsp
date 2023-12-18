@@ -37,7 +37,23 @@
 <!-- Incluyo el menu principal -->
 
 <div class="container">
-	
+<div class="row">
+<h5>Busqueda bultos</h5>
+    <div class="col-md-2 mb-2">
+        <select id="tdp" name="tdp" class="form-select" aria-label="Default select example" required>
+            <option value="bulto">BULTO</option>
+            <option value="servicio">SERVICIO</option>
+            <option value="ordendespacho">ORDEN DESPACHO</option>
+        </select>
+    </div>
+    
+    <div class="col-md-4 mb-2">
+        <div class="input-group">
+            <input type="text" class="form-control" id="busqueda" placeholder="Ingrese su búsqueda" aria-label="Ingrese su búsqueda">
+            <button class="btn btn-primary" type="button" id="btnBuscar">Buscar</button>
+        </div>
+    </div>
+</div>
 	
 <table id="examplee" class="display" style="width:100%">
         <thead>
@@ -108,7 +124,10 @@
 		        responsive: true,
 		        language: {
 		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
-		        }
+		        },
+		        searching: false // Desactiva la funcionalidad de búsqueda
+
+		    
 		    } )
 		});
         $('#detalleModall').on('show.bs.modal', function(event) {

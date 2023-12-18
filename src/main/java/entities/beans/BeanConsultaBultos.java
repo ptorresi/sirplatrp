@@ -1,0 +1,357 @@
+package entities.beans;
+
+
+import java.io.Serializable;
+import java.util.Date;
+
+public class BeanConsultaBultos implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    private String idBulto;
+    private Integer cantidad;
+    private String descripcion;
+    private Double peso;
+    private Integer sedespacho;
+    private String nroServicio;
+    private Date fechaSolicitud;
+    private Integer seFracciona;
+    private String nombreClienteDestino;
+    private String apellidoClienteDestino;
+    private String domicilioClienteDestino;
+    private Double valorDeclarado;
+    private Double montoTotal;
+    private Double montoSeguro;
+    private Double volumen;
+    private String idServicio;
+    private String idServicioDet;
+    private String destino;
+    private String idCliente;
+    private String idOrdenCarga;
+    private String codigoOrdenCarga;
+    private Date fechaAperturaOrdenCarga;
+    private String nombreChoferOrdenCarga;
+    private String patenteOrdenCarga;
+    private String idOrdenCargaDet;
+    private String descripcionEnvioOrdenCargaDet;
+    private Integer seDespachoOrdenCargaDet;
+    private String descripcionEnvioServicioDet;
+    private String sedeDespachoServicioDet;
+    private String idServicioDetOrdenCargaDet;
+    private String idServicioOrdenCargaDet;
+    private String idServicioDetServicioDet;
+    private String idServicioServicioDet;
+    private String idEmpresa;
+
+    public String getIdBulto() {
+        return idBulto;
+    }
+
+    public void setIdBulto(String idBulto) {
+        this.idBulto = idBulto;
+    }
+
+    public Integer getCantidad() {
+        return cantidad;
+    }
+
+    public void setCantidad(Integer cantidad) {
+        this.cantidad = cantidad;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public Double getPeso() {
+        return peso;
+    }
+
+    public void setPeso(Double peso) {
+        this.peso = peso;
+    }
+
+    public Integer getSedespacho() {
+        return sedespacho;
+    }
+
+    public void setSedespacho(Integer sedespacho) {
+        this.sedespacho = sedespacho;
+    }
+
+    public String getNroServicio() {
+        return nroServicio;
+    }
+
+    public void setNroServicio(String nroServicio) {
+        this.nroServicio = nroServicio;
+    }
+
+    public Date getFechaSolicitud() {
+        return fechaSolicitud;
+    }
+
+    public void setFechaSolicitud(Date fechaSolicitud) {
+        this.fechaSolicitud = fechaSolicitud;
+    }
+
+    public Integer getSeFracciona() {
+        return seFracciona;
+    }
+
+    public void setSeFracciona(Integer seFracciona) {
+        this.seFracciona = seFracciona;
+    }
+
+    public String getNombreClienteDestino() {
+        return nombreClienteDestino;
+    }
+
+    public void setNombreClienteDestino(String nombreClienteDestino) {
+        this.nombreClienteDestino = nombreClienteDestino;
+    }
+
+    public String getApellidoClienteDestino() {
+        return apellidoClienteDestino;
+    }
+
+    public void setApellidoClienteDestino(String apellidoClienteDestino) {
+        this.apellidoClienteDestino = apellidoClienteDestino;
+    }
+
+    public String getDomicilioClienteDestino() {
+        return domicilioClienteDestino;
+    }
+
+    public void setDomicilioClienteDestino(String domicilioClienteDestino) {
+        this.domicilioClienteDestino = domicilioClienteDestino;
+    }
+
+    public Double getValorDeclarado() {
+        return valorDeclarado;
+    }
+
+    public void setValorDeclarado(Double valorDeclarado) {
+        this.valorDeclarado = valorDeclarado;
+    }
+
+    public Double getMontoTotal() {
+        return montoTotal;
+    }
+
+    public void setMontoTotal(Double montoTotal) {
+        this.montoTotal = montoTotal;
+    }
+
+    public Double getMontoSeguro() {
+        return montoSeguro;
+    }
+
+    public void setMontoSeguro(Double montoSeguro) {
+        this.montoSeguro = montoSeguro;
+    }
+
+    public Double getVolumen() {
+        return volumen;
+    }
+
+    public void setVolumen(Double volumen) {
+        this.volumen = volumen;
+    }
+
+    public String getIdServicio() {
+        return idServicio;
+    }
+
+    public void setIdServicio(String idServicio) {
+        this.idServicio = idServicio;
+    }
+
+    public String getIdServicioDet() {
+        return idServicioDet;
+    }
+
+    public void setIdServicioDet(String idServicioDet) {
+        this.idServicioDet = idServicioDet;
+    }
+
+    public String getDestino() {
+        return destino;
+    }
+
+    public void setDestino(String destino) {
+        this.destino = destino;
+    }
+
+    public String getIdCliente() {
+        return idCliente;
+    }
+
+    public void setIdCliente(String idCliente) {
+        this.idCliente = idCliente;
+    }
+
+    public String getIdOrdenCarga() {
+        return idOrdenCarga;
+    }
+
+    public void setIdOrdenCarga(String idOrdenCarga) {
+        this.idOrdenCarga = idOrdenCarga;
+    }
+
+    public String getCodigoOrdenCarga() {
+        return codigoOrdenCarga;
+    }
+
+    public void setCodigoOrdenCarga(String codigoOrdenCarga) {
+        this.codigoOrdenCarga = codigoOrdenCarga;
+    }
+
+    public Date getFechaAperturaOrdenCarga() {
+        return fechaAperturaOrdenCarga;
+    }
+
+    public void setFechaAperturaOrdenCarga(Date fechaAperturaOrdenCarga) {
+        this.fechaAperturaOrdenCarga = fechaAperturaOrdenCarga;
+    }
+
+    public String getNombreChoferOrdenCarga() {
+        return nombreChoferOrdenCarga;
+    }
+
+    public void setNombreChoferOrdenCarga(String nombreChoferOrdenCarga) {
+        this.nombreChoferOrdenCarga = nombreChoferOrdenCarga;
+    }
+
+    public String getPatenteOrdenCarga() {
+        return patenteOrdenCarga;
+    }
+
+    public void setPatenteOrdenCarga(String patenteOrdenCarga) {
+        this.patenteOrdenCarga = patenteOrdenCarga;
+    }
+
+    public String getIdOrdenCargaDet() {
+        return idOrdenCargaDet;
+    }
+
+    public void setIdOrdenCargaDet(String idOrdenCargaDet) {
+        this.idOrdenCargaDet = idOrdenCargaDet;
+    }
+
+    public String getDescripcionEnvioOrdenCargaDet() {
+        return descripcionEnvioOrdenCargaDet;
+    }
+
+    public void setDescripcionEnvioOrdenCargaDet(String descripcionEnvioOrdenCargaDet) {
+        this.descripcionEnvioOrdenCargaDet = descripcionEnvioOrdenCargaDet;
+    }
+
+    public Integer getSeDespachoOrdenCargaDet() {
+        return seDespachoOrdenCargaDet;
+    }
+
+    public void setSeDespachoOrdenCargaDet(Integer seDespachoOrdenCargaDet) {
+        this.seDespachoOrdenCargaDet = seDespachoOrdenCargaDet;
+    }
+
+    public String getDescripcionEnvioServicioDet() {
+        return descripcionEnvioServicioDet;
+    }
+
+    public void setDescripcionEnvioServicioDet(String descripcionEnvioServicioDet) {
+        this.descripcionEnvioServicioDet = descripcionEnvioServicioDet;
+    }
+
+    public String getSedeDespachoServicioDet() {
+        return sedeDespachoServicioDet;
+    }
+
+    public void setSedeDespachoServicioDet(String sedeDespachoServicioDet) {
+        this.sedeDespachoServicioDet = sedeDespachoServicioDet;
+    }
+
+    public String getIdServicioDetOrdenCargaDet() {
+        return idServicioDetOrdenCargaDet;
+    }
+
+    public void setIdServicioDetOrdenCargaDet(String idServicioDetOrdenCargaDet) {
+        this.idServicioDetOrdenCargaDet = idServicioDetOrdenCargaDet;
+    }
+
+    public String getIdServicioOrdenCargaDet() {
+        return idServicioOrdenCargaDet;
+    }
+
+    public void setIdServicioOrdenCargaDet(String idServicioOrdenCargaDet) {
+        this.idServicioOrdenCargaDet = idServicioOrdenCargaDet;
+    }
+
+    public String getIdServicioDetServicioDet() {
+        return idServicioDetServicioDet;
+    }
+
+    public void setIdServicioDetServicioDet(String idServicioDetServicioDet) {
+        this.idServicioDetServicioDet = idServicioDetServicioDet;
+    }
+
+    public String getIdServicioServicioDet() {
+        return idServicioServicioDet;
+    }
+
+    public void setIdServicioServicioDet(String idServicioServicioDet) {
+        this.idServicioServicioDet = idServicioServicioDet;
+    }
+
+    public String getIdEmpresa() {
+        return idEmpresa;
+    }
+
+    public void setIdEmpresa(String idEmpresa) {
+        this.idEmpresa = idEmpresa;
+    }
+
+    // Método toString
+    @Override
+    public String toString() {
+        return "BeanConsultaBultos{" +
+                "idBulto='" + idBulto + '\'' +
+                ", cantidad=" + cantidad +
+                ", descripcion='" + descripcion + '\'' +
+                ", peso=" + peso +
+                ", sedespacho=" + sedespacho +
+                ", nroServicio='" + nroServicio + '\'' +
+                ", fechaSolicitud=" + fechaSolicitud +
+                ", seFracciona=" + seFracciona +
+                ", nombreClienteDestino='" + nombreClienteDestino + '\'' +
+                ", apellidoClienteDestino='" + apellidoClienteDestino + '\'' +
+                ", domicilioClienteDestino='" + domicilioClienteDestino + '\'' +
+                ", valorDeclarado=" + valorDeclarado +
+                ", montoTotal=" + montoTotal +
+                ", montoSeguro=" + montoSeguro +
+                ", volumen=" + volumen +
+                ", idServicio='" + idServicio + '\'' +
+                ", idServicioDet='" + idServicioDet + '\'' +
+                ", destino='" + destino + '\'' +
+                ", idCliente='" + idCliente + '\'' +
+                ", idOrdenCarga='" + idOrdenCarga + '\'' +
+                ", codigoOrdenCarga='" + codigoOrdenCarga + '\'' +
+                ", fechaAperturaOrdenCarga=" + fechaAperturaOrdenCarga +
+                ", nombreChoferOrdenCarga='" + nombreChoferOrdenCarga + '\'' +
+                ", patenteOrdenCarga='" + patenteOrdenCarga + '\'' +
+                ", idOrdenCargaDet='" + idOrdenCargaDet + '\'' +
+                ", descripcionEnvioOrdenCargaDet='" + descripcionEnvioOrdenCargaDet + '\'' +
+                ", seDespachoOrdenCargaDet=" + seDespachoOrdenCargaDet +
+                ", descripcionEnvioServicioDet='" + descripcionEnvioServicioDet + '\'' +
+                ", sedeDespachoServicioDet='" + sedeDespachoServicioDet + '\'' +
+                ", idServicioDetOrdenCargaDet='" + idServicioDetOrdenCargaDet + '\'' +
+                ", idServicioOrdenCargaDet='" + idServicioOrdenCargaDet + '\'' +
+                ", idServicioDetServicioDet='" + idServicioDetServicioDet + '\'' +
+                ", idServicioServicioDet='" + idServicioServicioDet + '\'' +
+                ", idEmpresa='" + idEmpresa + '\'' +
+                '}';
+    }
+}

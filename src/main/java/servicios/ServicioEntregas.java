@@ -148,5 +148,14 @@ public class ServicioEntregas implements Serializable {
 	    }
 	}
 
+	public static void buscarBultos(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String tipoBusqueda, String valorBusqueda) {
+		// Definir lista de  bean
+		//Inicializar DAO Bultos
+		// Cargas la lista llamando al DAO y pasandole los parametros de busqueda
+		
+		Tools.JsonGenerator(resp, listaQueCargasteArriba);
+		
+	}
+
 
 }

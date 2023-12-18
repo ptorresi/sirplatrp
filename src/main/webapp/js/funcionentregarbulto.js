@@ -74,3 +74,28 @@ btnrecibir.addEventListener("click", async function() {
 			}, 2000)
 });
 
+document.getElementById('btnBuscar').addEventListener('click', function() {
+    // Obtener los valores seleccionados
+    let tipoBusqueda = document.getElementById('tdp').value;
+    let busqueda = document.getElementById('busqueda').value;
+
+	let cadena = '/sirpla-transporte/sirplaTransporteServletEntregas?accion=BUSCARBULTOS&usuario=' + mnuIdUser + '&tipobusqueda='+ tipoBusqueda + '&valor=' + busqueda ;
+
+	result = await fetch(cadena);
+	resultado = await result.json();
+	
+	let arrayBusqueda=[];
+	
+	
+	resultado.forEach(item =>{
+		
+		
+		arrayBusqueda=[
+			
+		];
+	});
+	
+	//Cargar la lista 
+
+
+});

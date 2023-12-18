@@ -54,11 +54,16 @@ public class sirplaTransporteServletEntregas extends HttpServlet implements Seri
 			case"LISTARENTREGAS":
 				ServicioEntregas.mostrarListaEntregas(req, resp, usuarioLogin);
 				break;
-			
-			
-				
 			}}
-		
+		if(accion!=null) {
+			switch(accion) {
+			case"BUSCARBULTOS":
+				String tipoBusqueda = req.getParameter("tipobusqueda");
+				String valorBusqueda = req.getParameter("valor");
+				
+				ServicioEntregas.buscarBultos(req, resp, usuarioLogin, tipoBusqueda, valorBusqueda);
+				break;
+			}}
 	}
 
 
