@@ -1074,22 +1074,22 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 	    ResultSet rs = null;
 	    BeanConsultaBultos bulto = null;
 	    String strCadena = SQL_CONSULTA_BASE_ESTADOS;
-	    
+
 	    try {
 	        cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
 
 	        switch(tipoBusqueda) {
-	        case "bulto":
-	        	strCadena = strCadena + " WHERE " + BY_ID_BULTO;
-	        	break;
-	        case "servicio":
-	        	strCadena = strCadena + " WHERE " + BY_COD_SERVICIO;
-	        	break;
-	        case "ordendespacho":
-	        	strCadena = strCadena + " WHERE " + BY_COD_DESPACHO;
-	        	break;
+	            case "bulto":
+	                strCadena = strCadena + " WHERE " + BY_ID_BULTO;
+	                break;
+	            case "servicio":
+	                strCadena = strCadena + " WHERE " + BY_COD_SERVICIO;
+	                break;
+	            case "ordendespacho":
+	                strCadena = strCadena + " WHERE " + BY_COD_DESPACHO;
+	                break;
 	        }
-	        
+
 	        ps = cnn.prepareStatement(strCadena);
 	        ps.setString(1, usuario.getEmpresa().getIdEmpresa());
 	        ps.setString(2, valorBusqueda);
@@ -1105,7 +1105,10 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 	        log.error("Error al generar una lista de bultos por estado " + e.getMessage() + " " + e.getCause());
 	        bultos = null;
 	    } finally {
-	        Conex.close(rs);
+	        // Verificar si rs no es nulo antes de intentar cerrarlo
+	        if (rs != null) {
+	            Conex.close(rs);
+	        }
 	        Conex.close(ps);
 	        if (connTrans == null) {
 	            Conex.close(cnn);
@@ -1115,6 +1118,4 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 	    return bultos;
 	}
 
-	
-	
 }
