@@ -222,7 +222,7 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			   + Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.PATENTE + ", "
 			   + Colecciones.OrdenCargaDet.NOMBRE_TABLA + ".* ,"
 			   + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.DESCRIPCIONENVIO + ", "
-			   + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.SEDESPACHO + ". "
+			   + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.SEDESPACHO + ", "
 			   + Colecciones.servicio.NOMBRE_TABLA + ".* "
 			   + "FROM " + Colecciones.bultos.NOMBRE_TABLA 
 			   + " INNER JOIN " + Colecciones.OrdenCarga.NOMBRE_TABLA 
@@ -279,7 +279,7 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 	private static final String BY_ID_EMPRESA = Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_EMPRESA + " = ? ";
 	private static final String BY_COD_SERVICIO = Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.NROSERVICIO + " = ? ";
 	private static final String BY_COD_DESPACHO = Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.CODIGO_ORDENCARGA + " = ? ";
-	
+	private static final String BY_ID_BULTO_ESTADO =Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID + " LIKE ?";
 	
 	@Override
 	public Boolean AgregarDatos(Object o, Usuario usuario) throws SQLException {
@@ -1080,19 +1080,19 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 
 	        switch(tipoBusqueda) {
 	            case "bulto":
-	                strCadena = strCadena + " WHERE " + BY_ID_BULTO;
+	                strCadena = strCadena + " AND " + BY_ID_BULTO_ESTADO;
 	                break;
 	            case "servicio":
-	                strCadena = strCadena + " WHERE " + BY_COD_SERVICIO;
+	                strCadena = strCadena + " AND " + BY_COD_SERVICIO;
 	                break;
 	            case "ordendespacho":
-	                strCadena = strCadena + " WHERE " + BY_COD_DESPACHO;
+	                strCadena = strCadena + " AND " + BY_COD_DESPACHO;
 	                break;
 	        }
 
 	        ps = cnn.prepareStatement(strCadena);
 	        ps.setString(1, usuario.getEmpresa().getIdEmpresa());
-	        ps.setString(2, valorBusqueda);
+	        ps.setString(2, "%" + valorBusqueda + "%");
 
 	        rs = ps.executeQuery();
 	        while (rs.next()) {
