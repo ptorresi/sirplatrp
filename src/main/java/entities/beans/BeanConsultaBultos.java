@@ -41,7 +41,30 @@ public class BeanConsultaBultos implements Serializable {
     private String idServicioDetServicioDet;
     private String idServicioServicioDet;
     private String idEmpresa;
+    private String origen;
+    private String usuarioServicio;
+    private String estadoEnvio;
+    private String usuarioRecepcion;
+    private Date fecharecepcion;  // Asumiendo que tu variable es de tipo Date, ajusta si es de otro tipo
 
+    // Getter para fecharecepcion
+    public Date getFecharecepcion() {
+        return fecharecepcion;
+    }
+
+    // Setter para fecharecepcion
+    public void setFecharecepcion(Date fecharecepcion) {
+        this.fecharecepcion = fecharecepcion;
+    }
+    // Getter para usuarioRecepcion
+    public String getUsuarioRecepcion() {
+        return usuarioRecepcion;
+    }
+
+    // Setter para usuarioRecepcion
+    public void setUsuarioRecepcion(String usuarioRecepcion) {
+        this.usuarioRecepcion = usuarioRecepcion;
+    }    
     public String getIdBulto() {
         return idBulto;
     }
@@ -313,7 +336,30 @@ public class BeanConsultaBultos implements Serializable {
     public void setIdEmpresa(String idEmpresa) {
         this.idEmpresa = idEmpresa;
     }
+    public String getOrigen() {
+        return origen;
+    }
 
+    public void setOrigen(String origen) {
+        this.origen = origen;
+    }
+    
+    public String getusuarioServicio() {
+    return usuarioServicio;
+    }
+    
+    public void setusuarioServicio(String usuarioServicio) {
+        this.usuarioServicio = usuarioServicio;
+    }
+    
+    public String getestadoEnvio() {
+        return estadoEnvio;
+        }
+        
+        public void setestadoEnvio(String estadoEnvio) {
+            this.estadoEnvio = estadoEnvio;
+        }
+    
     // Método toString
     @Override
     public String toString() {
