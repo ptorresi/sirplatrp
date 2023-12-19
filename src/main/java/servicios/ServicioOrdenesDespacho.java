@@ -802,10 +802,132 @@ public class ServicioOrdenesDespacho implements Serializable {
 		
 		
 	}
-
-	public static void borrarDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
-		// TODO Auto-generated method stub
+	
+	
+	private static boolean borrarDespacho(OrdenCarga ordenCarga, Usuario usuarioLogin, Connection cnn) {
+		boolean retorno = false;
+		OrdenCargaDAO ocD = new OrdenCargaDAO(cnn);
 		
+		try {
+			retorno = ocD.BorrarDatos(ordenCarga, usuarioLogin);
+		} catch (SQLException e) {
+			log.error("Error al intentar borrar la cabecera del despacho");
+			e.printStackTrace();
+		}
+		
+		
+		
+		return retorno;
+	}
+	
+	private static boolean borrarDetalleDespacho(String idDespacho, Usuario usuarioLogin, Connection cnn) {
+		boolean retorno = false;
+		OrdenCargaDetDAO ocdD = new OrdenCargaDetDAO(cnn);
+		
+		try {
+			retorno = ocdD.BorrarDetalles(idDespacho, usuarioLogin);
+		} catch (SQLException e) {
+			log.error("Error al intentar borrar todos los detalles de un despacho");
+			e.printStackTrace();
+		}
+		
+		
+		return retorno;
+	}
+	
+
+	public static boolean borrarDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		//Abre conexion transaccional
+		//comienza a recorrer el detalle del despacho
+		//por cada bulto del detalle:
+			// - Modifica la tabla bultos quitando los datos del despacho
+			// - Modifica la tabla Servicios Detalles con el estado
+			// - Modifica el estado de la tabla Servicios.
+		// Cuando termina de recorrer todos los bultos del detalle, borra todos los detalles del despacho.
+		// Borra cabecera del despacho
+		// Borra el despacho del array.
+		// cierra transaccion
+		boolean retorno = false;
+		
+		String tipoABM = "B";
+		OrdenCarga ordenCarga = new OrdenCarga();
+		OrdenCargaDet ordenCargaDet = new OrdenCargaDet();
+		OrdenCargaDetDAO ocDD = new OrdenCargaDetDAO();
+		OrdenCargaDAO oCD = new OrdenCargaDAO();
+		List<OrdenCargaDet>detalles = new ArrayList<OrdenCargaDet>();
+		Bulto bulto = null;
+		BultoDAO bD = new BultoDAO();
+		int cantProcesados = 0;
+		
+		
+		Connection cnnTr = null;
+		try {
+			cnnTr = Conex.getConnection(true);
+			
+			String idDespacho = req.getParameter("id");
+			ordenCarga.setIdordencarga(idDespacho);
+			ordenCarga=oCD.CargarClasePorCodigo(ordenCarga, usuarioLogin);
+			
+			
+			detalles=ocDD.ListarPorOrdenCarga(idDespacho, usuarioLogin);
+			
+			//Recorro el vector
+			for(OrdenCargaDet det : detalles) {
+				//Elmino de Bultos los datos del detalle de despacho
+				
+				bulto = new Bulto();
+				bulto.setIdbultos(det.getIdBulto());
+				bulto=(Bulto) bD.CargarClase(bulto, usuarioLogin);
+				if(ServicioBulto.quitarBultoDeDespacho(bulto.getIdbultos(), cnnTr, usuarioLogin)) {
+					
+					cantProcesados ++;
+					
+					if(ServicioServicio.cambiarEstadoRecepcion(bulto.getIdservdet(), cnnTr, usuarioLogin, false)) {
+						String idServ = det.getIdServicio();
+						
+						
+						//Consultar el servicio si quedo con bultos remanentes., 
+						if(bD.contarPorServicioNoEntregado(idServ) > 0) {
+							ServicioServicio.CambiarEnEjecucion(idServ, usuarioLogin, cnnTr);
+							log.debug("Se actualizo el estado de ejecucion de la tabla servicios");
+							
+						}
+						log.debug("Se actualizo el estado de recepcion del detalle del servicio");
+						
+					}
+					log.debug("Se actualizo el registro de bultos quitando los datos relacionados al despacho");
+				}
+				
+				
+			}
+			
+			if(detalles.size()==cantProcesados) {
+				if(borrarDetalleDespacho(idDespacho, usuarioLogin, cnnTr)) {
+					if(borrarDespacho(ordenCarga, usuarioLogin, cnnTr)){
+						retorno=true;
+					}
+			}
+			
+			if(retorno) {
+				cnnTr.commit();
+			}
+				
+			}
+		} catch (SQLException e) {
+			try {
+				cnnTr.rollback();
+			} catch (SQLException e1) {
+				// TODO Auto-generated catch block
+				log.error("No pudo volverse atras con la transaccion. Error Inesperado");
+				
+			}
+			e.printStackTrace();
+		}
+		
+		
+		
+		
+		return retorno;
 	}
 
 

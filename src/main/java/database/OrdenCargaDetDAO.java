@@ -129,7 +129,7 @@ private static final Logger log = Logger.getLogger(OrdenCargaDetDAO.class);
 			"DELETE FROM " + Colecciones.OrdenCargaDet.NOMBRE_TABLA
 			+ " WHERE " + Colecciones.OrdenCargaDet.ID + " = ? ";
 	
-	
+	private static final String SQL_DELETE_BASE = "DELETE FROM " + Colecciones.OrdenCargaDet.NOMBRE_TABLA;
 	
 	
 //	private String idOrdenCargaDet;
@@ -249,6 +249,38 @@ private static final Logger log = Logger.getLogger(OrdenCargaDetDAO.class);
 			return retorno;
 	}
 
+	public boolean BorrarDetalles(String id, Usuario usuario) throws SQLException {
+		boolean retorno = false;
+		Connection cnn = null;
+		PreparedStatement ps=null;
+		int registrosAfectados = 0;
+		
+		try {
+			cnn = this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			ps=cnn.prepareStatement(SQL_DELETE_BASE + " WHERE " + BY_IDCARGA);
+			ps.setString(1, id);
+			
+			registrosAfectados=ps.executeUpdate();
+			
+			if(registrosAfectados>0) {
+				retorno=true;
+			}
+		
+		
+		} catch (SQLException e) {
+			log.error("No pudo borrarse el detalle del despacho " + e.getMessage() + " " + e.getCause());
+			throw new SQLException("Error al borrar todo el detalle de un despacho.");
+		} finally {
+			Conex.close(ps);
+			
+			if(connTrans == null) {
+				Conex.close(cnn);
+			}
+		}
+		
+		return retorno;
+		
+	}
 	
 	@Override
 	public List<?> Listar(Usuario usuario) throws SQLException {
