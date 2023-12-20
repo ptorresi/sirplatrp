@@ -56,6 +56,17 @@ public class BeanConsultaBultos implements Serializable {
     private String recibio;
     private String tipoDoc;
     private String dni;
+    private String codUbRecepcion;
+    
+    public String getcodUbRecepcion() {
+        return codUbRecepcion;
+    }
+
+    // Setter para tipoDoc
+    public void setcodUbRecepcion(String codUbRecepcion) {
+        this.codUbRecepcion = codUbRecepcion;
+    }
+    
 
     // Getter para fechaEntrega
     public Date getFechaEntrega() {

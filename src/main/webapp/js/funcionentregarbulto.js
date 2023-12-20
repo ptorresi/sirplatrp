@@ -172,7 +172,7 @@ $(document).ready(function() {
         $("#detalleContenido .card-text").eq(16).text(formatFecha(selectedItem.fecharecepcion) || "-");
         $("#detalleContenido .card-text").eq(17).text(formatFechaa(selectedItem.fecharecepcion))
         $("#detalleContenido .card-text").eq(18).text(selectedItem.usuarioRecepcion|| "-");
-        $("#detalleContenido .card-text").eq(19).text("estado"|| "-");
+        $("#detalleContenido .card-text").eq(19).text(selectedItem.codUbRecepcion|| "-");
         
         
         

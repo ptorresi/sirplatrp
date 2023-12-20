@@ -1086,7 +1086,7 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 	    bulto.setRecibio(rs.getString(Colecciones.OrdenCargaDet.PERSONA_RECIBO));
 	    bulto.setTipoDoc(rs.getString(Colecciones.OrdenCargaDet.TIPO_DOCUMENTO_RECIBO));
 	    bulto.setDni(rs.getString(Colecciones.OrdenCargaDet.DOCUMENTO_RECIBO));
-	    ;
+	    bulto.setcodUbRecepcion(rs.getString(Colecciones.OrdenCargaDet.CODIGO_UBICACION_RECEPCION));
 	}
 
 	

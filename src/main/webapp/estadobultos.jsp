@@ -229,11 +229,11 @@
 
                             <div class="row">
                                 <div class="col">
-                                    <h5 class="card-title">Entregado</h5>
+                                    <h5 class="card-title">Usuario</h5>
                                     <p class="card-text"></p>
                                 </div>
                                 <div class="col">
-                                    <h5 class="card-title">Estado</h5>
+                                    <h5 class="card-title">Ubicacion</h5>
                                     <p class="card-text"></p>
                                 </div>
                             </div>
