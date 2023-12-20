@@ -356,7 +356,12 @@ private static final Logger log = Logger.getLogger(OrdenCargaDetDAO.class);
 			}
 			
 			ps=cnn.prepareStatement(Cadena);
-			ps.setDate(1, Tools.DarFormatoFecha(Tools.FechaDeHoy()));
+			try {
+				ps.setDate(1, Tools.FormatearFecha(Tools.FechaDeHoy()));
+			} catch (ParseException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
 			ps.setString(2, persona);
 			ps.setString(3, DNI);
 			ps.setString(4, tipoDoc);

@@ -1077,7 +1077,16 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 	    bulto.setUsuarioRecepcion(rs.getString(Colecciones.OrdenCargaDet.USUARIO_QUE_RECIBE));
 	    bulto.setFecharecepcion(rs.getDate(Colecciones.OrdenCargaDet.FECHA_RECEPCION));
 	    bulto.setestadoEnvio(rs.getString(Colecciones.OrdenCarga.ESTADO));
-	
+	    bulto.setvolumenBulto(rs.getDouble(Colecciones.servicioDet.VOLUMEN));
+	    bulto.setcantidadBulto(rs.getInt(Colecciones.servicioDet.CANTIDAD));
+	    bulto.setChofer(rs.getString(Colecciones.OrdenCarga.NOMBRE_CHOFER));
+	    bulto.setPatenteSemi(rs.getString(Colecciones.OrdenCarga.PATENTE_SEMI));
+	    bulto.setNroBien(rs.getString(Colecciones.OrdenCarga.NRO_BIEN));
+	    bulto.setFechaEntrega(rs.getDate(Colecciones.OrdenCargaDet.FECHA_ENTREGA));
+	    bulto.setRecibio(rs.getString(Colecciones.OrdenCargaDet.PERSONA_RECIBO));
+	    bulto.setTipoDoc(rs.getString(Colecciones.OrdenCargaDet.TIPO_DOCUMENTO_RECIBO));
+	    bulto.setDni(rs.getString(Colecciones.OrdenCargaDet.DOCUMENTO_RECIBO));
+	    ;
 	}
 
 	

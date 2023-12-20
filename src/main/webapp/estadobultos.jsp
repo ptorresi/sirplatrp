@@ -40,7 +40,7 @@
 <div class="row">
 <h5>Busqueda bultos</h5>
     <div class="col-md-2 mb-2">
-        <select id="tdp" name="tdp" class="form-select" aria-label="Default select example" required>
+        <select id="tdpp" name="tdpp" class="form-select" aria-label="Default select example" required>
             <option value="bulto">BULTO</option>
             <option value="servicio">SERVICIO</option>
             <option value="ordendespacho">ORDEN DESPACHO</option>
@@ -114,21 +114,21 @@
                             <div class="row">
                                 <div class="col">
                                     <h5 class="card-title">Nro servicio</h5>
-                                    <p class="card-text">00000</p>
+                                    <p class="card-text"></p>
                                 </div>
                                 <div class="col">
                                     <h5 class="card-title">Fecha</h5>
-                                    <p class="card-text">24-10-2023</p>
+                                    <p class="card-text"></p>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col">
                                     <h5 class="card-title">Peso</h5>
-                                    <p class="card-text">24 kilos</p>
+                                    <p class="card-text"></p>
                                 </div>
                                 <div class="col">
                                     <h5 class="card-title">Usuario</h5>
-                                    <p class="card-text">jcolli</p>
+                                    <p class="card-text"></p>
                                 </div>
                             </div>
                             
@@ -136,11 +136,11 @@
                             <div class="row">
                                 <div class="col">
                                     <h5 class="card-title">Descripcion</h5>
-                                    <p class="card-text">24 kilos</p>
+                                    <p class="card-text"></p>
                                 </div>
                                 <div class="col">
                                     <h5 class="card-title">Cantidad</h5>
-                                    <p class="card-text">jcolli</p>
+                                    <p class="card-text"></p>
                                 </div>
                             </div>
                             
@@ -149,11 +149,11 @@
                             <div class="row">
                                 <div class="col">
                                     <h5 class="card-title">Valor declarado</h5>
-                                    <p class="card-text">24 kilos</p>
+                                    <p class="card-text"></p>
                                 </div>
                                 <div class="col">
                                     <h5 class="card-title">Volumen</h5>
-                                    <p class="card-text">jcolli</p>
+                                    <p class="card-text"></p>
                                 </div>
                             </div>
                             
@@ -168,36 +168,36 @@
                             <div class="row">
                                 <div class="col">
                                     <h5 class="card-title">Nro Envio</h5>
-                                    <p class="card-text">00000</p>
+                                    <p class="card-text"></p>
                                 </div>
                                 <div class="col">
                                     <h5 class="card-title">Fecha</h5>
-                                    <p class="card-text">24-10-2023</p>
+                                    <p class="card-text"></p>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col">
                                     <h5 class="card-title">Patente</h5>
-                                    <p class="card-text">bonano</p>
+                                    <p class="card-text"></p>
                                 </div>
                                 <div class="col">
                                     <h5 class="card-title">Nro Bien</h5>
-                                    <p class="card-text">$222</p>
+                                    <p class="card-text"></p>
                                 </div>
                                 <div class="col">
                                     <h5 class="card-title">Chofer</h5>
-                                    <p class="card-text">$222</p>
+                                    <p class="card-text"></p>
                                 </div>
                             </div>
 
                             <div class="row">
                                 <div class="col">
                                     <h5 class="card-title">Patente semi</h5>
-                                    <p class="card-text">$222</p>
+                                    <p class="card-text"></p>
                                 </div>
                                 <div class="col">
                                     <h5 class="card-title">Estado</h5>
-                                    <p class="card-text">En camino</p>
+                                    <p class="card-text"></p>
                                 </div>
                             </div>
                         </div>
@@ -213,28 +213,28 @@
                                 
                                 <div class="col">
                                     <h5 class="card-title">Usuario</h5>
-                                    <p class="card-text">jcolli</p>
+                                    <p class="card-text"></p>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col">
                                     <h5 class="card-title">Fecha</h5>
-                                    <p class="card-text">2/2/2023</p>
+                                    <p class="card-text"></p>
                                 </div>
                                 <div class="col">
                                     <h5 class="card-title">Recepcionado</h5>
-                                    <p class="card-text">Si</p>
+                                    <p class="card-text"></p>
                                 </div>
                             </div>
 
                             <div class="row">
                                 <div class="col">
                                     <h5 class="card-title">Entregado</h5>
-                                    <p class="card-text">No</p>
+                                    <p class="card-text"></p>
                                 </div>
                                 <div class="col">
                                     <h5 class="card-title">Estado</h5>
-                                    <p class="card-text">En camino</p>
+                                    <p class="card-text"></p>
                                 </div>
                             </div>
                         </div>
@@ -248,23 +248,25 @@
                         <div class="card-body">
                             <div class="row">
                                 <div class="col">
-                                    <h5 class="card-title">fecha entrega</h5>
-                                    <p class="card-text">2</p>
+                                    <h5 class="card-title">Fecha Entrega</h5>
+                                    <p class="card-text"></p>
                                 </div>
                                 
-                            </div>
-                            <div class="row">
+                            
+                            
                                 <div class="col">
                                     <h5 class="card-title">Recibio</h5>
-                                    <p class="card-text">julian colli</p>
+                                    <p class="card-text"></p>
                                 </div>
+                                </div>
+                                <div class="row">
                                 <div class="col">
                                     <h5 class="card-title">Tipo doc</h5>
-                                    <p class="card-text">dni</p>
+                                    <p class="card-text"></p>
                                 </div>
                                 <div class="col">
                                     <h5 class="card-title">N doc</h5>
-                                    <p class="card-text">33333333</p>
+                                    <p class="card-text"></p>
                                 </div>
                             </div>
 
