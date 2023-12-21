@@ -14,6 +14,7 @@ import colecciones.Colecciones;
 import entities.OrdenCarga;
 import entities.Servicio;
 import entities.Usuario;
+import entities.beans.CartaPorte;
 import tools.Tools;
 
 public class OrdenCargaDAO extends FuncionesConex implements Serializable {
@@ -123,7 +124,44 @@ public class OrdenCargaDAO extends FuncionesConex implements Serializable {
 			"DELETE FROM " + Colecciones.OrdenCarga.NOMBRE_TABLA 
 			+ " WHERE " + Colecciones.OrdenCarga.ID_ORDENCARGA + " = ? ";
 	
-	
+	private static final String SQL_CARTA_PORTE = "SELECT "
+			+ Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.CODIGO_ORDENCARGA + " , "
+			+ Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.ID_EMPRESA + " , "
+			+ Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.NROSERVICIO + " , "
+			+ Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.ID_ORDEN_CARGA +  " , "
+			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.IDSERVICIO + " , "
+			+ Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.NOMBRECLIENTEREMITE + " , "
+			+ Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.NOMBRECLIENTEDESTINO + " , "
+			+ "COUNT( " + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.ID_BULTO + ") AS 'CantBultos' , "  
+			+ "SUM( " + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.PESO + ") AS 'PesoTotal', "
+			+ "SUM( " + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.VALOR_DECLARADO + ") AS 'ValorDeclarado' , "
+			+ "SUM( " + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.MONTO_SEGURO + ") AS 'ValorSeguro' , "
+			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.DESCRIPCIONENVIO + " , "
+			+ Colecciones.Clientes.NOMBRE_TABLA + "." + Colecciones.Clientes.LOCALIDAD +  " , "
+			+ Colecciones.Clientes.NOMBRE_TABLA + "." + Colecciones.Clientes.PROVINCIA   
+			+ " FROM "
+			+ Colecciones.OrdenCargaDet.NOMBRE_TABLA 
+			+ " JOIN " + Colecciones.servicioDet.NOMBRE_TABLA 
+			+ " ON " + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.ID_SERVICIO_DET + " = " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID
+			+ " JOIN " + Colecciones.servicio.NOMBRE_TABLA
+			+ " ON " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.IDSERVICIO + " = " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ID 
+			+ " JOIN " + Colecciones.Clientes.NOMBRE_TABLA 
+			+ " ON " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.IDCLIENTEDESTINO + " = " + Colecciones.Clientes.NOMBRE_TABLA + "." + Colecciones.Clientes.ID 
+			+ " JOIN " + Colecciones.OrdenCarga.NOMBRE_TABLA
+			+ " ON " + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.ID_ORDEN_CARGA + " = " + Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.ID_ORDENCARGA
+			+ " WHERE " + Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.ID_EMPRESA + " = ? AND "
+			+ Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.CODIGO_ORDENCARGA + " = ? "
+			+ "GROUP BY "
+			+ Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.CODIGO_ORDENCARGA + " , "
+			+ Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.ID_EMPRESA + " , "
+			+ Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.NROSERVICIO + " , "
+			+ Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.ID_ORDEN_CARGA + " , "
+			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.IDSERVICIO + " , "
+			+ Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.NOMBRECLIENTEREMITE + " , "
+			+ Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.NOMBRECLIENTEDESTINO + " , "
+			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.DESCRIPCIONENVIO + " , "
+			+ Colecciones.Clientes.NOMBRE_TABLA + "." + Colecciones.Clientes.LOCALIDAD + " , "
+			+ Colecciones.Clientes.NOMBRE_TABLA + "." + Colecciones.Clientes.PROVINCIA ;
 	
 	@Override
 	public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
@@ -374,6 +412,48 @@ public class OrdenCargaDAO extends FuncionesConex implements Serializable {
 		return ordenes;
 	}
 	
+	public List<CartaPorte> CargarCartaPorte(Usuario usuario, String codOrdenEnvio) {
+		CartaPorte cartaPorte = null;
+		List<CartaPorte>Detalles = new ArrayList<CartaPorte>();
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		
+		try {
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			String cadena = SQL_CARTA_PORTE;
+			ps=cnn.prepareStatement(cadena);
+			ps.setString(1, usuario.getEmpresa().getIdEmpresa());
+			ps.setString(2, codOrdenEnvio);
+			rs=ps.executeQuery();
+			
+			while(rs.next()) {
+				cartaPorte = new CartaPorte();
+				CargarDatosCartaPorte(rs, cartaPorte);
+				Detalles.add(cartaPorte);
+			}
+			
+			log.debug("Se genero la carta de porte: " + cartaPorte.toString());
+			
+			
+		} catch (SQLException e) {
+			log.error("Error al generar la carta de porte : " + e.getMessage() + e.getCause());
+			cartaPorte = null;
+		} finally {
+			Conex.close(rs);
+			Conex.close(ps);
+			if(connTrans == null) {
+				Conex.close(cnn);
+			}
+		}
+		
+		
+		
+		return Detalles;
+	}
+	
+	
+
 	public List<OrdenCarga> Listar(Usuario usuario, String estado){
 		List<OrdenCarga> ordenes = new ArrayList<OrdenCarga>();
 		Connection cnn = null;
@@ -448,5 +528,21 @@ public class OrdenCargaDAO extends FuncionesConex implements Serializable {
         
 	}
 
+	private void CargarDatosCartaPorte(ResultSet rs, CartaPorte cp) throws SQLException {
+		cp.setCodigoOrdenCarga(rs.getString(Colecciones.OrdenCarga.CODIGO_ORDENCARGA));
+		cp.setIdEmpresa(rs.getString(Colecciones.OrdenCarga.ID_EMPRESA));
+		cp.setNroServicio(rs.getString(Colecciones.servicio.NROSERVICIO));
+		cp.setIdOrdenCarga(rs.getString(Colecciones.OrdenCargaDet.ID_ORDEN_CARGA));
+		cp.setIdServicio(rs.getString(Colecciones.OrdenCargaDet.ID_SERVICIO));
+		cp.setNombreClienteRemite(rs.getString(Colecciones.servicio.NOMBRECLIENTEREMITE));
+		cp.setNombreClienteDestino(rs.getString(Colecciones.servicio.NOMBRECLIENTEDESTINO));
+		cp.setCantBultos(rs.getDouble(8));
+		cp.setPesoTotal(rs.getDouble(9));
+		cp.setValorDeclaradoTotal(rs.getDouble(10));
+		cp.setMontoSeguroTotal(rs.getDouble(11));
+		cp.setDescripcion(rs.getString(Colecciones.servicioDet.DESCRIPCIONENVIO));
+		cp.setLocalidad(rs.getString(Colecciones.Clientes.LOCALIDAD));
+		cp.setProvincia(rs.getString(Colecciones.Clientes.PROVINCIA));
+	}
 
 }

@@ -74,8 +74,8 @@
 							id="btnEditOrden_${orderOd.count}"
 							data-bs-placement="top" title="Editar"><i class='fa-solid fa-pen-to-square'></i></a>
 							<a type="button" class="btn btn-light"
-							href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=DELETE&usuario=<%=usuariologin.getIdUsuario() %>&id=${OrdenesEnvio.idordencarga}"
-							id="btnBorrarOrden_${orderOd.count}"
+							href="#"
+							onclick="borrarOrdenDespacho(this)"	id="btnBorrarOrden_${orderOd.count}"
 							data-bs-placement="top" title="Borrar"><i class="fa-solid fa-trash-can"></i></a>
 						 	<a type="button" class="btn btn-light" href="#"
 						 	onclick="enviarOrden(this)"	id="btnEnviarOrden_${orderOd.count}"

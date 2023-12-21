@@ -20,7 +20,6 @@
 		<table id="enviosEjecutandose" class="display" style="width:100%">
 			<thead>
 				<tr>
-					<th data-priority="1">#</th>
 					<th hidden='true'>idOrdenCarga</th>					
 					<th data-priority="1"># Orden</th>
 					<th data-priority="1">Fecha</th>

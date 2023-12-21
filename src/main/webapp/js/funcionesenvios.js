@@ -24,7 +24,7 @@ var tipoABM = document.getElementById('tipoABM');
 var nroEnvio = document.getElementById('nroEnvio');
 var fechaEnvio = document.getElementById('fechaEnvio');
 var cardDetDespacho = document.getElementById('cardDetDespacho');
-var contFilaEnEjecucion = 1;
+let contFilaEnEjecucion = 1;
 var contFilaEjecutadas = 1;
 var contFila=1;
 var userName = document.getElementById("userName").value
@@ -908,6 +908,68 @@ function seGraba(){
 }
 
 
+
+/**
+ * FUNCION QUE REALIZA EL BORRADO DE LA ORDEN 
+ */
+
+function borrarOrdenDespacho(btn){
+	
+	//"${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=DELETE&usuario=<%=usuariologin.getIdUsuario() %>&id=${OrdenesEnvio.idordencarga}"
+	let indice = btn.id.split("_");
+	let ind = indice[1];
+	
+	let idOrdenDespacho = document.getElementById('idOrdenCarga_' + ind).innerText;
+	let nroDespacho = document.getElementById('nroOrden_' + ind).innerText;
+	
+	
+	const swalWithBootstrapButtons = Swal.mixin({
+	  	customClass: {
+	    	confirmButton: 'btn btn-success',
+	    	cancelButton: 'btn btn-danger'
+	  	},
+	  	buttonsStyling: false
+	})
+
+	swalWithBootstrapButtons.fire({
+	  title: 'Eliminar el despacho? ', 
+	  text: nroDespacho,
+	  icon: 'question',
+	  showCancelButton: true,
+	  confirmButtonText: 'Si, Eliminarlo!',
+	  cancelButtonText: 'No, aun no!',
+	  reverseButtons: true
+	}).then(async (result) => {
+	  if (result.isConfirmed) {
+		
+		let cadenaFetchEnvio =  '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=DELETE&usuario=' + mnuIdUser + '&id=' + idOrdenDespacho ; 
+		  response = await fetch(cadenaFetchEnvio);
+		  dato = await response.json();
+			 
+		 if(dato){
+			 
+			 swalWithBootstrapButtons.fire(
+	      		'Eliminado!',
+	      		'El envio ya fue eliminado.',	      
+	   		 )	   		 
+	   		 location.reload();
+	   		 
+		 } else{
+			/* Read more about handling dismissals below */
+	    	result.dismiss === Swal.DismissReason.cancel
+			 
+		 }
+		 
+	  } else 
+	   {
+	    swalWithBootstrapButtons.fire(
+	      'Cancelado',
+	      'El Envio aun no esta disponible'
+	    )
+	  }
+	 
+})
+}
 
 
 

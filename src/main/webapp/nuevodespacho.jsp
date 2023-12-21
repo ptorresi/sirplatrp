@@ -384,8 +384,7 @@
 		  				<% if(request.getAttribute("nuevoDespachoTipoABM")=="R"){ %>
 							disabled
 						<%} %>
-	  				><i class="fa-solid fa-cart-flatbed"></i></button>
-	  				<button class="btn btn-primary me-md-1" type="button" onclick="exportToExcel()"><i class="fa-solid fa-table"></i></button>
+	  				><i class="fa-solid fa-cart-flatbed"></i></button>	  				
 					<button class="btn btn-primary me-md-1" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalNota"><i class="fa-solid fa-note-sticky"></i></button>
 			
 				</div>

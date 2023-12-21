@@ -100,7 +100,7 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 						ServicioOrdenesDespacho.editarDespachoEnEjecucion(req,resp,usuarioLogin);
 						break;					
 					case "DELETE": //Elimina el despacho
-						ServicioOrdenesDespacho.borrarDespacho(req,resp,usuarioLogin);
+						Tools.JsonGenerator(resp, ServicioOrdenesDespacho.borrarDespacho(req,resp,usuarioLogin));
 						break;
 					case "CARGARORDENCABECERA": //Access Point que carga la cabecera del envio en la edicion y en la recepcion.
 						OrdenCarga ordenCarga = new OrdenCarga();
@@ -162,8 +162,8 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 						
 						break;
 					
-					
-						
+					case "EXPORTAR": //Access Point para exportar a excel 
+						ServicioOrdenesDespacho.exportarDespacho(req,resp,usuarioLogin);
 					}
 					
 				}

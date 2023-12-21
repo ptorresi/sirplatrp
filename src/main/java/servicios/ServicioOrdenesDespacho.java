@@ -40,6 +40,7 @@ import entities.*;
 import entities.beans.BeanBultosDespacho;
 import entities.beans.BeanBultosRecepcion;
 import entities.beans.BeanServicio;
+import tools.ExcelTools;
 import tools.Tools;
 
 public class ServicioOrdenesDespacho implements Serializable {
@@ -1298,6 +1299,32 @@ public class ServicioOrdenesDespacho implements Serializable {
 			throw new Exception("Error al intentar graar el dao");
 		}
 		
+		
+		
+	}
+
+
+	public static void exportarDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		
+		OrdenCarga ordenCarga = new OrdenCarga();
+		OrdenCargaDAO ocD = new OrdenCargaDAO();
+		Chofer chofer = new Chofer();
+		ChoferDAO chD = new ChoferDAO();
+		try {
+			String idOrden = req.getParameter("id");
+			ordenCarga.setIdordencarga(idOrden);		
+			ordenCarga = (OrdenCarga) ocD.CargarClase(ordenCarga,usuarioLogin);
+			
+			chofer.setIdChoferes(ordenCarga.getIdchofer());
+			chofer=(Chofer) chD.CargarClase(chofer, usuarioLogin);
+			
+			ExcelTools excelTools = new ExcelTools();
+			excelTools.CrearCartaPorte(req, resp, ordenCarga, chofer, usuarioLogin);
+			
+		} catch (SQLException | IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		
 		
 	}
