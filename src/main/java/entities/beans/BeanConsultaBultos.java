@@ -41,7 +41,142 @@ public class BeanConsultaBultos implements Serializable {
     private String idServicioDetServicioDet;
     private String idServicioServicioDet;
     private String idEmpresa;
+    private String origen;
+    private String usuarioServicio;
+    private String estadoEnvio;
+    private String usuarioRecepcion;
+    private Date fecharecepcion;  // Asumiendo que tu variable es de tipo Date, ajusta si es de otro tipo    
+    private Double volumenBulto;
+    private Integer cantidadBulto;
+    private String chofer;
+    private String patenteSemi;
+    private String nroBien;
 
+    private Date fechaEntrega;
+    private String recibio;
+    private String tipoDoc;
+    private String dni;
+    private String codUbRecepcion;
+    
+    public String getcodUbRecepcion() {
+        return codUbRecepcion;
+    }
+
+    // Setter para tipoDoc
+    public void setcodUbRecepcion(String codUbRecepcion) {
+        this.codUbRecepcion = codUbRecepcion;
+    }
+    
+
+    // Getter para fechaEntrega
+    public Date getFechaEntrega() {
+        return fechaEntrega;
+    }
+
+    // Setter para fechaEntrega
+    public void setFechaEntrega(Date fechaEntrega) {
+        this.fechaEntrega = fechaEntrega;
+    }
+
+    // Getter para recibio
+    public String getRecibio() {
+        return recibio;
+    }
+
+    // Setter para recibio
+    public void setRecibio(String recibio) {
+        this.recibio = recibio;
+    }
+
+    // Getter para tipoDoc
+    public String getTipoDoc() {
+        return tipoDoc;
+    }
+
+    // Setter para tipoDoc
+    public void setTipoDoc(String tipoDoc) {
+        this.tipoDoc = tipoDoc;
+    }
+
+    // Getter para dni
+    public String getDni() {
+        return dni;
+    }
+
+    // Setter para dni
+    public void setDni(String dni) {
+        this.dni = dni;
+    }
+    
+
+    // Getter para chofer
+    public String getChofer() {
+        return chofer;
+    }
+
+    // Setter para chofer
+    public void setChofer(String chofer) {
+        this.chofer = chofer;
+    }
+
+    // Getter para patenteSemi
+    public String getPatenteSemi() {
+        return patenteSemi;
+    }
+
+    // Setter para patenteSemi
+    public void setPatenteSemi(String patenteSemi) {
+        this.patenteSemi = patenteSemi;
+    }
+
+    // Getter para nroBien
+    public String getNroBien() {
+        return nroBien;
+    }
+
+    // Setter para nroBien
+    public void setNroBien(String nroBien) {
+        this.nroBien = nroBien;
+    }
+
+    public Integer getcantidadBulto() {
+        return cantidadBulto;
+    }
+
+    // Setter para fecharecepcion
+    public void setcantidadBulto(Integer cantidadBulto) {
+        this.cantidadBulto = cantidadBulto;
+    }
+    
+    
+    public Double getvolumenBulto() {
+        return volumenBulto;
+    }
+
+    // Setter para fecharecepcion
+    public void setvolumenBulto(Double volumenBulto) {
+        this.volumenBulto = volumenBulto;
+    }
+    
+    
+    // Getter para fecharecepcion
+    public Date getFecharecepcion() {
+        return fecharecepcion;
+    }
+
+    // Setter para fecharecepcion
+    public void setFecharecepcion(Date fecharecepcion) {
+        this.fecharecepcion = fecharecepcion;
+    }
+    // Getter para usuarioRecepcion
+    public String getUsuarioRecepcion() {
+        return usuarioRecepcion;
+    }
+
+    // Setter para usuarioRecepcion
+    public void setUsuarioRecepcion(String usuarioRecepcion) {
+        this.usuarioRecepcion = usuarioRecepcion;
+    }    
     public String getIdBulto() {
         return idBulto;
     }
@@ -313,7 +448,30 @@ public class BeanConsultaBultos implements Serializable {
     public void setIdEmpresa(String idEmpresa) {
         this.idEmpresa = idEmpresa;
     }
+    public String getOrigen() {
+        return origen;
+    }
 
+    public void setOrigen(String origen) {
+        this.origen = origen;
+    }
+    
+    public String getusuarioServicio() {
+    return usuarioServicio;
+    }
+    
+    public void setusuarioServicio(String usuarioServicio) {
+        this.usuarioServicio = usuarioServicio;
+    }
+    
+    public String getestadoEnvio() {
+        return estadoEnvio;
+        }
+        
+        public void setestadoEnvio(String estadoEnvio) {
+            this.estadoEnvio = estadoEnvio;
+        }
+    
     // Método toString
     @Override
     public String toString() {

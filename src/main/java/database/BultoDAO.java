@@ -217,11 +217,18 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 	private static final String SQL_CONSULTA_BASE_ESTADOS = "Select "
 			   + Colecciones.bultos.NOMBRE_TABLA + ".* ,"
 			   + Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.CODIGO_ORDENCARGA + ", " 
+			   			   + Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.NRO_BIEN + ", " 
 			   + Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.FECHA_APERTURA + ", "
 			   + Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.NOMBRE_CHOFER + ", "
 			   + Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.PATENTE + ", "
+			   			   + Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.PATENTE_SEMI + ", "
+			   + Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.ESTADO + " , "
 			   + Colecciones.OrdenCargaDet.NOMBRE_TABLA + ".* ,"
 			   + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.DESCRIPCIONENVIO + ", "
+			   			   + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.CANTIDAD + ", "
+			   			   			   			   + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.VOLUMEN + ", "
+			   			   			   			   			   			   + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.PESO + ", "
+
 			   + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.SEDESPACHO + ", "
 			   + Colecciones.servicio.NOMBRE_TABLA + ".* "
 			   + "FROM " + Colecciones.bultos.NOMBRE_TABLA 
@@ -280,6 +287,8 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 	private static final String BY_COD_SERVICIO = Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.NROSERVICIO + " = ? ";
 	private static final String BY_COD_DESPACHO = Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.CODIGO_ORDENCARGA + " = ? ";
 	private static final String BY_ID_BULTO_ESTADO =Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID + " LIKE ?";
+	private static final String BY_COD_SERVICIO_ESTADO = Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.NROSERVICIO + " LIKE ?";
+	private static final String BY_COD_DESPACHO_ESTADO = Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.CODIGO_ORDENCARGA + " LIKE ?";
 	
 	@Override
 	public Boolean AgregarDatos(Object o, Usuario usuario) throws SQLException {
@@ -1063,6 +1072,21 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 	    bulto.setIdServicioDetServicioDet(rs.getString(Colecciones.servicioDet.ID));
 	    bulto.setIdServicioServicioDet(rs.getString(Colecciones.servicio.ID));
 	    bulto.setIdEmpresa(rs.getString(Colecciones.bultos.ID_EMPRESA));
+	    bulto.setOrigen(rs.getString(Colecciones.servicio.DOMICILIOCLIENTEREMITE));
+	    bulto.setusuarioServicio(rs.getString(Colecciones.servicio.USERNAME));
+	    bulto.setUsuarioRecepcion(rs.getString(Colecciones.OrdenCargaDet.USUARIO_QUE_RECIBE));
+	    bulto.setFecharecepcion(rs.getDate(Colecciones.OrdenCargaDet.FECHA_RECEPCION));
+	    bulto.setestadoEnvio(rs.getString(Colecciones.OrdenCarga.ESTADO));
+	    bulto.setvolumenBulto(rs.getDouble(Colecciones.servicioDet.VOLUMEN));
+	    bulto.setcantidadBulto(rs.getInt(Colecciones.servicioDet.CANTIDAD));
+	    bulto.setChofer(rs.getString(Colecciones.OrdenCarga.NOMBRE_CHOFER));
+	    bulto.setPatenteSemi(rs.getString(Colecciones.OrdenCarga.PATENTE_SEMI));
+	    bulto.setNroBien(rs.getString(Colecciones.OrdenCarga.NRO_BIEN));
+	    bulto.setFechaEntrega(rs.getDate(Colecciones.OrdenCargaDet.FECHA_ENTREGA));
+	    bulto.setRecibio(rs.getString(Colecciones.OrdenCargaDet.PERSONA_RECIBO));
+	    bulto.setTipoDoc(rs.getString(Colecciones.OrdenCargaDet.TIPO_DOCUMENTO_RECIBO));
+	    bulto.setDni(rs.getString(Colecciones.OrdenCargaDet.DOCUMENTO_RECIBO));
+	    bulto.setcodUbRecepcion(rs.getString(Colecciones.OrdenCargaDet.CODIGO_UBICACION_RECEPCION));
 	}
 
 	
@@ -1083,10 +1107,10 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 	                strCadena = strCadena + " AND " + BY_ID_BULTO_ESTADO;
 	                break;
 	            case "servicio":
-	                strCadena = strCadena + " AND " + BY_COD_SERVICIO;
+	                strCadena = strCadena + " AND " + BY_COD_SERVICIO_ESTADO;
 	                break;
 	            case "ordendespacho":
-	                strCadena = strCadena + " AND " + BY_COD_DESPACHO;
+	                strCadena = strCadena + " AND " + BY_COD_DESPACHO_ESTADO;
 	                break;
 	        }
 
