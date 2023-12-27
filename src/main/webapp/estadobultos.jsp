@@ -155,6 +155,10 @@
                                     <h5 class="card-title">Volumen</h5>
                                     <p class="card-text"></p>
                                 </div>
+                                <div class="col">
+                                    <h5 class="card-title">Seguro</h5>
+                                    <p class="card-text"></p>
+                                </div>
                             </div>
                             
                         </div>
@@ -211,10 +215,7 @@
                         <div class="card-body">
                             <div class="row">
                                 
-                                <div class="col">
-                                    <h5 class="card-title">Usuario</h5>
-                                    <p class="card-text"></p>
-                                </div>
+                               
                             </div>
                             <div class="row">
                                 <div class="col">

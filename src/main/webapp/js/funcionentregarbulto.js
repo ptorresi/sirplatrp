@@ -1,8 +1,8 @@
 var entregas = [];
- function formatFecha(fecha) {
-        // Si la fecha es "ene. 1, 1900", devuelve "-"
-        return fecha === "ene. 1, 1900" ? "-" : fecha;
-    }
+function formatFecha(fecha) {
+    // Si la fecha es "ene. 1, 1900" o es el año 1900, devuelve "-"
+    return fecha === "ene. 1, 1900" || fecha.includes("1900") ? "-" : fecha;
+}
     
      function mapStatus(letter) {
         switch (letter.toLowerCase()) {
@@ -19,7 +19,7 @@ var entregas = [];
     
    function formatFechaa(fecha) {
     // Si la fecha es "ene. 1, 1900", devuelve "no"; de lo contrario, devuelve "si"
-    return fecha === "ene. 1, 1900" ? "no" : "si";
+    return fecha  === "ene. 1, 1900" || fecha.includes("1900") ? "no" : "si";
 } 
 var mnuIdUser = document.getElementById('idUser').value;
 function checkBulto(bultoId) {
@@ -159,16 +159,16 @@ $(document).ready(function() {
         $("#detalleContenido .card-text").eq(5).text(selectedItem.cantidadBulto);
         $("#detalleContenido .card-text").eq(6).text(selectedItem.valorDeclarado);
         $("#detalleContenido .card-text").eq(7).text(selectedItem.volumenBulto);
+                $("#detalleContenido .card-text").eq(8).text(selectedItem.montoSeguro);
 
-        $("#detalleContenido .card-text").eq(8).text(selectedItem.codigoOrdenCarga|| "-");
-        $("#detalleContenido .card-text").eq(9).text(selectedItem.fechaAperturaOrdenCarga|| "-");
-        $("#detalleContenido .card-text").eq(10).text(selectedItem.patenteOrdenCarga|| "-");
-        $("#detalleContenido .card-text").eq(11).text(selectedItem.nroBien|| "-");
-        $("#detalleContenido .card-text").eq(12).text(selectedItem.chofer|| "-");
-        $("#detalleContenido .card-text").eq(13).text(selectedItem.patenteSemi|| "-");
-    $("#detalleContenido .card-text").eq(14).text(mapStatus(selectedItem.estadoEnvio));
+        $("#detalleContenido .card-text").eq(9).text(selectedItem.codigoOrdenCarga|| "-");
+        $("#detalleContenido .card-text").eq(10).text(selectedItem.fechaAperturaOrdenCarga|| "-");
+        $("#detalleContenido .card-text").eq(11).text(selectedItem.patenteOrdenCarga|| "-");
+        $("#detalleContenido .card-text").eq(12).text(selectedItem.nroBien|| "-");
+        $("#detalleContenido .card-text").eq(13).text(selectedItem.chofer|| "-");
+        $("#detalleContenido .card-text").eq(14).text(selectedItem.patenteSemi|| "-");
+    $("#detalleContenido .card-text").eq(15).text(mapStatus(selectedItem.estadoEnvio));
 
-        $("#detalleContenido .card-text").eq(15).text(selectedItem.usuarioRecepcion|| "-");
         $("#detalleContenido .card-text").eq(16).text(formatFecha(selectedItem.fecharecepcion) || "-");
         $("#detalleContenido .card-text").eq(17).text(formatFechaa(selectedItem.fecharecepcion))
         $("#detalleContenido .card-text").eq(18).text(selectedItem.usuarioRecepcion|| "-");
