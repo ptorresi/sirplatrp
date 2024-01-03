@@ -40,7 +40,13 @@ public class sirplaTransporteServletClientes extends HttpServlet implements Seri
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		String accion = req.getParameter("accion");
-		String usuarioId = req.getParameter("usuario");
+		String usuarioId="";
+		if(req.getParameter("usuario")!=null) {
+			 usuarioId = req.getParameter("usuario");
+		}else {
+			usuarioId=req.getParameter("uId");
+		}
+		
 		
 		Usuario usuarioLogin = new Usuario();
 		UsuarioDAO uD = new UsuarioDAO();
@@ -78,15 +84,15 @@ public class sirplaTransporteServletClientes extends HttpServlet implements Seri
 			
 						
 			case "LISTARCLIENTESSERVICE":
-				String userId = req.getParameter("uid");
-				ServicioCliente.listarClientesPorEmpresa(req, resp, userId);
+				
+				ServicioCliente.listarClientesPorEmpresa(req, resp, usuarioId);
 				break;
 				
 			
 			case "BUSCARCLIENTESERVICE":
-				String uId = req.getParameter("uId");
+				
 				String searchValue = req.getParameter("srh");
-				ServicioCliente.buscarClienteLista(req, resp, uId, searchValue);
+				ServicioCliente.buscarClienteLista(req, resp, usuarioId, searchValue);
 				
 			break;
 			}
