@@ -133,7 +133,7 @@ $(document).ready(function() {
                 item.idBulto,
                 item.nroServicio,
                 item.fechaSolicitud,
-                item.codigoOrdenCarga,
+                item.codigoOrdenCarga === undefined ||  item.codigoOrdenCarga == null ? "" : item.codigoOrdenCarga,
                 item.domicilioClienteDestino,
                 item.origen,
             '<button class="btn btn-ver-detalle" data-bs-toggle="modal" data-bs-target="#detalleModall"><i class="fa-solid fa-list-ol"></i></button>'

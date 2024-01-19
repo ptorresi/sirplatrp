@@ -525,6 +525,7 @@ const accederAcamposParaGuardar = () => {
 		"bultos": Number(txtCantidadBultos),
 		"descripcion": txtDescripcionEnvio,
 		"total": Number(txtTotal.value),
+		"totalcompleto":Number(txtTotal.value) * Number(txtCantidadBultos),
 		"tmag": tm,
 		"idlistapeso":idListaSelectPeso,
 		"idlistavalor":idListaSelectValor,
@@ -589,6 +590,9 @@ function armarListaDetallePedido(memo) {
 		nuevaFila.appendChild(nuevaCantidadBultos)
 
 		// Columna Descripcion
+		var preciocompletobien = item.totalcompleto
+		
+		console.log(preciocompletobien)
 
 		let nuevaDescripcion = document.createElement("td")
 		let nuevoTextDesc = document.createTextNode(item.descripcion)
@@ -773,31 +777,42 @@ txtIva.addEventListener("change", calcTot);
  let txtCantidadBultos = document.getElementById("txtCantidadBultos")
  txtCantidadBultos.addEventListener("change", calcTot);
 
-
 const calcularTotalPantalla = () => {
-  let montoParaCalculoPantalla = document.getElementById("txtTotalServicio").value;
-  let txtTotalCobrar = document.getElementById("txtTotalCobrar");
-  let txtDescuento = document.getElementById("txtDescuentoPantalla").value;
-  let txtMontoDescuento = document.getElementById("txtMontoDescuentoPantalla");
-  let txtSeguro = document.getElementById("txtSeguroPantalla").value;
-  let txtMontoSeguro = document.getElementById("txtMontoSeguroPantalla");
-  let txtIva = document.getElementById("txtIvaPantalla").value;
-  let txtMontoIva = document.getElementById("txtMontoIvaPantalla");
+    let montoParaCalculoPantalla = document.getElementById("txtTotalServicio").value;
+    let txtTotalCobrar = document.getElementById("txtTotalCobrar");
+    let txtDescuento = document.getElementById("txtDescuentoPantalla").value;
+    let txtMontoDescuento = document.getElementById("txtMontoDescuentoPantalla");
+    let txtSeguro = document.getElementById("txtSeguroPantalla").value;
+    let txtMontoSeguro = document.getElementById("txtMontoSeguroPantalla");
+    let txtIva = document.getElementById("txtIvaPantalla").value;
+    let txtMontoIva = document.getElementById("txtMontoIvaPantalla");
 
-  //t3 llamo q se corto
-  let cuentaDesc = (montoParaCalculoPantalla * txtDescuento / 100);
-  let cuentaSeg = (montoParaCalculoPantalla * txtSeguro / 100);
-  let cuentaIva = (montoParaCalculoPantalla * txtIva / 100);
+    // Cálculos originales
+    
+    //cuando pongamos la configuracion correctamente, habra que reemplazar totalcompletomemorias por final total y asi.
+    let cuentaDesc = (montoParaCalculoPantalla * txtDescuento / 100);
+    let cuentaSeg = (montoParaCalculoPantalla * txtSeguro / 100);
+    let cuentaIva = (montoParaCalculoPantalla * txtIva / 100);
 
-  txtMontoSeguro.value = cuentaSeg.toFixed(2);
-  txtMontoDescuento.value = cuentaDesc.toFixed(2);
-  txtMontoIva.value = cuentaIva.toFixed(2);
+    txtMontoSeguro.value = cuentaSeg.toFixed(2);
+    txtMontoDescuento.value = cuentaDesc.toFixed(2);
+    txtMontoIva.value = cuentaIva.toFixed(2);
 
-  let finalTotal = (montoParaCalculoPantalla - cuentaDesc + cuentaSeg + cuentaIva);
-  txtTotalCobrar.value = finalTotal.toFixed(2);
+    let finalTotal = (montoParaCalculoPantalla - cuentaDesc + cuentaSeg + cuentaIva);
+    txtTotalCobrar.value = finalTotal.toFixed(2);
+
+    let totalCompletoMemorias = 0;
+
+    for (let i = 0; i < memorias.length; i++) {
+        totalCompletoMemorias += memorias[i].totalcompleto;
+    }
+
+    console.log("Total Completo Memorias:", totalCompletoMemorias);
+
+    // Actualizar el valor de 'txtTotalCobrar' con la suma total de 'totalcompleto'
+    txtTotalCobrar.value = (totalCompletoMemorias).toFixed(2);
 };
 
-// Obtener los elementos relevantes
 const txtTotalServicio = document.getElementById("txtTotalServicio");
 const txtDescuentoPantalla = document.getElementById("txtDescuentoPantalla");
 const txtSeguroPantalla = document.getElementById("txtSeguroPantalla");
@@ -808,6 +823,7 @@ txtTotalServicio.onchange = calcularTotalPantalla;
 txtDescuentoPantalla.onchange = calcularTotalPantalla;
 txtSeguroPantalla.onchange = calcularTotalPantalla;
 txtIvaPantalla.onchange = calcularTotalPantalla;
+
 
 
 const ocultarModificacion = () => {
@@ -1331,6 +1347,10 @@ console.log(alf)
   console.log(datosDesdeServidorr) 
   
   
-  
+
+
+// Puedes usar 'totalFinal' como desees en tu aplicación
+
+    
 
     
