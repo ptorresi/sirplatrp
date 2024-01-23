@@ -85,10 +85,11 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 					+ Colecciones.servicioDet.PRECIO_POR_VALOR  + " , "  // "preciovalor";
 					+ Colecciones.servicioDet.MONTOIVA + " , " 
 					+ Colecciones.servicioDet.PORCENTAJEIVA + " , " 
-					+ Colecciones.servicioDet.MONTOMANUAL
+					+ Colecciones.servicioDet.MONTOMANUAL + " , "
+					+ Colecciones.servicioDet.ES_FRAGIL
 					+ " ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, "
 					+ "?, ?, ?, ?, ?, ?, ?, ?, ?, ?,"
-					+ " ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )";
+					+ " ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )";
 
 	private static final String SQL_UPDATE = 
 		    "UPDATE " + Colecciones.servicioDet.NOMBRE_TABLA + 
@@ -123,7 +124,8 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		    Colecciones.servicioDet.PRECIO_POR_VALOR  + " = ?, " +
 		    Colecciones.servicioDet.MONTOMANUAL + " = ?, " +
 		    Colecciones.servicioDet.PORCENTAJEIVA + " = ?, " +
-		    Colecciones.servicioDet.MONTOIVA + " = ? " +
+		    Colecciones.servicioDet.MONTOIVA + " = ?, " +
+		    Colecciones.servicioDet.ES_FRAGIL + " = ? " +
 		    "WHERE " + Colecciones.servicioDet.ID + " = ?";
 
 	private static final String SQL_DELETE = 
@@ -180,6 +182,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		ps.setDouble(30, servicioDet.getMontoiva());
 		ps.setDouble(31, servicioDet.getPorcentajeiva());
 		ps.setDouble(32, servicioDet.getPreciomanual());
+		ps.setInt(33, servicioDet.getEsFragil());
 		registrosAfectados = ps.executeUpdate();
 		
 		if(registrosAfectados>0) {
@@ -282,6 +285,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		ps.setDouble(30, servicioDet.getPorcentajeiva());
 		ps.setDouble(31, servicioDet.getMontoiva());
 		ps.setString(32, servicioDet.getIdServDet());
+		ps.setInt(33, servicioDet.getEsFragil());
 		
 		registrosAfectados = ps.executeUpdate();
 		
@@ -343,8 +347,9 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 //		//si existe una conexxion transaccional 
 		cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);	
 //		
-		ps = cnn.prepareStatement(SQL_DELETE_BASE + " WHERE " + BY_IDSERVICIO);
+		ps = cnn.prepareStatement(SQL_DELETE_BASE + " WHERE " + BY_IDSERVICIO + " AND " + BY_IDEMPRESA );
 		ps.setString(1, servicio.getIdServicio());
+		ps.setString(2,servicio.getUser().getEmpresa().getIdEmpresa());
 ////		revisarlineacodigoarriba
 		registrosAfectados = ps.executeUpdate();
 //		
@@ -551,6 +556,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		sd.setMontoiva(rs.getDouble(Colecciones.servicioDet.MONTOIVA));
 		sd.setPorcentajeiva(rs.getDouble(Colecciones.servicioDet.PORCENTAJEIVA));
 		sd.setPreciomanual(rs.getDouble(Colecciones.servicioDet.MONTOMANUAL));
+		sd.setEsFragil(rs.getInt(Colecciones.servicioDet.ES_FRAGIL));
 	}
 ///pruebo si sube este archivo
 }

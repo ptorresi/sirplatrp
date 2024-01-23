@@ -867,6 +867,24 @@ private static final long serialVersionUID = 1L;
 	
 
 }
+
+
+
+
+public static void RetornarLista(HttpServletRequest req, HttpServletResponse resp, String idLista,
+		Usuario usuarioLogin) throws Exception {
+	
+	ListaPrecio lp=new ListaPrecio();
+	ListaPrecioDAO lpD = new ListaPrecioDAO();
+	
+	lp.setIdListaPrecio(idLista);
+	
+	
+	lp=(ListaPrecio) lpD.CargarClase(lp, usuarioLogin);
+	log.debug("Lista de Precio Cargado: " + lp.toString());
+	
+	Tools.JsonGenerator(resp, lp);
+}
 	
 }
 

@@ -740,8 +740,8 @@ flexRadioDefault1.addEventListener('click', function(e) {
 				case '2': //peso
 					auxTexto="Peso"
 				break;
-				case '3': //tamaño
-					auxTexto="Tamaño"
+				case '3': //Valor
+					auxTexto="Valor"
 				break;
 				default:
 					auxTexto="Peso"

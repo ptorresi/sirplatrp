@@ -12,7 +12,9 @@
 				<form id="frmFichaListaPrecioDet"
 					
 					method="post">
-					<input type="hidden" id="tipoAbm"/>
+ 					
+					<input type="hidden" name="tipoAbmModalDetalleServ" id="tipoAbmModalDetalleServ" />
+					<input type="hidden" name="posArray" id="posArray" />
 					<div class="row">
 						<div class="col-md-12">
 							<label for="txtDescripcionEnvio" class="form-label">Descripcion
@@ -236,11 +238,9 @@
 
 							<button type="button" class="btn btn-primary"
 								id="submitDetalleService" 
-								>Guardar</button>
+								>Aceptar</button>
 
-							<button type="button" class="btn btn-primary"
-								id="modificarListaPrecioDetalle" data-bs-dismiss="modal">
-								Modificar</button>
+							
 
 
 

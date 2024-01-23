@@ -133,7 +133,8 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 				
 			case "PRECIOACTIVO":
 				
-				Double valorRef = Double.parseDouble(req.getParameter("val"));
+				String strValor = req.getParameter("val");
+				Double valorRef = Double.parseDouble(strValor);
 				String valorMagnitud = req.getParameter("mgn");
 				String idEmp = req.getParameter("iEm");
 				Boolean esFrg = req.getParameter("frg").equals("1")?true:false;
@@ -153,7 +154,15 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 				printWriterPrecioActivo.write(jsonPrecioActivo);
 				printWriterPrecioActivo.close();	
 				
-		}}
+			case "SELECTDETAIL":
+				String idDetalleLista = req.getParameter("idDetail");
+				try {
+					ServicioListaPrecio.RetornarLista(req,resp, idDetalleLista, usuarioLogin);
+				} catch (Exception e) {
+					log.error("Error al cargar los datos de la lista de precio " + e.getMessage() + " " + e.getCause());
+				}
+			
+			}}
 		
 	}
 

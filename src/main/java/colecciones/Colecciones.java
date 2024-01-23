@@ -130,6 +130,7 @@ public class Colecciones implements Serializable {
 		public static final String PRECIO_POR_VOLUMEN = "preciovol";
 		public static final String PRECIO_POR_VALOR = "preciovalor";
 		public static final String CANTIDAD_BULTOS = "cantbultos";
+		public static final String ES_FRAGIL = "esfragil";
 
 	}
 	//TODO Hacer Coleccion para listaPreciosDetalle
