@@ -792,7 +792,7 @@ const calcTot = () => {
     let txtMontoDescuento = document.getElementById("txtMontoDescuento");
     let txtSeguro = document.getElementById("txtSeguro").value;
     let txtMontoSeguro = document.getElementById("txtMontoSeguro");
-    let txtCantidadBultos = document.getElementById("txtCantidadBultos").value;
+    //let txtCantidadBultos = document.getElementById("txtCantidadBultos").value;
     let txtIva = document.getElementById("txtIva").value;
     let txtMontoIva = document.getElementById("txtMontoIva");
     let txtVDeclarado = document.getElementById("txtVDeclarado").value
@@ -810,7 +810,7 @@ const calcTot = () => {
     txtMontoSeguro.value = cuentaSeg;
     txtMontoDescuento.value = cuentaDesc;
     txtMontoIva.value = cuentaIva;
-    txtTotal.value = (montoParaCalculo - cuentaDesc + cuentaSeg + cuentaIva) * txtCantidadBultos;
+    txtTotal.value = (montoParaCalculo - cuentaDesc + cuentaSeg + cuentaIva) ;
     calcularTotalPantalla()
     
 };
@@ -857,7 +857,7 @@ const calcularTotalPantalla = () => {
     let totalCompletoMemorias = 0;
 
     for (let i = 0; i < memorias.length; i++) {
-        totalCompletoMemorias += memorias[i].totalcompleto;
+        totalCompletoMemorias += memorias[i].bultos * memorias[i].total;
     }
 
     console.log("Total Completo Memorias:", totalCompletoMemorias);
@@ -975,6 +975,7 @@ const reemplazarEnMemoriaService = () =>{
 		memorias[i].bultos= Number(txtCantidadBultos.value),
 		memorias[i].descripcion= txtDescripcionEnvio.value,
 		memorias[i].total= Number(txtTotal.value),
+		memorias[i].totalcompleto = memorias[i].bultos * memorias[i].total;
 		memorias[i].tmag= tm,
 		memorias[i].idlistapeso=idListaSelectPeso,
 		memorias[i].idlistavalor=idListaSelectValor,
@@ -1578,6 +1579,7 @@ function alCargar() {
         obj["descripcion"] = obj["descripcionenvio"];
         delete obj["descripcionenvio"];
       }
+      
        if ("referencia" in obj) {
         obj["tmag"] = obj["referencia"];
         delete obj["referencia"];
