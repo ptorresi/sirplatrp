@@ -467,6 +467,17 @@ function seleccionarPrecio() {
 					tm = "Valor";
 
 	}
+	
+	if(document.getElementById('checkManual').checked){
+		montoParaCalculo = Number(document.getElementById('txtCobrarMan').value);
+			txtTotal.value = montoParaCalculo;
+			idListaSeleccionada='MANUAL';
+			
+			tm="Manual";
+	}
+	
+	calcTot();
+	
 
 }
 
@@ -500,7 +511,7 @@ function blanquearDatosDetalle(){
 	let txtTotal = document.getElementById("txtTotal").value = ""
 	let txtIva = document.getElementById("txtIva").value=0
 	let txtMontoIva = document.getElementById("txtMontoIva").value=0
-	 document.getElementById('txtCobrarMan').value=0
+	document.getElementById('txtCobrarMan').value=0
 	
 }
 
@@ -519,8 +530,9 @@ const accederAcamposParaGuardar = () => {
 	let txtMontoSeguro = document.getElementById('txtMontoSeguro').value;
 	let txtDescuento =  document.getElementById('txtDescuento').value;
 	let txtMontoDescuento =  document.getElementById('txtMontoDescuento').value;
-	let txtMontoIva = document.getElementById("txtMontoIva").value
-	let txtIva = document.getElementById("txtIva").value
+	let txtMontoIva = document.getElementById("txtMontoIva").value;
+	let txtIva = document.getElementById("txtIva").value;
+	let txtPrecioManual = document.getElementById("txtCobrarMan").value;
 	let chkesFragil = document.getElementById("txtEsFragil").checked ? 1 : 0;
 	//	let carro = {
 	// "color": "rojo",
@@ -562,6 +574,7 @@ const accederAcamposParaGuardar = () => {
 		"preciopeso":txtCobrarPeso.options[txtCobrarPeso.selectedIndex].text,
 		"preciovol":txtCobrarVol.options[txtCobrarVol.selectedIndex].text,
 		"preciovalor":txtCobrarValor.options[txtCobrarValor.selectedIndex].text,
+		"preciomanual":txtPrecioManual,
 		"esFragil": chkesFragil	
 		
 	}
@@ -947,6 +960,7 @@ const reemplazarEnMemoriaService = () =>{
   	let txtTotal = document.getElementById("txtTotal");
   	let txtIva = document.getElementById("txtIva");
   	let txtMontoIva = document.getElementById("txtMontoIva");
+  	
   	let chkesFragil = document.getElementById("txtEsFragil").checked ? 1 : 0;
   	
   	let i=auxPosArray;
@@ -986,6 +1000,7 @@ const reemplazarEnMemoriaService = () =>{
 		memorias[i].preciopeso=txtCobrarPeso.options[txtCobrarPeso.selectedIndex].text,
 		memorias[i].preciovol=txtCobrarVol.options[txtCobrarVol.selectedIndex].text,
 		memorias[i].preciovalor=txtCobrarValor.options[txtCobrarValor.selectedIndex].text,
+		memorias[i].preciomanual = selectCobrarManual.value;
 		memorias[i].esFragil= chkesFragil	
    
    	
@@ -1165,17 +1180,16 @@ function asignarValoresDeMemoria(i){
   	let txtIva = document.getElementById("txtIva");
   	let txtMontoIva = document.getElementById("txtMontoIva");
   	
-  	
  	auxPosArray=i;
    	
    	//Aqui deberia cargar los valores actuales que tiene.
    	let optionElementPeso = document.createElement('option');
-   		optionElementPeso.value=memorias[i].preciopeso;
-	   	optionElementPeso.text =memorias[i].preciopeso; 
+   	optionElementPeso.value=memorias[i].preciopeso;
+	optionElementPeso.text =memorias[i].preciopeso; 
 //   	
-	   	selectCobrarPeso.appendChild(optionElementPeso);
-	   	idListaSelectPeso = memorias[i].idlistapeso;
-	   	escribirHelperListaPreciosById(helperListaPeso, memorias[i].idlistapeso );
+	selectCobrarPeso.appendChild(optionElementPeso);
+	idListaSelectPeso = memorias[i].idlistapeso;
+	escribirHelperListaPreciosById(helperListaPeso, memorias[i].idlistapeso );
 //   	
    	let optionElementValor = document.createElement('option');
 	 	optionElementValor.value=memorias[i].preciovalor;
@@ -1193,16 +1207,8 @@ function asignarValoresDeMemoria(i){
  	  	idListaSelectVolumen = memorias[i].idlistavol
  	  	escribirHelperListaPreciosById(helperListaVolumen, memorias[i].idlistavol);
    	
-   	//selectCobrarManual.textContent=memorias[i].
-//   	const optionElement = document.createElement('option');
-//	optionElement.textContent = memorias[i].preciopeso;
-//				optionElement.value = i++;
-//
-//				datoNombreListaVal.push(item.nombreLista);
-//				datoFechaListaVal.push(item.fechaCreacion);
-//				datoIdListaVal.push(item.idLista)
-//				
-//				txtCobrarValor.appendChild(optionElement);
+   		selectCobrarManual.value=memorias[i].preciomanual;
+
   	
   	txtDescripcionEnvio.value = memorias[i].descripcion;
   	txtCantidad.value = memorias[i].cantidad;
@@ -1217,43 +1223,35 @@ function asignarValoresDeMemoria(i){
   	
   	idListaSeleccionada = memorias[i].idListaPrecio;
   	
-  	if(idListaSeleccionada==memorias[i].idlistapeso){
-		 let chkPeso = document.getElementById('checkPeso');
-		  if(chkPeso){
-			chkPeso.checked = true;
-		  }
-		  
-	  }else if (idListaSeleccionada == memorias[i].idlistavalor){
-		  let chkValor = document.getElementById('checkValor');
-		  if(chkValor){
-			 chkValor.checked = true;
-		  }
-	  }else if (idListaSeleccionada == memorias[i].idlistavol){
-		  let chkVolumen = document.getElementById('checkVolumen');
-		  if(chkVolumen){
-			 chkVolumen.checked = true;
-		  }
-	  }else{
-		  
-		 /**
-		  * ACTIVAR ESTO CUANDO SE HAGA LA MODIFICACION DE GUARDADO DEL VALOR MANUAL
-		  * EN EL DETALLE
-		  * 
-		  * if (memorias[i].montoManual > 0){
-		  * let chkManual = document.getElementById('checkManual');
+  	
+  	
+  	if(idListaSeleccionada=="MANUAL"){
+		  if (memorias[i].preciomanual > 0){
+		   let chkManual = document.getElementById('checkManual');
 				  if(chkManual){
-				  	if(! isCheckedManual){
-						  isCheckedManual = chkmanual.checked;
-					  }
+					chkManual.checked = true;
 				}
 			 }
-		  * 
-		  * 
-		  * 
-		  *  */ 
-		  
-		//  
-	  } 
+	  } else {
+  	
+	  	if(idListaSeleccionada==memorias[i].idlistapeso){
+			 let chkPeso = document.getElementById('checkPeso');
+			  if(chkPeso){
+				chkPeso.checked = true;
+			  }
+			  
+		  }else if (idListaSeleccionada == memorias[i].idlistavalor){
+			  let chkValor = document.getElementById('checkValor');
+			  if(chkValor){
+				 chkValor.checked = true;
+			  }
+		  }else if (idListaSeleccionada == memorias[i].idlistavol){
+			  let chkVolumen = document.getElementById('checkVolumen');
+			  if(chkVolumen){
+				 chkVolumen.checked = true;
+			  }
+		  }
+	  }
 	  
 	  seleccionarPrecio();
 	  
@@ -1387,7 +1385,7 @@ async function altaNuevoServicio(){
 				det.preciovol = element.preciovol;
 				det.preciovalor = element.preciovalor;
 				det.cantbultos = element.bultos;
-				det.preciomanual = 1;
+				det.preciomanual = element.preciomanual;
 				det.esfragil = element.esFragil;
 				//			} else {
 				//				det.idServDet = element.idServDet;
@@ -1521,7 +1519,7 @@ async function altaNuevoServicio(){
 				det.preciovol = element.preciovol;
 				det.preciovalor = element.preciovalor;
 				det.cantbultos = element.bultos;
-				det.preciomanual = 1
+				det.preciomanual = element.preciomanual;
 				det.esfragil = element.esFragil;
 				NuevoDet.push(det); // Agregamos el objeto det al array NuevoDet
 			});
@@ -1601,6 +1599,7 @@ function alCargar() {
         obj["preciovol"] = obj["precioVol"];
         delete obj["precioVol"];
       }
+      
       
        if ("idListaPeso" in obj) {
         obj["idlistapeso"] = obj["idListaPeso"];

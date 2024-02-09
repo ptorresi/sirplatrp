@@ -167,7 +167,7 @@
 								<div class="form-check form-switch"
 									style="margin-left: 10px; margin-top: 1px;">
 									<input class="form-check-input" type="radio" name="checkk"
-										id="checkManual">
+										id="checkManual" onclick="seleccionarPrecio()">
 								</div>
 							</div>
 							
