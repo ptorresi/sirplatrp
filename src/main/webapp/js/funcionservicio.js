@@ -1655,18 +1655,7 @@ const guardarnotaModificacion = () =>{
 	}
 }
 
-// let listaCabServ = document.getElementById('listaCabeceraSer').value;
-// 
-// let listaDetServReemplazadaa = listaCabServ.replace(/'/g, "\"");
-//
-//    // Parsear el JSON reemplazado en un array de objetos JavaScript
-//  let datosDesdeServidorr = JSON.parse(listaDetServReemplazadaa);
-//  console.log(datosDesdeServidorr) 
-  
-  
 
-
-// Puedes usar 'totalFinal' como desees en tu aplicación
 
     
 
