@@ -87,19 +87,7 @@ function cargarDataClientes(obj,data){
 		obj.pais = data['pais'];
 		obj.ubicacion = data['ubicacion'];
 		obj.usuario = data['usuario'];
-//	} else {
-//		if(tipoBusqueda=="O"){
-//			
-//			document.getElementById('idmodOr').value = data['idCliente'];
-//			document.getElementById('nombremodOr').value = data['nombre'];
-//			
-//		}else{
-//			document.getelmentById('idmodDes').value = data['idCliente'];
-//			document.getElementById('nombremodDes').value = data['nombre'];
-//		}
-//		
-//
-//	}
+
 }
 }
 //Funcion que recibe la llamada del datatable. El paramaetro data es todo 
