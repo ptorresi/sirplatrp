@@ -13,6 +13,7 @@ import javax.servlet.http.HttpSession;
 
 import org.apache.log4j.Logger;
 
+import database.Conex;
 import database.UsuarioDAO;
 import entities.Usuario;
 import servicios.ServicioLogin;
@@ -45,6 +46,8 @@ public class sirplaTransporteServletLogin extends HttpServlet {
 		String empresa = req.getParameter("empresas");
 		
 		log.debug("Validando Usuarios");
+		
+		Conex.inicializarPool();
 		
 		if (accion != null) {
 			if(accion.equals("validar")) {
