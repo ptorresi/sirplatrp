@@ -1,3 +1,4 @@
+	let contFila = 1;
 	var auxIdListaPrecio = document.getElementById('idListaPrecioListaPrincipal');
 	let inputPorcentaje = document.getElementById("inputPorcentaje")
 	let inputMonto = document.getElementById("inputMonto")
@@ -6,6 +7,9 @@
 	var campoConfirmacion = document.getElementById('campoConfirmacion')
 	let precio = document.getElementById('txtPrecio').value;
 	console.log(precio)
+	
+	let auxData = [];
+	let auxDataClon = [];
 	
 	var usuarioLogin = document.getElementById('idUser').value;
 	let flexRadioDefault2 = document.getElementById("flexRadioDefault2")
@@ -61,13 +65,13 @@ flexRadioDefault1.addEventListener('click', function(e) {
 	
 	let montoNum = inputMonto.value
 	let porcNum = inputPorcentaje.value
-	let indiceLlamador = document.getElementById('mactlpIndice');
-	let btnQueMeInteresa = document.getElementById('btnMostrarDetalle_' + indiceLlamador.value);
-	
+//	let indiceLlamador = document.getElementById('mactlpIndice');
+//	let btnQueMeInteresa = document.getElementById('btnMostrarDetalle_' + indiceLlamador.value);
+//	
 	
 	let cadena = '';
 	let obj ={
-		id:idListaPrecio.value,
+		id:auxData.idListaPrecio,
 		t:"",
 		v:0
 	}
@@ -86,7 +90,7 @@ flexRadioDefault1.addEventListener('click', function(e) {
 	
 	if(cadena!=""){
 		let jsonObj = {
-			"id": `${idListaPrecio.value}`,
+			"id": `${auxData.idListaPrecio}`,
 			"t":  `${obj.t}`,
 			"v":  `${obj.v}`
 		}
@@ -95,7 +99,7 @@ flexRadioDefault1.addEventListener('click', function(e) {
 		dato = await respuesta.json(obj);
 		if(dato){ 
 			
-			mostrarDetalleLista(btnQueMeInteresa,usuarioLogin);
+			mostrarDetalleLista(auxData,usuarioLogin);
 			
 		}
 		
@@ -103,6 +107,26 @@ flexRadioDefault1.addEventListener('click', function(e) {
 	
 	
 })
+
+
+	function formatearFecha(fecha){
+		const fechaObj = new Date(fecha);
+		
+		if(isNaN(fechaObj)){
+			log.error("Fecha no valida " + fecha);
+			return null;
+		}
+		
+		// Obtiene los componentes de la fecha
+	    const anio = fechaObj.getFullYear();
+	    const mes = (fechaObj.getMonth() + 1).toString().padStart(2, '0');
+	    const dia = fechaObj.getDate().toString().padStart(2, '0');
+	
+	    // Construye la fecha en el formato deseado
+	    const fechaFormateada = `${anio}-${mes}-${dia}`;
+	    return fechaFormateada;
+		
+	}
 
 	
 
@@ -185,19 +209,16 @@ flexRadioDefault1.addEventListener('click', function(e) {
 	
 
 	//Funcion que llama al modal de lista de precio cabecera en formato edicion
-	function mostrarListaPrecioCabecera(btn)	{
-		let indice = btn.id.split("_");
-		let i = indice[1];
+	function mostrarListaPrecioCabecera(data)	{
 		
 
-
-		let idListaPrecioCab = document.getElementById('idListaPrecio_'+i).innerText; 
-		let nombreLista= document.getElementById('nombrelista_'+i).innerText;
-		let fechaCreacionLista= document.getElementById('fechaCreacion_'+i).innerText;
-		let estadoLista= document.getElementById('estado_'+i).innerText;
-		let usuarioLista= document.getElementById('usuario_'+i).innerText;
-		let empresaLista= document.getElementById('empresa_'+i).innerText;
-		let ubicacionLista= document.getElementById('ubicacion_'+i).innerText;
+		let idListaPrecioCab = data.idListaPrecio;
+		let nombreLista= data.nombreLista;
+		let fechaCreacionLista= data.fechaCreacion;
+		let estadoLista= data.estado;
+		let usuarioLista= data.idUsuario;
+		let empresaLista= data.idEmpresa;
+		let ubicacionLista= data.idUbicacion;
 		
 		listaPrecioTipoABM01 = document.getElementById('tipoABMFichaCabecera').value;
 		listaPrecioTipoABM01 = "M";
@@ -209,10 +230,12 @@ flexRadioDefault1.addEventListener('click', function(e) {
 		
 		txtIdListaPrecio.value=idListaPrecioCab;
 		txtNombreLista.value = nombreLista;
-		txtFechaCreacion.value = fechaCreacionLista;
+		txtFechaCreacion.value = formatearFecha(fechaCreacionLista);
 		
-		if(estadoLista=="Si"){
+		if(estadoLista){
 			txtEstado.checked = true;
+		} else {
+			txtEstado.checked = false;
 		}
 
 
@@ -241,23 +264,30 @@ flexRadioDefault1.addEventListener('click', function(e) {
 	
 	// Funcion que se utiliza para llamar al formulario de seleccionar lista para
 	// clonar.
-	const tablaLista = document.getElementById('listaPrecio');
-	if(tablaLista){
-		tablaLista.addEventListener('click',async (event)=>{
-			if(event.target.parentNode.name=='btnClonarLista'){
-
-				let indice = event.target.parentNode.id.split('_');
-				let i=indice[1];
-				let posicion = document.getElementById('posicion');
-				posicion.value = i;
-
-				let usuario = document.getElementById('idUser').value;
-				//Aqui levanto el id de la lista de precio original
-				let idListaOriginal = document.getElementById('idListaPrecio_'+i).innerText;
+//	const tablaLista = document.getElementById('listaDePrecios');
+//	if(tablaLista){
+//		tablaLista.addEventListener('click',async (event)=>{
+//		
+//			if(event.target.parentNode.name == 'btnActualizarPrecio'){
+//				let indice = event.target.parentNode.id.split('_');
+//				let i=indice[1];
+//				///toco funcion yo
+//				let idLista=document.getElementById('idListaPrecio'+i);
+//				idListaPrecio.value=idLista.innerText;
+//			}					
+//
+// 		})
+//	}
+	
+	
+	async function clonarListaDePrecio(data){
+		let usuario = document.getElementById('idUser').value;
+		//Aqui levanto el id de la lista de precio original
+		let idListaOriginal = data.idListaPrecio;
 				
-				//Aqui tiene que validar si la lista seleccionada no tiene detalles cargados.
-				const rtaCargados = await fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=TIENEDETALLES&idLista=' + idListaOriginal);
-				const datoParaValidarCarga = await rtaCargados.json();
+		//Aqui tiene que validar si la lista seleccionada no tiene detalles cargados.
+		const rtaCargados = await fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=TIENEDETALLES&idLista=' + idListaOriginal);
+		const datoParaValidarCarga = await rtaCargados.json();
 				if(datoParaValidarCarga){
 					Swal.fire({
 						title:'Clonar Lista de Precio',
@@ -279,19 +309,13 @@ flexRadioDefault1.addEventListener('click', function(e) {
 						selectListaPrecio.innerHTML='';
 						datoParaLista.forEach( element=> (armarListaSelect(element, selectListaPrecio)))
 					}
-
+					
+					auxDataClon = data;
 				}
-			}
-			if(event.target.parentNode.name == 'btnActualizarPrecio'){
-				let indice = event.target.parentNode.id.split('_');
-				let i=indice[1];
-				let idLista=document.getElementById('idListaPrecio_'+i);
-				idListaPrecio.value=idLista.innerText;
-			}					
-
- 		})
 	}
-		
+	
+	
+	
 
 //Funcion que arma el desplegable de lista de precios para clonar
 	function armarListaSelect(dato,lista){
@@ -306,18 +330,29 @@ flexRadioDefault1.addEventListener('click', function(e) {
 
 //Funcion que se activa al clickear el boton de clonar.
 	function enviarAClonar(){
-		const pos = document.getElementById('posicion');
-		let i = pos.value;
 		
-		//la lista lleva el dato del id que se selecciona de molde.
+		//Obtener el idListaReceptora
+		let idListaReceptora = auxDataClon.idListaPrecio;
+		
+		//Obtener el idLista origen para clonar
 		let selectLista = document.getElementById('selectListaPrecio');	
 		
-		//este recibe el id de la lista cabecera
-		let idListaNueva=document.getElementById('idListaPrecio_'+i).innerText;
-		//este es el campo oculto del modal de clonacion de listas
+		//Le paso al campo oculto en el formulario el id lista que recibe la clonacion
 		let idListaClonada = document.getElementById('idListaClonada');
-
-		idListaClonada.value = idListaNueva;
+		idListaClonada.value = idListaReceptora;
+		
+//		const pos = document.getElementById('posicion');
+//		let i = pos.value;
+//		
+//		//la lista lleva el dato del id que se selecciona de molde.
+//		
+//		
+//		//este recibe el id de la lista cabecera
+//		let idListaNueva=document.getElementById('idListaPrecio_'+i).innerText;
+//		//este es el campo oculto del modal de clonacion de listas
+//		
+//
+//		
 
 
 		let formClonar = document.getElementById('frmSelectListaPrecio');
@@ -325,251 +360,24 @@ flexRadioDefault1.addEventListener('click', function(e) {
 		
 	}
 
+	
 
-	
-//	function agregarAListaCabecera(dato){
-//		
-//		let tabla=document.getElementById('listaPrecio');
-//		let tbody = document.getElementById('tbodyCabecera');
-//
-//		tbody.innerHTML='';
-//
-//		let filas = tabla.getElementsByTagName('tr');
-//		//let pagina = tbody.page();
-//		//let filas = tbody.rows.length;
-//		let iX = filas.length ;
-//
-//		//var oTable = $('#tblVentas').DataTable();
-//   
-//		
-//		let nuevaFila = document.createElement('tr');
-//		
-//		//columna orden
-//			let nuevoOrden = document.createElement('td');
-//			let textoOrden = document.createTextNode(iX);
-//			nuevoOrden.appendChild(textoOrden);
-//			nuevaFila.appendChild(nuevoOrden);
-//			
-//		//columna idListaPrecio
-//			let nuevoIdLista = document.createElement('td');
-//			let textIdLista = document.createTextNode(dato.idListaPrecio);
-//			nuevoIdLista.appendChild(textIdLista);
-//			nuevoIdLista.className += " visually-hidden";
-//			nuevoIdLista.setAttribute("id","idListaPrecio_"+iX);
-//			nuevaFila.appendChild(nuevoIdLista);
-//			
-//			//Columna Nombre Lista
-//			let nuevoNombre = document.createElement('td');
-//			let textoNom = document.createTextNode(dato.nombreLista);
-//			nuevoNombre.appendChild(textoNom);
-//			nuevoNombre.setAttribute("data-priority","1");
-//			nuevaFila.appendChild(nuevoNombre);
-//			
-//			//Columna FechaCreacion
-//			let nuevoFecha = document.createElement('td');
-//			let textoFecha = document.createTextNode(dato.fechaCreacion);
-//			nuevoFecha.appendChild(textoFecha);
-//			nuevoFecha.setAttribute("data-priority","2");
-//			nuevoFecha.setAttribute("id","fechaCreacion_"+iX);
-//			nuevoFecha.className += " visually-hidden";
-//			nuevaFila.appendChild(nuevoFecha);
-//			
-//			//Columna Estado
-//			let nuevoEstado = document.createElement('td');
-//			let textoEstado = document.createTextNode(dato.estado);
-//			nuevoEstado.appendChild(textoEstado);
-//			nuevoEstado.setAttribute("data-priority", "1");
-//			nuevoEstado.setAttribute("id","estado_"+iX);
-//			nuevoEstado.className += " visually-hidden";
-//			nuevaFila.appendChild(nuevoEstado);
-//
-//			//Columna Usuario
-//			let nuevoUsuario = document.createElement('td');
-//			let textoUsuario = document.createTextNode(dato.usuario.userName);
-//			nuevoUsuario.appendChild(textoUsuario);
-//			nuevoUsuario.setAttribute("id","usuario_" + iX);
-//			nuevoUsuario.className += " visually-hidden";
-//			nuevaFila.appendChild(nuevoUsuario);
-//
-//			//Columna Empresa
-//			let nuevaEmpresa = document.createElement('td');
-//			let textoEmpresa = document.createTextNode(dato.empresa.nombre);
-//			nuevaEmpresa.appendChild(textoEmpresa);
-//			nuevaEmpresa.setAttribute("id","empresa_" + iX);
-//			nuevaEmpresa.className += " visually-hidden";
-//			nuevaFila.appendChild(nuevaEmpresa);
-//
-//			//Columna Ubicacion
-//			let nuevaUbicacion = document.createElement('td');
-//			let textoUbicacion = document.createTextNode(dato.ubicacion.codUbicacion);
-//			nuevaUbicacion.appendChild(textoUbicacion);
-//			nuevaUbicacion.setAttribute("id","ubicacion_" + iX);
-//			nuevaUbicacion.className += " visually-hidden";
-//			nuevaFila.appendChild(nuevaUbicacion);
-//		
-//			//Grupo de Botones
-//			let botones = document.createElement('td');
-//
-//			let grupoBotones=document.createElement('div');
-//			grupoBotones.className += "btn-group";
-//			grupoBotones.setAttribute("role","group");
-//			grupoBotones.setAttribute("aria-label", "Basic example");
-//
-//			
-//
-//			//Boton Editar
-//			let botonEditar=document.createElement("button");
-//			botonEditar.setAttribute("type","button");
-//			botonEditar.setAttribute("class","btn btn-light");
-//			botonEditar.setAttribute("data-bs-toggle","modal");
-//			botonEditar.setAttribute("data-bs-placement","top");
-//			botonEditar.setAttribute("data-bs-target","#modalListaPrecio");
-//			botonEditar.setAttribute("title","Editar Lista de Precio");
-//			botonEditar.setAttribute("id","btnEditarListaPrecio_" + iX);
-//			botonEditar.setAttribute("name","btnEditarListaPrecio");
-//			botonEditar.setAttribute("onclick","mostrarListaPrecioCabecera(this)");
-//
-//			let nuevoIconoBotonEditar = document.createElement("i");
-//			nuevoIconoBotonEditar.setAttribute("class","fa-solid fa-pen-to-square");
-//
-//			botonEditar.appendChild(nuevoIconoBotonEditar);
-//			grupoBotones.appendChild(botonEditar);
-//
-//			//Boton Borrar
-//			let botonBorrar=document.createElement("a");
-//			botonBorrar.setAttribute("type","button");
-//			botonBorrar.setAttribute("class","btn btn-light");
-//			botonBorrar.setAttribute("data-bs-placement","top");
-//			botonBorrar.setAttribute("title","Borrar Lista de Precio");
-//			botonBorrar.setAttribute("id","btnBorrarListaPrecio_" + iX);
-//			botonBorrar.setAttribute("name","btnBorrarListaPrecio");
-//			botonBorrar.setAttribute("href","${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=BORRARLISTA&usuario=" + dato.usuario.idUsuario + "&id=" + dato.idListaPrecio);
-//
-//			let nuevoIconoBotonBorrar = document.createElement("i");
-//			nuevoIconoBotonBorrar.setAttribute("class","fa-solid fa-trash-can");
-//
-//			botonBorrar.appendChild(nuevoIconoBotonBorrar);
-//			grupoBotones.appendChild(botonBorrar);
-//
-//			//Boton MostrarDetalle
-//			let botonMostrarDetalle=document.createElement("button");
-//			botonMostrarDetalle.setAttribute("type","button");
-//			botonMostrarDetalle.setAttribute("class","btn btn-light");
-//			botonMostrarDetalle.setAttribute("data-bs-placement","top");
-//			botonMostrarDetalle.setAttribute("title","Mostrar Detalle");
-//			botonMostrarDetalle.setAttribute("id","btnMostrarDetalle_" + iX);
-//			botonMostrarDetalle.setAttribute("name","btnMostrarDetalle");
-//			botonMostrarDetalle.setAttribute("onclick","mostrarDetalleLista(this," + dato.usuario.idUsuario + ")");
-//
-//			let nuevoIconoBotonMostrarDetalle = document.createElement("i");
-//			nuevoIconoBotonMostrarDetalle.setAttribute("class","fa-solid fa-list-ol");
-//
-//			botonMostrarDetalle.appendChild(nuevoIconoBotonMostrarDetalle);
-//			grupoBotones.appendChild(botonMostrarDetalle);
-//
-//			//Boton Clonar
-//			let botonClonar=document.createElement("button");
-//			botonClonar.setAttribute("type","button");
-//			botonClonar.setAttribute("class","btn btn-light");
-//			botonClonar.setAttribute("data-bs-placement","top");
-//			botonClonar.setAttribute("title","Clonar");
-//			botonClonar.setAttribute("id","btnClonarLista_" + iX);
-//			botonClonar.setAttribute("name","btnClonarLista");
-//			
-//			let nuevoIconoBotonClonar = document.createElement("i");
-//			nuevoIconoBotonClonar.setAttribute("class","fa-sharp fa-solid fa-clone");
-//
-//			botonClonar.appendChild(nuevoIconoBotonClonar);
-//			grupoBotones.appendChild(botonClonar);
-//
-//			//Boton Actualizar
-//			let botonActualizar=document.createElement("button");
-//			botonActualizar.setAttribute("type","button");
-//			botonActualizar.setAttribute("class","btn btn-light");
-//			botonActualizar.setAttribute("data-bs-placement","top");
-//			botonActualizar.setAttribute("data-bs-toggle","modal");
-//			botonActualizar.setAttribute("data-bs-target","#modalActualizar");
-//			botonActualizar.setAttribute("title","Actualizar Precios");
-//			botonActualizar.setAttribute("id","btnActualizarPrecio_" + iX);
-//			botonActualizar.setAttribute("name","btnActualizarPrecio");
-//			
-//			let nuevoIconoBotonActualizar = document.createElement("i");
-//			nuevoIconoBotonActualizar.setAttribute("class","fa-solid fa-dollar-sign");
-//
-//			botonActualizar.appendChild(nuevoIconoBotonActualizar);
-//			grupoBotones.appendChild(botonActualizar);
-//
-//			botones.appendChild(grupoBotones)
-//
-//			nuevaFila.appendChild(botones);
-//			
-//			tbody.appendChild(nuevaFila);
-//			tabla.appendChild(tbody);
-//		
-//	}
-	
-//	function mostrarClonadoLista(id){
-//		
-//		
-//		let i = id;
-//		let idListaa =  document.getElementById('idListaPrecio_'+i).innerText;
-//		
-//		fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=CLONAR&idLista=" + idListaa)
-//		
-//		//PREGUNTO SI LA DEVOLUCION ES VERDADERO
-//		//SI ES VERDADERO RECARGO LA LISTA EN FORMA MANUAL
-//		.then(response=>response.json())
-//		
-//		.then((dato)=>{
-//			if(dato){
-//				
-//				console.log(dato)	
-//			}
-//
-//		})
-//		
-//		const funcionSinUso = () =>{
-//		let palabraClone = "clonado"
-//		let diaHoy =  new Date().toLocaleString()
-//		
-//		let idListaPrecioCab = document.getElementById('idListaPrecio_'+i).innerText; 
-//		let nombreLista= document.getElementById('nombrelista_'+i+palabraClone).innerText;
-//		let fechaCreacionLista= document.getElementById('fechaCreacion_'+i+diaHoy).innerText;
-//		let estadoLista= document.getElementById('estado_'+i).innerText;
-//	
-//		
-//		listaPrecioTipoABM01 = "M";
-//		
-//		let txtIdListaPrecio = document.getElementById('idListaPrecio');
-//		let txtNombreLista = document.getElementById('txtNombreLista');
-//		let txtFechaCreacion = document.getElementById('txtFechaCreacion');
-//		let txtEstado = document.getElementById('txtEstado');
-//		
-//		txtIdListaPrecio.value=idListaPrecioCab;
-//		txtNombreLista.value = nombreLista;
-//		txtFechaCreacion.value = fechaCreacionLista;
-//		txtEstado.checked=(estadoLista==true?true:false);
-//		formularioModificar();
-//		ocultarBtnEnviar();
-//		}
-//
-//	}
 
 /**
  * Funcion que arma la lista del detalle cuando se selecciona el boton de mostrar en la lista cabecera
  */
-	function mostrarDetalleLista(btn, idUser){
-		let indice = btn.id.split('_');
-		let i=indice[1];
+	function mostrarDetalleLista(data, idUser){
+//		let indice = btn.id.split('_');
+//		let i=indice[1];
 		
-		let idLista = document.getElementById('idListaPrecio_'+i);
-		let nombreListaCabecera = document.getElementById('nombrelista_'+i);
+		let idLista = data.idListaPrecio;
+		let nombreListaCabecera = data.nombreLista;
 		
 		let tituloListaDetalle = document.getElementById('tituloDetalle');
-		tituloListaDetalle.innerText = "Detalle de " + nombreListaCabecera.innerText;
+		tituloListaDetalle.innerText = "Detalle de " + nombreListaCabecera;
 		
-		auxIdListaPrecio.value=idLista.innerText;
-		let aux = idLista.innerText;
+		auxIdListaPrecio.value=idLista;
+		let aux = idLista;
 		
 		fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=LISTARDETALLES&idListaPrecio=' + aux + '&usuario=' + idUser )
 		.then((response) => response.json())
@@ -1096,19 +904,79 @@ async function enviarModificacionDetalle(btn){
 
 	
 
+//cambio i por btn de parametro
+function pasarIdBoton(data){
+	
+//	let indiceListaPrecio = document.getElementById('mactlpIdListaPrecio');
+//	//let indiceBotonLlamador = document.getElementById('mactlpIndice');
+//	let inputMonto = document.getElementById('inputMonto');
+//	let inputPorcentaje=document.getElementById('inputPorcentaje');
+//	
+//	
+//	//indiceBotonLlamador.value=i;
+//	indiceListaPrecio.value = data.idListaPrecio;
 
-function pasarIdBoton(btn){
-	let indice = btn.id.split('_');
-	let i=indice[1];
-	
-	let indiceBotonLlamador = document.getElementById('mactlpIndice');
-	let inputMonto = document.getElementById('inputMonto');
-	let inputPorcentaje=document.getElementById('inputPorcentaje');
-	
-	
-	indiceBotonLlamador.value=i;
+	auxData = data;
 	inputMonto.value='';
 	inputPorcentaje.value='';
+	
+}
+
+function borrarListaPrecioCabecera(data){
+	//Preguntar confirmacion con un sweet alert
+	const swalWithBootstrapButtons = Swal.mixin({
+	  	customClass: {
+	    	confirmButton: 'btn btn-success',
+	    	cancelButton: 'btn btn-danger'
+	  	},
+	  	buttonsStyling: false
+	})
+
+	swalWithBootstrapButtons.fire({
+	  title: '¿Desea eliminar la lista de precio? ', 
+	  text: data.nombreLista,
+	  icon: 'question',
+	  showCancelButton: true,
+	  confirmButtonText: 'Si, Eliminarla!',
+	  cancelButtonText: 'No, aun no!',
+	  reverseButtons: true
+	}).then(async (result) => {
+	  if (result.isConfirmed) {
+		
+		let cadenaFetchEnvio = '/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=BORRARLISTA&usuario=' + data.usuario.idUsuario + '&id=' + data.idListaPrecio ;
+			
+		  response = await fetch(cadenaFetchEnvio);
+		  dato = await response.json();
+			 
+		 switch(dato){
+			case 0:
+				swalWithBootstrapButtons.fire(
+			     'Eliminado!',
+	      		'La lista de precio ya fue eliminada.'
+			    );
+			   
+			   window.location.href = "/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=LISTARLISTAPRECIO&usuario=" + data.usuario.idUsuario;
+			  
+			   
+				break;
+			case -1:
+				swalWithBootstrapButtons.fire(
+			      'Error al intentar borrar',
+			      'Hubo un error al intentar borrar. Pruebe nuevamente.'
+			    )
+				break;
+			default:
+				 swalWithBootstrapButtons.fire(	      		
+	      		 'Cancelado',
+			      'La lista aun se utiliza. No puede eliminarse.'	      
+		   		 )	   		 
+		   		 
+			}
+		 
+	  } 
+	 
+})
+	//llamar por fetch al borrado
 	
 }
 
@@ -1125,4 +993,23 @@ function pasarIdBoton(btn){
 //const campoImpuesto2 = document.getElementById('txtImpuesto2');
 //campoImpuesto2.addEventListener('input', (event)=>ocultarBtnEnviar());
 //	
+
+
+/**
+ * FUNCIONES QUE DEFINEN LAS LISTAS DE LA PANTALLA DE LA LISTA DE PRECIO
+ * 
+ * (NO ESCRIBIR NADA DEBAJO DE ESTA LINEA)
+ */
+
+	
+
+
+
+/**
+ * FIN DE LAS FUNCIONES QUE DEFINEN LAS LISTAS DE LA PANTALLA DE LISTA DE PRECIOS
+ * 
+ * (NO COLOCAR NADA ANTES DE ESTA LINEA)
+ */
+
+
 	

@@ -100,6 +100,16 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 				+ " WHERE " + Colecciones.listaPrecios.ID + " = ?" ;
 		
 		
+		private static final String SQL_LISTA_EN_USO = 
+				"SELECT COUNT(" + Colecciones.servicio.ID + ") FROM (" 
+				+ " SELECT " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ID + "," + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ESTADOCOBRO + " , "
+				+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID + ", " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.IDLISTAPRECIO 
+				+ " FROM " + Colecciones.servicio.NOMBRE_TABLA + " INNER JOIN " + Colecciones.servicioDet.NOMBRE_TABLA
+				+ " ON " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ID
+				+ " = " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.IDSERVICIO
+				+ " WHERE " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ESTADODESPACHO + " <> 'R' ) AS A" 
+				+ " WHERE A." + Colecciones.servicioDet.IDLISTAPRECIO + " = ? ";
+			
 		
 //		SELECT listaprecio.fechaCreacion, listaprecio.nombre, listapreciodet.precioTotal
 //		FROM listaprecio INNER JOIN listapreciodet ON listaprecio.idlistaprecio = listapreciodet.IdListaPrecio
@@ -353,6 +363,40 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			
 			
 		}
+		
+		public Integer SePuedeBorrar(String idListaPrecio) throws SQLException{
+			Integer retorno = 0;
+			Connection cnn = null;
+			PreparedStatement ps=null;
+			ResultSet rs = null;
+			
+			try {
+				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+				
+				ps = cnn.prepareStatement(SQL_LISTA_EN_USO);
+				ps.setString(1, idListaPrecio);
+				rs = ps.executeQuery();
+				
+				if(rs.next()) {
+					retorno = rs.getInt(1);
+				}
+			}
+			catch(SQLException e) {
+				log.error("Error al ejecutar la consulta de verificacion para borrado de Listas de precio" + e.getMessage() + " - " + e.getCause());
+				retorno = -1;
+			}finally {
+				Conex.close(rs);
+				Conex.close(ps);
+				if(connTrans==null) {
+					Conex.close(cnn);
+				}
+			}
+			
+			return retorno;
+			
+			
+		}
+		
 		
 		public ListaPrecio CargarClase (String idListaPrecioDet, Usuario usuario) throws SQLException {
 			ListaPrecio retorno = null;

@@ -56,6 +56,13 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 		
 		if (accion != null) {
 			switch(accion) {
+			case "LISTASPRECIOS":
+				try {
+					ServicioListaPrecio.generarListadoListas(req,resp,usuarioLogin);
+				} catch (Exception e) {
+					log.error("Error al retornar el json con el listado de Listas de precios - " + e.getMessage() + " - " + e.getCause());
+				}
+				break;
 			case "LISTARLISTAPRECIO":
 				ServicioListaPrecio.mostrarListaPrecio(req, resp, usuarioLogin);
 				break;
@@ -68,9 +75,15 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 
 				String idListaPrecioo= req.getParameter("id");
 				//	String idListaPrecioo = req.getParameter("idListaPrecio");
-				String usuarioLista = req.getParameter("usuario");
-				ServicioListaPrecio.borrarListaPrecio(req, resp, usuarioLogin, idListaPrecioo);
+				String usuarioLista = req.getParameter("usuario");	
+				int resultado = ServicioListaPrecio.borrarListaPrecio(req, resp,
+						usuarioLogin, idListaPrecioo);
 
+				//ServicioListaPrecio.mostrarListaPrecio(req, resp, usuarioLogin);
+				
+				Tools.JsonGenerator(resp, resultado );
+				
+				
 				log.debug("por aca pasa");
 				break;
 			case "BORRARLISTAPRECIODET":

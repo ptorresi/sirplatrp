@@ -53,7 +53,7 @@ public class ServicioListaPrecio implements Serializable {
 	public static void mostrarListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 		HttpSession session = req.getSession();
 		session.setAttribute("usuario", usuarioLogin);
-		req.setAttribute("listaPrecios", cargarListaPrecio(usuarioLogin)) ;
+		//req.setAttribute("listaPrecios", cargarListaPrecio(usuarioLogin)) ;
 		
 		session.setAttribute("ocultarSeguroLP", ServicioConfiguracion.dondeSeMuestra(Colecciones.SEGURO, usuarioLogin)=="LP"?"NO":"SI");
 		session.setAttribute("ocultarIvaLP",  ServicioConfiguracion.dondeSeMuestra(Colecciones.IVA, usuarioLogin)=="LP"?"NO":"SI");
@@ -576,8 +576,10 @@ public static void actualizarPrecioDet(HttpServletRequest req, HttpServletRespon
  * @param usuarioLogin = Usuario Conectado
  * @param idListaPrecio = id LIsta de precio cabecera
  */
-public static void borrarListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,String idListaPrecio) {
-	// TODO Auto-generated method stub
+public static int borrarListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,String idListaPrecio) {
+	
+	int sePuedeBorrar = 0;
+	
 	ListaPrecio listaprecio = new ListaPrecio();
 	
 	ListaPrecioDAO listaPrecioDao = new ListaPrecioDAO();
@@ -589,19 +591,28 @@ public static void borrarListaPrecio(HttpServletRequest req, HttpServletResponse
 		ldpD.setConnTrans(cnn);
 		listaprecio.setIdListaPrecio(idListaPrecio);
 		
-		if(listaPrecioDao.BorrarDatos(listaprecio, usuarioLogin)) {
-			if(ldpD.BorrarDatosByCabecera(listaprecio.getIdListaPrecio(), usuarioLogin)){
+		sePuedeBorrar = listaPrecioDao.SePuedeBorrar(idListaPrecio);
 		
-				cnn.commit();
-				mostrarListaPrecio(req,resp,usuarioLogin);
-			}else {
-				cnn.rollback();
-			}
+		switch(sePuedeBorrar) {
+		case 0:
+			if(listaPrecioDao.BorrarDatos(listaprecio, usuarioLogin)) {
+				if(ldpD.BorrarDatosByCabecera(listaprecio.getIdListaPrecio(), usuarioLogin)){
 			
-		}
-		else {
-			cnn.rollback();
-			mostrarListaPrecio(req,resp,usuarioLogin);
+					cnn.commit();
+					log.info("Se borro la lista de Precios: " + idListaPrecio);
+				}else {
+					cnn.rollback();
+				}
+				
+			}
+			else {
+				cnn.rollback();
+				//mostrarListaPrecio(req,resp,usuarioLogin);
+			}
+			break;
+		case -1:
+			break;
+		default:
 		}
 		
 		
@@ -609,10 +620,11 @@ public static void borrarListaPrecio(HttpServletRequest req, HttpServletResponse
 	} catch (SQLException e) {
 		// TODO Auto-generated catch block
 		e.printStackTrace();
-		mostrarListaPrecio(req,resp,usuarioLogin);
-		log.error("Error al borrar toda la lista de precio");
+		
+		log.error("Error al borrar toda la lista de precio" + e.getCause());
 	}
 	
+	return sePuedeBorrar;
 	
 }
 
@@ -884,6 +896,17 @@ public static void RetornarLista(HttpServletRequest req, HttpServletResponse res
 	log.debug("Lista de Precio Cargado: " + lp.toString());
 	
 	Tools.JsonGenerator(resp, lp);
+}
+
+@SuppressWarnings("unchecked")
+public static void generarListadoListas(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws Exception {
+	List<ListaPrecio> listas = new ArrayList<ListaPrecio>();
+	ListaPrecioDAO lpD = new ListaPrecioDAO();
+	
+	listas = (List<ListaPrecio>) lpD.Listar(usuarioLogin);
+	log.debug("Listas de Precios:" + listas.toString());
+	
+	Tools.JsonGenerator(resp, listas);
 }
 	
 }
