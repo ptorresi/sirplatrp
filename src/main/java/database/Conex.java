@@ -21,6 +21,7 @@ public class Conex {
     private static final String JDBC_PASSWORD = "front123";
     
 	
+    
 	//CONEXION SERVIDOR
 //	
 //	private static final String JDBC_URL = "jdbc:mysql://168.181.184.162:3306/sirplatransporte?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
