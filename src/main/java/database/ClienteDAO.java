@@ -71,23 +71,23 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 												+ " , " + Colecciones.Clientes.LOCALIDAD + " , " + Colecciones.Clientes.PROVINCIA + " , " + Colecciones.Clientes.PAIS + " , " + Colecciones.Clientes.UBICACION + " , " + Colecciones.Clientes.USUARIO
 												+ " FROM "
 												+ Colecciones.Clientes.NOMBRE_TABLA 
-												+ " WHERE ( "
-												+ Colecciones.Clientes.NOMBRE + " LIKE ? OR "
-												+ Colecciones.Clientes.APELLIDO + " LIKE ? OR "
-												+ Colecciones.Clientes.TELEFONO + " LIKE ? OR "
-												+ Colecciones.Clientes.EMAIL + " LIKE ? OR "
-												+ Colecciones.Clientes.CALLE + " LIKE ? OR "
-												+ Colecciones.Clientes.NUMERO + " LIKE ? OR " 
-												+ Colecciones.Clientes.PISO + " LIKE ? OR "
-												+ Colecciones.Clientes.DEPARTAMENTO + " LIKE ? OR "
-												+ Colecciones.Clientes.LOCALIDAD + " LIKE ? OR "
-												+ Colecciones.Clientes.PROVINCIA + " LIKE ? OR "
-												+ Colecciones.Clientes.CODIGO_POSTAL + " LIKE ? OR "
-												+ Colecciones.Clientes.TIPO_DOCUMENTO + " LIKE ? OR "
-												+ Colecciones.Clientes.DOCUMENTO + " LIKE ? OR "
-												+ Colecciones.Clientes.TIPO_CLIENTE + " LIKE ? ) AND "
-												+ Colecciones.Clientes.EMPRESA + " = ? "
-												+ " LIMIT 500";
+												+ " WHERE " //( "
+//												+ Colecciones.Clientes.NOMBRE + " LIKE ? OR "
+//												+ Colecciones.Clientes.APELLIDO + " LIKE ? OR "
+//												+ Colecciones.Clientes.TELEFONO + " LIKE ? OR "
+//												+ Colecciones.Clientes.EMAIL + " LIKE ? OR "
+//												+ Colecciones.Clientes.CALLE + " LIKE ? OR "
+//												+ Colecciones.Clientes.NUMERO + " LIKE ? OR " 
+//												+ Colecciones.Clientes.PISO + " LIKE ? OR "
+//												+ Colecciones.Clientes.DEPARTAMENTO + " LIKE ? OR "
+//												+ Colecciones.Clientes.LOCALIDAD + " LIKE ? OR "
+//												+ Colecciones.Clientes.PROVINCIA + " LIKE ? OR "
+//												+ Colecciones.Clientes.CODIGO_POSTAL + " LIKE ? OR "
+//												+ Colecciones.Clientes.TIPO_DOCUMENTO + " LIKE ? OR "
+//												+ Colecciones.Clientes.DOCUMENTO + " LIKE ? OR "
+//												+ Colecciones.Clientes.TIPO_CLIENTE + " LIKE ? ) AND "
+												+ Colecciones.Clientes.EMPRESA + " = ? ";
+												//+ " LIMIT 500";
 		
 		private static final String SQL_INSERT = 
 				"INSERT INTO " + Colecciones.Clientes.NOMBRE_TABLA + " ( "
@@ -659,10 +659,10 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
         try {
         	cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 			ps = cnn.prepareStatement(SQL_SEARCH);
-			for (int i = 0; i < 14; i++) {
-				ps.setString(i+1, "%" + valorBusqueda + "%");
-			}
-			ps.setString(15, idEmpresa);
+//			for (int i = 0; i < 14; i++) {
+//				ps.setString(i+1, "%" + valorBusqueda + "%");
+//			}
+			ps.setString(1, idEmpresa);
 			
 			resultSet = ps.executeQuery();
 			
