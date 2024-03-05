@@ -87,7 +87,7 @@
 
 							<label for="txtMail" class="form-label">Mail</label> <input
 							maxlength="60"	id="txtMail" name="txtMail" type="email" class="form-control"
-								required />
+							 />
 
 						</div>
 					</div>

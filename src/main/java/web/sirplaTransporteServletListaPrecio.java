@@ -56,6 +56,13 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 		
 		if (accion != null) {
 			switch(accion) {
+			case "LISTASPRECIOS":
+				try {
+					ServicioListaPrecio.generarListadoListas(req,resp,usuarioLogin);
+				} catch (Exception e) {
+					log.error("Error al retornar el json con el listado de Listas de precios - " + e.getMessage() + " - " + e.getCause());
+				}
+				break;
 			case "LISTARLISTAPRECIO":
 				ServicioListaPrecio.mostrarListaPrecio(req, resp, usuarioLogin);
 				break;
@@ -68,9 +75,15 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 
 				String idListaPrecioo= req.getParameter("id");
 				//	String idListaPrecioo = req.getParameter("idListaPrecio");
-				String usuarioLista = req.getParameter("usuario");
-				ServicioListaPrecio.borrarListaPrecio(req, resp, usuarioLogin, idListaPrecioo);
+				String usuarioLista = req.getParameter("usuario");	
+				int resultado = ServicioListaPrecio.borrarListaPrecio(req, resp,
+						usuarioLogin, idListaPrecioo);
 
+				//ServicioListaPrecio.mostrarListaPrecio(req, resp, usuarioLogin);
+				
+				Tools.JsonGenerator(resp, resultado );
+				
+				
 				log.debug("por aca pasa");
 				break;
 			case "BORRARLISTAPRECIODET":
@@ -133,7 +146,8 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 				
 			case "PRECIOACTIVO":
 				
-				Double valorRef = Double.parseDouble(req.getParameter("val"));
+				String strValor = req.getParameter("val");
+				Double valorRef = Double.parseDouble(strValor);
 				String valorMagnitud = req.getParameter("mgn");
 				String idEmp = req.getParameter("iEm");
 				Boolean esFrg = req.getParameter("frg").equals("1")?true:false;
@@ -153,7 +167,15 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 				printWriterPrecioActivo.write(jsonPrecioActivo);
 				printWriterPrecioActivo.close();	
 				
-		}}
+			case "SELECTDETAIL":
+				String idDetalleLista = req.getParameter("idDetail");
+				try {
+					ServicioListaPrecio.RetornarLista(req,resp, idDetalleLista, usuarioLogin);
+				} catch (Exception e) {
+					log.error("Error al cargar los datos de la lista de precio " + e.getMessage() + " " + e.getCause());
+				}
+			
+			}}
 		
 	}
 

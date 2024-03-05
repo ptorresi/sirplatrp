@@ -20,6 +20,7 @@ import entities.Ubicacion;
 import entities.Usuario;
 import entities.beans.BeanCampoSelect;
 import entities.beans.BeanPrecio;
+import servicios.ServicioUbicacion;
 import tools.Tools;
 
 public class ListaPrecioDAO extends FuncionesConex implements Serializable {
@@ -99,6 +100,16 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 				+ " WHERE " + Colecciones.listaPrecios.ID + " = ?" ;
 		
 		
+		private static final String SQL_LISTA_EN_USO = 
+				"SELECT COUNT(" + Colecciones.servicio.ID + ") FROM (" 
+				+ " SELECT " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ID + "," + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ESTADOCOBRO + " , "
+				+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID + ", " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.IDLISTAPRECIO 
+				+ " FROM " + Colecciones.servicio.NOMBRE_TABLA + " INNER JOIN " + Colecciones.servicioDet.NOMBRE_TABLA
+				+ " ON " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ID
+				+ " = " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.IDSERVICIO
+				+ " WHERE " + Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.ESTADODESPACHO + " <> 'R' ) AS A" 
+				+ " WHERE A." + Colecciones.servicioDet.IDLISTAPRECIO + " = ? ";
+			
 		
 //		SELECT listaprecio.fechaCreacion, listaprecio.nombre, listapreciodet.precioTotal
 //		FROM listaprecio INNER JOIN listapreciodet ON listaprecio.idlistaprecio = listapreciodet.IdListaPrecio
@@ -122,6 +133,14 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.LIMITEMIN + " <= ? AND "
 				+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.LIMITEMAX + " >= ? AND "
 				+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.ESFRAGIL + " = ? )";
+		
+		private static final String SQL_CARGAR_CLASE_BY_ID_LISTA_DETALLE = "SELECT "
+				+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + "* ,"
+				+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.ID
+				+ " FROM " + Colecciones.listaPrecios.NOMBRE_TABLA + " INNER JOIN " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA 
+				+ " ON " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID 
+				+ " = " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.ID_LISTA_PRECIO
+				+ " WHERE " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.ID + " = ?";
 		
 		@Override
 		public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
@@ -263,7 +282,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 				
 			} catch (SQLException e) {
 				// TODO Auto-generated catch block
-				log.error("Error al generar la lista de Equipos por Ubicacion " + e.getMessage() + " " + e.getCause());
+				log.error("Error al generar la lista de Precios por Ubicacion " + e.getMessage() + " " + e.getCause());
 				listaPrecios = null;
 			} finally {
 				Conex.close(rs);
@@ -273,7 +292,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 				}
 			}
 			
-			log.info("Se genero la lista de moviles por ubicacion " + listaPrecios.toString());
+			log.info("Se genero la lista de Precios por ubicacion " + listaPrecios.toString());
 			return listaPrecios;
 			
 		}
@@ -334,15 +353,83 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			}
 			
 			if (retorno!=null) {
-				log.info("Retorno el objeto de Chofer cargado: " + retorno.toString());
+				log.info("Lista de Precio: " + retorno.toString());
 			} else {
-				log.info("No se encontro el Chofer buscado");
+				log.info("No se encontro una lista de precio");
 			}
 			
 			
 			return retorno;
 			
 			
+		}
+		
+		public Integer SePuedeBorrar(String idListaPrecio) throws SQLException{
+			Integer retorno = 0;
+			Connection cnn = null;
+			PreparedStatement ps=null;
+			ResultSet rs = null;
+			
+			try {
+				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+				
+				ps = cnn.prepareStatement(SQL_LISTA_EN_USO);
+				ps.setString(1, idListaPrecio);
+				rs = ps.executeQuery();
+				
+				if(rs.next()) {
+					retorno = rs.getInt(1);
+				}
+			}
+			catch(SQLException e) {
+				log.error("Error al ejecutar la consulta de verificacion para borrado de Listas de precio" + e.getMessage() + " - " + e.getCause());
+				retorno = -1;
+			}finally {
+				Conex.close(rs);
+				Conex.close(ps);
+				if(connTrans==null) {
+					Conex.close(cnn);
+				}
+			}
+			
+			return retorno;
+			
+			
+		}
+		
+		
+		public ListaPrecio CargarClase (String idListaPrecioDet, Usuario usuario) throws SQLException {
+			ListaPrecio retorno = null;
+			Connection cnn = null;
+			PreparedStatement ps = null;
+			ResultSet rs = null;
+			
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			
+			ps = cnn.prepareStatement(SQL_CARGAR_CLASE_BY_ID_LISTA_DETALLE);
+			ps.setString(1, idListaPrecioDet);
+			rs=ps.executeQuery();
+			
+			while(rs.next()) {
+				retorno=new ListaPrecio();
+				CargarDatos(retorno, rs, usuario);
+				
+			}
+			
+			Conex.close(rs);
+			Conex.close(ps);
+			if(connTrans==null) {
+				Conex.close(cnn);
+			}
+			
+			if (retorno!=null) {
+				log.info("Lista de Precio Seleccionada por idDetalle: " + retorno.toString());
+			} else {
+				log.info("No se encontro una Lista de Precio");
+			}
+			
+			
+			return retorno;
 		}
 
 		@Override
@@ -432,6 +519,8 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			
 		}
 
+		
+		
 		private void CargarDatos(ListaPrecio listaPrecio, ResultSet rs, Usuario usuario) throws SQLException {
 			
 			Usuario usu = new Usuario();

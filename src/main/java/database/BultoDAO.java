@@ -488,9 +488,10 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 	    try {
 	        cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
 
-	        String query = "DELETE FROM " + Colecciones.bultos.NOMBRE_TABLA + " WHERE " + Colecciones.bultos.ID_SERVICIO + " = ?";
+	        String query = "DELETE FROM " + Colecciones.bultos.NOMBRE_TABLA + " WHERE " + Colecciones.bultos.ID_SERVICIO + " = ? AND " + Colecciones.bultos.ID_EMPRESA + " = ? "  ;
 	        ps = cnn.prepareStatement(query);
 	        ps.setString(1, idServicio);
+	        ps.setString(2, usuario.getEmpresa().getIdEmpresa());
 
 	        registrosAfectados = ps.executeUpdate();
 

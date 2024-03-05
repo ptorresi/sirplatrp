@@ -247,13 +247,13 @@
 			helper(hDocumento,"El documento no puede estar vacio");
 			seGraba=false;
 		}
-		
-		let eregEmail = /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-		
-		if(!eregEmail.test(email)){
-			helper(hEmail, "La direccion de email debe ser una direccion valida");	
-			seGraba=false;
-		}
+//		
+//		let eregEmail = /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+//		
+//		if(!eregEmail.test(email)){
+//			helper(hEmail, "La direccion de email debe ser una direccion valida");	
+//			seGraba=false;
+//		}
 		
 		return seGraba;
 	}
