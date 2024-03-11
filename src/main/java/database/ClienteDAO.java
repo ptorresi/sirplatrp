@@ -68,7 +68,7 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 												+ Colecciones.Clientes.CALLE + " , ' ' ," + Colecciones.Clientes.NUMERO + " , ' ' , " + Colecciones.Clientes.PISO + " , ' ' , " + Colecciones.Clientes.DEPARTAMENTO 
 												+ " ) as Direccion , " + Colecciones.Clientes.TIPO_DOCUMENTO + ", " + Colecciones.Clientes.DOCUMENTO + " , " + Colecciones.Clientes.TIPO_CLIENTE + " , " +   Colecciones.Clientes.APELLIDO + " , "
 												+ Colecciones.Clientes.CALLE + " , " + Colecciones.Clientes.NUMERO + " , " + Colecciones.Clientes.PISO + " , " + Colecciones.Clientes.DEPARTAMENTO + " , " + Colecciones.Clientes.CODIGO_POSTAL
-												+ " , " + Colecciones.Clientes.LOCALIDAD + " , " + Colecciones.Clientes.PROVINCIA + " , " + Colecciones.Clientes.PAIS + " , " + Colecciones.Clientes.UBICACION + " , " + Colecciones.Clientes.USUARIO
+												+ " , " + Colecciones.Clientes.LOCALIDAD + " , " + Colecciones.Clientes.PROVINCIA + " , " + Colecciones.Clientes.PAIS + " , " + Colecciones.Clientes.UBICACION + " , " + Colecciones.Clientes.USUARIO + " , " + Colecciones.Clientes.BARRIO
 												+ " FROM "
 												+ Colecciones.Clientes.NOMBRE_TABLA 
 												+ " WHERE " //( "
@@ -111,8 +111,9 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 						+ Colecciones.Clientes.EMPRESA+ " , "
 						+ Colecciones.Clientes.UBICACION+ " , "
 						+ Colecciones.Clientes.USUARIO + " , "
-						+ Colecciones.Clientes.TIPO_CLIENTE +
-			            " ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ";
+						+ Colecciones.Clientes.TIPO_CLIENTE + " , "
+						+ Colecciones.Clientes.BARRIO +
+			            " ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ";
 		
 		/**
 		UPDATE ubicaciones
@@ -140,7 +141,8 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.Clientes.EMPRESA+ " = ?, "
 				+ Colecciones.Clientes.UBICACION+ " = ?, "
 				+ Colecciones.Clientes.USUARIO + "= ?, "
-				+ Colecciones.Clientes.TIPO_CLIENTE + " = ?"
+				+ Colecciones.Clientes.TIPO_CLIENTE + "= ?, "
+				+ Colecciones.Clientes.BARRIO + " = ?"
 				+ " WHERE " + Colecciones.Clientes.ID + " = ?";
 		
 		
@@ -231,6 +233,7 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		ps.setString(19, usuario.getUbicacion().getIdUbicacion());
 		ps.setString(20, usuario.getUserName());
 		ps.setString(21,cliente.getTipoCliente());
+		ps.setString(22, cliente.getBarrio());
 
 		registrosAfectados=ps.executeUpdate();
 		
@@ -286,7 +289,8 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		ps.setString(18, cliente.getUsuario().getUbicacion().getIdUbicacion());
 		ps.setString(19, cliente.getUsuario().getUserName());
 		ps.setString(20, cliente.getTipoCliente());
-		ps.setString(21, cliente.getIdCliente());
+		ps.setString(21, cliente.getBarrio());		
+		ps.setString(22, cliente.getIdCliente());
 		
 		registrosAfectados = ps.executeUpdate();
 		
@@ -514,6 +518,7 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		cli.setTipoDoc(rs.getString(Colecciones.Clientes.TIPO_DOCUMENTO));
 		cli.setUsuario(userOwner);
 		cli.setTipoCliente(rs.getString(Colecciones.Clientes.TIPO_CLIENTE));
+		cli.setBarrio(rs.getString(Colecciones.Clientes.BARRIO));
 		
 		log.debug("Se genero registro de la lista de clientes: " + cli.toString());
 	}
@@ -687,6 +692,7 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 			    cliente.setPais(resultSet.getString(Colecciones.Clientes.PAIS));
 			    cliente.setUbicacion(resultSet.getString(Colecciones.Clientes.UBICACION));
 			    cliente.setUsuario(resultSet.getString(Colecciones.Clientes.USUARIO));
+			    cliente.setBarrio(resultSet.getString(Colecciones.Clientes.BARRIO));;
 			   
 			    clientesBusqueda.add(cliente);
 				
@@ -702,7 +708,6 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 				Conex.close(cnn);
 			
 		}
-		
 		return clientesBusqueda;
 	}
 

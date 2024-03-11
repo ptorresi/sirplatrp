@@ -53,7 +53,6 @@
                 <th data-priority="1">Orden despacho</th>
                 <th data-priority="1">Destino</th>
                 <th data-priority="3">Localidad</th>
-<!--                 localidad o direccion? diria de poner direccion, para no crear otro bean. lo mismo con la orden despacho, que trae los datos de nrosrvicio -->
 				<th data-priority="3">Entregar</th>
 			</tr>
         </thead>

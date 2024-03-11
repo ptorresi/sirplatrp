@@ -87,6 +87,7 @@ function cargarDataClientes(obj,data){
 		obj.pais = data['pais'];
 		obj.ubicacion = data['ubicacion'];
 		obj.usuario = data['usuario'];
+		obj.barrio = data ["barrio"]
 
 }
 }
@@ -1310,6 +1311,7 @@ async function altaNuevoServicio(){
 				NuevoServ.idclientedestino = objDestino.idCliente,
 				NuevoServ.nombreclientedestino = objDestino.nombre,
 				NuevoServ.apellidoclientedestino = objDestino.apellido,
+				//modificar y poner barrio aca cuando funcione 
 				NuevoServ.domicilioclientedestino = objDestino.calle + ' ' + objDestino.numero + ' ' + objDestino.piso + objDestino.dto + ' - ' + objDestino.localidad + ' - ' + objDestino.provincia + ' - ' + objDestino.pais,
 				NuevoServ.emailclientedestino = objDestino.email,
 				NuevoServ.telefonoclientedestino = objDestino.telefono,

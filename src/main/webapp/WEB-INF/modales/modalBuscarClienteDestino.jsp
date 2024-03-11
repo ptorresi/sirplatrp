@@ -38,6 +38,8 @@
                 			<th hidden=true>Pais</th>
                 			<th hidden=true>Ubicacion</th>
                 			<th hidden=true>Usuario</th>
+                			<th hidden=true>Barrio</th>
+                			
 						</tr>
 					</thead>
 					<tbody>

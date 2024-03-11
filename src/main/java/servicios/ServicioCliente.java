@@ -213,6 +213,7 @@ public class ServicioCliente implements Serializable {
 			cli.setDocumento(request.getParameter("nroDocumento"));
 			cli.setCondicionIva(request.getParameter("condicionAfip"));
 			cli.setTipoCliente(request.getParameter("tipoCliente"));
+			cli.setBarrio(request.getParameter("txtBarrio"));
 			
 			
 			if(request.getParameter("tdp").equals("CUIT")) {
@@ -306,6 +307,7 @@ public class ServicioCliente implements Serializable {
 			 bC.setIdEmpresa(c.getUsuario().getEmpresa().getIdEmpresa());
 			 bC.setUserName(c.getUsuario().getUserName());
 			 bC.setTipoCliente(c.getTipoCliente());
+			 bC.setBarrio(c.getBarrio());
 		}
 
 	
@@ -406,6 +408,7 @@ public class ServicioCliente implements Serializable {
 	}
 
 	public static void buscarClienteLista(HttpServletRequest req, HttpServletResponse resp, String userid, String searchValue) {
+		//echo
 		List<BeanClienteSearch> clientes = new ArrayList<BeanClienteSearch>();
 		ClienteDAO cD = new ClienteDAO();
 		Usuario usuarioLogin = new Usuario();
@@ -415,7 +418,7 @@ public class ServicioCliente implements Serializable {
 			
 			usuarioLogin.setIdUsuario(userid);
 			usuarioLogin=uD.CargarClase(usuarioLogin);
-			
+			//probando
 			clientes=cD.ListaClientesBusqueda(usuarioLogin.getEmpresa().getIdEmpresa(),searchValue);
 		
 			if(clientes!=null) {

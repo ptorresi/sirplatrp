@@ -715,7 +715,10 @@ table td, table th {
 					{ data:	'pais', visible: false},
 					{ data: 'ubicacion', visible: false},
 					{ data: 'usuario', visible: false},
-					
+					{ 
+		                data: 'barrio', visible:false
+
+		            },
 					
 				]
 		    	

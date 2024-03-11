@@ -51,11 +51,18 @@
 						</div>
 					</div>
 					<div class="row">
-						<div class="col-md-4">
+						<div class="col-md-2">
 							<label for="txtLocalidad" class="form-label">Ciudad</label> <input
 								id="txtLocalidad" name="txtLocalidad" type="text"
 							maxlength="45"	class="form-control" required />
 						</div>
+						
+						<div class="col-md-2">
+							<label for="txtBarrio" class="form-label">Barrio
+								</label> <input id="txtBarrio" name="txtBarrio"
+								type="text" class="form-control"  />
+						</div>
+						
 
 						<div class="col-md-2">
 							<label for="txtCodigoPostal" class="form-label">Codigo

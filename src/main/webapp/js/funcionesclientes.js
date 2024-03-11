@@ -123,6 +123,7 @@
 				cliente.idEmpresa=dato.idEmpresa;
 				cliente.userName = dato.userName;
 				cliente.tipoCliente = dato.tipoCliente;
+				cliente.barrio = dato.barrio
       
 				asignarDatosAModal(cliente);
 			}
@@ -143,6 +144,7 @@
 		del formulario modal del ABM del cliente
 	*/
 	function asignarDatosAModal(cliente){
+		console.log(cliente)
 		document.getElementById('tipoABM').value="M";
 		document.getElementById('idCliente').value=cliente.id;
 		document.getElementById('txtNombre').value=cliente.nombre;
@@ -161,7 +163,7 @@
 		document.getElementById('condicionAfip').value=cliente.condicionIva;
 		document.getElementById('nroDocumento').value=cliente.documento;
 		document.getElementById('tipoCliente').value=cliente.tipoCliente;
-		
+    document.getElementById("txtBarrio").value = cliente.barrio || "-";
 		
 		
 	}
@@ -200,7 +202,7 @@
 			document.getElementById('condicionAfip').value="";
 			document.getElementById('nroDocumento').value="";
 			document.getElementById('tipoCliente').value="CHICO";
-			
+			document.getElementById("txtBarrio").value=""
 			
 	}
 	

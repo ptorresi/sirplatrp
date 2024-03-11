@@ -39,34 +39,36 @@ public class BeanClienteSearch implements Serializable {
 	private String pais;
 	private String ubicacion;
 	private String usuario;
-	
-	public BeanClienteSearch() {
-	}
+	private String barrio; // Nuevo atributo "barrio"
 
-	public BeanClienteSearch(String idCliente, String nombre, String telefono, String email, String domicilio,
-			String tipoDoc, String documento, String tipoCliente, String apellido, String calle, String numero,
-			String piso, String dto, String codPost, String localidad, String provincia, String pais, String ubicacion,
-			String usuario) {
-		this.idCliente = idCliente;
-		this.nombre = nombre;
-		this.telefono = telefono;
-		this.email = email;
-		this.domicilio = domicilio;
-		this.tipoDoc = tipoDoc;
-		this.documento = documento;
-		this.tipoCliente = tipoCliente;
-		this.apellido = apellido;
-		this.calle = calle;
-		this.numero = numero;
-		this.piso = piso;
-		this.dto = dto;
-		this.codPost = codPost;
-		this.localidad = localidad;
-		this.provincia = provincia;
-		this.pais = pais;
-		this.ubicacion = ubicacion;
-		this.usuario = usuario;
-	}
+    public BeanClienteSearch() {
+    }
+
+    public BeanClienteSearch(String idCliente, String nombre, String telefono, String email, String domicilio,
+            String tipoDoc, String documento, String tipoCliente, String apellido, String calle, String numero,
+            String piso, String dto, String codPost, String localidad, String provincia, String pais, String ubicacion,
+            String usuario, String barrio) {
+        this.idCliente = idCliente;
+        this.nombre = nombre;
+        this.telefono = telefono;
+        this.email = email;
+        this.domicilio = domicilio;
+        this.tipoDoc = tipoDoc;
+        this.documento = documento;
+        this.tipoCliente = tipoCliente;
+        this.apellido = apellido;
+        this.calle = calle;
+        this.numero = numero;
+        this.piso = piso;
+        this.dto = dto;
+        this.codPost = codPost;
+        this.localidad = localidad;
+        this.provincia = provincia;
+        this.pais = pais;
+        this.ubicacion = ubicacion;
+        this.usuario = usuario;
+        this.barrio = barrio;
+    }
 
 	public String getIdCliente() {
 		return idCliente;
@@ -219,17 +221,23 @@ public class BeanClienteSearch implements Serializable {
 	public void setUsuario(String usuario) {
 		this.usuario = usuario;
 	}
+	
+	 public String getBarrio() {
+	        return barrio;
+	    }
 
+	    public void setBarrio(String barrio) {
+	        this.barrio = barrio;
+	    }
 	@Override
-	public String toString() {
-		return "BeanClienteSearch [idCliente=" + idCliente + ", nombre=" + nombre + ", telefono=" + telefono
-				+ ", email=" + email + ", domicilio=" + domicilio + ", tipoDoc=" + tipoDoc + ", documento=" + documento
-				+ ", tipoCliente=" + tipoCliente + ", apellido=" + apellido + ", calle=" + calle + ", numero=" + numero
-				+ ", piso=" + piso + ", dto=" + dto + ", codPost=" + codPost + ", localidad=" + localidad
-				+ ", provincia=" + provincia + ", pais=" + pais + ", ubicacion=" + ubicacion + ", usuario=" + usuario
-				+ "]";
-	}
-
+	 public String toString() {
+        return "BeanClienteSearch [idCliente=" + idCliente + ", nombre=" + nombre + ", telefono=" + telefono
+                + ", email=" + email + ", domicilio=" + domicilio + ", tipoDoc=" + tipoDoc + ", documento=" + documento
+                + ", tipoCliente=" + tipoCliente + ", apellido=" + apellido + ", calle=" + calle + ", numero=" + numero
+                + ", piso=" + piso + ", dto=" + dto + ", codPost=" + codPost + ", localidad=" + localidad
+                + ", provincia=" + provincia + ", pais=" + pais + ", ubicacion=" + ubicacion + ", usuario=" + usuario
+                + ", barrio=" + barrio + "]";
+    }
 	
 	
 }
