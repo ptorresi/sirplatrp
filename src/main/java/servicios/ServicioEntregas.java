@@ -79,11 +79,13 @@ public class ServicioEntregas implements Serializable {
 	            log.info("Bulto: " + bulto.toString());
 	        }
 	    } else {
-	        log.warn("La lista de bultos es nula.");
+	        log.error("La lista de bultos es nula.");
 	    }
 
 	    return bultos;
 	}
+	
+	// "COLON 2124 - LOMAS DEL MIRADOR - BUENOS AIRES -!@ LOMAS DEL MILLON "
 
 	public static void altaEntrega(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws IOException, SQLException {
 	    HttpSession session = req.getSession();

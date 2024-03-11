@@ -224,11 +224,11 @@ public class BeanClienteSearch implements Serializable {
 	
 	 public String getBarrio() {
 	        return barrio;
-	    }
+	 }
 
-	    public void setBarrio(String barrio) {
-	        this.barrio = barrio;
-	    }
+    public void setBarrio(String barrio) {
+        this.barrio = barrio;
+    }
 	@Override
 	 public String toString() {
         return "BeanClienteSearch [idCliente=" + idCliente + ", nombre=" + nombre + ", telefono=" + telefono
