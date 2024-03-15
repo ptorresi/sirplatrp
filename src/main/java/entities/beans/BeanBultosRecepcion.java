@@ -3,6 +3,8 @@ package entities.beans;
 import java.io.Serializable;
 import java.sql.Date;
 
+import colecciones.Colecciones;
+
 public class BeanBultosRecepcion implements Serializable {
 
 	/**
@@ -39,7 +41,20 @@ public class BeanBultosRecepcion implements Serializable {
 	private String codUbicacionDespacho;
 	private String usuarioDespacho;
 	private String idCliente;
-	
+	private String clienteNombre;
+	private String clienteTelefono;
+	private String clienteEmail;
+	private String clienteApellido;
+	private String clienteCalle;
+	private String clienteNumero;
+	private String clientePiso;
+	private String clienteDepto;
+	private String clienteCodPost;
+	private String clienteLocalidad;
+	private String clienteBarrio;
+	private String clienteProvincia;
+
+
 	public BeanBultosRecepcion() {
 	}
 
@@ -259,6 +274,102 @@ public class BeanBultosRecepcion implements Serializable {
 		this.idCliente = idCliente;
 	}
 
+	public String getClienteNombre() {
+		return clienteNombre;
+	}
+
+	public void setClienteNombre(String clienteNombre) {
+		this.clienteNombre = clienteNombre;
+	}
+
+	public String getClienteTelefono() {
+		return clienteTelefono;
+	}
+
+	public void setClienteTelefono(String clienteTelefono) {
+		this.clienteTelefono = clienteTelefono;
+	}
+
+	public String getClienteEmail() {
+		return clienteEmail;
+	}
+
+	public void setClienteEmail(String clienteEmail) {
+		this.clienteEmail = clienteEmail;
+	}
+
+	public String getClienteApellido() {
+		return clienteApellido;
+	}
+
+	public void setClienteApellido(String clienteApellido) {
+		this.clienteApellido = clienteApellido;
+	}
+
+	public String getClienteCalle() {
+		return clienteCalle;
+	}
+
+	public void setClienteCalle(String clienteCalle) {
+		this.clienteCalle = clienteCalle;
+	}
+
+	public String getClienteNumero() {
+		return clienteNumero;
+	}
+
+	public void setClienteNumero(String clienteNumero) {
+		this.clienteNumero = clienteNumero;
+	}
+
+	public String getClientePiso() {
+		return clientePiso;
+	}
+
+	public void setClientePiso(String clientePiso) {
+		this.clientePiso = clientePiso;
+	}
+
+	public String getClienteDepto() {
+		return clienteDepto;
+	}
+
+	public void setClienteDepto(String clienteDepto) {
+		this.clienteDepto = clienteDepto;
+	}
+
+	public String getClienteCodPost() {
+		return clienteCodPost;
+	}
+
+	public void setClienteCodPost(String clienteCodPost) {
+		this.clienteCodPost = clienteCodPost;
+	}
+
+	public String getClienteLocalidad() {
+		return clienteLocalidad;
+	}
+
+	public void setClienteLocalidad(String clienteLocalidad) {
+		this.clienteLocalidad = clienteLocalidad;
+	}
+
+	public String getClienteBarrio() {
+		return clienteBarrio;
+	}
+
+	public void setClienteBarrio(String clienteBarrio) {
+		this.clienteBarrio = clienteBarrio;
+	}
+
+	public String getClienteProvincia() {
+		return clienteProvincia;
+	}
+
+	public void setClienteProvincia(String clienteProvincia) {
+		this.clienteProvincia = clienteProvincia;
+	}
+
 	@Override
 	public String toString() {
 		return "BeanBultosRecepcion [idBulto=" + idBulto + ", cantidad=" + cantidad + ", descripcion=" + descripcion
@@ -271,8 +382,15 @@ public class BeanBultosRecepcion implements Serializable {
 				+ ", idUbicacionRecepcion=" + idUbicacionRecepcion + ", codUbicacionRecepcion=" + codUbicacionRecepcion
 				+ ", usuarioRecepcion=" + usuarioRecepcion + ", fechaDespacho=" + fechaDespacho
 				+ ", idUbicacionDespacho=" + idUbicacionDespacho + ", codUbicacionDespacho=" + codUbicacionDespacho
-				+ ", usuarioDespacho=" + usuarioDespacho + ", idCliente=" + idCliente + "]";
+				+ ", usuarioDespacho=" + usuarioDespacho + ", idCliente=" + idCliente + ", clienteNombre="
+				+ clienteNombre + ", clienteTelefono=" + clienteTelefono + ", clienteEmail=" + clienteEmail
+				+ ", clienteApellido=" + clienteApellido + ", clienteCalle=" + clienteCalle + ", clienteNumero="
+				+ clienteNumero + ", clientePiso=" + clientePiso + ", clienteDepto=" + clienteDepto
+				+ ", clienteCodPost=" + clienteCodPost + ", clienteLocalidad=" + clienteLocalidad + ", clienteBarrio="
+				+ clienteBarrio + ", clienteProvincia=" + clienteProvincia + "]";
 	}
+
+	
 	
 	
 	

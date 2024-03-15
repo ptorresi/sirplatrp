@@ -87,7 +87,7 @@ function cargarDataClientes(obj,data){
 		obj.pais = data['pais'];
 		obj.ubicacion = data['ubicacion'];
 		obj.usuario = data['usuario'];
-		obj.barrio = data ["barrio"]
+		obj.barrio = data['barrio'];
 
 }
 }
@@ -1304,7 +1304,9 @@ async function altaNuevoServicio(){
 				NuevoServ.idclienteremite = objOrigen.idCliente,
 				NuevoServ.nombreclienteremite = objOrigen.nombre,
 				NuevoServ.apellidoclienteremite = objOrigen.apellido,
-				NuevoServ.domicilioclienteremite = objOrigen.calle + ' ' + objOrigen.numero + ' ' + objOrigen.piso + objOrigen.dto + ' - ' + objOrigen.localidad + ' - ' + objOrigen.provincia + ' - ' + objOrigen.pais,
+				//Posicion 2 al hacer split por "-" es el barrio
+				NuevoServ.domicilioclienteremite = objOrigen.calle + ' ' + objOrigen.numero + ' ' + objOrigen.piso + objOrigen.dto + ' - ' + objOrigen.localidad + ' - ' + objOrigen.barrio + ' - ' + objOrigen.provincia + ' - ' + objOrigen.pais,
+				
 				NuevoServ.emailclienteremite = objOrigen.email,
 				NuevoServ.telefonoclienteremite = objOrigen.telefono,
 				NuevoServ.idubicacionclienteremite = objOrigen.ubicacion,
@@ -1312,7 +1314,7 @@ async function altaNuevoServicio(){
 				NuevoServ.nombreclientedestino = objDestino.nombre,
 				NuevoServ.apellidoclientedestino = objDestino.apellido,
 				//modificar y poner barrio aca cuando funcione 
-				NuevoServ.domicilioclientedestino = objDestino.calle + ' ' + objDestino.numero + ' ' + objDestino.piso + objDestino.dto + ' - ' + objDestino.localidad + ' - ' + objDestino.provincia + ' - ' + objDestino.pais,
+				NuevoServ.domicilioclientedestino = objDestino.calle + ' ' + objDestino.numero + ' ' + objDestino.piso + objDestino.dto + ' - ' + objDestino.localidad + ' - ' + objDestino.barrio + ' - ' + objDestino.provincia + ' - ' + objDestino.pais,
 				NuevoServ.emailclientedestino = objDestino.email,
 				NuevoServ.telefonoclientedestino = objDestino.telefono,
 				NuevoServ.idubicaciondestino = objDestino.ubicacion,
@@ -1433,6 +1435,7 @@ async function altaNuevoServicio(){
 			let locmodOr = document.getElementById("locmodOr").value
 			let provmodOr = document.getElementById("provmodOr").value
 			let paismodOr = document.getElementById("paismodOr").value
+			let barrioOr = document.getElementById("barrioOr").value;
 			
 			let callemodDes = document.getElementById("callemodDes").value
 			let numeromodDes = document.getElementById("numeromodDes").value
@@ -1441,19 +1444,20 @@ async function altaNuevoServicio(){
 			let locmodDes = document.getElementById("locmodDes").value
 			let provmodDes = document.getElementById("provmodDes").value
 			let paismodDes = document.getElementById("paismodDes").value
+			let barrioDes = document.getElementById("barrioDes").value;
 			NuevoServ.idservicio = idServ,
 				NuevoServ.nroservicio = numeroServicio,
 				NuevoServ.idclienteremite = document.getElementById('idmodOr').value,
 				NuevoServ.nombreclienteremite = document.getElementById('nombremodOr').value,
 				NuevoServ.apellidoclienteremite = document.getElementById('apellidomodOr').value,
-				NuevoServ.domicilioclienteremite = callemodOr + ' ' + numeromodOr + ' ' + pisomodOr + dtomodOr + ' - ' + locmodOr + ' - ' + provmodOr + ' - ' + paismodOr,
+				NuevoServ.domicilioclienteremite = callemodOr + ' ' + numeromodOr + ' ' + pisomodOr + dtomodOr + ' - ' + locmodOr + ' - ' + barrioOr + ' - ' + provmodOr + ' - ' + paismodOr,
 				NuevoServ.emailclienteremite =  document.getElementById("emailmodOr").value,
 				NuevoServ.telefonoclienteremite = document.getElementById("telefmodOr").value,
 				NuevoServ.idubicacionclienteremite = document.getElementById("idUbicacionOrigen").value,
 				NuevoServ.idclientedestino = document.getElementById('idmodDes').value,
 				NuevoServ.nombreclientedestino = document.getElementById('nombremodDes').value,
 				NuevoServ.apellidoclientedestino = document.getElementById('apellidomodDes').value,
-				NuevoServ.domicilioclientedestino = callemodDes + ' ' + numeromodDes + ' ' + pisomodDes + dtomodDes + ' - ' + locmodDes + ' - ' + provmodDes + ' - ' + paismodDes,
+				NuevoServ.domicilioclientedestino = callemodDes + ' ' + numeromodDes + ' ' + pisomodDes + dtomodDes + ' - ' + locmodDes + ' - ' + barrioDes + ' - ' + provmodDes + ' - ' + paismodDes,
 				NuevoServ.emailclientedestino = document.getElementById("emailmodDes").value,
 				NuevoServ.telefonoclientedestino = document.getElementById("telefmodDes").value,
 				NuevoServ.idubicaciondestino = document.getElementById("idUbicacionDestino").value,

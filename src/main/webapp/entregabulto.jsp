@@ -52,6 +52,7 @@
                 <th data-priority="1">Descripcion</th>
                 <th data-priority="1">Orden despacho</th>
                 <th data-priority="1">Destino</th>
+                <th data-priority="1">Barrio</th>
                 <th data-priority="3">Localidad</th>
 				<th data-priority="3">Entregar</th>
 			</tr>
@@ -67,8 +68,9 @@
             <label class="form-check-label" for="${bulto.idBulto}">${bulto.idBulto}</label>
         </td>
         <td>${bulto.descripcion}</td>
-        <td>${bulto.codigoEnvio}</td>
+        <td>${bulto.codigoEnvio}</td>        
         <td>${bulto.nombreClienteDestino}</td>
+        <td>${bulto.clienteBarrio}</td>
         <td>${bulto.domicilioClienteDestino}</td>
         <td>
            <input class="form-check-input" type="checkbox" id="${bulto.idBulto}" onclick="checkBulto('${bulto.idBulto}')">

@@ -200,6 +200,8 @@ table td, table th {
 									value=<jsp:getProperty name="attribDestino" property="dto"></jsp:getProperty>>
 								<input hidden="true" id="locmodDes"
 									value=<jsp:getProperty name="attribDestino" property="localidad"></jsp:getProperty>>
+								<input hidden="true" id="barrioDes"
+									value=<jsp:getProperty name="attribDestino" property="barrio"></jsp:getProperty>>
 								<input hidden="true" id="provmodDes"
 									value=<jsp:getProperty name="attribDestino" property="provincia"></jsp:getProperty>>
 								<input hidden="true" id="telefmodDes"
@@ -256,8 +258,10 @@ table td, table th {
 									value=<jsp:getProperty name="attribOrigen" property="piso"></jsp:getProperty>>
 								<input hidden="true" id="dtomodOr"
 									value=<jsp:getProperty name="attribOrigen" property="dto"></jsp:getProperty>>
-								<input hidden="true" id="locmodOr"
+								<input hidden="true" id="locmodOr"								
 									value=<jsp:getProperty name="attribOrigen" property="localidad"></jsp:getProperty>>
+								<input hidden="true" id="barrioOr"
+									value=<jsp:getProperty name="attribOrigen" property="barrio"></jsp:getProperty>>
 								<input hidden="true" id="provmodOr"
 									value=<jsp:getProperty name="attribOrigen" property="provincia"></jsp:getProperty>>
 								<input hidden="true" id="paismodOr"

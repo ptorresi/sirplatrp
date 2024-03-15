@@ -21,12 +21,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 import colecciones.Colecciones;
-import database.BultoDAO;
-import database.ClienteDAO;
-import database.Conex;
-import database.MovilesDAO;
-import database.OrdenCargaDetDAO;
-import database.UbicacionDAO;
+import database.*;
 import entities.Bulto;
 import entities.Cliente;
 import entities.Movil;
@@ -69,9 +64,9 @@ public class ServicioEntregas implements Serializable {
 	}
 	
 	public static List<BeanBultosEstado> listarBultosEstado(Usuario usuarioLogin) {
-	    BultoDAO bultoDAO = new BultoDAO();
+		BultoDAO bD = new BultoDAO();
 	    String idEmpresa = usuarioLogin.getEmpresa().getIdEmpresa();
-	    List<BeanBultosEstado> bultos = bultoDAO.ListarBultosEstado(usuarioLogin, idEmpresa);
+	    List<BeanBultosEstado> bultos = bD.ListarBultosEstado(usuarioLogin, idEmpresa);
 
 	    // Loguear la salida
 	    if (bultos != null) {
@@ -85,7 +80,7 @@ public class ServicioEntregas implements Serializable {
 	    return bultos;
 	}
 	
-	// "COLON 2124 - LOMAS DEL MIRADOR - BUENOS AIRES -!@ LOMAS DEL MILLON "
+	
 
 	public static void altaEntrega(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws IOException, SQLException {
 	    HttpSession session = req.getSession();
@@ -154,7 +149,7 @@ public class ServicioEntregas implements Serializable {
 	public static void buscarBultos(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String tipoBusqueda, String valorBusqueda) {
 	    List<BeanConsultaBultos> listaBultos = null;
 	    BultoDAO bDAO = new BultoDAO();
-
+	    
 	    try {
 	        listaBultos = bDAO.ListarBultosPorEstado(usuarioLogin, tipoBusqueda, valorBusqueda);
 
