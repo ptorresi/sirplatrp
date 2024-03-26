@@ -66,6 +66,8 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 
 		private static final String BY_ID_UBICACION = Colecciones.listaPrecios.ID_UBICACION + " = ? ";
 		
+		private static final String BY_CODIGO_LISTA = Colecciones.listaPrecios.CODIGO_LISTA + " = ?";
+		
 		private static final String SQL_SELECT_LISTAS_A_CLONAR =  "SELECT distinct( " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID + ") , " 
 		+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.NOMBRE_LISTA + ", " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID_EMPRESA 
 		+ " FROM " + Colecciones.listaPrecios.NOMBRE_TABLA + " inner join " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA 
@@ -81,8 +83,11 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.listaPrecios.ID_USUARIO + ", "
 				+ Colecciones.listaPrecios.ID_EMPRESA + ", "
 				+ Colecciones.listaPrecios.ID_UBICACION + ", "
-				+ Colecciones.listaPrecios.ESTA_ACTIVA + 
-				" ) VALUES (?, ?, ?, ?, ?, ?, ?)";
+				+ Colecciones.listaPrecios.ESTA_ACTIVA + ", "
+				+ Colecciones.listaPrecios.ES_FORMULA + ", "
+				+ Colecciones.listaPrecios.SIRVE_PARA_CALCULO + ", "
+				+ Colecciones.listaPrecios.CODIGO_LISTA +
+				" ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ? )";
 		
 
 		private static final String SQL_UPDATE = 
@@ -92,7 +97,10 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.listaPrecios.ESTA_ACTIVA + " = ? , "
 				+ Colecciones.listaPrecios.ID_USUARIO + " = ? , "
 				+ Colecciones.listaPrecios.ID_EMPRESA + " = ? , "
-				+ Colecciones.listaPrecios.ID_UBICACION + " = ? "
+				+ Colecciones.listaPrecios.ID_UBICACION + " = ? , "
+				+ Colecciones.listaPrecios.ES_FORMULA + " = ? , "
+				+ Colecciones.listaPrecios.SIRVE_PARA_CALCULO + " = ? , "
+				+ Colecciones.listaPrecios.CODIGO_LISTA + " = ? "
 				+ " WHERE " + Colecciones.listaPrecios.ID + " = ?";
 		
 		private static final String SQL_DELETE = 
@@ -163,8 +171,9 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			ps.setString(4, usuario.getIdUsuario());
 			ps.setString(5, usuario.getEmpresa().getIdEmpresa());
 			ps.setString(6, usuario.getUbicacion().getIdUbicacion());
-			ps.setBoolean(7, listaPrecio.getEstado());
-			
+			ps.setBoolean(7, listaPrecio.isEstado());
+			ps.setBoolean(8, listaPrecio.isSirveCalculo());
+			ps.setString(9, listaPrecio.getCodListaPrecio());
 			
 			registrosAfectados = ps.executeUpdate();
 			
@@ -205,12 +214,16 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 //			
 			ps.setString(1, listaPrecio.getNombreLista());
 			ps.setDate(2, listaPrecio.getFechaCreacion());
-			ps.setBoolean(3, listaPrecio.getEstado());
+			ps.setBoolean(3, listaPrecio.isEstado());
 			ps.setString(4, usuario.getIdUsuario());
 			ps.setString(5, usuario.getEmpresa().getIdEmpresa());
 			ps.setString(6, usuario.getUbicacion().getIdUbicacion());
-			ps.setString(7, listaPrecio.getIdListaPrecio());
 			
+			ps.setBoolean(7, listaPrecio.isEsformula());
+			ps.setBoolean(8, listaPrecio.isSirveCalculo());
+			ps.setString(9, listaPrecio.getCodListaPrecio());
+			
+			ps.setString(10, listaPrecio.getIdListaPrecio());
 			
 			registrosAfectados = ps.executeUpdate();
 			

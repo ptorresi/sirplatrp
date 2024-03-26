@@ -15,14 +15,16 @@ public class ListaPrecio implements Serializable {
 	private Usuario usuario;
 	private Empresa empresa;
 	private Ubicacion ubicacion;
+	private boolean esformula;
+	private boolean sirveCalculo;
+	private String codListaPrecio;
 	
 	public ListaPrecio() {
 		
 	}
 
 	public ListaPrecio(String idListaPrecio, String nombreLista, Date fechaCreacion, boolean estado, Usuario usuario,
-			Empresa empresa, Ubicacion ubicacion) {
-		
+			Empresa empresa, Ubicacion ubicacion, boolean esformula, boolean sirveCalculo, String codListaPrecio) {
 		this.idListaPrecio = idListaPrecio;
 		this.nombreLista = nombreLista;
 		this.fechaCreacion = fechaCreacion;
@@ -30,22 +32,9 @@ public class ListaPrecio implements Serializable {
 		this.usuario = usuario;
 		this.empresa = empresa;
 		this.ubicacion = ubicacion;
-	}
-
-	public ListaPrecio(String nombreLista, Date fechaCreacion, boolean estado, Usuario usuario, Empresa empresa,
-			Ubicacion ubicacion) {
-		
-		this.nombreLista = nombreLista;
-		this.fechaCreacion = fechaCreacion;
-		this.estado = estado;
-		this.usuario = usuario;
-		this.empresa = empresa;
-		this.ubicacion = ubicacion;
-	}
-
-	public ListaPrecio(String idListaPrecio) {
-		
-		this.idListaPrecio = idListaPrecio;
+		this.esformula = esformula;
+		this.sirveCalculo = sirveCalculo;
+		this.codListaPrecio = codListaPrecio;
 	}
 
 	public String getIdListaPrecio() {
@@ -72,7 +61,7 @@ public class ListaPrecio implements Serializable {
 		this.fechaCreacion = fechaCreacion;
 	}
 
-	public boolean getEstado() {
+	public boolean isEstado() {
 		return estado;
 	}
 
@@ -104,36 +93,61 @@ public class ListaPrecio implements Serializable {
 		this.ubicacion = ubicacion;
 	}
 
-	
-	@Override
-	public int hashCode() {
-		return Objects.hash(empresa, estado, fechaCreacion, idListaPrecio, nombreLista, ubicacion, usuario);
+	public boolean isEsformula() {
+		return esformula;
 	}
 
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj) {
-			return true;
-		}
-		if (!(obj instanceof ListaPrecio)) {
-			return false;
-		}
-		ListaPrecio other = (ListaPrecio) obj;
-		return Objects.equals(empresa, other.empresa) && estado == other.estado
-				&& Objects.equals(fechaCreacion, other.fechaCreacion)
-				&& Objects.equals(idListaPrecio, other.idListaPrecio) && Objects.equals(nombreLista, other.nombreLista)
-				&& Objects.equals(ubicacion, other.ubicacion) && Objects.equals(usuario, other.usuario);
+	public void setEsformula(boolean esformula) {
+		this.esformula = esformula;
+	}
+
+	public boolean isSirveCalculo() {
+		return sirveCalculo;
+	}
+
+	public void setSirveCalculo(boolean sirveCalculo) {
+		this.sirveCalculo = sirveCalculo;
+	}
+
+	public String getCodListaPrecio() {
+		return codListaPrecio;
+	}
+
+	public void setCodListaPrecio(String codListaPrecio) {
+		this.codListaPrecio = codListaPrecio;
 	}
 
 	@Override
 	public String toString() {
 		return "ListaPrecio [idListaPrecio=" + idListaPrecio + ", nombreLista=" + nombreLista + ", fechaCreacion="
 				+ fechaCreacion + ", estado=" + estado + ", usuario=" + usuario + ", empresa=" + empresa
-				+ ", ubicacion=" + ubicacion + "]";
+				+ ", ubicacion=" + ubicacion + ", esformula=" + esformula + ", sirveCalculo=" + sirveCalculo
+				+ ", codListaPrecio=" + codListaPrecio + "]";
 	}
-	
-	
-	
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(codListaPrecio, empresa, esformula, estado, fechaCreacion, idListaPrecio, nombreLista,
+				sirveCalculo, ubicacion, usuario);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		ListaPrecio other = (ListaPrecio) obj;
+		return Objects.equals(codListaPrecio, other.codListaPrecio) && Objects.equals(empresa, other.empresa)
+				&& esformula == other.esformula && estado == other.estado
+				&& Objects.equals(fechaCreacion, other.fechaCreacion)
+				&& Objects.equals(idListaPrecio, other.idListaPrecio) && Objects.equals(nombreLista, other.nombreLista)
+				&& sirveCalculo == other.sirveCalculo && Objects.equals(ubicacion, other.ubicacion)
+				&& Objects.equals(usuario, other.usuario);
+	}
+
 	
 	
 	

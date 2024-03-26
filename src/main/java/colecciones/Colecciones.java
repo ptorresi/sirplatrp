@@ -40,6 +40,9 @@ public class Colecciones implements Serializable {
 		public static final String ID_USUARIO ="idUsuario";
 		public static final String ID_EMPRESA ="idEmpresa";
 		public static final String ID_UBICACION ="idUbicacion";
+		public static final String ES_FORMULA = "esformula";
+		public static final String SIRVE_PARA_CALCULO = "sirveCalculo";
+		public static final String CODIGO_LISTA = "codListaPrecio";
 
 	}
 	public static class listaPreciosDetalle{
