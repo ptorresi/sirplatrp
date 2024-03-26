@@ -265,7 +265,7 @@ async function SaleccionarListaPrecioVolumen(idEmpresa, txtVolumen, esFragill){
 
 //PRECIO MANUAL
 
-document.getElementById('checkManual').addEventListener('change', () => {
+document.getElementById('checkManual').addEventListener('click', () => {
     seleccionarPrecioManual();
 });
 function seleccionarPrecioManual() {
@@ -273,10 +273,22 @@ function seleccionarPrecioManual() {
         const txtCobrarMan = document.getElementById('txtCobrarMan');
         montoParaCalculo = parseFloat(txtCobrarMan.value) || 0;
         tm = "Manual";
+        
         txtTotal.value = montoParaCalculo.toFixed(2); // Actualizar el valor con dos decimales
+        calcTot()
     }
 }
 
+document.getElementById('txtCobrarMan').addEventListener('blur', ()=> {
+	if(document.getElementById('checkManual').checked){
+		 const txtCobrarMan = document.getElementById('txtCobrarMan');
+        montoParaCalculo = parseFloat(txtCobrarMan.value) || 0;
+        tm = "Manual";
+        
+        txtTotal.value = montoParaCalculo.toFixed(2); // Actualizar el valor con dos decimales
+        calcTot()
+	}
+})
 
 
 /**
@@ -819,18 +831,22 @@ const calcTot = () => {
 
 // Asignar el evento change al campo txtDescuento
 let txtDescuento = document.getElementById("txtDescuento");
-txtDescuento.addEventListener("change", calcTot);
+txtDescuento.addEventListener("blur", calcTot);
 
+ let txtCobrarMannn = document.getElementById('txtCobrarMan');
+txtCobrarMannn.addEventListener("blur",calcTot)
 // Asignar el evento change al campo txtSeguro
 let txtSeguro = document.getElementById("txtSeguro");
-txtSeguro.addEventListener("change", calcTot);
+txtSeguro.addEventListener("blur", calcTot);
 
 // Asignar el evento change al campo txtIva
 let txtIva = document.getElementById("txtIva");
-txtIva.addEventListener("change", calcTot);
+txtIva.addEventListener("blur", calcTot);
 
  let txtCantidadBultos = document.getElementById("txtCantidadBultos")
- txtCantidadBultos.addEventListener("change", calcTot);
+ txtCantidadBultos.addEventListener("blur", calcTot);
+
+
 
 const calcularTotalPantalla = () => {
     let montoParaCalculoPantalla = document.getElementById("txtTotalServicio").value;
