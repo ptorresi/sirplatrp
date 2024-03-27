@@ -54,6 +54,26 @@ flexRadioDefault1.addEventListener('click', function(e) {
   });
   
 	
+// Función para manejar el click en es formula o calculo 
+function manejarCheckboxClick(checkbox) {
+    var otroCheckboxId = checkbox.id === 'chkEsFormula' ? 'chkSirveCalculo' : 'chkEsFormula';
+    var otroCheckbox = document.getElementById(otroCheckboxId);
+
+    if (checkbox.checked) {
+        // Si se marca uno, desmarca el otro
+        otroCheckbox.checked = false;
+        alert(checkbox.id + ' esta marcado');
+    }
+}
+
+// Agregar evento onclick a los checkboxes
+document.getElementById('chkEsFormula').addEventListener('click', function() {
+    manejarCheckboxClick(this);
+});
+
+document.getElementById('chkSirveCalculo').addEventListener('click', function() {
+    manejarCheckboxClick(this);
+});
 
 
 /**
