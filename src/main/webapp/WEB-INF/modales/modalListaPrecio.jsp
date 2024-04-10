@@ -30,7 +30,16 @@
 							<div class="invalid-feedback">La fecha de Creacion es
 								requerida</div>
 						</div>
-						<div class="col-md-4">
+						
+						
+						<div class="col-md-2">
+						<label for="" class="form-label">CodLista</label>
+							<input id="" name="" type="text"
+								class="form-control"  />
+							
+						</div>
+						
+						<div class="col-md-2">
 							<!-- 
                       <label for="txtEstado" class="form-label"> estado</label> 
                       <input id="txtEstado" type="checkbox" name="txtEstado" class="form-control" required />
@@ -41,6 +50,18 @@
 									class="form-check-label" for="chkEstado"> Lista Activa
 								</label>
 							</div>
+							
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox" value="" id="chkEsFormula" name="chkEsFormula">
+<label class="form-check-label" for="chkEsFormula"> Es formula </label>
+							</div>
+							
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox" value="" id="chkSirveCalculo" name="chkSirveCalculo">
+<label class="form-check-label" for="chkSirveCalculo"> Sirve Calculo </label>
+							</div>
+							
+							
 
 						</div>
 					</div>
