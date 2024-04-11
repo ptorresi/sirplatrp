@@ -138,6 +138,7 @@
 		<div class="col-md-6 col-sm-12 border border-primary" style="overflow-y: scroll;height: 400px;">
 			<p id="tituloDetalle">Lista de Precio Detalle</p>
 			<input type="hidden" name="idListaPrecioListaPrincipal" id="idListaPrecioListaPrincipal">
+			
 			<button id="btnListaPrecioDetNueva" data-bs-toggle="modal" data-bs-target="#modalListaPrecioDetalle"
 				onclick="asignarDetallesDefault()" >Nuevo Precio</button> 
 			
@@ -205,7 +206,7 @@
     <!-- Para que ande en vscode comentar -->
     <!-- Estructura del Modal de Clientes -->
     <jsp:include page="/WEB-INF/modales/modalListaPrecio.jsp"></jsp:include> 
-<%--     <jsp:include page="/WEB-INF/modales/modalListaPrecioDetalle.jsp"></jsp:include>  --%>
+     <jsp:include page="/WEB-INF/modales/modalListaPrecioFormula.jsp"></jsp:include>  
     <jsp:include page="/WEB-INF/modales/modalSelectListaPrecio.jsp"></jsp:include>
     <jsp:include page="/WEB-INF/modales/actualizarPrecio.jsp"></jsp:include> 
     

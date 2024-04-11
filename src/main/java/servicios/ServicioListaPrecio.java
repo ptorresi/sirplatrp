@@ -416,9 +416,10 @@ private static void generarJsonListaDetalle(HttpServletRequest req, HttpServletR
 	
 	try {
 		Detalles = lpdD.ListarPorCabecera(idListaPrecio);
-		
+
 		Gson gson = new Gson();
 		String detalleJson = gson.toJson(Detalles);
+		
 		PrintWriter printWriter;
 		printWriter = resp.getWriter();  //Inicializo un objeto Writer
 		resp.setContentType("application/json");

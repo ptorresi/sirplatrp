@@ -389,12 +389,20 @@ document.getElementById('chkSirveCalculo').addEventListener('click', function() 
 	function mostrarDetalleLista(data, idUser){
 //		let indice = btn.id.split('_');
 //		let i=indice[1];
-		
 		let idLista = data.idListaPrecio;
 		let nombreListaCabecera = data.nombreLista;
+		let esformula = data.esformula
 		
+		console.log(esformula)
 		let tituloListaDetalle = document.getElementById('tituloDetalle');
 		tituloListaDetalle.innerText = "Detalle de " + nombreListaCabecera;
+		
+		  let btnListaPrecioDetNueva = document.getElementById('btnListaPrecioDetNueva');
+    if (esformula === true) {
+        btnListaPrecioDetNueva.setAttribute('data-bs-target', '#modalListaPrecioFormula');
+    } else {
+        btnListaPrecioDetNueva.setAttribute('data-bs-target', '#modalListaPrecioDetalle');
+    }
 		
 		auxIdListaPrecio.value=idLista;
 		let aux = idLista;
