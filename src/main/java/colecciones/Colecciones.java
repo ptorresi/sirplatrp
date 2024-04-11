@@ -43,7 +43,7 @@ public class Colecciones implements Serializable {
 		public static final String ES_FORMULA = "esformula";
 		public static final String SIRVE_PARA_CALCULO = "sirveCalculo";
 		public static final String CODIGO_LISTA = "codListaPrecio";
-
+		
 	}
 	public static class listaPreciosDetalle{
 		public static final String NOMBRE_TABLA ="listapreciodet";
@@ -57,6 +57,7 @@ public class Colecciones implements Serializable {
 		public static final String IMPUESTO1="impuesto1";
 		public static final String IMPUESTO2="impuesto2";
 		public static final String PRECIO_FINAL = "precioTotal";
+		public static final String FORMULA = "formula";
 
 	}
 	public static class servicio{
@@ -134,6 +135,8 @@ public class Colecciones implements Serializable {
 		public static final String PRECIO_POR_VALOR = "preciovalor";
 		public static final String CANTIDAD_BULTOS = "cantbultos";
 		public static final String ES_FRAGIL = "esfragil";
+		public static final String MONTO_CADETERIA = "montocadete";
+		public static final String TIPO_CADETERIA = "tipocadete";
 
 	}
 	//TODO Hacer Coleccion para listaPreciosDetalle

@@ -560,6 +560,9 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			listaPrecio.setNombreLista(rs.getString(Colecciones.listaPrecios.NOMBRE_LISTA));
 			listaPrecio.setFechaCreacion(rs.getDate(Colecciones.listaPrecios.FECHA_DE_CREACION));
 			listaPrecio.setEstado(rs.getBoolean(Colecciones.listaPrecios.ESTA_ACTIVA));		
+			listaPrecio.setEsformula(rs.getBoolean(Colecciones.listaPrecios.ES_FORMULA));
+			listaPrecio.setSirveCalculo(rs.getBoolean(Colecciones.listaPrecios.SIRVE_PARA_CALCULO));
+			listaPrecio.setCodListaPrecio(rs.getString(Colecciones.listaPrecios.CODIGO_LISTA));
 			
 			listaPrecio.setUsuario(usu);
 			listaPrecio.setUbicacion(ubi);

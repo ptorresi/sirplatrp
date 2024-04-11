@@ -41,6 +41,9 @@ public class ServicioDet implements Serializable {
 	private Double porcentajeiva;
 	private Double montoiva;
 	private Integer esFragil;
+	private Double montocadete;
+	private String tipocadete;
+	
 
 	public ServicioDet() {
 	}
@@ -51,7 +54,7 @@ public class ServicioDet implements Serializable {
 			Double porcentajeDto, Double montoDescuento, Double montoTotal, Boolean seDespacho, Boolean seCobro,
 			Empresa empresa, String idListaPeso, String idListaVol, String idListaValor, Double precioPeso,
 			Double precioVol, Double precioValor, Integer cantbultos, Double preciomanual, Double porcentajeiva,
-			Double montoiva, Integer esFragil) {
+			Double montoiva, Integer esFragil, Double montocadete, String tipocadete) {
 		this.idServDet = idServDet;
 		this.idServicio = idServicio;
 		this.lineaDetalle = lineaDetalle;
@@ -85,6 +88,8 @@ public class ServicioDet implements Serializable {
 		this.porcentajeiva = porcentajeiva;
 		this.montoiva = montoiva;
 		this.esFragil=esFragil;
+		this.montocadete=montocadete;
+		this.tipocadete=tipocadete;
 	}
 
 	public ServicioDet(String idServicio, String lineaDetalle, Double cantidad, String referencia,
@@ -93,7 +98,7 @@ public class ServicioDet implements Serializable {
 			Double porcentajeDto, Double montoDescuento, Double montoTotal, Boolean seDespacho, Boolean seCobro,
 			Empresa empresa, String idListaPeso, String idListaVol, String idListaValor, Double precioPeso,
 			Double precioVol, Double precioValor, Integer cantbultos, Double preciomanual, Double porcentajeiva,
-			Double montoiva, Integer esFragil) {
+			Double montoiva, Integer esFragil, Double montocadete, String tipocadete) {
 		this.idServicio = idServicio;
 		this.lineaDetalle = lineaDetalle;
 		this.cantidad = cantidad;
@@ -126,6 +131,8 @@ public class ServicioDet implements Serializable {
 		this.porcentajeiva = porcentajeiva;
 		this.montoiva = montoiva;
 		this.esFragil = esFragil;
+		this.montocadete=montocadete;
+		this.tipocadete=tipocadete;
 	}
 
 	public ServicioDet(String idServDet) {
@@ -594,41 +601,59 @@ public class ServicioDet implements Serializable {
 		this.esFragil = esFragil;
 	}
 
+	public Double getMontocadete() {
+		return montocadete;
+	}
+
+	public void setMontocadete(Double montocadete) {
+		this.montocadete = montocadete;
+	}
+
+	public String getTipocadete() {
+		return tipocadete;
+	}
+
+	public void setTipocadete(String tipocadete) {
+		this.tipocadete = tipocadete;
+	}
+
 	@Override
 	public int hashCode() {
-		return Objects.hash(alto, ancho, cantbultos, cantidad, descripcionenvio, empresa, idListaPeso, idListaPrecio,
-				idListaValor, idListaVol, idServDet, idServicio, largo, lineaDetalle, montoDescuento, montoSeguro,
-				montoTotal, montoiva, peso, porcentajeDto, porcentajeSeguro, porcentajeiva, precioEnvio, precioPeso,
-				precioValor, precioVol, preciomanual, referencia, seCobro, seDespacho, valorDeclarado, volumen, esFragil);
+		return Objects.hash(alto, ancho, cantbultos, cantidad, descripcionenvio, empresa, esFragil, idListaPeso,
+				idListaPrecio, idListaValor, idListaVol, idServDet, idServicio, largo, lineaDetalle, montoDescuento,
+				montoSeguro, montoTotal, montocadete, montoiva, peso, porcentajeDto, porcentajeSeguro, porcentajeiva,
+				precioEnvio, precioPeso, precioValor, precioVol, preciomanual, referencia, seCobro, seDespacho,
+				tipocadete, valorDeclarado, volumen);
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj) {
+		if (this == obj)
 			return true;
-		}
-		if (!(obj instanceof ServicioDet)) {
+		if (obj == null)
 			return false;
-		}
+		if (getClass() != obj.getClass())
+			return false;
 		ServicioDet other = (ServicioDet) obj;
 		return Objects.equals(alto, other.alto) && Objects.equals(ancho, other.ancho)
 				&& Objects.equals(cantbultos, other.cantbultos) && Objects.equals(cantidad, other.cantidad)
 				&& Objects.equals(descripcionenvio, other.descripcionenvio) && Objects.equals(empresa, other.empresa)
-				&& Objects.equals(idListaPeso, other.idListaPeso) && Objects.equals(idListaPrecio, other.idListaPrecio)
+				&& Objects.equals(esFragil, other.esFragil) && Objects.equals(idListaPeso, other.idListaPeso)
+				&& Objects.equals(idListaPrecio, other.idListaPrecio)
 				&& Objects.equals(idListaValor, other.idListaValor) && Objects.equals(idListaVol, other.idListaVol)
 				&& Objects.equals(idServDet, other.idServDet) && Objects.equals(idServicio, other.idServicio)
 				&& Objects.equals(largo, other.largo) && Objects.equals(lineaDetalle, other.lineaDetalle)
 				&& Objects.equals(montoDescuento, other.montoDescuento)
 				&& Objects.equals(montoSeguro, other.montoSeguro) && Objects.equals(montoTotal, other.montoTotal)
-				&& Objects.equals(montoiva, other.montoiva) && Objects.equals(peso, other.peso)
-				&& Objects.equals(porcentajeDto, other.porcentajeDto)
+				&& Objects.equals(montocadete, other.montocadete) && Objects.equals(montoiva, other.montoiva)
+				&& Objects.equals(peso, other.peso) && Objects.equals(porcentajeDto, other.porcentajeDto)
 				&& Objects.equals(porcentajeSeguro, other.porcentajeSeguro)
 				&& Objects.equals(porcentajeiva, other.porcentajeiva) && Objects.equals(precioEnvio, other.precioEnvio)
 				&& Objects.equals(precioPeso, other.precioPeso) && Objects.equals(precioValor, other.precioValor)
 				&& Objects.equals(precioVol, other.precioVol) && Objects.equals(preciomanual, other.preciomanual)
 				&& Objects.equals(referencia, other.referencia) && Objects.equals(seCobro, other.seCobro)
-				&& Objects.equals(seDespacho, other.seDespacho) && Objects.equals(valorDeclarado, other.valorDeclarado)
-				&& Objects.equals(volumen, other.volumen) && Objects.equals(esFragil, other.esFragil);
+				&& Objects.equals(seDespacho, other.seDespacho) && Objects.equals(tipocadete, other.tipocadete)
+				&& Objects.equals(valorDeclarado, other.valorDeclarado) && Objects.equals(volumen, other.volumen);
 	}
 
 	@Override
@@ -643,9 +668,11 @@ public class ServicioDet implements Serializable {
 				+ ", idListaPeso=" + idListaPeso + ", idListaVol=" + idListaVol + ", idListaValor=" + idListaValor
 				+ ", precioPeso=" + precioPeso + ", precioVol=" + precioVol + ", precioValor=" + precioValor
 				+ ", cantbultos=" + cantbultos + ", preciomanual=" + preciomanual + ", porcentajeiva=" + porcentajeiva
-				+ ", montoiva=" + montoiva + ", esFragil=" + esFragil + "]";
+				+ ", montoiva=" + montoiva + ", esFragil=" + esFragil + ", montocadete=" + montocadete + ", tipocadete="
+				+ tipocadete + "]";
 	}
 
+	
 	
 
 }

@@ -77,8 +77,9 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 				+ Colecciones.listaPreciosDetalle.ESFRAGIL + ", "
 				+ Colecciones.listaPreciosDetalle.IMPUESTO1 + ", "
 				+ Colecciones.listaPreciosDetalle.IMPUESTO2 + ", "
-				+ Colecciones.listaPreciosDetalle.PRECIO_FINAL +
-				" ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+				+ Colecciones.listaPreciosDetalle.PRECIO_FINAL + ", "
+				+ Colecciones.listaPreciosDetalle.FORMULA +
+				" ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 		
 
 		private static final String SQL_UPDATE = 
@@ -90,7 +91,8 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 				+ Colecciones.listaPreciosDetalle.ESFRAGIL + " = ? , "
 				+ Colecciones.listaPreciosDetalle.IMPUESTO1 + "= ? , "
 				+ Colecciones.listaPreciosDetalle.IMPUESTO2 + "= ? , "
-				+ Colecciones.listaPreciosDetalle.PRECIO_FINAL + "= ? "				
+				+ Colecciones.listaPreciosDetalle.PRECIO_FINAL + "= ? , "
+				+ Colecciones.listaPreciosDetalle.FORMULA + "= ? "
 				+ " WHERE " + Colecciones.listaPreciosDetalle.ID + " = ?";
 		
 		private static final String SQL_DELETE = 
@@ -128,6 +130,7 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			ps.setDouble(8, listaPrecio.getImpuesto1());
 			ps.setDouble(9, listaPrecio.getImpuesto2());
 			ps.setDouble(10, listaPrecio.getPrecioTotal());
+			ps.setString(11, listaPrecio.getFormula());
 			
 			registrosAfectados = ps.executeUpdate();
 			
@@ -175,6 +178,7 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			ps.setDouble(7, listaPrecio.getImpuesto2());
 			ps.setDouble(8, listaPrecio.getPrecioTotal());
 			ps.setString(9, listaPrecio.getIdListaPrecioDet());
+			ps.setString(10, listaPrecio.getFormula());
 			
 			registrosAfectados = ps.executeUpdate();
 			
@@ -360,6 +364,7 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			listaPrecioDet.setImpuesto1(rs.getDouble(Colecciones.listaPreciosDetalle.IMPUESTO1));
 			listaPrecioDet.setImpuesto2(rs.getDouble(Colecciones.listaPreciosDetalle.IMPUESTO2));
 			listaPrecioDet.setPrecioTotal(rs.getDouble(Colecciones.listaPreciosDetalle.PRECIO_FINAL));
+			listaPrecioDet.setFormula(rs.getString(Colecciones.listaPreciosDetalle.FORMULA));
 			
 			log.debug("Se genero registro del detalle de la lista de precios: " + listaPrecioDet.toString());
 			
