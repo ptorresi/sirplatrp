@@ -7,6 +7,7 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.io.Serializable;
 import java.sql.SQLException;
+import java.text.ParseException;
 import java.util.*;
 
 import javax.servlet.ServletException;
@@ -25,7 +26,6 @@ import entities.*;
 import entities.beans.*;
 import servicios.*;
 import tools.Tools;
-import web.sirplaTransporteServletListaPrecio.ParametroActualizacion;
 
 @WebServlet("/sirplaTransporteServletListaPrecio")
 public class sirplaTransporteServletListaPrecio extends HttpServlet implements Serializable{
@@ -201,7 +201,12 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 		if(accion!=null) {
 			switch(accion) {
 			case("ALTALISTAPRECIO"):
-				ServicioListaPrecio.agregarListaPrecio(req, resp, usuarioLogin);
+				try {
+					ServicioListaPrecio.agregarListaPrecio(req, resp, usuarioLogin);
+				} catch (IOException | ParseException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
 				
 			break;
 			case("ALTALISTAPRECIODETALLE"):

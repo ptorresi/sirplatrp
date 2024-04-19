@@ -8,6 +8,7 @@ import java.io.Serializable;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.SQLException;
+import java.text.ParseException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -82,7 +83,7 @@ public class ServicioListaPrecio implements Serializable {
 
 
 
-public static void agregarListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario user) throws IOException {
+public static void agregarListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario user) throws IOException, ParseException {
 	//Defino objeto Lista de Precio
 		ListaPrecio listaPrecio = new ListaPrecio();
 		//Recupero el chofer logineado
@@ -190,9 +191,9 @@ private static boolean GuardarLista(HttpServletRequest req, HttpServletResponse 
 }
 
 //TODO Arreglar este alta
-private static ListaPrecio AsignarDatosListaPrecio (HttpServletRequest request, HttpServletResponse response,Usuario login, ListaPrecio li) {
+private static ListaPrecio AsignarDatosListaPrecio (HttpServletRequest request, HttpServletResponse response,Usuario login, ListaPrecio li) throws ParseException {
 	
-	
+	log.debug(request.getParameter("txtFechaCreacion"));
 	//cam.setIdListaPrecio (login.getUbicacion().getIdUbicacion());
 	li.setIdListaPrecio(request.getParameter("idListaPrecio"));
 	li.setUsuario(login); 
@@ -200,13 +201,42 @@ private static ListaPrecio AsignarDatosListaPrecio (HttpServletRequest request, 
 	li.setNombreLista(request.getParameter("txtNombreLista"));
 	li.setFechaCreacion(Tools.DarFormatoFecha(request.getParameter("txtFechaCreacion")));
 	li.setUbicacion(login.getUbicacion());
+	li.setCodListaPrecio(request.getParameter("txtCodLista"));
+	
+	
 	
 	String ch = request.getParameter("valorOperativa");
+	String sirveFormula = request.getParameter("valorSirveCalculo");
+	String esFormula= request.getParameter("valorEsFormula");
+	
+	
+	
 	if(ch.equals("1")) {
 		li.setEstado(true);
 	}else {
 		li.setEstado(false);
 	}
+	
+	if(sirveFormula.equals("1")){
+		li.setSirveCalculo(true);
+	}
+	else {
+		li.setSirveCalculo(false);
+	}
+	
+	if(esFormula.equals("1")) {
+		li.setEsformula(true);
+	}
+	else {
+		li.setEsformula(false);
+	}
+	
+	//li.setSirveCalculo(sirveFormula.equals("1")?true:false);
+	
+	
+	
+	//li.setEsformula(esFormula.equals("1")?true:false);
+	
 	
 	return li;
 	
@@ -439,7 +469,7 @@ private static void generarJsonListaDetalle(HttpServletRequest req, HttpServletR
 	
 }
 
-public static void editarListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+public static void editarListaPrecio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws ParseException {
 	ListaPrecio lista = new ListaPrecio();
 	ListaPrecio listaNew = new ListaPrecio();
 	ListaPrecioDAO lD = new ListaPrecioDAO();

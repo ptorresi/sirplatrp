@@ -53,16 +53,14 @@ flexRadioDefault1.addEventListener('click', function(e) {
 	inputMonto.disabled = false
   });
   
-	
-// Función para manejar el click en es formula o calculo 
-function manejarCheckboxClick(checkbox) {
+	function manejarCheckboxClick(checkbox) {
     var otroCheckboxId = checkbox.id === 'chkEsFormula' ? 'chkSirveCalculo' : 'chkEsFormula';
     var otroCheckbox = document.getElementById(otroCheckboxId);
 
     if (checkbox.checked) {
         // Si se marca uno, desmarca el otro
         otroCheckbox.checked = false;
-        alert(checkbox.id + ' esta marcado');
+       
     }
 }
 
@@ -74,6 +72,7 @@ document.getElementById('chkEsFormula').addEventListener('click', function() {
 document.getElementById('chkSirveCalculo').addEventListener('click', function() {
     manejarCheckboxClick(this);
 });
+
 
 
 /**
@@ -221,10 +220,16 @@ document.getElementById('chkSirveCalculo').addEventListener('click', function() 
 		let txtNombreLista = document.getElementById('txtNombreLista');
 		let txtFechaCreacion = document.getElementById('txtFechaCreacion');
 		let chkEstado = document.getElementById('chkEstado');
+		let chkSirveCalculo = document.getElementById('chkSirveCalculo');
+		let chkEsFormula = document.getElementById('chkEsFormula');
+		let txtCodLista = document.getElementById('txtCodLista');
 		
 		txtNombreLista.value='';
 		txtFechaCreacion.value = '';
 		chkEstado.check=false;
+		chkSirveCalculo.check=false;
+		chkEsFormula.check=false;
+		txtCodLista.value='';
 	}
 	
 
@@ -869,14 +874,38 @@ async function altaListaCabecera(){
 }
 
 function guardarEstado(chk){
-		estadoOperativo = document.getElementById('valorOperativa');
-		if(chk.checked){
-			estadoOperativo.value="1";
-		} else{
-			estadoOperativo.value="0";
+	
+		switch(chk.id){
+			case 'chkEstado':
+				estadoOperativo = document.getElementById('valorOperativa');
+				if(chk.checked){
+					estadoOperativo.value="1";
+				} else{
+					estadoOperativo.value="0";
+				}
+				break;
+			case 'chkEsFormula':
+				estadoFormula = document.getElementById('valorEsFormula');
+				if(chk.checked){
+					estadoFormula.value="1";
+				} else{
+					estadoFormula.value="0";
+				}
+				break;
+			default:
+				estadoCalculo = document.getElementById('valorSirveCalculo');
+				if(chk.checked){
+					estadoCalculo.value="1";
+					
+				}else{
+					estadoCalculo.value="0";
+				}
+				
 		}
+		
 	}
 	
+
 	
 	
 //Funcion que realiza la modificacion de la lista de precio detalle.		

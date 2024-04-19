@@ -172,8 +172,9 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			ps.setString(5, usuario.getEmpresa().getIdEmpresa());
 			ps.setString(6, usuario.getUbicacion().getIdUbicacion());
 			ps.setBoolean(7, listaPrecio.isEstado());
-			ps.setBoolean(8, listaPrecio.isSirveCalculo());
-			ps.setString(9, listaPrecio.getCodListaPrecio());
+			ps.setBoolean(8, listaPrecio.isEsformula());
+			ps.setBoolean(9, listaPrecio.isSirveCalculo());
+			ps.setString(10, listaPrecio.getCodListaPrecio());
 			
 			registrosAfectados = ps.executeUpdate();
 			

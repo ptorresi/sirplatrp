@@ -19,8 +19,8 @@
 					<div class="row">
 						<div class="col-md-12">
 							<label for="txtFormula" class="form-label">Formula</label>
-							<input id="txtFormula" name="txtFormula" type="text"
-								class="form-control" required />
+							<input id="txtFormula" name="txtFormula" type="text" class="form-control" 
+								style="height: 100px; resize: none;" required>
 							<div class="invalid-feedback">La formula es requerida</div>
 						</div>
 						

@@ -15,7 +15,9 @@
 					<input type="hidden" name="tipoABMFichaCabecera"
 						id="tipoABMFichaCabecera"> <input type="hidden"
 						name="idListaPrecio" id="idListaPrecio">
-						<input type="hidden" name="valorOperativa" id="valorOperativa">
+						<input type="hidden" name="valorOperativa" id="valorOperativa" value="0">
+						<input type="hidden" name="valorEsFormula" id="valorEsFormula" value="0">
+						<input type="hidden" name="valorSirveCalculo" id="valorSirveCalculo" value="0">
 					<div class="row">
 						<div class="col-md-4">
 							<label for="txtNombreLista" class="form-label">NombreLista</label>
@@ -34,7 +36,7 @@
 						
 						<div class="col-md-2">
 						<label for="" class="form-label">CodLista</label>
-							<input id="" name="" type="text"
+							<input id="txtCodLista" name="txtCodLista" type="text"
 								class="form-control"  />
 							
 						</div>
@@ -52,13 +54,15 @@
 							</div>
 							
 							<div class="form-check">
-								<input class="form-check-input" type="checkbox" value="" id="chkEsFormula" name="chkEsFormula">
-<label class="form-check-label" for="chkEsFormula"> Es formula </label>
+								<input class="form-check-input" type="checkbox" value="" onclick="guardarEstado(this)"
+								id="chkEsFormula" name="chkEsFormula">
+								<label class="form-check-label" for="chkEsFormula"> Es formula </label>
 							</div>
 							
 							<div class="form-check">
-								<input class="form-check-input" type="checkbox" value="" id="chkSirveCalculo" name="chkSirveCalculo">
-<label class="form-check-label" for="chkSirveCalculo"> Sirve Calculo </label>
+								<input class="form-check-input" type="checkbox" value="" onclick="guardarEstado(this)"
+								id="chkSirveCalculo" name="chkSirveCalculo">
+								<label class="form-check-label" for="chkSirveCalculo"> Sirve Calculo </label>
 							</div>
 							
 							
@@ -72,7 +76,7 @@
 							data-bs-dismiss="modal">Cerrar</button>
 
 						<input type="submit" class="btn btn-primary" value="Guardar"
-							id="submitListaPrecioAlta" name="submitListaPrecioAlta" onclick="altaListaCabecera()">
+							id="submitListaPrecioAlta" name="submitListaPrecioAlta" >
 
 						<input type="submit" class="btn btn-primary" value="Modificar"
 							id="submitListaPrecioEditar" name="submitListaPrecioEditar">
