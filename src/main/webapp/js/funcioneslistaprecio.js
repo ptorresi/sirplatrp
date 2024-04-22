@@ -128,26 +128,42 @@ document.getElementById('chkSirveCalculo').addEventListener('click', function() 
 })
 
 
-	function formatearFecha(fecha){
-		const fechaObj = new Date(fecha);
-		
-		if(isNaN(fechaObj)){
-			log.error("Fecha no valida " + fecha);
-			return null;
-		}
-		
-		// Obtiene los componentes de la fecha
-	    const anio = fechaObj.getFullYear();
-	    const mes = (fechaObj.getMonth() + 1).toString().padStart(2, '0');
-	    const dia = fechaObj.getDate().toString().padStart(2, '0');
-	
-	    // Construye la fecha en el formato deseado
-	    const fechaFormateada = `${anio}-${mes}-${dia}`;
-	    return fechaFormateada;
-		
-	}
+	function formatearFecha(fecha) {
+    // Extrae el día, mes y año de la cadena de fecha
+    const partesFecha = fecha.split(' ');
+    const mesAbreviado = partesFecha[0];
+    const dia = partesFecha[1].replace(',', '');
+    const anio = partesFecha[2];
 
-	
+    // Mapea los nombres abreviados de los meses a números de mes
+    const meses = {
+        "ene.": "01",
+        "feb.": "02",
+        "mar.": "03",
+        "abr.": "04",
+        "may.": "05",
+        "jun.": "06",
+        "jul.": "07",
+        "ago.": "08",
+        "sep.": "09",
+        "oct.": "10",
+        "nov.": "11",
+        "dic.": "12"
+    };
+
+    // Verifica si el mes abreviado es válido
+    if (!meses.hasOwnProperty(mesAbreviado)) {
+        console.log("Mes abreviado no válido: " + mesAbreviado);
+        return null;
+    }
+
+    // Construye la fecha en el formato deseado
+    const mes = meses[mesAbreviado];
+    const fechaFormateada = `${anio}-${mes}-${dia}`;
+    return fechaFormateada;
+}
+
+
 
 	function ocultarBtnEnviar(){
 		let btnSubmitLista = document.getElementById('submitListaPrecioEditar');
@@ -223,51 +239,80 @@ document.getElementById('chkSirveCalculo').addEventListener('click', function() 
 		let chkSirveCalculo = document.getElementById('chkSirveCalculo');
 		let chkEsFormula = document.getElementById('chkEsFormula');
 		let txtCodLista = document.getElementById('txtCodLista');
-		
+		 document.getElementById("valorOperativa").value="0"
+ document.getElementById("valorEsFormula").value="0"
+    document.getElementById("valorSirveCalculo").value="0"
 		txtNombreLista.value='';
 		txtFechaCreacion.value = '';
-		chkEstado.check=false;
-		chkSirveCalculo.check=false;
-		chkEsFormula.check=false;
+		chkEstado.checked=false;
+		chkSirveCalculo.checked=false;
+		chkEsFormula.checked=false;
 		txtCodLista.value='';
 	}
 	
 
 	//Funcion que llama al modal de lista de precio cabecera en formato edicion
-	function mostrarListaPrecioCabecera(data)	{
-		
+	function mostrarListaPrecioCabecera(data) {
+    console.log(data);
 
-		let idListaPrecioCab = data.idListaPrecio;
-		let nombreLista= data.nombreLista;
-		let fechaCreacionLista= data.fechaCreacion;
-		let estadoLista= data.estado;
-		let usuarioLista= data.idUsuario;
-		let empresaLista= data.idEmpresa;
-		let ubicacionLista= data.idUbicacion;
-		
-		listaPrecioTipoABM01 = document.getElementById('tipoABMFichaCabecera').value;
-		listaPrecioTipoABM01 = "M";
-		
-		let txtIdListaPrecio = document.getElementById('idListaPrecio');
-		let txtNombreLista = document.getElementById('txtNombreLista');
-		let txtFechaCreacion = document.getElementById('txtFechaCreacion');
-		let txtEstado = document.getElementById('chkEstado');
-		
-		txtIdListaPrecio.value=idListaPrecioCab;
-		txtNombreLista.value = nombreLista;
-		txtFechaCreacion.value = formatearFecha(fechaCreacionLista);
-		
-		if(estadoLista){
-			txtEstado.checked = true;
-		} else {
-			txtEstado.checked = false;
-		}
+    let idListaPrecioCab = data.idListaPrecio;
+    let nombreLista = data.nombreLista;
+    let fechaCreacionLista = data.fechaCreacion;
+    let estadoLista = data.estado;
+    let usuarioLista = data.idUsuario;
+    let empresaLista = data.idEmpresa;
+    let ubicacionLista = data.idUbicacion;
+    let esFormulaChek = data.esformula;
+    let sirveCalculoChek = data.sirveCalculo;
+    let codLista = data.codListaPrecio ?? "";
 
+    listaPrecioTipoABM01 = document.getElementById('tipoABMFichaCabecera').value;
+    listaPrecioTipoABM01 = "M";
 
-		formularioModificar();
-		ocultarBtnEnviar();
-		
-	}
+    let txtIdListaPrecio = document.getElementById('idListaPrecio');
+    let txtNombreLista = document.getElementById('txtNombreLista');
+    let txtFechaCreacion = document.getElementById('txtFechaCreacion');
+    let txtEstado = document.getElementById('chkEstado');
+    let chkEsFormula = document.getElementById("chkEsFormula");
+    let chkSirveCalculo = document.getElementById("chkSirveCalculo");
+    let txtCodLista = document.getElementById('txtCodLista');
+    txtCodLista.value = codLista;
+
+    let valorOperativa = document.getElementById("valorOperativa");
+    let valorEsFormula = document.getElementById("valorEsFormula");
+    let valorSirveCalculo = document.getElementById("valorSirveCalculo");
+
+    // Convertir los valores booleanos a cadenas "1" o "0"
+    valorOperativa.value = estadoLista ? "1" : "0";
+    valorEsFormula.value = esFormulaChek ? "1" : "0";
+    valorSirveCalculo.value = sirveCalculoChek ? "1" : "0";
+
+    txtIdListaPrecio.value = idListaPrecioCab;
+    txtNombreLista.value = nombreLista;
+    txtFechaCreacion.value = formatearFecha(fechaCreacionLista);
+
+    if (estadoLista) {
+        txtEstado.checked = true;
+    } else {
+        txtEstado.checked = false;
+    }
+
+    if (esFormulaChek) {
+        chkEsFormula.checked = true;
+    } else {
+        chkEsFormula.checked = false;
+    }
+
+    if (sirveCalculoChek) {
+        chkSirveCalculo.checked = true;
+    } else {
+        chkSirveCalculo.checked = false;
+    }
+
+    formularioModificar();
+    ocultarBtnEnviar();
+}
+
 
 	//Funcion que llama al modal alta de lista de precio enformato alta
 	function mostrarAltaListaPrecioCabecera(){
@@ -840,7 +885,7 @@ txtImpuesto2.addEventListener("change", calcularTotal);
 //		})
 //	}
 
-
+///revisar si esto servia
 async function altaListaCabecera(){
 	tipoABM.value="A";
 	let txtNombreLista = document.getElementById('txtNombreLista').value;
@@ -874,7 +919,9 @@ async function altaListaCabecera(){
 }
 
 function guardarEstado(chk){
-	
+	 let estadoFormula = document.getElementById('valorEsFormula');
+     let estadoCalculo = document.getElementById('valorSirveCalculo');
+
 		switch(chk.id){
 			case 'chkEstado':
 				estadoOperativo = document.getElementById('valorOperativa');
@@ -885,17 +932,17 @@ function guardarEstado(chk){
 				}
 				break;
 			case 'chkEsFormula':
-				estadoFormula = document.getElementById('valorEsFormula');
 				if(chk.checked){
 					estadoFormula.value="1";
+					estadoCalculo.value="0"
 				} else{
 					estadoFormula.value="0";
 				}
 				break;
 			default:
-				estadoCalculo = document.getElementById('valorSirveCalculo');
 				if(chk.checked){
 					estadoCalculo.value="1";
+					estadoFormula.value="0"
 					
 				}else{
 					estadoCalculo.value="0";
