@@ -1,4 +1,4 @@
-	let contFila = 1;
+		let contFila = 1;
 	var auxIdListaPrecio = document.getElementById('idListaPrecioListaPrincipal');
 	let inputPorcentaje = document.getElementById("inputPorcentaje")
 	let inputMonto = document.getElementById("inputMonto")
@@ -127,8 +127,57 @@ document.getElementById('chkSirveCalculo').addEventListener('click', function() 
 	
 })
 
+function formatearFecha(fecha) {
+    // Intentar formatear la fecha manualmente
+    const resultadoFormatoManual = formateo(fecha);
+    if (resultadoFormatoManual !== null) {
+        return resultadoFormatoManual;
+    }
+    
+    // Si el formato manual falla, intentar con la API de fechas
+    const resultadoFormatoApi = formatearFechaApi(fecha);
+    if (resultadoFormatoApi !== null) {
+        return resultadoFormatoApi;
+    }
+    
+    // Si la API de fechas falla, intentar con la tercera función
+    const resultadoFormatoFechaa = formatearFechaa(fecha);
+    if (resultadoFormatoFechaa !== null) {
+        return resultadoFormatoFechaa;
+    }
+    
+    // Si ninguno de los métodos anteriores tiene éxito, devolver null
+    return null;
+}
 
-	function formatearFecha(fecha) {
+
+function formatearFechaApi(fecha) {
+  const { parse, format } = window.dateFns;
+
+  // Array de formatos aceptados para el mes
+  const formatosMes = ['LLL. dd, yyyy', 'LLL dd, yyyy'];
+
+  // Intentar analizar la fecha con cada formato de mes
+  let fechaAnalizada;
+  for (const formatoMes of formatosMes) {
+    fechaAnalizada = parse(fecha, formatoMes, new Date());
+    if (fechaAnalizada.toString() !== 'Invalid Date') {
+      // Si se pudo analizar la fecha, salir del bucle
+      break;
+    }
+  }
+
+  if (fechaAnalizada.toString() === 'Invalid Date') {
+    console.error('No se pudo analizar la fecha:', fecha);
+    return null;
+  }
+
+  // Formatear la fecha en el formato deseado (YYYY-MM-DD)
+  const fechaFormateada = format(fechaAnalizada, 'yyyy-MM-dd');
+  return fechaFormateada;
+}
+
+	function formatearFechaa(fecha) {
     // Extrae el día, mes y año de la cadena de fecha
     const partesFecha = fecha.split(' ');
     const mesAbreviado = partesFecha[0];
@@ -156,10 +205,62 @@ document.getElementById('chkSirveCalculo').addEventListener('click', function() 
         console.log("Mes abreviado no válido: " + mesAbreviado);
         return null;
     }
+    dia = dia.padStart(2, '0');
 
     // Construye la fecha en el formato deseado
     const mes = meses[mesAbreviado];
     const fechaFormateada = `${anio}-${mes}-${dia}`;
+    return fechaFormateada;
+}
+
+function formateo(fecha) {
+    // Mapea los nombres de los meses en español e inglés, tanto completos como abreviados
+    const meses = {
+        "ene": "01", "ene.": "01", "enero": "01", "enero.": "01",
+        "feb": "02", "feb.": "02", "febrero": "02", "febrero.": "02",
+        "mar": "03", "mar.": "03", "marzo": "03", "marzo.": "03",
+        "abr": "04", "abr.": "04", "abril": "04", "abril.": "04",
+        "may": "05", "may.": "05", "mayo": "05", "mayo.": "05",
+        "jun": "06", "jun.": "06", "junio": "06", "junio.": "06",
+        "jul": "07", "jul.": "07", "julio": "07", "julio.": "07",
+        "ago": "08", "ago.": "08", "agosto": "08", "agosto.": "08",
+        "sep": "09", "sep.": "09", "sept": "09", "sept.": "09", "septiembre": "09", "septiembre.": "09",
+        "oct": "10", "oct.": "10", "octubre": "10", "octubre.": "10",
+        "nov": "11", "nov.": "11", "noviembre": "11", "noviembre.": "11",
+        "dic": "12", "dic.": "12", "diciembre": "12", "diciembre.": "12",
+        "jan": "01", "jan.": "01", "january": "01", "january.": "01",
+        "feb": "02", "feb.": "02", "february": "02", "february.": "02",
+        "mar": "03", "mar.": "03", "march": "03", "march.": "03",
+        "apr": "04", "apr.": "04", "april": "04", "april.": "04",
+        "may": "05", "may.": "05", "may": "05", "may.": "05",
+        "jun": "06", "jun.": "06", "june": "06", "june.": "06",
+        "jul": "07", "jul.": "07", "july": "07", "july.": "07",
+        "aug": "08", "aug.": "08", "august": "08", "august.": "08",
+        "sep": "09", "sep.": "09", "sept": "09", "sept.": "09", "september": "09", "september.": "09",
+        "oct": "10", "oct.": "10", "october": "10", "october.": "10",
+        "nov": "11", "nov.": "11", "november": "11", "november.": "11",
+        "dec": "12", "dec.": "12", "december": "12", "december.": "12"
+    };
+
+    // Extrae el día, mes y año de la cadena de fecha
+    const partesFecha = fecha.split(' ');
+    let mesAbreviado = partesFecha[0].toLowerCase(); // Convertimos a minúsculas para ser insensibles a mayúsculas y minúsculas
+    mesAbreviado = mesAbreviado.replace('.', ''); // Eliminamos cualquier punto al final del mes
+    const dia = partesFecha[1].replace(',', '');
+    const anio = partesFecha[2];
+
+    // Verifica si el mes abreviado es válido
+    if (!meses.hasOwnProperty(mesAbreviado)) {
+        console.log("Mes abreviado no válido: " + mesAbreviado);
+        return null;
+    }
+
+    // Agrega un cero al principio si el día solo tiene un dígito
+    const diaFormateado = dia.padStart(2, '0');
+
+    // Construye la fecha en el formato deseado
+    const mes = meses[mesAbreviado];
+    const fechaFormateada = `${anio}-${mes}-${diaFormateado}`;
     return fechaFormateada;
 }
 
@@ -1116,4 +1217,4 @@ function borrarListaPrecioCabecera(data){
  */
 
 
-	
+		
