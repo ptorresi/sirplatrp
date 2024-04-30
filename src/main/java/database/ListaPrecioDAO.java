@@ -68,6 +68,10 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 		
 		private static final String BY_CODIGO_LISTA = Colecciones.listaPrecios.CODIGO_LISTA + " = ?";
 		
+		private static final String BY_ES_FORMULA = Colecciones.listaPrecios.ES_FORMULA + " = ? ";
+		
+		private static final String BY_SIRVE_CALCULO = Colecciones.listaPrecios.SIRVE_PARA_CALCULO + " = ? ";
+		
 		private static final String SQL_SELECT_LISTAS_A_CLONAR =  "SELECT distinct( " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID + ") , " 
 		+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.NOMBRE_LISTA + ", " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID_EMPRESA 
 		+ " FROM " + Colecciones.listaPrecios.NOMBRE_TABLA + " inner join " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA 
@@ -339,6 +343,8 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			
 			return (Object) listaPrecio;
 		}
+		
+		
 		
 		public ListaPrecio CargarClase(String nombre, String fechaCreacion, Usuario usuario) throws SQLException {
 			ListaPrecio retorno = null;
@@ -626,6 +632,63 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			
 			return listas;
 			
+		}
+		
+		
+		
+		/**
+		 * Funcion que retorna un BeanListaPrecio con el precio final de una lista utilizada
+		 * para el calculo de la funcion Lista de Precio. La busqueda la realiza por codigo de Lista
+		 * @param idEmpresa
+		 * @param activa
+		 * @param cantidad
+		 * @param magnitud
+		 * @param esFragil
+		 * @param codLista
+		 * @return
+		 */
+		public BeanPrecio precioEnListaDeCalculo (String idEmpresa, Boolean activa, Double cantidad, String magnitud, Boolean esFragil, String codLista) {
+			BeanPrecio retorno = new BeanPrecio();
+			
+			Connection cnn = null;
+			PreparedStatement ps = null;
+			ResultSet rs = null;
+			//BeanPrecio listaPrecio = null;
+			
+			try {
+				
+				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+				
+				ps=cnn.prepareStatement(SQL_TRAER_PRECIO + " AND " + BY_CODIGO_LISTA);
+				ps.setString(1, idEmpresa);
+				ps.setString(2, magnitud);
+				ps.setDouble(3, cantidad);
+				ps.setDouble(4, cantidad);
+				ps.setBoolean(5, esFragil);
+				ps.setString(6, codLista);
+				rs=ps.executeQuery();
+				while(rs.next()) {
+					
+					retorno.setIdLista(rs.getString(Colecciones.listaPrecios.ID));
+					retorno.setFechaCreacion(rs.getDate(Colecciones.listaPrecios.FECHA_DE_CREACION));
+					retorno.setNombreLista(rs.getString(Colecciones.listaPrecios.NOMBRE_LISTA));
+					retorno.setPrecioTotal(rs.getDouble(Colecciones.listaPreciosDetalle.PRECIO_FINAL));
+					
+				}
+			} catch(Exception e) {
+				log.error("Error al buscar un precio en una lista por codigo de lista - " + e.getMessage() 
+				+ e.getCause());
+				retorno = null ;
+				
+			}finally{
+				Conex.close(rs);
+				Conex.close(ps);
+				if(connTrans == null) {
+					Conex.close(cnn);
+				}
+			}
+		
+			return retorno;
 		}
 		
 

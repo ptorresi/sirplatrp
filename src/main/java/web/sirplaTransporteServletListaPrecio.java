@@ -165,7 +165,9 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 				String jsonPrecioActivo = gsonPrecioActivo.toJson(precios);
 				PrintWriter printWriterPrecioActivo=resp.getWriter();
 				printWriterPrecioActivo.write(jsonPrecioActivo);
-				printWriterPrecioActivo.close();	
+				printWriterPrecioActivo.close();
+				
+				break;
 				
 			case "SELECTDETAIL":
 				String idDetalleLista = req.getParameter("idDetail");
@@ -174,6 +176,7 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 				} catch (Exception e) {
 					log.error("Error al cargar los datos de la lista de precio " + e.getMessage() + " " + e.getCause());
 				}
+			
 			
 			}}
 		
@@ -320,6 +323,18 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
     				}
             	
 			break;
+			case "FORMULAPRECIO":
+				
+				try {
+					Double precioByFormula = ServicioListaPrecio.CalcularPrecioPorFormula(req,resp, usuarioLogin);
+				} catch (SQLException e) {
+					// TODO Auto-generated catch block
+					log.error("Error al calcular el precio por formula " + e.getMessage() + " - " + e.getCause());
+				}
+				
+				
+			break;
+			
 			default:
 			}
 			

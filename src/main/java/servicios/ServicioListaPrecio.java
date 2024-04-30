@@ -38,6 +38,7 @@ import entities.Ubicacion;
 import entities.Usuario;
 import entities.beans.BeanCamion;
 import entities.beans.BeanCampoSelect;
+import entities.beans.BeanPrecio;
 import tools.Tools;
 import web.sirplaTransporteServletListaPrecio.ParametroActualizacion;
 
@@ -199,6 +200,7 @@ private static ListaPrecio AsignarDatosListaPrecio (HttpServletRequest request, 
 	li.setUsuario(login); 
 	li.setEmpresa (login.getEmpresa()); 
 	li.setNombreLista(request.getParameter("txtNombreLista"));
+	log.debug(Tools.DarFormatoFecha(request.getParameter("txtFechaCreacion")));
 	li.setFechaCreacion(Tools.DarFormatoFecha(request.getParameter("txtFechaCreacion")));
 	li.setUbicacion(login.getUbicacion());
 	li.setCodListaPrecio(request.getParameter("txtCodLista"));
@@ -939,7 +941,155 @@ public static void generarListadoListas(HttpServletRequest req, HttpServletRespo
 	
 	Tools.JsonGenerator(resp, listas);
 }
+
+public static Double CalcularPrecioPorFormula(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws SQLException {
+	Double retorno = 0d;
+	String idListaPrecioOriginal = req.getParameter("id");
+	String sesFragil = req.getParameter("esFra");
+	String peso = req.getParameter("p");
+	String volumen = req.getParameter("v");
+	String valor = req.getParameter("val");
 	
+	Boolean esFragil = (sesFragil.equals("1")?true:false);
+	/**
+	 *cargar clase para obtener la formula a resolver
+	 *
+	 *
+	 *procesar la formula
+	 *
+	 *
+	 * @peso @* @Buscar(peso ,tablax) @+ @volumen @* @BUSCAR(volumen,tablay) @+ @seguro @+ @cadete @+ @comisionista
+	 * 
+	 * split(formula, "@")
+	 * 
+	 * servdet.peso-C   si el texto en el vector finaliza con "-C" es un campo en tabla
+	 *				siwtch por signo
+	 * => numero
+	 *
+	 *  *
+	 *
+	 * BUSCAR(servdet.peso-C,tablax) si las 6 letras son "BUSCAR" => split (posVector, "(")
+	 * 		Buscar
+	 * 		servdet.peso-C,tablax   => split(posicion1, ",") => servdet.peso-C => proceso el valor
+	 * 															tablax		   => buscas valor en tablax
+	 * => numero
+	 * 
+	 *  +
+	 *  
+	 * 
+	 * 35
+	 * *
+	 * 1200
+	 * +			
+	 * 150
+	 * *
+	 * 500
+	 * + 
+	 * 
+	 * var 35*1200+150*500...
+	 * 
+	 * mem *
+	 * 
+	 * cont 1
+	 * 
+	 */
+	ListaPrecioDetalle listaPrecioDetalle = new ListaPrecioDetalle();
+	ListaPrecioDetalleDAO lD = new ListaPrecioDetalleDAO();
+	List<ListaPrecioDetalle> detalles = new ArrayList<ListaPrecioDetalle>();
+	String formula="";
+	ArrayList<String> formulaEnString;
+	
+	detalles = lD.ListarPorCabecera(idListaPrecioOriginal);
+	
+	for (ListaPrecioDetalle item : detalles) {
+		formula = item.getFormula();
+	}
+	
+	 formulaEnString= procesarFormula(formula, usuarioLogin, esFragil, peso, volumen, valor);
+	
+	return retorno;
+}
+
+private static ArrayList<String> procesarFormula(String formula, Usuario usuarioLogin, boolean esFragil, String... cantidades) {
+	ArrayList<String> retorno = new ArrayList<String>() ;
+	String[] formulaBase = formula.split("@"); //Obtengo la formula en vertical
+	String[] tablaCampo;
+	Double peso = Double.parseDouble(cantidades[0]);
+	Double volumen = Double.parseDouble(cantidades[1]);
+	Double valor = Double.parseDouble(cantidades[2]);
+	
+	for (String item : formulaBase) {
+		
+		//pregunto si la posicion termina en "-C"
+			switch(item.toUpperCase()) {
+			case "PESO":
+				retorno.add(peso.toString());
+				break;
+			case "VOLUMEN":
+				retorno.add(volumen.toString());
+				break;
+			case "VALOR":
+				retorno.add(valor.toString());
+				break;
+			}
+		
+			
+		// pregunto si es signo
+			if (item.equals("+")||item.equals("-")||item.equals("*")||item.equals("/")) {
+				retorno.add(item);
+			}
+			
+		// pregunto si es numerico
+			 boolean esNumerico = item.matches("-?\\d+(\\.\\d+)?");
+			if(esNumerico) {
+				retorno.add(item);
+			}
+		
+		// preguntar si es buscar
+			Double auxMagnitud = 0d;
+			if((item.substring(0, 6).toUpperCase()).equals("BUSCAR")) {
+				String auxBusq = item.substring(7);
+				auxBusq = auxBusq.substring(0, auxBusq.length()-1);
+				String[] busquedaLimpia = auxBusq.split(",");
+				
+				switch (busquedaLimpia[0].toUpperCase()) {
+					case "PESO":
+						auxMagnitud = peso;
+						
+						break;
+					case "VOLUMEN":
+						auxMagnitud = volumen;
+						
+						break;
+					case "VALOR":
+						auxMagnitud = valor;
+						
+						break;
+					
+				}
+				
+				ListaPrecioDAO lpD = new ListaPrecioDAO();
+				BeanPrecio beamPrecio = new BeanPrecio();
+				beamPrecio = lpD.precioEnListaDeCalculo(usuarioLogin.getEmpresa().getIdEmpresa(),
+						true, auxMagnitud, busquedaLimpia[0], esFragil, busquedaLimpia[1]);
+				
+				retorno.add(Double.toString(beamPrecio.getPrecioTotal()));
+				
+			}
+	
+	
+	
+	
+}
+	
+	return retorno;
+}
+
+
+
+
+
+
 }
 
 
