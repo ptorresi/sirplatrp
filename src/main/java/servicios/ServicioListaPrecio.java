@@ -942,6 +942,17 @@ public static void generarListadoListas(HttpServletRequest req, HttpServletRespo
 	Tools.JsonGenerator(resp, listas);
 }
 
+@SuppressWarnings("unchecked")
+public static void generarListasFormula(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws Exception {
+	List<ListaPrecio> listas = new ArrayList<ListaPrecio>();
+	ListaPrecioDAO lpD = new ListaPrecioDAO();
+	
+	listas = (List<ListaPrecio>) lpD.ListarConFormula(usuarioLogin);
+	log.debug("Listas de Precios:" + listas.toString());
+	
+	Tools.JsonGenerator(resp, listas);
+}
+
 public static Double CalcularPrecioPorFormula(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws SQLException {
 	Double retorno = 0d;
 	String idListaPrecioOriginal = req.getParameter("id");

@@ -70,6 +70,8 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 		
 		private static final String BY_ES_FORMULA = Colecciones.listaPrecios.ES_FORMULA + " = ? ";
 		
+		private static final String BY_ES_FORMULA_VALOR_1 = " (" + Colecciones.listaPrecios.ES_FORMULA + " = 1) ";
+
 		private static final String BY_SIRVE_CALCULO = Colecciones.listaPrecios.SIRVE_PARA_CALCULO + " = ? ";
 		
 		private static final String SQL_SELECT_LISTAS_A_CLONAR =  "SELECT distinct( " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID + ") , " 
@@ -489,6 +491,48 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			log.debug("Se genero la lista de Precio " + listaChoferes);
 			
 			return listaChoferes;
+			
+			
+		}
+		
+		
+		
+		public List<?> ListarConFormula(Usuario usuario) throws SQLException {
+			List<ListaPrecio> lp = new ArrayList<ListaPrecio>();
+			Connection cnn = null;
+			PreparedStatement ps = null;
+			ResultSet rs = null;
+			ListaPrecio listaPrecio = null;
+			
+			try {
+
+				cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
+				ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_ID_EMPRESA + " AND " + BY_ES_FORMULA_VALOR_1
+						+ " AND " + Colecciones.listaPrecios.ESTA_ACTIVA + " = 1");
+				ps.setString(1, usuario.getEmpresa().getIdEmpresa());
+				rs=ps.executeQuery();
+				while(rs.next()) {
+					listaPrecio=new ListaPrecio();
+					CargarDatos(listaPrecio,rs,usuario);
+					lp.add(listaPrecio);
+				}
+			} catch(Exception e) {
+				log.error("Error al generar la lista de Precio - " + e.getMessage() 
+				+ e.getCause());
+				lp = null ;
+				
+			}finally{
+				Conex.close(rs);
+				Conex.close(ps);
+				if(connTrans == null) {
+					Conex.close(cnn);
+				}
+			}
+		
+			
+			log.debug("Se genero la lista de Precio " + lp);
+			
+			return lp;
 			
 			
 		}

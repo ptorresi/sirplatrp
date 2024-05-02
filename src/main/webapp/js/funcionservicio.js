@@ -49,6 +49,43 @@ var contenedornota =""
 
 let tipoAbmModalDetalleServ = document.getElementById('tipoAbmModalDetalleServ');
 
+async function llamadaLPFormula(){
+        const checckbox = document.getElementById('txtDesdeFormula');
+
+        if (checckbox.checked) {
+	
+	let strCadena = '/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=LISTASPRECIOSFORMULA&usuario=' + mnuIdUser
+		let respuesta = await fetch(strCadena);
+		let rtaLista =  await respuesta.json(); 
+	
+	console.log(rtaLista)
+	
+  const selectElement = document.getElementById('txtFormulasTraidasFetch');
+            selectElement.innerHTML = '';
+
+            // Procesar la respuesta JSON y agregar nuevas opciones al select
+            rtaLista.forEach((item, index) => {
+                const optionElement = document.createElement('option');
+                optionElement.textContent = item.nombreLista; 
+                optionElement.value = index; 
+
+                selectElement.appendChild(optionElement);
+            });
+
+            if (rtaLista.length === 0) {
+                const optionElementNull = document.createElement('option');
+                optionElementNull.textContent = 'No hay resultados';
+                optionElementNull.value = '';
+                selectElement.appendChild(optionElementNull);
+            }
+
+           
+
+	
+        } 
+        
+    }
+
 function BuscarClienteServicio(btn) {
 
 	let tipobusqueda = document.getElementById('tipoBusqueda');

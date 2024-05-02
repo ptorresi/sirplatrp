@@ -63,6 +63,15 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 					log.error("Error al retornar el json con el listado de Listas de precios - " + e.getMessage() + " - " + e.getCause());
 				}
 				break;
+			case "LISTASPRECIOSFORMULA":
+				try {
+					ServicioListaPrecio.generarListasFormula(req,resp,usuarioLogin);
+				} catch (Exception e) {
+					log.error("Error al retornar el json con el listado de Listas de precios conf formula- " + e.getMessage() + " - " + e.getCause());
+				}
+				break;
+				
+				
 			case "LISTARLISTAPRECIO":
 				ServicioListaPrecio.mostrarListaPrecio(req, resp, usuarioLogin);
 				break;
