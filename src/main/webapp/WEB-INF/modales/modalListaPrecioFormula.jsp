@@ -10,18 +10,20 @@
 			</div>
 			<div class="modal-body">
 				<form id="frmFichaListaPrecio"
-					action="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIO"
+					action="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIOFORMULA"
 					method="post">
-					<input type="hidden" name="tipoABMFichaCabecera"
-						id="tipoABMFichaCabecera"> <input type="hidden"
-						name="idListaPrecio" id="idListaPrecio">
-						<input type="hidden" name="valorOperativa" id="valorOperativa">
+					<input type="hidden" name="tipoABMFormula"
+						id="tipoABMFormula"> 
+					<input type="hidden"name="idListaPrecio" id="idListaPrecio">
+					
 					<div class="row">
 						<div class="col-md-12">
 							<label for="txtFormula" class="form-label">Formula</label>
-							<input id="txtFormula" name="txtFormula" type="text" class="form-control" 
-								style="height: 100px; resize: none;" required>
-							<div class="invalid-feedback">La formula es requerida</div>
+							<textarea rows="3" id="txtFormula" name="txtFormula" class="form-control" required > </textarea>
+							
+											
+
+						
 						</div>
 						
 						
@@ -34,7 +36,7 @@
 						<button type="button" class="btn btn-secondary"
 							data-bs-dismiss="modal">Cerrar</button>
 
-						<input type="submit" class="btn btn-primary" value="Guardar"
+						<input type="button" class="btn btn-primary" value="Guardar"
 							id="submitListaPrecioAlta" name="submitListaPrecioAlta" onclick="altaListaCabecera()">
 
 
