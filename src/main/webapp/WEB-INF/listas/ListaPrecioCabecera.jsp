@@ -22,8 +22,9 @@
 						<th class="visually-hidden">id</th>
 						<th data-priority="1">Nombre Lista</th>
 						<th data-priority="2">Fecha Creacion</th>
-						<th data-priority="1">Activada</th>
-						<th data-priority="1">Formula</th>
+						<th data-priority="1">AC</th>
+						<th data-priority="2">EF</th>
+						<th data-priority="2">TC</th>
 						<th class="visually-hidden">Usuario</th>
 						<th class="visually-hidden">Empresa</th>
 						<th class="visually-hidden">Ubicacion</th>

@@ -391,8 +391,33 @@
 		        	{ data: 'idListaPrecio', visible: false },
 		        	{ data: 'nombreLista'},
 		        	{ data: 'fechaCreacion'},
-		        	{ data: 'estado'},
-		        	{ data: 'esformula'},
+		        	{ data: null,
+						"render": function(data){
+							if(data.estado== true){
+								return "<i class='fa-solid fa-check'></i>"
+							}else{
+								return "<i class='fa-solid fa-xmark'></i>"
+							}	
+						}
+		        	},
+		        	{ data: null,
+						"render": function(data){
+							if(data.esformula == true){
+								return "<i class='fa-solid fa-check'></i>"
+							}else{
+								return "<i class='fa-solid fa-xmark'></i>"
+							}
+						}
+					},
+		        	{ data: null,
+						"render": function(data){
+							if(data.sirveCalculo == true){
+								return "<i class='fa-solid fa-check'></i>"
+							}else{
+								return "<i class='fa-solid fa-xmark'></i>"
+							}
+						}
+					},
 		        	{ data: 'usuario.idUsuario', visible: false},
 		        	{ data: 'usuario.empresa.idEmpresa', visible: false},
 		        	{ data: 'usuario.ubicacion.idUbicacion', visible: false},
