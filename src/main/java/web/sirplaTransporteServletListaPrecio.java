@@ -221,6 +221,16 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 				}
 				
 			break;
+			
+			case("ALTALISTAPRECIOFORMULA"):
+				try {
+					log.debug(req);
+					ServicioListaPrecio.agregarListaPrecioFormula(req, resp, usuarioLogin);
+				} catch (Exception e) {
+					log.error("Error al generar la lista de Detalle." + e.getMessage() + e.getCause());
+				}
+			break;
+			
 			case("ALTALISTAPRECIODETALLE"):
 				try {
 					ServicioListaPrecio.agregarListaPrecioDetalle(req, resp, usuarioLogin);
@@ -285,6 +295,38 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 					log.error("Error al generar la modificacion de lista de precio" + e.getMessage() + e.getCause());
 				}
 				break;
+				
+			case("EDITARLISTAPRECIODETALLEF"):
+				try {
+					
+					String valor;
+					
+					List<ListaPrecioDetalle> listaActualizada=ServicioListaPrecio.editarListaPrecioDetF(req, resp, usuarioLogin);
+					
+//					valorRetorno=ServicioListaPrecio.actualizacionGeneralPrecio(req, resp, usuarioLogin,idListaPrecio,tipoActualizacion,montoActualizacion);
+//					
+//					
+					
+					Gson gsonActualizarDetalles = new Gson();					
+					resp.setContentType("application/json");
+					resp.setCharacterEncoding("UTF-8");
+					if (listaActualizada!=null) {
+						valor = gsonActualizarDetalles.toJson(listaActualizada);
+					}else {
+						String valorRetorno = "false";
+						valor = gsonActualizarDetalles.toJson(valorRetorno);
+					}
+	    			PrintWriter printWriter = resp.getWriter();
+					printWriter.write(valor);
+					printWriter.close();	
+					
+					
+					
+				} catch (Exception e) {
+					log.error("Error al generar la modificacion de lista de precio" + e.getMessage() + e.getCause());
+				}
+				break;
+				
 			case "CLONARLISTAPRECIO":
 				String idListaPrecioOriginal = req.getParameter("selectListaPrecio");
 				

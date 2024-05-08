@@ -299,6 +299,7 @@ public static void agregarListaPrecioDetalle(HttpServletRequest req, HttpServlet
 	
 	
 	
+	
 //	
 //	ListaPrecioDetalle Detalle = new ListaPrecioDetalle();
 //		
@@ -326,6 +327,50 @@ public static void agregarListaPrecioDetalle(HttpServletRequest req, HttpServlet
 				
 	
 }
+
+public static void agregarListaPrecioFormula(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws Exception, Exception {
+    String jsonDetalle = "";
+    ListaPrecioDetalle detalle = null; // Inicializa como null
+    ListaPrecioDetalleDAO dD = new ListaPrecioDetalleDAO();
+    ListaPrecioDetalle listaPrecioDetalle = new ListaPrecioDetalle();
+
+    String formula = req.getParameter("txtFormula");
+    String idLista = req.getParameter("idListaPrecioo");
+    
+    listaPrecioDetalle.setFormula(formula);
+    listaPrecioDetalle.setIdListaPrecio(idLista);
+    listaPrecioDetalle.setLimitemin((double) 1);
+    listaPrecioDetalle.setLimitemax((double)1001);
+    listaPrecioDetalle.setTipomagnitud("2");
+    listaPrecioDetalle.setPrecio((double) 100);
+    listaPrecioDetalle.setEsfragil(true);
+    listaPrecioDetalle.setImpuesto1((double) 9);
+    listaPrecioDetalle.setImpuesto2((double) 99);
+    listaPrecioDetalle.setPrecioTotal((double) 999);
+    
+    dD.AgregarDatos(listaPrecioDetalle, usuarioLogin);
+    
+	mostrarListaPrecio(req, resp, usuarioLogin);
+
+    
+//    BufferedReader brDetalle = new BufferedReader(new InputStreamReader(req.getInputStream()));
+//    if (brDetalle != null) {
+//        jsonDetalle = brDetalle.readLine();
+//        detalle = new Gson().fromJson(jsonDetalle, ListaPrecioDetalle.class);
+//
+//        if (detalle != null) {
+//            log.info("Parametro Json recibido: " + detalle.toString());
+//
+//            detalle = (ListaPrecioDetalle) dD.AgregarDatos(detalle, usuarioLogin);
+//
+//            if (detalle.getIdListaPrecioDet() != null && !detalle.getIdListaPrecioDet().isEmpty()) {
+//                generarJsonListaDetalle(req, resp, usuarioLogin, detalle.getIdListaPrecio());
+//            }
+//        } else {
+//            log.info("El detalle es nulo después de la conversión desde JSON.");
+//        }
+    }
+
 
 private static void mostrarListaPrecioDet(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String idListaPrecio) throws Exception, IOException {
 	HttpSession session = req.getSession();
@@ -544,6 +589,80 @@ public static List<ListaPrecioDetalle> editarListaPrecioDet(HttpServletRequest r
 				listaNew.setImpuesto2(lpd.getImpuesto2());
 				listaNew.setPrecioTotal(lpd.getPrecioTotal());
 		
+				//2 - Cargo el objeto con los datos antiguos
+				detalle.setIdListaPrecioDet(listaNew.getIdListaPrecioDet());		
+				detalle = (ListaPrecioDetalle) dD.CargarClase(detalle, usuarioLogin);
+					   
+				if (!detalle.equals(listaNew)) {
+			    	if (dD.ModificarDatos(listaNew, usuarioLogin)){
+			    		//hay q pasar id lista en la clase de mostrarListaDet
+			    		retorno = dD.ListarPorCabecera(listaNew.getIdListaPrecio());
+			    		try {
+							//mostrarListaPrecioDet(req, resp,usuarioLogin,detalle.getIdListaPrecio());
+						} catch (Exception e) {
+							// TODO Auto-generated catch block
+							e.printStackTrace();
+							CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
+							retorno=null;
+						}	
+			    	}else {
+			    		CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
+			    		retorno=null;
+			    	}
+			    }
+				
+			}
+
+	
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+			log.error(e);
+			CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
+			retorno = null;
+		} catch (IOException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+			log.error(e1);
+			CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
+			retorno = null;
+		}
+			
+		return retorno;	
+}
+
+
+
+public static List<ListaPrecioDetalle> editarListaPrecioDetF(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+	ListaPrecioDetalle detalle = new ListaPrecioDetalle();
+	ListaPrecioDetalle listaNew = new ListaPrecioDetalle();
+	ListaPrecioDetalleDAO dD = new ListaPrecioDetalleDAO();
+	List<ListaPrecioDetalle>retorno = new ArrayList<ListaPrecioDetalle>();
+	parametroEditDetalle lpd = null;
+	
+	String formula = req.getParameter("formula");
+	String jsonEditDet = "";
+	
+	log.debug(formula);
+	try {
+			BufferedReader br = new BufferedReader(new InputStreamReader(req.getInputStream()));
+			if(br != null) {
+				jsonEditDet = br.readLine();
+				lpd = new Gson().fromJson(jsonEditDet, parametroEditDetalle.class);
+				
+				log.info("detalle antes de editar:" + lpd.toString());
+				
+				listaNew.setIdListaPrecioDet(lpd.getIdListaPrecioDet());
+				listaNew.setIdListaPrecio(lpd.getIdListaPrecio());
+				listaNew.setLimitemin((double) 1);
+				listaNew.setLimitemax((double) 12);
+				listaNew.setTipomagnitud("2");
+				listaNew.setPrecio((double) 1111);
+				listaNew.setEsfragil(true);
+				listaNew.setImpuesto1((double) 10);
+				listaNew.setImpuesto2((double) 19);
+				listaNew.setPrecioTotal((double) 400);
+				listaNew.setFormula(formula);
 				//2 - Cargo el objeto con los datos antiguos
 				detalle.setIdListaPrecioDet(listaNew.getIdListaPrecioDet());		
 				detalle = (ListaPrecioDetalle) dD.CargarClase(detalle, usuarioLogin);

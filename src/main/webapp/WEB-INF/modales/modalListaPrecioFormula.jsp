@@ -9,13 +9,13 @@
 					aria-label="Close"></button>
 			</div>
 			<div class="modal-body">
-				<form id="frmFichaListaPrecio"
+				<form id=""
 					action="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIOFORMULA"
 					method="post">
-					<input type="hidden" name="tipoABMFormula"
-						id="tipoABMFormula"> 
-					<input type="hidden"name="idListaPrecio" id="idListaPrecio">
-					
+					 <input type="hidden" name="tipoABM" id="tipoABM">
+                <input type="hidden" name="idListaPrecioo" id="idListaPrecioo">
+                <input type="hidden" name="idListaPrecioDet" id="idListaPrecioDet">
+                
 					<div class="row">
 						<div class="col-md-12">
 							<label for="txtFormula" class="form-label">Formula</label>
@@ -36,11 +36,11 @@
 						<button type="button" class="btn btn-secondary"
 							data-bs-dismiss="modal">Cerrar</button>
 
-						<input type="button" class="btn btn-primary" value="Guardar"
-							id="submitListaPrecioAlta" name="submitListaPrecioAlta" onclick="altaListaCabecera()">
-
-
-
+						<input type="submit" id="btnformula" class="btn btn-primary" value="Guardar"
+							>
+							
+			 <button type="button" class="btn btn-primary" id="modificarListaPrecioDetalleF" data-bs-dismiss="modal" onclick="enviarModificacionDetalleF(this)"> Modificar </button>
+							
 
 					</div>
 

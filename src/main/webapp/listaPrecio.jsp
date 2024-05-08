@@ -195,6 +195,9 @@
 				
 				</tbody>
 			</table>
+			
+			
+			
 			<p id="prueba">
 			</p>
 		</div>
@@ -389,6 +392,7 @@
 		        	{ data: 'nombreLista'},
 		        	{ data: 'fechaCreacion'},
 		        	{ data: 'estado'},
+		        	{ data: 'esformula'},
 		        	{ data: 'usuario.idUsuario', visible: false},
 		        	{ data: 'usuario.empresa.idEmpresa', visible: false},
 		        	{ data: 'usuario.ubicacion.idUbicacion', visible: false},
