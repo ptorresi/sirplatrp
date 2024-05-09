@@ -9,7 +9,7 @@
 					aria-label="Close"></button>
 			</div>
 			<div class="modal-body">
-				<form id=""
+				<form id="lpformula"
 					action="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIOFORMULA"
 					method="post">
 					 <input type="hidden" name="tipoABM" id="tipoABM">
@@ -19,7 +19,7 @@
 					<div class="row">
 						<div class="col-md-12">
 							<label for="txtFormula" class="form-label">Formula</label>
-							<textarea rows="3" id="txtFormula" name="txtFormula" class="form-control" required > </textarea>
+							<textarea rows="3" id="txtFormula" name="txtFormula" class="form-control" > </textarea>
 							
 											
 
@@ -39,7 +39,7 @@
 						<input type="submit" id="btnformula" class="btn btn-primary" value="Guardar"
 							>
 							
-			 <button type="button" class="btn btn-primary" id="modificarListaPrecioDetalleF" data-bs-dismiss="modal" onclick="enviarModificacionDetalleF(this)"> Modificar </button>
+			 <button type="submit" class="btn btn-primary" id="modificarListaPrecioDetalleF" data-bs-dismiss="modal" onclick="formularioModDetF()"> Modificar </button>
 							
 
 					</div>

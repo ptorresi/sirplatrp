@@ -6,7 +6,137 @@
 	var mnuIdUser = document.getElementById('idUser').value;
 	var campoConfirmacion = document.getElementById('campoConfirmacion')
 	var submitBorrar = document.getElementById("submitBorrar")
+	var userId = document.getElementById("userId").value
 	
+	// Función para cargar las ubicaciones y seleccionar automáticamente la ubicación del cliente
+// Función para cargar las ubicaciones y seleccionar una específica
+async function fetchAUbicacion(clienteId) {
+    let strCadena = '/sirpla-transporte/sirplaTransporteServletUbicacion?accion=GENERARLISTA&usuario=' + userId;
+
+    try {
+        let respuesta = await fetch(strCadena);
+        let rtaLista = await respuesta.json();
+        console.log(rtaLista);
+
+        let selectElement = document.getElementById('txtTUbicacionCliente');
+        selectElement.innerHTML = '';
+        
+        let emptyOption = document.createElement('option');
+        emptyOption.value = "sin ubicacion"; // Valor vacío
+        emptyOption.textContent = 'sin ubicacion'; // Texto vacío
+        selectElement.appendChild(emptyOption);
+
+        // Agregar una opción vacía al principio del select
+        
+        // Agregar las ubicaciones como opciones
+        rtaLista.forEach(item => {
+            let option = document.createElement('option');
+            option.value = item.idUbicacion;
+            option.textContent = `${item.codUbicacion} - ${item.nombreUbicacion}`;
+            selectElement.appendChild(option);
+
+            // Verifica si el valor del cliente coincide con el valor actual de la opción
+            if (item.idUbicacion === clienteId) {
+                selectElement.value = item.idUbicacion;
+            }
+        });
+
+    } catch (error) {
+        console.error('Error al cargar las opciones de ubicación:', error);
+    }
+}
+
+// Función para mostrar los datos del cliente en el modal
+function mostrarCliente(idCli, idUser) {
+    let idCliente = idCli;
+    OcultarSubmit();
+    formularioModificar();
+    blanquearFormularioModal();
+
+    let cliente = new Object();
+    let cadena = "/sirpla-transporte/sirplaTransporteServletClientes?accion=MOSTRARCLIENTE&usuario=" + idUser + "&id=" + idCliente;
+
+    clienteRequest = new XMLHttpRequest();
+    clienteRequest.open('GET', cadena);
+
+    clienteRequest.setRequestHeader('Content-type', 'application/json; charset=UTF-8');
+
+    clienteRequest.addEventListener('load', e => {
+        if (clienteRequest.status >= 200 && clienteRequest.status <= 299) {
+            let dato = JSON.parse(clienteRequest.responseText);
+            console.log(dato);
+
+            // Asignar datos del cliente al objeto
+            cliente.id = dato.idCliente;
+            cliente.nombre = dato.nombre;
+            cliente.apellido = dato.apellido;
+            cliente.telefono = dato.telefono;
+            cliente.email = dato.email;
+            cliente.calle = dato.calle;
+            cliente.numero = dato.numero;
+            cliente.piso = dato.piso;
+            cliente.dto = dato.dto;
+            cliente.codPost = dato.codPost;
+            cliente.localidad = dato.localidad;
+            cliente.provincia = dato.provincia;
+            cliente.pais = dato.pais;
+            cliente.condicionIva = dato.condicionIva;
+            cliente.documento = dato.documento;
+            cliente.tipoDoc = dato.tipoDoc;
+            cliente.idUbicacion = dato.idUbicacion;
+            cliente.idEmpresa = dato.idEmpresa;
+            cliente.userName = dato.userName;
+            cliente.tipoCliente = dato.tipoCliente;
+            cliente.barrio = dato.barrio;
+            cliente.codUbicacionCliente = dato.codUbicacionCliente;
+
+            // Asignar datos al modal
+            asignarDatosAModal(cliente);
+
+            // Cargar ubicaciones y seleccionar automáticamente la ubicación del cliente
+            fetchAUbicacion(cliente.codUbicacionCliente);
+        }
+    });
+
+    clienteRequest.addEventListener('error', e => {
+
+    });
+
+    clienteRequest.addEventListener('timeout', e => {
+
+    });
+
+    clienteRequest.send();
+}
+
+// Función para asignar datos del cliente al modal
+function asignarDatosAModal(cliente) {
+    console.log(cliente);
+
+    // Asignar valores a los campos del formulario modal
+    document.getElementById('tipoABM').value = "M";
+    document.getElementById('idCliente').value = cliente.id;
+    document.getElementById('txtNombre').value = cliente.nombre;
+    document.getElementById('txtApellido').value = cliente.apellido;
+    document.getElementById('txtCalle').value = cliente.calle;
+    document.getElementById('txtNum').value = cliente.numero;
+    document.getElementById('txtPiso').value = cliente.piso;
+    document.getElementById('txtDepto').value = cliente.dto;
+    document.getElementById('txtLocalidad').value = cliente.localidad;
+    document.getElementById('txtCodigoPostal').value = cliente.codPost;
+    document.getElementById('txtProvincia').value = cliente.provincia;
+    document.getElementById('txtPais').value = cliente.pais;
+    document.getElementById('txtTelefono').value = cliente.telefono;
+    document.getElementById('txtMail').value = cliente.email;
+    document.getElementById('tdp').value = cliente.tipoDoc;
+    document.getElementById('condicionAfip').value = cliente.condicionIva;
+    document.getElementById('nroDocumento').value = cliente.documento;
+    document.getElementById('tipoCliente').value = cliente.tipoCliente;
+    document.getElementById("txtBarrio").value = cliente.barrio || "-";
+    document.getElementById("txtTUbicacionCliente").value = cliente.codUbicacionCliente || "-";
+}
+
+
 //	document.addEventListener('DOMContentLoaded', function () {
 //   	
 //   		
@@ -83,91 +213,7 @@
 		Funcion que carga los datos del cliente mediante la llamada de ajax y un json, pasando el idUser logineado y el idCliente 
 		que quiere cargar el usuario
 	*/
-	function mostrarCliente(idCli, idUser){
-		//let indice = btn.id.split("_");
-		let idCliente = idCli;
-		
-		OcultarSubmit();
-		formularioModificar();
-		blanquearFormularioModal();
-		
-		let cliente = new Object();
-		let cadena = "/sirpla-transporte/sirplaTransporteServletClientes?accion=MOSTRARCLIENTE&usuario=" + idUser + "&id=" + idCliente;
-		
-		clienteRequest = new XMLHttpRequest();
-		clienteRequest.open('GET',cadena);
-		
-		clienteRequest.setRequestHeader('Content-type','application/json; charset=UTF-8');
-		
-		clienteRequest.addEventListener('load', e=>{
-			if(clienteRequest.status>=200 && clienteRequest.status <= 299){
-				let dato=JSON.parse(clienteRequest.responseText);
-				
-				cliente.id=dato.idCliente;
-				cliente.nombre=dato.nombre;
-				cliente.apellido=dato.apellido;
-				cliente.telefono=dato.telefono;
-				cliente.email=dato.email;
-				cliente.calle=dato.calle;
-				cliente.numero=dato.numero;
-				cliente.piso=dato.piso;
-				cliente.dto=dato.dto;
-				cliente.codPost=dato.codPost;
-				cliente.localidad=dato.localidad;
-				cliente.provincia=dato.provincia;
-				cliente.pais=dato.pais;
-				cliente.condicionIva=dato.condicionIva;
-				cliente.documento=dato.documento;
-				cliente.tipoDoc = dato.tipoDoc;
-				cliente.idUbicacion = dato.idUbicacion;
-				cliente.idEmpresa=dato.idEmpresa;
-				cliente.userName = dato.userName;
-				cliente.tipoCliente = dato.tipoCliente;
-				cliente.barrio = dato.barrio
-      
-				asignarDatosAModal(cliente);
-			}
-		});
-		clienteRequest.addEventListener('error', e=>{
-			
-		});
-		clienteRequest.addEventListener('timeout', e=>{
-			
-		});
-		
-		clienteRequest.send();
-		
-	}
-	
-	/**
-		Funcion que recibe los datos que se cargaron del json y los asigna a los campos respectivos
-		del formulario modal del ABM del cliente
-	*/
-	function asignarDatosAModal(cliente){
-		console.log(cliente)
-		document.getElementById('tipoABM').value="M";
-		document.getElementById('idCliente').value=cliente.id;
-		document.getElementById('txtNombre').value=cliente.nombre;
-		document.getElementById('txtApellido').value=cliente.apellido;
-		document.getElementById('txtCalle').value=cliente.calle;
-		document.getElementById('txtNum').value=cliente.numero;
-		document.getElementById('txtPiso').value=cliente.piso;
-		document.getElementById('txtDepto').value=cliente.dto;
-		document.getElementById('txtLocalidad').value=cliente.localidad;
-		document.getElementById('txtCodigoPostal').value=cliente.codPost;
-		document.getElementById('txtProvincia').value=cliente.provincia;
-		document.getElementById('txtPais').value=cliente.pais;
-		document.getElementById('txtTelefono').value=cliente.telefono;
-		document.getElementById('txtMail').value=cliente.email;
-		document.getElementById('tdp').value=cliente.tipoDoc;
-		document.getElementById('condicionAfip').value=cliente.condicionIva;
-		document.getElementById('nroDocumento').value=cliente.documento;
-		document.getElementById('tipoCliente').value=cliente.tipoCliente;
-    document.getElementById("txtBarrio").value = cliente.barrio || "-";
-		
-		
-	}
-	
+
 	
 	/**
 		Escuchador de evento del boton Nuevo Cliente
@@ -175,6 +221,7 @@
 	let btnNuevoCliente = document.getElementById('btnNuevoCliente');
 	if(btnNuevoCliente){
 		btnNuevoCliente.addEventListener('click', (e)=>{
+			fetchAUbicacion()
 			OcultarModificacion();
 			formularioAgregar();
 			document.getElementById('tipoABM').value="A";
@@ -203,6 +250,7 @@
 			document.getElementById('nroDocumento').value="";
 			document.getElementById('tipoCliente').value="CHICO";
 			document.getElementById("txtBarrio").value=""
+			document.getElementById("txtTUbicacionCliente").value=""
 			
 	}
 	

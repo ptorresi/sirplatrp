@@ -112,8 +112,10 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 						+ Colecciones.Clientes.UBICACION+ " , "
 						+ Colecciones.Clientes.USUARIO + " , "
 						+ Colecciones.Clientes.TIPO_CLIENTE + " , "
-						+ Colecciones.Clientes.BARRIO +
-			            " ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ";
+						+ Colecciones.Clientes.BARRIO + " , "
+						+ Colecciones.Clientes.CODBUICACIONCLIENTE +
+
+			            " ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ";
 		
 		/**
 		UPDATE ubicaciones
@@ -142,7 +144,8 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.Clientes.UBICACION+ " = ?, "
 				+ Colecciones.Clientes.USUARIO + "= ?, "
 				+ Colecciones.Clientes.TIPO_CLIENTE + "= ?, "
-				+ Colecciones.Clientes.BARRIO + " = ?"
+				+ Colecciones.Clientes.BARRIO + "= ?, "
+				+ Colecciones.Clientes.CODBUICACIONCLIENTE + " = ?"
 				+ " WHERE " + Colecciones.Clientes.ID + " = ?";
 		
 		
@@ -234,7 +237,7 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		ps.setString(20, usuario.getUserName());
 		ps.setString(21,cliente.getTipoCliente());
 		ps.setString(22, cliente.getBarrio());
-
+		ps.setString(23, cliente.getCodUbicacionCliente());
 		registrosAfectados=ps.executeUpdate();
 		
 		if(registrosAfectados>0) {
@@ -290,7 +293,8 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		ps.setString(19, cliente.getUsuario().getUserName());
 		ps.setString(20, cliente.getTipoCliente());
 		ps.setString(21, cliente.getBarrio());		
-		ps.setString(22, cliente.getIdCliente());
+		ps.setString(22, cliente.getCodUbicacionCliente());
+		ps.setString(23, cliente.getIdCliente());
 		
 		registrosAfectados = ps.executeUpdate();
 		
@@ -519,7 +523,8 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		cli.setUsuario(userOwner);
 		cli.setTipoCliente(rs.getString(Colecciones.Clientes.TIPO_CLIENTE));
 		cli.setBarrio(rs.getString(Colecciones.Clientes.BARRIO));
-		
+		cli.setCodUbicacionCliente(rs.getString(Colecciones.Clientes.CODBUICACIONCLIENTE));
+
 		log.debug("Se genero registro de la lista de clientes: " + cli.toString());
 	}
 		

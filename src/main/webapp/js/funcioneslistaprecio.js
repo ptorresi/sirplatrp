@@ -316,6 +316,13 @@ function formateo(fecha) {
 		formListaPrecioDet.setAttribute("method", "POST");
 	}
 	
+	function formularioModDetF(){
+		let formListaPrecio = document.getElementById('lpformula');
+		formListaPrecio.setAttribute("action","/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=EDITARLISTAPRECIODETALLEF");
+		formListaPrecio.setAttribute("method", "POST");
+		
+	}
+	
 	function formularioEliminar(){
 		let formUbicacion =
 		document.getElementById("frmConfirmDelete")
@@ -578,6 +585,7 @@ function mostrarDetalleLista(data, idUser) {
                 armarListaDetalle(dato);
             });
     } else {
+	ocultarBtnModDetFormula()
 	        fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=LISTARDETALLES&idListaPrecio=' + idLista + '&usuario=' + idUser)
         .then((response) => response.json())
         .then((dato) => {
@@ -671,8 +679,114 @@ function restaurarCabeceraOriginal() {
 		})	
 	}
 	
+	
+	function ocultarElementos (){
+		let etiquetasEstilo = document.getElementsByTagName('style');
+		        let txtFormulaInput = document.getElementById('formula');
+        let txtLimiteMinimo = document.getElementById('txtLimiteMinimo');
+        let txtLimiteMax = document.getElementById('txtLimiteMax');
+        let chkEsFragil = document.getElementById('chkEsFragil');
+        let limax = document.getElementById("limax")
+// Iterar a través de cada etiqueta <style>
+for (let i = 0; i < etiquetasEstilo.length; i++) {
+    let estilo = etiquetasEstilo[i];
+
+    // Obtener el contenido CSS dentro de la etiqueta <style>
+    let css = estilo.innerHTML;
+
+    // Reemplazar 'display: none;' por 'display: block;' en el contenido CSS
+    css = css.replace(/\.nover\s*\{\s*display:\s*none;\s*\}/g, '.nover { display: block; }');
+
+    // Actualizar el contenido CSS dentro de la etiqueta <style>
+    estilo.innerHTML = css;
+    
+    
+    
+    
+     txtFormulaInput.classList.add('form-control'); // Agregar la clase form-control si es necesario
+
+            // Ocultar campos de Límite Mínimo y Límite Máximo y asignar valor por defecto
+            txtLimiteMinimo.style.display = 'none';
+            txtLimiteMax.style.display = 'none';
+            txtLimiteMinimo.value = '1'; // Asignar valor por defecto a Límite Mínimo
+            txtLimiteMax.value = '1'; // Asignar valor por defecto a Límite Máximo
+            limax.style.display = 'none';
+            limin.style.display = 'none';
+            // Ocultar y deshabilitar campo Es Fragil
+            chkEsFragil.checked = false; // Desmarcar Es Fragil
+            chkEsFragil.closest('.col-md-4').style.display = 'none';
+}
+	}
+	
+	function ocultarFormula (){
+		let etiquetasEstilo = document.getElementsByTagName('style');
+		        let txtFormulaInput = document.getElementById('formula');
+        let txtLimiteMinimo = document.getElementById('txtLimiteMinimo');
+        let txtLimiteMax = document.getElementById('txtLimiteMax');
+        let chkEsFragil = document.getElementById('chkEsFragil');
+        let limax = document.getElementById("limax")
+
+// Iterar a través de cada etiqueta <style>
+for (let i = 0; i < etiquetasEstilo.length; i++) {
+    let estilo = etiquetasEstilo[i];
+
+    // Obtener el contenido CSS dentro de la etiqueta <style>
+    let css = estilo.innerHTML;
+
+    // Reemplazar 'display: none;' por 'display: block;' en el contenido CSS
+    css = css.replace(/\.nover\s*\{\s*display:\s*block;\s*\}/g, '.nover { display: none; }');
+
+    // Actualizar el contenido CSS dentro de la etiqueta <style>
+    estilo.innerHTML = css;
+    txtFormulaInput.type = 'hidden'; // Ocultar el campo txtFormula
+            txtFormulaInput.style.display = 'none'; // Ocultar el campo txtFormula
+            txtFormulaInput.classList.remove('form-control'); // Remover la clase form-control si es necesario
+
+            // Mostrar campos de Límite Mínimo y Límite Máximo
+            txtLimiteMinimo.style.display = 'block';
+            txtLimiteMax.style.display = 'block';
+ limax.style.display = 'block';
+            limin.style.display = 'block';
+            // Mostrar campo Es Fragil
+            chkEsFragil.closest('.col-md-4').style.display = 'block';
+}
+	}
 	//Funcion que asigna el tipo abm al alta de la lista de precio detalle
 	function asignarDetallesDefault(){
+		        let txtFormulaInput = document.getElementById('formula');
+
+		   document.getElementById('magnitud').addEventListener('change', function() {
+        let descripcionValue = this.value;
+        let txtLimiteMinimo = document.getElementById('txtLimiteMinimo');
+        let txtLimiteMax = document.getElementById('txtLimiteMax');
+        let chkEsFragil = document.getElementById('chkEsFragil');
+        let limax = document.getElementById("limax")
+        if (descripcionValue === '4') {
+            // Si se selecciona Descripción
+// Obtener todas las etiquetas <style> del documento
+
+ocultarElementos()
+          
+        } else {
+	
+	ocultarFormula()
+// Obtener todas las etiquetas <style> del documento
+            // Si se selecciona otra opción distinta de "Descripción"
+            txtFormulaInput.type = 'hidden'; // Ocultar el campo txtFormula
+            txtFormulaInput.style.display = 'none'; // Ocultar el campo txtFormula
+            txtFormulaInput.classList.remove('form-control'); // Remover la clase form-control si es necesario
+
+            // Mostrar campos de Límite Mínimo y Límite Máximo
+            txtLimiteMinimo.style.display = 'block';
+            txtLimiteMax.style.display = 'block';
+ limax.style.display = 'block';
+            limin.style.display = 'block';
+            // Mostrar campo Es Fragil
+            chkEsFragil.closest('.col-md-4').style.display = 'block';
+        }
+    });
+                console.log(txtFormulaInput.value)
+
 		let tipoABM = document.getElementById('tipoABM');
 		tipoABM.value = "A";
 		blanquearDet();
@@ -696,6 +810,7 @@ function restaurarCabeceraOriginal() {
 		document.getElementById('txtImpuesto1').value = 0
 		document.getElementById('txtImpuesto2').value = 0
 		document.getElementById('txtPrecioFinal').value = ""
+		document.getElementById("formula").value=""
 		
 	}
 	
@@ -714,7 +829,8 @@ function restaurarCabeceraOriginal() {
 		let impuesto1 = document.getElementById('txtImpuesto1');
 		let impuesto2 = document.getElementById('txtImpuesto2');
 		let precioFinal = document.getElementById('txtPrecioFinal');
-		
+		let formula = document.getElementById("formula")
+		console.log(formula.value)
 		Det.idListaPrecioDet = idListaPrecioDet.value;
 		Det.idListaPrecio = idListaPrecioModalDet.value;
 		Det.limitemin = txtLimiteMinimo.value;
@@ -725,6 +841,7 @@ function restaurarCabeceraOriginal() {
 		Det.impuesto1 = impuesto1.value;
 		Det.impuesto2 = impuesto2.value;
 		Det.precioTotal = precioFinal.value;
+		Det.formula = formula.value
 	}
 	
 	
@@ -771,8 +888,8 @@ function restaurarCabeceraOriginal() {
 			
 			let botonEdit = document.createElement("i");
 			botonEdit.setAttribute("class", "btn btn-light");
-			botonEdit.setAttribute("id", "btnEditDetalle_" + iX);
-			botonEdit.setAttribute("name", "btnEditDetalle");
+			botonEdit.setAttribute("id", "btnEditDetalleF_" + iX);
+			botonEdit.setAttribute("name", "btnEditDetalleF");
 			botonEdit.setAttribute("data-bs-toggle", "modal");
 			botonEdit.setAttribute("data-bs-placement","top");			
 			botonEdit.setAttribute("data-bs-target", "#modalListaPrecioFormula");
@@ -825,7 +942,7 @@ function restaurarCabeceraOriginal() {
 		let iX = filas.length ;
 		
 		detalle.forEach(element=>{
-			let nuevaFila = document.createElement('tr');
+				let nuevaFila = document.createElement('tr');
 			
 			//columna orden
 			let nuevoOrden = document.createElement('td');
@@ -872,7 +989,7 @@ function restaurarCabeceraOriginal() {
 					auxTexto="Valor"
 				break;
 				default:
-					auxTexto="Peso"
+					auxTexto="Descripcion"
 			}
 			let textoTipo = document.createTextNode(auxTexto);
 			nuevoTipo.appendChild(textoTipo)
@@ -888,6 +1005,13 @@ function restaurarCabeceraOriginal() {
 			nuevoPrecio.setAttribute("id","precio_"+iX);
 			nuevaFila.appendChild(nuevoPrecio)
 		
+		
+		let nuevof = document.createElement("td")
+			let textof = document.createTextNode(element.formula)
+			nuevof.appendChild(textof)
+			nuevof.className += "visually-hidden"
+			nuevof.setAttribute("id","formula_"+iX);
+			nuevaFila.appendChild(nuevof)
 			
 			//columna fragil(quedo asi ya q tuve un error al escribir, pero igualmente anda perfecto)
 			let tipoMagnitud = document.createElement("td")
@@ -1036,7 +1160,8 @@ function restaurarCabeceraOriginal() {
 		let impuesto1 = document.getElementById('impuesto1_' + i)
 		let impuesto2 = document.getElementById('impuesto2_' + i)
 		let precioTotal = document.getElementById('precioTotal_' + i)
-		
+		let formula = document.getElementById('formula_' + i)
+
 		let tipoABM = document.getElementById('tipoABM')
 		let idListaPrecioModalDet = document.getElementById("idListaPrecioModalDet")
 		let idListaPrecioDet = document.getElementById("idListaPrecioDet")
@@ -1048,7 +1173,7 @@ function restaurarCabeceraOriginal() {
 		let txtImpuesto1 = document.getElementById("txtImpuesto1")
 		let txtImpuesto2 = document.getElementById("txtImpuesto2")
 		let txtPrecioFinal = document.getElementById("txtPrecioFinal")
-		
+		let txtformula = document.getElementById("formula")
 		
 		
 		
@@ -1061,19 +1186,27 @@ function restaurarCabeceraOriginal() {
 		magnitud.text = tipomagintud.innerText;
 		switch(magnitud.text){
 			case 'Volumen':
+			ocultarFormula()
 				magnitud.value="1"
 				break;
 			case 'Peso':
+			ocultarFormula()
 				magnitud.value="2"
 				break;
 			case 'Tamaño':
+			ocultarFormula()
 				magnitud.value="3"
+				break;	
+				case 'Descripcion':
+				ocultarElementos()
+				magnitud.value="4"
 				break;	
 		}
 		
 		
 		txtPrecio.value=precio.innerText;
-		
+				txtformula.value=formula.innerText;
+
 		if(fragil.innerText=="Si"){
 			chkEsFragil.checked=true
 		}
@@ -1091,6 +1224,13 @@ function restaurarCabeceraOriginal() {
 		let btnSubmitModificarLista = document.getElementById('btnformula');
 		btnSubmitModificarLista.style.display="none";
 		btnSubmitLista.style.display="block";
+	}
+	
+	function ocultarBtnModDetFormula (){
+		let btnSubmitLista = document.getElementById('modificarListaPrecioDetalleF');
+		let btnSubmitModificarLista = document.getElementById('btnformula');
+		btnSubmitModificarLista.style.display="block";
+		btnSubmitLista.style.display="none";
 	}
 	
 	function calcularMontoTotal() {
@@ -1328,9 +1468,9 @@ async function enviarModificacionDetalleF(btn){
 		let detalleListaPrecio = new Object();
 		detalleListaPrecio.idListaPrecioDet=idListaPrecioDet.value;
 		detalleListaPrecio.idListaPrecio = idListaPrecioModalDet.value;
-		detalleListaPrecio.formula = formula.value
+		detalleListaPrecio.formulaMod = formula.value
 		
-		
+		alert(formula.value)
 		
 		
 			//try{

@@ -30,6 +30,7 @@ public class BeanCliente implements Serializable {
     private String userName;
     private String tipoCliente;
     private String barrio; // Nuevo atributo "barrio"
+    private String codUbicacionCliente;
     
     public String getTipoCliente() {
         return tipoCliente;
@@ -42,6 +43,12 @@ public class BeanCliente implements Serializable {
     }
     public void setIdCliente(String idCliente) {
         this.idCliente = idCliente;
+    }
+    public String getCodUbicacionCliente() {
+        return codUbicacionCliente;
+    }
+    public void setCodUbicacionCliente(String codUbicacionCliente) {
+        this.codUbicacionCliente = codUbicacionCliente;
     }
     public String getNombre() {
         return nombre;
@@ -169,7 +176,7 @@ public class BeanCliente implements Serializable {
     public BeanCliente(String idCliente, String nombre, String apellido, String telefono, String email, String calle,
             String numero, String piso, String dto, String codPost, String localidad, String provincia, String pais,
             String condicionIva, String documento, String nombreFantasia, String tipoDoc, String idUbicacion,
-            String idEmpresa, String userName, String tipoCliente, String barrio) {
+            String idEmpresa, String userName, String tipoCliente, String barrio, String codUbicacionCliente) {
         this.idCliente = idCliente;
         this.nombre = nombre;
         this.apellido = apellido;
@@ -192,6 +199,7 @@ public class BeanCliente implements Serializable {
         this.userName = userName;
         this.tipoCliente = tipoCliente;
         this.barrio = barrio;
+        this.codUbicacionCliente = codUbicacionCliente;
     }
     public BeanCliente(String idCliente) {
         this.idCliente = idCliente;
@@ -199,7 +207,7 @@ public class BeanCliente implements Serializable {
     public BeanCliente(String nombre, String apellido, String telefono, String email, String calle, String numero,
             String piso, String dto, String codPost, String localidad, String provincia, String pais,
             String condicionIva, String documento, String nombreFantasia, String tipoDoc, String idUbicacion,
-            String idEmpresa, String userName, String tipoCliente, String barrio) {
+            String idEmpresa, String userName, String tipoCliente, String barrio, String codUbicacionCliente) {
         this.nombre = nombre;
         this.apellido = apellido;
         this.telefono = telefono;
@@ -221,6 +229,7 @@ public class BeanCliente implements Serializable {
         this.userName = userName;
         this.tipoCliente = tipoCliente;
         this.barrio = barrio;
+        this.codUbicacionCliente = codUbicacionCliente;
     }
     @Override
     public String toString() {
@@ -229,6 +238,7 @@ public class BeanCliente implements Serializable {
                 + ", dto=" + dto + ", codPost=" + codPost + ", localidad=" + localidad + ", provincia=" + provincia
                 + ", pais=" + pais + ", condicionIva=" + condicionIva + ", documento=" + documento + ", nombreFantasia="
                 + nombreFantasia + ", tipoDoc=" + tipoDoc + ", idUbicacion=" + idUbicacion + ", idEmpresa=" + idEmpresa
-                + ", userName=" + userName + ", tipoCliente=" + tipoCliente + ", barrio=" + barrio + "]";
+                + ", userName=" + userName + ", tipoCliente=" + tipoCliente + ", barrio=" + barrio
+                + ", codUbicacionCliente=" + codUbicacionCliente + "]";
     }
 }

@@ -30,7 +30,17 @@
     <script
       src="https://kit.fontawesome.com/bd12a30214.js"
       crossorigin="anonymous">
+    
     </script>
+    <style>
+    /* Definir la clase 'nover' con display: none; */
+    .nover {
+        display: none;
+    }
+
+    /* Definir la clase 'ver' con display: block; */
+    
+</style>
 <title>Lista de Precios</title>
 </head>
 <body>
@@ -133,6 +143,9 @@
 				
 <!-- 				</tbody> -->
 <!-- 			</table> -->
+
+
+
 			
 		</div>
 		<div class="col-md-6 col-sm-12 border border-primary" style="overflow-y: scroll;height: 400px;">
@@ -232,14 +245,17 @@
                 <input type="hidden" name="indice" id="indice">
                 <div class="row">
                   <div class="col-md-4">
-                      <label for="txtLimiteMinimo" class="form-label">LimiteMinimo</label> 
+                  <label class="nover form-label"> Descripcion</label>
+                      <input type="text" id="formula" name="formula" class="nover form-control" />
+                 
+                      <label for="txtLimiteMinimo" id="limin"class="form-label">LimiteMinimo</label> 
                       <input id="txtLimiteMinimo" name="txtLimiteMinimo" type="number" class="form-control" required />
                       <div class="invalid-feedback">
                           El nombre es requerido
                       </div>
                   </div>
                   <div class="col-md-4">
-                      <label for="txtLimiteMax" class="form-label">LimiteMax</label> 
+                      <label for="txtLimiteMax" id="limax" class="form-label">LimiteMax</label> 
                       <input id="txtLimiteMax" type="number" name="txtLimiteMax" class="form-control" required />
                       <div class="invalid-feedback">
                         El modelo es requerido
@@ -252,8 +268,11 @@
 						  <option value="1">Volumen</option>
 						  <option value="2">Peso</option>
 						  <option value="3">Valor</option>
+						  <option value="4">Descripcion</option> 
 						</select>
                   </div>
+                  
+                  
               </div>
               <div class="row">
               <div class="col-md-4">

@@ -299,26 +299,9 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 			case("EDITARLISTAPRECIODETALLEF"):
 				try {
 					
-					String valor;
 					
-					List<ListaPrecioDetalle> listaActualizada=ServicioListaPrecio.editarListaPrecioDetF(req, resp, usuarioLogin);
-					
-//					valorRetorno=ServicioListaPrecio.actualizacionGeneralPrecio(req, resp, usuarioLogin,idListaPrecio,tipoActualizacion,montoActualizacion);
-//					
-//					
-					
-					Gson gsonActualizarDetalles = new Gson();					
-					resp.setContentType("application/json");
-					resp.setCharacterEncoding("UTF-8");
-					if (listaActualizada!=null) {
-						valor = gsonActualizarDetalles.toJson(listaActualizada);
-					}else {
-						String valorRetorno = "false";
-						valor = gsonActualizarDetalles.toJson(valorRetorno);
-					}
-	    			PrintWriter printWriter = resp.getWriter();
-					printWriter.write(valor);
-					printWriter.close();	
+					ServicioListaPrecio.editarListaPrecioDetF(req, resp, usuarioLogin);
+				
 					
 					
 					

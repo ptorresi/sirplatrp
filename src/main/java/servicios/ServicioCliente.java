@@ -214,7 +214,7 @@ public class ServicioCliente implements Serializable {
 			cli.setCondicionIva(request.getParameter("condicionAfip"));
 			cli.setTipoCliente(request.getParameter("tipoCliente"));
 			cli.setBarrio(request.getParameter("txtBarrio"));
-			
+			cli.setCodUbicacionCliente(request.getParameter("txtTUbicacionCliente"));;
 			
 			if(request.getParameter("tdp").equals("CUIT")) {
 				cli.setNombreFantasia(request.getParameter("txtNombre"));
@@ -308,6 +308,7 @@ public class ServicioCliente implements Serializable {
 			 bC.setUserName(c.getUsuario().getUserName());
 			 bC.setTipoCliente(c.getTipoCliente());
 			 bC.setBarrio(c.getBarrio());
+			 bC.setCodUbicacionCliente(c.getCodUbicacionCliente());
 		}
 
 	

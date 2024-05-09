@@ -172,6 +172,8 @@ public class Colecciones implements Serializable {
 		public static final String USUARIO = "userName";
 		public static final String TIPO_CLIENTE = "tipoCliente";
 		public static final String BARRIO = "barrio";
+		public static final String CODBUICACIONCLIENTE = "codUbicacionCliente";
+
 
 	}		  
 	

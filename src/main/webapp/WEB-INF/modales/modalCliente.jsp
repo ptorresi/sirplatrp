@@ -83,13 +83,21 @@
 
 					</div>
 					<div class="row">
-						<div class="col-md-6">
+						<div class="col-md-3">
 
 							<label for="txtTelefono" class="form-label">Telefono</label> <input
 								id="txtTelefono" name="txtTelefono" type="number"
 							maxlength="45"	class="form-control" required />
 						</div>
+						
+						<div class="col-md-3">
 
+							<label for="txtTUbicacionCliente" class="form-label">Ubicacion Cliente</label> <select id="txtTUbicacionCliente" name="txtTUbicacionCliente"
+								 aria-label="Default select example" class="form-control" >
+									
+							</select>
+						</div>
+						
 						<div class="col-md-6">
 
 							<label for="txtMail" class="form-label">Mail</label> <input

@@ -634,75 +634,50 @@ public static List<ListaPrecioDetalle> editarListaPrecioDet(HttpServletRequest r
 
 
 public static List<ListaPrecioDetalle> editarListaPrecioDetF(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
-	ListaPrecioDetalle detalle = new ListaPrecioDetalle();
-	ListaPrecioDetalle listaNew = new ListaPrecioDetalle();
-	ListaPrecioDetalleDAO dD = new ListaPrecioDetalleDAO();
-	List<ListaPrecioDetalle>retorno = new ArrayList<ListaPrecioDetalle>();
-	parametroEditDetalle lpd = null;
-	
-	String formula = req.getParameter("formula");
-	String jsonEditDet = "";
-	
-	log.debug(formula);
-	try {
-			BufferedReader br = new BufferedReader(new InputStreamReader(req.getInputStream()));
-			if(br != null) {
-				jsonEditDet = br.readLine();
-				lpd = new Gson().fromJson(jsonEditDet, parametroEditDetalle.class);
-				
-				log.info("detalle antes de editar:" + lpd.toString());
-				
-				listaNew.setIdListaPrecioDet(lpd.getIdListaPrecioDet());
-				listaNew.setIdListaPrecio(lpd.getIdListaPrecio());
-				listaNew.setLimitemin((double) 1);
-				listaNew.setLimitemax((double) 12);
-				listaNew.setTipomagnitud("2");
-				listaNew.setPrecio((double) 1111);
-				listaNew.setEsfragil(true);
-				listaNew.setImpuesto1((double) 10);
-				listaNew.setImpuesto2((double) 19);
-				listaNew.setPrecioTotal((double) 400);
-				listaNew.setFormula(formula);
-				//2 - Cargo el objeto con los datos antiguos
-				detalle.setIdListaPrecioDet(listaNew.getIdListaPrecioDet());		
-				detalle = (ListaPrecioDetalle) dD.CargarClase(detalle, usuarioLogin);
-					   
-				if (!detalle.equals(listaNew)) {
-			    	if (dD.ModificarDatos(listaNew, usuarioLogin)){
-			    		//hay q pasar id lista en la clase de mostrarListaDet
-			    		retorno = dD.ListarPorCabecera(listaNew.getIdListaPrecio());
-			    		try {
-							//mostrarListaPrecioDet(req, resp,usuarioLogin,detalle.getIdListaPrecio());
-						} catch (Exception e) {
-							// TODO Auto-generated catch block
-							e.printStackTrace();
-							CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
-							retorno=null;
-						}	
-			    	}else {
-			    		CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
-			    		retorno=null;
-			    	}
-			    }
-				
-			}
+    ListaPrecioDetalle listaNew = new ListaPrecioDetalle();
+    ListaPrecioDetalleDAO dD = new ListaPrecioDetalleDAO();
+    List<ListaPrecioDetalle> retorno = new ArrayList<>();
 
-	
-		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-			log.error(e);
-			CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
-			retorno = null;
-		} catch (IOException e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
-			log.error(e1);
-			CargarListaPrecioConError(req,resp, "Error al modificar la lista de Precio.");
-			retorno = null;
-		}
-			
-		return retorno;	
+    try {
+        // Obtener parámetros del request
+        String formula = req.getParameter("txtFormula");
+        String idLista = req.getParameter("idListaPrecioo");
+        String idListaPrecioDet = req.getParameter("idListaPrecioDet");
+
+        // Crear un nuevo objeto ListaPrecioDetalle con los parámetros recibidos
+        listaNew.setIdListaPrecioDet(idListaPrecioDet);
+        listaNew.setIdListaPrecio(idLista);
+        listaNew.setLimitemin((double) 1);
+        listaNew.setLimitemax((double) 12);
+        listaNew.setTipomagnitud("2");
+        listaNew.setPrecio((double) 1111);
+        listaNew.setEsfragil(true);
+        listaNew.setImpuesto1((double) 10);
+        listaNew.setImpuesto2((double) 19);
+        listaNew.setPrecioTotal((double) 400);
+        listaNew.setFormula(formula);
+
+        // Cargar el objeto detalle con los datos actuales del ID
+        ListaPrecioDetalle detalle = new ListaPrecioDetalle();
+        detalle.setIdListaPrecioDet(listaNew.getIdListaPrecioDet());
+        detalle = (ListaPrecioDetalle) dD.CargarClase(detalle, usuarioLogin);
+
+        // Comparar si hay cambios entre detalle y listaNew
+        if (!detalle.equals(listaNew)) {
+            if (dD.ModificarDatos(listaNew, usuarioLogin)) {
+            	mostrarListaPrecio(req,resp,usuarioLogin);
+            	// Lógica adicional después de la modificación exitosa
+            } 
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        log.error(e);
+        CargarListaPrecioConError(req, resp, "Error al modificar la lista de Precio.");
+        retorno = null;
+    }
+
+    return retorno;
 }
 
 public static void actualizarPrecioDet(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,String idListaPrecio) {
@@ -934,7 +909,8 @@ private static final long serialVersionUID = 1L;
 	private Double impuesto1;
 	private Double impuesto2;
 	private Double precioTotal;
-	
+	private String formula;
+
 	public parametroEditDetalle() {
 	
 	}
@@ -1018,14 +994,22 @@ private static final long serialVersionUID = 1L;
 	public void setPrecioTotal(Double precioTotal) {
 		this.precioTotal = precioTotal;
 	}
+	
+	  public String getFormula() {
+	        return formula;
+	    }
+
+	    public void setFormula(String formula) {
+	        this.formula = formula;
+	    }
 
 	@Override
-	public String toString() {
-		return "parametroEditDetalle [idListaPrecioDet=" + idListaPrecioDet + ", idListaPrecio=" + idListaPrecio
-				+ ", limitemin=" + limitemin + ", limitemax=" + limitemax + ", tipomagnitud=" + tipomagnitud
-				+ ", precio=" + precio + ", esfragil=" + esfragil + ", impuesto1=" + impuesto1 + ", impuesto2="
-				+ impuesto2 + ", precioTotal=" + precioTotal + "]";
-	}
+	 public String toString() {
+        return "parametroEditDetalle [idListaPrecioDet=" + idListaPrecioDet + ", idListaPrecio=" + idListaPrecio
+                + ", limitemin=" + limitemin + ", limitemax=" + limitemax + ", tipomagnitud=" + tipomagnitud
+                + ", precio=" + precio + ", esfragil=" + esfragil + ", impuesto1=" + impuesto1 + ", impuesto2="
+                + impuesto2 + ", precioTotal=" + precioTotal + ", formula=" + formula + "]";
+    }
 	
 	
 	

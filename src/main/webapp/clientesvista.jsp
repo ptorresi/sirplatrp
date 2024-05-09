@@ -60,6 +60,7 @@
 	
 	</div>
 
+<input type="hidden" id="userId" name="userId" value="<%= usuariologin.getIdUsuario() %>" />
 
 
 		<table id="example" class="display" style="width:100%">
