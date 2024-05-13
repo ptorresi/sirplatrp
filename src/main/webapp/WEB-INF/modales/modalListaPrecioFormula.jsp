@@ -36,10 +36,10 @@
 						<button type="button" class="btn btn-secondary"
 							data-bs-dismiss="modal">Cerrar</button>
 
-						<input type="submit" id="btnformula" class="btn btn-primary" value="Guardar"
+						<input type="button" id="btnformula" class="btn btn-primary" value="Guardar" onclick="formularioAltaDetF()"
 							>
 							
-			 <button type="submit" class="btn btn-primary" id="modificarListaPrecioDetalleF" data-bs-dismiss="modal" onclick="formularioModDetF()"> Modificar </button>
+			 <button type="button" class="btn btn-primary" id="modificarListaPrecioDetalleF" onclick="formularioModDetF()"> Modificar </button>
 							
 
 					</div>

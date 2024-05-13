@@ -633,7 +633,7 @@ public static List<ListaPrecioDetalle> editarListaPrecioDet(HttpServletRequest r
 
 
 
-public static List<ListaPrecioDetalle> editarListaPrecioDetF(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+public static void editarListaPrecioDetF(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
     ListaPrecioDetalle listaNew = new ListaPrecioDetalle();
     ListaPrecioDetalleDAO dD = new ListaPrecioDetalleDAO();
     List<ListaPrecioDetalle> retorno = new ArrayList<>();
@@ -677,7 +677,6 @@ public static List<ListaPrecioDetalle> editarListaPrecioDetF(HttpServletRequest 
         retorno = null;
     }
 
-    return retorno;
 }
 
 public static void actualizarPrecioDet(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,String idListaPrecio) {

@@ -316,13 +316,37 @@ function formateo(fecha) {
 		formListaPrecioDet.setAttribute("method", "POST");
 	}
 	
-	function formularioModDetF(){
-		let formListaPrecio = document.getElementById('lpformula');
-		formListaPrecio.setAttribute("action","/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=EDITARLISTAPRECIODETALLEF");
-		formListaPrecio.setAttribute("method", "POST");
-		
-	}
-	
+	function formularioModDetF() {
+    let txtFormula = document.getElementById("txtFormula");
+
+    if (txtFormula.value.trim() === '') {
+        alert("Por favor, complete el campo de formula antes de continuar.");
+        return false;
+    }
+
+    let formListaPrecio = document.getElementById('lpformula');
+    formListaPrecio.setAttribute("action", "/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=EDITARLISTAPRECIODETALLEF");
+    formListaPrecio.setAttribute("method", "POST");
+
+    let modificarBtn = document.getElementById('modificarListaPrecioDetalleF');
+    modificarBtn.setAttribute('type', 'submit');
+}
+
+function formularioAltaDetF() {
+    let txtFormula = document.getElementById("txtFormula");
+
+    if (txtFormula.value.trim() === '') {
+        alert("Por favor, complete el campo de formula antes de continuar.");
+        return false;
+    }
+
+    
+
+    let btnformula = document.getElementById('btnformula');
+    btnformula.setAttribute('type', 'submit');
+}
+
+
 	function formularioEliminar(){
 		let formUbicacion =
 		document.getElementById("frmConfirmDelete")
@@ -750,6 +774,7 @@ for (let i = 0; i < etiquetasEstilo.length; i++) {
             // Mostrar campo Es Fragil
             chkEsFragil.closest('.col-md-4').style.display = 'block';
 }
+
 	}
 	//Funcion que asigna el tipo abm al alta de la lista de precio detalle
 	function asignarDetallesDefault(){
@@ -1200,7 +1225,8 @@ ocultarElementos()
 				case 'Descripcion':
 				ocultarElementos()
 				magnitud.value="4"
-				break;	
+				break;
+				
 		}
 		
 		
@@ -1215,7 +1241,7 @@ ocultarElementos()
 		txtPrecioFinal.value=precioTotal.innerText;
 		
 		
-		ocultarBtnEnviar()
+		ocultarBtnEnviarDet()
 		formularioModificarDet()
 	}
 	
@@ -1421,7 +1447,7 @@ async function enviarModificacionDetalle(btn){
 		let txtImpuesto2 = document.getElementById("txtImpuesto2")
 		let txtPrecioFinal = document.getElementById("txtPrecioFinal")
 		let indiParaActualizar = document.getElementById("indice").value;
-		
+		let formula = document.getElementById("formula").value
 		
 		//Aqui armo el objeto que voy a pasar com json
 		let detalleListaPrecio = new Object();
@@ -1435,7 +1461,7 @@ async function enviarModificacionDetalle(btn){
 		detalleListaPrecio.impuesto1=txtImpuesto1.value;
 		detalleListaPrecio.impuesto2=txtImpuesto2.value;
 		detalleListaPrecio.precioTotal=txtPrecioFinal.value;
-		
+		detalleListaPrecio.formula=formula
 		
 		
 		
