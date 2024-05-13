@@ -177,8 +177,9 @@ public class ListaPrecioDetalleDAO extends FuncionesConex implements Serializabl
 			ps.setDouble(6, listaPrecio.getImpuesto1());
 			ps.setDouble(7, listaPrecio.getImpuesto2());
 			ps.setDouble(8, listaPrecio.getPrecioTotal());
-			ps.setString(9, listaPrecio.getIdListaPrecioDet());
-			ps.setString(10, listaPrecio.getFormula());
+			ps.setString(9, listaPrecio.getFormula());
+			ps.setString(10, listaPrecio.getIdListaPrecioDet());
+			
 			
 			registrosAfectados = ps.executeUpdate();
 			
