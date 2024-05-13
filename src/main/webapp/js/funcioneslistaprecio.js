@@ -609,6 +609,7 @@ function mostrarDetalleLista(data, idUser) {
                 armarListaDetalle(dato);
             });
     } else {
+	limpiarCuerpoTabla()
 	ocultarBtnModDetFormula()
 	        fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=LISTARDETALLES&idListaPrecio=' + idLista + '&usuario=' + idUser)
         .then((response) => response.json())
@@ -627,6 +628,11 @@ function mostrarDetalleLista(data, idUser) {
     }
 }
 
+
+function limpiarCabeceraTabla() {
+    const tableHeaderRow = detallePreciosTable.querySelector('thead tr');
+    tableHeaderRow.innerHTML = '';
+}
 function cambiarCabeceraTabla() {
     const tableHeaderRow = detallePreciosTable.querySelector('thead tr');
 
@@ -646,6 +652,7 @@ function cambiarCabeceraTabla() {
 
 // Función para restaurar la cabecera original de la tabla
 function restaurarCabeceraOriginal() {
+
     const tableHeaderRow = detallePreciosTable.querySelector('thead tr');
 
     // Restaurar la cabecera original si existe una copia guardada
@@ -704,78 +711,59 @@ function restaurarCabeceraOriginal() {
 	}
 	
 	
-	function ocultarElementos (){
-		let etiquetasEstilo = document.getElementsByTagName('style');
-		        let txtFormulaInput = document.getElementById('formula');
-        let txtLimiteMinimo = document.getElementById('txtLimiteMinimo');
-        let txtLimiteMax = document.getElementById('txtLimiteMax');
-        let chkEsFragil = document.getElementById('chkEsFragil');
-        let limax = document.getElementById("limax")
-// Iterar a través de cada etiqueta <style>
-for (let i = 0; i < etiquetasEstilo.length; i++) {
-    let estilo = etiquetasEstilo[i];
+	// Función para ocultar elementos
+function ocultarElementos() {
+    // Ocultar elementos usando clases CSS
+    document.getElementById('txtLimiteMinimo').classList.add('oculto');
+    document.getElementById('txtLimiteMax').classList.add('oculto');
+    document.getElementById('limax').classList.add('oculto');
+    document.getElementById('limin').classList.add('oculto');
 
-    // Obtener el contenido CSS dentro de la etiqueta <style>
-    let css = estilo.innerHTML;
+    // Desmarcar y ocultar campo Es Fragil
+    const chkEsFragil = document.getElementById('chkEsFragil');
+    chkEsFragil.checked = false;
+    chkEsFragil.closest('.col-md-4').classList.add('oculto');
 
-    // Reemplazar 'display: none;' por 'display: block;' en el contenido CSS
-    css = css.replace(/\.nover\s*\{\s*display:\s*none;\s*\}/g, '.nover { display: block; }');
+    // Modificar estilos de etiquetas <style> para mostrar elementos ocultos si es necesario
+    const etiquetasEstilo = document.getElementsByTagName('style');
+    for (let i = 0; i < etiquetasEstilo.length; i++) {
+        let estilo = etiquetasEstilo[i];
+        let css = estilo.innerHTML;
 
-    // Actualizar el contenido CSS dentro de la etiqueta <style>
-    estilo.innerHTML = css;
-    
-    
-    
-    
-     txtFormulaInput.classList.add('form-control'); // Agregar la clase form-control si es necesario
+        // Reemplazar 'display: none;' por 'display: block;' en la clase .nover
+        css = css.replace(/\.nover\s*\{\s*display:\s*none;\s*\}/g, '.nover { display: block; }');
 
-            // Ocultar campos de Límite Mínimo y Límite Máximo y asignar valor por defecto
-            txtLimiteMinimo.style.display = 'none';
-            txtLimiteMax.style.display = 'none';
-            txtLimiteMinimo.value = '1'; // Asignar valor por defecto a Límite Mínimo
-            txtLimiteMax.value = '1'; // Asignar valor por defecto a Límite Máximo
-            limax.style.display = 'none';
-            limin.style.display = 'none';
-            // Ocultar y deshabilitar campo Es Fragil
-            chkEsFragil.checked = false; // Desmarcar Es Fragil
-            chkEsFragil.closest('.col-md-4').style.display = 'none';
-}
-	}
-	
-	function ocultarFormula (){
-		let etiquetasEstilo = document.getElementsByTagName('style');
-		        let txtFormulaInput = document.getElementById('formula');
-        let txtLimiteMinimo = document.getElementById('txtLimiteMinimo');
-        let txtLimiteMax = document.getElementById('txtLimiteMax');
-        let chkEsFragil = document.getElementById('chkEsFragil');
-        let limax = document.getElementById("limax")
-
-// Iterar a través de cada etiqueta <style>
-for (let i = 0; i < etiquetasEstilo.length; i++) {
-    let estilo = etiquetasEstilo[i];
-
-    // Obtener el contenido CSS dentro de la etiqueta <style>
-    let css = estilo.innerHTML;
-
-    // Reemplazar 'display: none;' por 'display: block;' en el contenido CSS
-    css = css.replace(/\.nover\s*\{\s*display:\s*block;\s*\}/g, '.nover { display: none; }');
-
-    // Actualizar el contenido CSS dentro de la etiqueta <style>
-    estilo.innerHTML = css;
-    txtFormulaInput.type = 'hidden'; // Ocultar el campo txtFormula
-            txtFormulaInput.style.display = 'none'; // Ocultar el campo txtFormula
-            txtFormulaInput.classList.remove('form-control'); // Remover la clase form-control si es necesario
-
-            // Mostrar campos de Límite Mínimo y Límite Máximo
-            txtLimiteMinimo.style.display = 'block';
-            txtLimiteMax.style.display = 'block';
- limax.style.display = 'block';
-            limin.style.display = 'block';
-            // Mostrar campo Es Fragil
-            chkEsFragil.closest('.col-md-4').style.display = 'block';
+        // Actualizar el contenido CSS dentro de la etiqueta <style>
+        estilo.innerHTML = css;
+    }
 }
 
-	}
+// Función para ocultar la fórmula y mostrar elementos ocultos
+function ocultarFormula() {
+    // Ocultar la fórmula y mostrar elementos ocultos
+    const txtFormulaInput = document.getElementById('formula');
+    txtFormulaInput.classList.add('oculto');
+
+    // Mostrar elementos ocultos usando clases CSS
+    const elementosOcultos = document.querySelectorAll('.oculto');
+    elementosOcultos.forEach(elemento => {
+        elemento.classList.remove('oculto');
+    });
+
+    // Modificar estilos de etiquetas <style> para ocultar elementos visibles si es necesario
+    const etiquetasEstilo = document.getElementsByTagName('style');
+    for (let i = 0; i < etiquetasEstilo.length; i++) {
+        let estilo = etiquetasEstilo[i];
+        let css = estilo.innerHTML;
+
+        // Reemplazar 'display: block;' por 'display: none;' en la clase .nover
+        css = css.replace(/\.nover\s*\{\s*display:\s*block;\s*\}/g, '.nover { display: none; }');
+
+        // Actualizar el contenido CSS dentro de la etiqueta <style>
+        estilo.innerHTML = css;
+    }
+}
+
 	//Funcion que asigna el tipo abm al alta de la lista de precio detalle
 	function asignarDetallesDefault(){
 		        let txtFormulaInput = document.getElementById('formula');
@@ -787,29 +775,17 @@ for (let i = 0; i < etiquetasEstilo.length; i++) {
         let chkEsFragil = document.getElementById('chkEsFragil');
         let limax = document.getElementById("limax")
         if (descripcionValue === '4') {
-            // Si se selecciona Descripción
-// Obtener todas las etiquetas <style> del documento
-
-ocultarElementos()
-          
+ocultarElementos()          
         } else {
 	
 	ocultarFormula()
-// Obtener todas las etiquetas <style> del documento
-            // Si se selecciona otra opción distinta de "Descripción"
-            txtFormulaInput.type = 'hidden'; // Ocultar el campo txtFormula
-            txtFormulaInput.style.display = 'none'; // Ocultar el campo txtFormula
-            txtFormulaInput.classList.remove('form-control'); // Remover la clase form-control si es necesario
 
-            // Mostrar campos de Límite Mínimo y Límite Máximo
-            txtLimiteMinimo.style.display = 'block';
-            txtLimiteMax.style.display = 'block';
- limax.style.display = 'block';
-            limin.style.display = 'block';
-            // Mostrar campo Es Fragil
-            chkEsFragil.closest('.col-md-4').style.display = 'block';
+            
         }
-    });
+    }
+    
+    
+    );
                 console.log(txtFormulaInput.value)
 
 		let tipoABM = document.getElementById('tipoABM');
@@ -869,10 +845,16 @@ ocultarElementos()
 		Det.formula = formula.value
 	}
 	
-	
-	function armarListaDetalleFormula(detalle){
+	function limpiarCuerpoTabla() {
+    const tableBody = document.getElementById("tbodyDetalle");
 
+    // Eliminar todos los hijos del cuerpo de la tabla
+    tableBody.innerHTML = '';
+    
+}
+	function armarListaDetalleFormula(detalle){
 		
+		limpiarCuerpoTabla()
 		let tabla=document.getElementById('DetallePrecios');
 		let tbody = document.getElementById('tbodyDetalle');
 		let filas = tabla.getElementsByTagName('tr');

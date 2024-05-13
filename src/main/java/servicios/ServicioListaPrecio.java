@@ -588,7 +588,7 @@ public static List<ListaPrecioDetalle> editarListaPrecioDet(HttpServletRequest r
 				listaNew.setImpuesto1(lpd.getImpuesto1());
 				listaNew.setImpuesto2(lpd.getImpuesto2());
 				listaNew.setPrecioTotal(lpd.getPrecioTotal());
-		
+				listaNew.setFormula(lpd.getFormula());
 				//2 - Cargo el objeto con los datos antiguos
 				detalle.setIdListaPrecioDet(listaNew.getIdListaPrecioDet());		
 				detalle = (ListaPrecioDetalle) dD.CargarClase(detalle, usuarioLogin);

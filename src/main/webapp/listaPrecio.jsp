@@ -37,7 +37,10 @@
     .nover {
         display: none;
     }
-
+    
+    .oculto{
+    display:none;
+        }
     /* Definir la clase 'ver' con display: block; */
     
 </style>
