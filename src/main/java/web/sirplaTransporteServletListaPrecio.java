@@ -222,14 +222,7 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 				
 			break;
 			
-			case("ALTALISTAPRECIOFORMULA"):
-				try {
-					log.debug(req);
-					ServicioListaPrecio.agregarListaPrecioFormula(req, resp, usuarioLogin);
-				} catch (Exception e) {
-					log.error("Error al generar la lista de Detalle." + e.getMessage() + e.getCause());
-				}
-			break;
+			
 			
 			case("ALTALISTAPRECIODETALLE"):
 				try {

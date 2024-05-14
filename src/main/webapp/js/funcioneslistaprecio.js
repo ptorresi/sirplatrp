@@ -347,6 +347,33 @@ function formularioAltaDetF() {
 }
 
 
+
+	let btnSubmitListaPrecioDetalleF = document.getElementById('btnformula');
+	if(btnSubmitListaPrecioDetalleF){
+		btnSubmitListaPrecioDetalleF.addEventListener('click', e =>{
+					
+					let ListaPrecioDetalle = new Object();
+					AsignarValoresF(ListaPrecioDetalle);
+					
+					fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIODETALLE',{
+						method:'POST',
+						headers: {
+							'Accept': 'application/json',
+							'Content-type': 'application/json'
+						},
+						body: JSON.stringify(ListaPrecioDetalle)
+					}).then((response)=>response.json()	)
+					.then((dato)=>{
+						armarListaDetalleFormula(dato);
+						}
+					)
+				
+			
+			
+			
+		})	
+	}
+
 	function formularioEliminar(){
 		let formUbicacion =
 		document.getElementById("frmConfirmDelete")
@@ -842,6 +869,34 @@ ocultarElementos()
 		Det.impuesto1 = impuesto1.value;
 		Det.impuesto2 = impuesto2.value;
 		Det.precioTotal = precioFinal.value;
+		Det.formula = formula.value
+	}
+	
+	
+	function AsignarValoresF(Det){
+		let idListaPrecioModalDet = document.getElementById('idListaPrecioo');
+		let idListaPrecioDet = document.getElementById('idListaPrecioDet');
+		let txtLimiteMinimo = document.getElementById('txtLimiteMinimo');
+		let txtLimiteMaximo = document.getElementById('txtLimiteMax');
+		let magnitud = document.getElementById('magnitud');
+		let txtPrecio = document.getElementById('txtPrecio');
+		let esFragil = document.getElementById('chkEsFragil');
+		let impuesto1 = document.getElementById('txtImpuesto1');
+		let impuesto2 = document.getElementById('txtImpuesto2');
+		let precioFinal = document.getElementById('txtPrecioFinal');
+		let formula = document.getElementById("txtFormula")
+		
+		console.log(formula.value)
+		Det.idListaPrecioDet = idListaPrecioDet.value;
+		Det.idListaPrecio = idListaPrecioModalDet.value;
+		Det.limitemin = 1
+		Det.limitemax = 1
+		Det.tipomagnitud = 1
+		Det.precio = 1
+		Det.esfragil = esFragil.checked;
+		Det.impuesto1 =1
+		Det.impuesto2 = 1
+		Det.precioTotal = 1
 		Det.formula = formula.value
 	}
 	
@@ -1471,19 +1526,28 @@ async function enviarModificacionDetalleF(btn){
 		let idListaPrecioDet = document.getElementById("idListaPrecioDet")
 		let formula = document.getElementById("txtFormula")
 		
+		if (formula.value.trim() === '') {
+        alert("Por favor, complete el campo de formula antes de continuar.");
+        return false;
+    }
 		
-		//Aqui armo el objeto que voy a pasar com json
 		let detalleListaPrecio = new Object();
 		detalleListaPrecio.idListaPrecioDet=idListaPrecioDet.value;
 		detalleListaPrecio.idListaPrecio = idListaPrecioModalDet.value;
-		detalleListaPrecio.formulaMod = formula.value
+		detalleListaPrecio.formula = formula.value
 		
-		alert(formula.value)
-		
+		detalleListaPrecio.limitemin=1;
+		detalleListaPrecio.limitemax=2;
+		detalleListaPrecio.tipomagnitud=1;
+		detalleListaPrecio.precio=11;
+		detalleListaPrecio.esfragil=(chkEsFragil.checked?true:false);
+		detalleListaPrecio.impuesto1=11;
+		detalleListaPrecio.impuesto2=1
+		detalleListaPrecio.precioTotal=1;
 		
 			//try{
 			btn.setAttribute('data-bs-dismiss',"modal" );				
-			respuestaEdit = await fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=EDITARLISTAPRECIODETALLEF',{
+			respuestaEdit = await fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=EDITARLISTAPRECIODETALLE',{
 				method:'POST',
 				headers: {
 					'Accept': 'application/json',

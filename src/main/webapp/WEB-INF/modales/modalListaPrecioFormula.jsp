@@ -10,7 +10,7 @@
 			</div>
 			<div class="modal-body">
 				<form id="lpformula"
-					action="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIOFORMULA"
+					action="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIODETALLE"
 					method="post">
 					 <input type="hidden" name="tipoABM" id="tipoABM">
                 <input type="hidden" name="idListaPrecioo" id="idListaPrecioo">
@@ -36,10 +36,10 @@
 						<button type="button" class="btn btn-secondary"
 							data-bs-dismiss="modal">Cerrar</button>
 
-						<input type="button" id="btnformula" class="btn btn-primary" value="Guardar" onclick="formularioAltaDetF()"
+						<input type="button" id="btnformula" class="btn btn-primary" value="Guardar" data-bs-dismiss="modal"
 							>
 							
-			 <button type="button" class="btn btn-primary" id="modificarListaPrecioDetalleF" onclick="formularioModDetF()"> Modificar </button>
+			 <button type="button" class="btn btn-primary" id="modificarListaPrecioDetalleF" onclick="enviarModificacionDetalleF(this)"> Modificar </button>
 							
 
 					</div>

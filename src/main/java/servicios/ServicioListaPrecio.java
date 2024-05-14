@@ -328,48 +328,6 @@ public static void agregarListaPrecioDetalle(HttpServletRequest req, HttpServlet
 	
 }
 
-public static void agregarListaPrecioFormula(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws Exception, Exception {
-    String jsonDetalle = "";
-    ListaPrecioDetalle detalle = null; // Inicializa como null
-    ListaPrecioDetalleDAO dD = new ListaPrecioDetalleDAO();
-    ListaPrecioDetalle listaPrecioDetalle = new ListaPrecioDetalle();
-
-    String formula = req.getParameter("txtFormula");
-    String idLista = req.getParameter("idListaPrecioo");
-    
-    listaPrecioDetalle.setFormula(formula);
-    listaPrecioDetalle.setIdListaPrecio(idLista);
-    listaPrecioDetalle.setLimitemin((double) 1);
-    listaPrecioDetalle.setLimitemax((double)1001);
-    listaPrecioDetalle.setTipomagnitud("2");
-    listaPrecioDetalle.setPrecio((double) 100);
-    listaPrecioDetalle.setEsfragil(true);
-    listaPrecioDetalle.setImpuesto1((double) 9);
-    listaPrecioDetalle.setImpuesto2((double) 99);
-    listaPrecioDetalle.setPrecioTotal((double) 999);
-    
-    dD.AgregarDatos(listaPrecioDetalle, usuarioLogin);
-    
-	mostrarListaPrecio(req, resp, usuarioLogin);
-
-    
-//    BufferedReader brDetalle = new BufferedReader(new InputStreamReader(req.getInputStream()));
-//    if (brDetalle != null) {
-//        jsonDetalle = brDetalle.readLine();
-//        detalle = new Gson().fromJson(jsonDetalle, ListaPrecioDetalle.class);
-//
-//        if (detalle != null) {
-//            log.info("Parametro Json recibido: " + detalle.toString());
-//
-//            detalle = (ListaPrecioDetalle) dD.AgregarDatos(detalle, usuarioLogin);
-//
-//            if (detalle.getIdListaPrecioDet() != null && !detalle.getIdListaPrecioDet().isEmpty()) {
-//                generarJsonListaDetalle(req, resp, usuarioLogin, detalle.getIdListaPrecio());
-//            }
-//        } else {
-//            log.info("El detalle es nulo después de la conversión desde JSON.");
-//        }
-    }
 
 
 private static void mostrarListaPrecioDet(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String idListaPrecio) throws Exception, IOException {
