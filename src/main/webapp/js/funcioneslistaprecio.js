@@ -601,13 +601,16 @@ const btnListaPrecioDetNueva = document.getElementById('btnListaPrecioDetNueva')
 
 let originalTableHeader = null; // Variable global para almacenar la cabecera original
 
+
+
+
 function mostrarDetalleLista(data, idUser) {
 	restaurarCabeceraOriginal()
     let idLista = data.idListaPrecio;
     let nombreListaCabecera = data.nombreLista;
     let esformula = data.esformula;
 	let modIdListaa = document.getElementById('idListaPrecioo');
-
+console.log(idLista)
     let tituloListaDetalle = document.getElementById('tituloDetalle');
     tituloListaDetalle.innerText = "Detalle de " + nombreListaCabecera;
 
@@ -618,6 +621,20 @@ function mostrarDetalleLista(data, idUser) {
    
     console.log(modIdListaa)
     console.log(idLista)
+    
+      let retorno = false
+	   fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=LISTARDETALLES&idListaPrecio=' + idLista + '&usuario=' + idUser)
+            .then((response) => response.json())
+            .then((dato) => {
+                console.log(dato);
+                 dato.forEach((element) => {
+          if (element.tipomagnitud == '4') {
+	     retorno = true
+        }else{
+	  retorno = false
+      }
+    });
+})
     
     if (esformula === true) {
         btnListaPrecioDetNueva.setAttribute('data-bs-target', '#modalListaPrecioFormula');
@@ -632,8 +649,15 @@ function mostrarDetalleLista(data, idUser) {
         fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=LISTARDETALLES&idListaPrecio=' + idLista + '&usuario=' + idUser)
             .then((response) => response.json())
             .then((dato) => {
+	if(retorno==true){
+		            cambiarCabeceraTablaDescripcion();
+
+		                armarListaDetalleDescripcion(dato);
+
+	}else{
                 console.log(dato);
                 armarListaDetalle(dato);
+                }
             });
     } else {
 	limpiarCuerpoTabla()
@@ -677,6 +701,30 @@ function cambiarCabeceraTabla() {
     tableHeaderRow.firstElementChild.textContent = 'Descripcion';
 }
 
+function cambiarCabeceraTablaDescripcion() {
+    const tableHeaderRow = detallePreciosTable.querySelector('thead tr');
+
+    // Guardar una copia de la cabecera original si aún no se ha guardado
+    if (!originalTableHeader) {
+        originalTableHeader = tableHeaderRow.cloneNode(true);
+    }
+
+    // Limpiar la cabecera actual
+    while (tableHeaderRow.children.length > 0) {
+        tableHeaderRow.removeChild(tableHeaderRow.lastElementChild);
+    }
+
+    // Crear nuevas celdas para las columnas adicionales
+    const headersToAdd = ['Descripcion', 'Precio Total'];
+
+    headersToAdd.forEach((headerText) => {
+        const newHeaderCell = document.createElement('th');
+        newHeaderCell.textContent = headerText;
+        tableHeaderRow.appendChild(newHeaderCell);
+    });
+}
+
+
 // Función para restaurar la cabecera original de la tabla
 function restaurarCabeceraOriginal() {
 
@@ -704,39 +752,86 @@ function restaurarCabeceraOriginal() {
 	
 	//Funcion para el alta de lista de Precio Detalle.
 	//Creada por ptorresi
-	
 	var btnSubmitListaPrecioDetalle = document.getElementById('submitListaPrecioDetalle');
-	if(btnSubmitListaPrecioDetalle){
-		btnSubmitListaPrecioDetalle.addEventListener('click', e =>{
-			let tipoABM = document.getElementById('tipoABM').value;
-			switch(tipoABM){
-				case "A":
-					var ListaPrecioDetalle = new Object();
-					AsignarValores(ListaPrecioDetalle);
-					
-					fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIODETALLE',{
-						method:'POST',
-						headers: {
-							'Accept': 'application/json',
-							'Content-type': 'application/json'
-						},
-						body: JSON.stringify(ListaPrecioDetalle)
-					}).then((response)=>response.json()	)
-					.then((dato)=>{
-						armarListaDetalle(dato);
-						}
-					)
-					
-					
-				break;
-				case "M":
-				break;
-			}
-			
-			
-		})	
-	}
-	
+
+if (btnSubmitListaPrecioDetalle) {
+  btnSubmitListaPrecioDetalle.addEventListener('click', e => {
+    let tipoABM = document.getElementById('tipoABM').value;
+
+    switch (tipoABM) {
+      case "A":
+        let ListaPrecioDetalle = {};
+        AsignarValores(ListaPrecioDetalle);
+        console.log(ListaPrecioDetalle);
+
+        // Realizar la solicitud fetch para validar el tipo de magnitud
+        let idListaAverificar = ListaPrecioDetalle.idListaPrecio;
+        console.log(idListaAverificar);
+
+        fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=LISTARDETALLES&idListaPrecio=' + idListaAverificar + '&usuario=' + usuarioLogin)
+          .then(response => response.json())
+          .then(dato => {
+            console.log(dato);
+            let allowGuardarLista = dato.some(element => {
+              return element.tipomagnitud === '4';
+            });
+
+            if (allowGuardarLista) {
+              let verificoValor = ListaPrecioDetalle.tipomagnitud;
+              if (verificoValor === "4") {
+                fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIODETALLE', {
+                  method: 'POST',
+                  headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                  },
+                  body: JSON.stringify(ListaPrecioDetalle)
+                })
+                .then(response => response.json())
+                .then(dato => {
+                  armarListaDetalleDescripcion(dato);
+                })
+                .catch(error => {
+                  console.error('Error al agregar detalle de lista de precios:', error);
+                });
+              } else {
+                alert("No se puede guardar esta lista");
+              }
+            } else {
+              let verificoValor = ListaPrecioDetalle.tipomagnitud;
+              if (verificoValor === "4") {
+                alert("No se puede guardar esta detalle ya que no puede ser descripcion");
+              } else {
+                fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIODETALLE', {
+                  method: 'POST',
+                  headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                  },
+                  body: JSON.stringify(ListaPrecioDetalle)
+                })
+                .then(response => response.json())
+                .then(dato => {
+                  armarListaDetalle(dato);
+                })
+                .catch(error => {
+                  console.error('Error al agregar detalle de lista de precios:', error);
+                });
+              }
+            }
+          })
+          .catch(error => {
+            console.error('Error al obtener detalles de la lista de precios:', error);
+          });
+        break;
+
+      case "M":
+        // Código para el caso "M"
+        break;
+    }
+  });
+}
+
 	
 	// Función para ocultar elementos
 function ocultarElementos() {
@@ -861,8 +956,8 @@ ocultarElementos()
 		console.log(formula.value)
 		Det.idListaPrecioDet = idListaPrecioDet.value;
 		Det.idListaPrecio = idListaPrecioModalDet.value;
-		Det.limitemin = txtLimiteMinimo.value;
-		Det.limitemax = txtLimiteMaximo.value;
+		Det.limitemin = txtLimiteMinimo.value.trim() === '' ? '1' : txtLimiteMinimo.value;
+		Det.limitemax = txtLimiteMaximo.value.trim() === '' ? '1' : txtLimiteMaximo.value;
 		Det.tipomagnitud = magnitud.value;
 		Det.precio = txtPrecio.value;
 		Det.esfragil = esFragil.checked;
@@ -989,6 +1084,199 @@ ocultarElementos()
 	}
 	
 	
+	
+	function armarListaDetalleDescripcion(detalle){
+		
+		limpiarCuerpoTabla()
+		let tabla=document.getElementById('DetallePrecios');
+		let tbody = document.getElementById('tbodyDetalle');
+		let filas = tabla.getElementsByTagName('tr');
+		
+		tbody.innerHTML="";
+		let iX = filas.length ;
+		
+		detalle.forEach(element=>{
+			let nuevaFila = document.createElement('tr');
+			
+			//columna orden
+			let nuevoMinimo = document.createElement('td');
+			let textoMinimo = document.createTextNode(element.formula);
+			nuevoMinimo.appendChild(textoMinimo);
+			nuevoMinimo.setAttribute("data-priority","1");
+			nuevoMinimo.setAttribute("id","Min_"+iX);
+			nuevaFila.appendChild(nuevoMinimo);
+			
+			let precioo = document.createElement("td")
+			 let textoPrecioTotal = document.createTextNode(element.precioTotal)
+			precioo.appendChild(textoPrecioTotal)
+			precioo.setAttribute("id","precioTotal_"+iX);		
+			nuevaFila.appendChild(precioo)
+			
+			let nuevoPrecio = document.createElement("td")
+			let textoPrecio = document.createTextNode(element.precio)
+			nuevoPrecio.appendChild(textoPrecio)
+			nuevoPrecio.className += "visually-hidden"
+			nuevoPrecio.setAttribute("id","precio_"+iX);
+			nuevaFila.appendChild(nuevoPrecio)
+			
+			//columna idListaPrecioDet 
+			let nuevoIdDet = document.createElement('td');
+			let textIdDet = document.createTextNode(element.idListaPrecioDet);
+			nuevoIdDet.appendChild(textIdDet);
+			nuevoIdDet.className += " visually-hidden";
+			nuevoIdDet.setAttribute("id","IdListaPrecioDet_"+iX);
+			nuevaFila.appendChild(nuevoIdDet);
+			
+			
+			
+			
+			
+			
+			//columna minimo
+			
+			
+			//columna maximo
+			 let nuevoTipo = document.createElement("td")
+			let auxTexto
+			switch(element.tipomagnitud){
+				case '1': //volumen
+					auxTexto="Volumen"
+				break;
+				case '2': //peso
+					auxTexto="Peso"
+				break;
+				case '3': //Valor
+					auxTexto="Valor"
+				break;
+				default:
+					auxTexto="Descripcion"
+			}
+			let textoTipo = document.createTextNode(auxTexto);
+			nuevoTipo.appendChild(textoTipo)
+			nuevoTipo.className += " visually-hidden";
+			nuevoTipo.setAttribute("data-priority","1")
+			nuevoTipo.setAttribute("id","Tipo_"+iX);
+			nuevaFila.appendChild(nuevoTipo)
+			
+			//botones
+			
+			let botones = document.createElement("td");
+			
+			let botonEdit = document.createElement("i");
+			botonEdit.setAttribute("class", "btn btn-light");
+			botonEdit.setAttribute("id", "btnEditDetalle_" + iX);
+			botonEdit.setAttribute("name", "btnEditDetalle");
+			botonEdit.setAttribute("data-bs-toggle", "modal");
+			botonEdit.setAttribute("data-bs-placement","top");			
+			botonEdit.setAttribute("data-bs-target", "#modalListaPrecioDetalle");
+			botonEdit.setAttribute("title","Modificar Detalle");
+			botonEdit.setAttribute("onclick", "mostrarEdicionDetalleDescripcion(this)");
+			
+			let nuevoIconoBotonEdit = document.createElement('i');
+			nuevoIconoBotonEdit.setAttribute("class", "fa-solid fa-pen-to-square")
+			
+			botonEdit.appendChild(nuevoIconoBotonEdit);
+			botones.appendChild(botonEdit);
+			
+			let botonDelete = document.createElement("i");
+			botonDelete.setAttribute("class", "btn btn-light");
+			botonDelete.setAttribute("id", "btnDeleteDetalle_" + iX);
+			botonDelete.setAttribute("name", "btnDeleteDetalle");
+			botonDelete.setAttribute("title","Borrar Detalle");
+			botonDelete.setAttribute("onclick","borrarListaDetD(this)")
+			
+			let nuevoIconoBotonDelete = document.createElement('i');
+			nuevoIconoBotonDelete.setAttribute("class", "fa-solid fa-trash-can cs")
+			
+			botonDelete.appendChild(nuevoIconoBotonDelete);
+			botones.appendChild(botonDelete);
+		
+			
+			nuevaFila.appendChild(botones)
+			
+			tbody.appendChild(nuevaFila);
+			tabla.appendChild(tbody);
+			
+			iX++;
+		})
+	}
+	
+	async function borrarListaDetD(btn){
+		let indice = btn.id.split('_');
+		let i=indice[1];
+		
+		let btnListaPrecioDetNueva = document.getElementById("btnListaPrecioDetNueva")
+		                btnListaPrecioDetNueva.disabled = false;
+
+		let idListaDet=document.getElementById('IdListaPrecioDet_'+i);
+		
+		
+		const response = await fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=BORRARLISTAPRECIODET&id=" + idListaDet.innerText + "&usuario=" + usuarioLogin ); 
+		const dato = await response.json();
+		
+		if (dato!=null){
+			armarListaDetalleDescripcion(dato);
+		}		
+
+	}
+	
+	
+	function mostrarEdicionDetalleDescripcion(btn){
+		
+		let ind = btn.id.split("_");
+		let i = ind[1];
+		
+		let indice = document.getElementById('indice');
+		indice.value = i;
+		
+		let idDetalle = document.getElementById('IdListaPrecioDet_' + i)
+		let idListaPrecio = document.getElementById('idListaPrecioListaPrincipal')
+		let min = document.getElementById('Min_' + i)
+		let tipomagintud = document.getElementById('Tipo_' + i)
+		
+		let precioTotal = document.getElementById('precioTotal_' + i)
+		let formula = document.getElementById('Min_' + i)
+		
+		let precio = document.getElementById("precio_" +i)
+		let tipoABM = document.getElementById('tipoABM')
+		let idListaPrecioModalDet = document.getElementById("idListaPrecioModalDet")
+		let idListaPrecioDet = document.getElementById("idListaPrecioDet")
+		let txtLimiteMinimo = document.getElementById("txtLimiteMinimo")
+		let txtLimiteMax = document.getElementById("txtLimiteMax")
+		let txtPrecio = document.getElementById("txtPrecio")
+		let chkEsFragil = document.getElementById("chkEsFragil")
+		let txtImpuesto1 = document.getElementById("txtImpuesto1")
+		let txtImpuesto2 = document.getElementById("txtImpuesto2")
+		let txtPrecioFinal = document.getElementById("txtPrecioFinal")
+		let txtformula = document.getElementById("formula")
+				let magnitud = document.getElementById("magnitud")
+		
+		magnitud.text = tipomagintud.innerText;
+		switch (magnitud.textContent.trim()) {
+      default:
+      ocultarElementos(); // Llamar a la función para ocultar elementos
+        magnitud.value = "4";
+        break;
+}
+		
+		tipoABM.value= "M";
+		
+		idListaPrecioModalDet.value = idListaPrecio.value;
+		idListaPrecioDet.value= idDetalle.innerText;
+		txtLimiteMinimo.value=min.innerText;
+				txtPrecio.value=precio.innerText;
+		
+		
+				txtformula.value=formula.innerText;
+
+		
+		
+		txtPrecioFinal.value=precioTotal.innerText;
+		
+		
+		ocultarBtnEnviarDet()
+		formularioModificarDet()
+	}
 	/**
 	 * Funcion que recibe una lista de Objetos y la recorre y arma
 	 * la tabla correspondiente a Lista de Precios Detalles.
@@ -1490,13 +1778,13 @@ async function enviarModificacionDetalle(btn){
 		let detalleListaPrecio = new Object();
 		detalleListaPrecio.idListaPrecioDet=idListaPrecioDet.value;
 		detalleListaPrecio.idListaPrecio = idListaPrecioModalDet.value;
-		detalleListaPrecio.limitemin=txtLimiteMinimo.value;
-		detalleListaPrecio.limitemax=txtLimiteMax.value;
+		detalleListaPrecio.limitemin=txtLimiteMinimo.value.trim() === '' ? '1' : txtLimiteMinimo.value;
+		detalleListaPrecio.limitemax=txtLimiteMax.value.trim() === '' ? '1' : txtLimiteMax.value;
 		detalleListaPrecio.tipomagnitud=magnitud.value;
 		detalleListaPrecio.precio=txtPrecio.value;
 		detalleListaPrecio.esfragil=(chkEsFragil.checked?true:false);
-		detalleListaPrecio.impuesto1=txtImpuesto1.value;
-		detalleListaPrecio.impuesto2=txtImpuesto2.value;
+		detalleListaPrecio.impuesto1=txtImpuesto1.value.trim() === '' ? '1' : txtImpuesto1.value
+		detalleListaPrecio.impuesto2=txtImpuesto2.value.trim() === '' ? '1' :txtImpuesto2.value
 		detalleListaPrecio.precioTotal=txtPrecioFinal.value;
 		detalleListaPrecio.formula=formula
 		
@@ -1514,8 +1802,15 @@ async function enviarModificacionDetalle(btn){
 			})
 			datoEdit=await respuestaEdit.json();
 			
+			if(magnitud.value==4){
+				armarListaDetalleDescripcion(datoEdit)
+			}else{
+				
+			
 			armarListaDetalle(datoEdit)
 		}
+		}
+		
 
 async function enviarModificacionDetalleF(btn){
 		

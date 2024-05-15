@@ -247,6 +247,16 @@
                 <input class="d-none" type="number" name="precioFinalOculto" id="precioFinalOculto">
                 <input type="hidden" name="indice" id="indice">
                 <div class="row">
+                <div class="col-md-4">
+                      <label for="txtMagnitud" class="form-label"> Magnitud</label> 
+                      <select id="magnitud" name="magnitud"class="form-select" aria-label="Tipo Maginitud">
+						  <option selected>Seleccione la Magnitud</option>
+						  <option value="1">Volumen</option>
+						  <option value="2">Peso</option>
+						  <option value="3">Valor</option>
+						  <option value="4">Descripcion</option> 
+						</select>
+                  </div>
                   <div class="col-md-4">
                   <label class="nover form-label"> Descripcion</label>
                       <input type="text" id="formula" name="formula" class="nover form-control" />
@@ -259,22 +269,12 @@
                   </div>
                   <div class="col-md-4">
                       <label for="txtLimiteMax" id="limax" class="form-label">LimiteMax</label> 
-                      <input id="txtLimiteMax" type="number" name="txtLimiteMax" class="form-control" required />
+                      <input id="txtLimiteMax" type="number" name="txtLimiteMax" class="form-control"  required />
                       <div class="invalid-feedback">
                         El modelo es requerido
                     </div>
                   </div>
-                  <div class="col-md-4">
-                      <label for="txtMagnitud" class="form-label"> Magnitud</label> 
-                      <select id="magnitud" name="magnitud"class="form-select" aria-label="Tipo Maginitud">
-						  <option selected>Seleccione la Magnitud</option>
-						  <option value="1">Volumen</option>
-						  <option value="2">Peso</option>
-						  <option value="3">Valor</option>
-						  <option value="4">Descripcion</option> 
-						</select>
-                  </div>
-                  
+                 
                   
               </div>
               <div class="row">
