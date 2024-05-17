@@ -614,7 +614,6 @@ console.log(idLista)
     let tituloListaDetalle = document.getElementById('tituloDetalle');
     tituloListaDetalle.innerText = "Detalle de " + nombreListaCabecera;
 
-    let btnListaPrecioDetNueva = document.getElementById('btnListaPrecioDetNueva');
     
     auxIdListaPrecio.value = idLista;
     modIdListaa.value = idLista;
@@ -922,12 +921,21 @@ ocultarElementos()
 	/**Funcion que blanquea el formulario de lista de precio detalle
 	 * 
 	 */
+	 
+	 function mostrarTodasLasOpciones() {
+    let magnitud = document.getElementById('magnitud');
+    Array.from(magnitud.options).forEach(option => option.hidden = false);
+}
 	function blanquearDet(){
+		     
+		     mostrarTodasLasOpciones()
+
 		document.getElementById('idListaPrecioModalDet').value = ""
 		document.getElementById('idListaPrecioDet').value = ""
 		document.getElementById('txtLimiteMinimo').value = ""
 		document.getElementById('txtLimiteMax').value = ""
 		document.getElementById('magnitud').value = ""
+				document.getElementById('magnitud').disabled = false;
 		document.getElementById('txtPrecio').value = ""
 		document.getElementById('chkEsFragil').check = false;
 		document.getElementById('txtImpuesto1').value = 0
@@ -1003,7 +1011,8 @@ ocultarElementos()
     
 }
 	function armarListaDetalleFormula(detalle){
-		
+		                btnListaPrecioDetNueva.disabled = true;
+
 		limpiarCuerpoTabla()
 		let tabla=document.getElementById('DetallePrecios');
 		let tbody = document.getElementById('tbodyDetalle');
@@ -1255,6 +1264,7 @@ ocultarElementos()
 		switch (magnitud.textContent.trim()) {
       default:
       ocultarElementos(); // Llamar a la función para ocultar elementos
+      magnitud.disabled = true;
         magnitud.value = "4";
         break;
 }
@@ -1276,6 +1286,8 @@ ocultarElementos()
 		
 		ocultarBtnEnviarDet()
 		formularioModificarDet()
+		
+
 	}
 	/**
 	 * Funcion que recibe una lista de Objetos y la recorre y arma
@@ -1492,83 +1504,92 @@ ocultarElementos()
 	}
 	
 	
+	function ocultarDescripcion(magnitud) {
+    let descripcionOption = Array.from(magnitud.options).find(option => option.text === 'Descripcion');
+    if (descripcionOption) {
+        descripcionOption.hidden = true;
+    }
+}
+	
 	function mostrarEdicionDetalle(btn){
-		
-		let ind = btn.id.split("_");
-		let i = ind[1];
-		
-		let indice = document.getElementById('indice');
-		indice.value = i;
-		
-		let idDetalle = document.getElementById('IdListaPrecioDet_' + i)
-		let idListaPrecio = document.getElementById('idListaPrecioListaPrincipal')
-		let min = document.getElementById('Min_' + i)
-		let max = document.getElementById('Max_' + i)
-		let tipomagintud = document.getElementById('Tipo_' + i)
-		let precio = document.getElementById('precio_' + i)
-		let fragil = document.getElementById('esfragil_' + i);
-		let impuesto1 = document.getElementById('impuesto1_' + i)
-		let impuesto2 = document.getElementById('impuesto2_' + i)
-		let precioTotal = document.getElementById('precioTotal_' + i)
-		let formula = document.getElementById('formula_' + i)
+    let ind = btn.id.split("_");
+    let i = ind[1];
 
-		let tipoABM = document.getElementById('tipoABM')
-		let idListaPrecioModalDet = document.getElementById("idListaPrecioModalDet")
-		let idListaPrecioDet = document.getElementById("idListaPrecioDet")
-		let txtLimiteMinimo = document.getElementById("txtLimiteMinimo")
-		let txtLimiteMax = document.getElementById("txtLimiteMax")
-		let magnitud = document.getElementById("magnitud")
-		let txtPrecio = document.getElementById("txtPrecio")
-		let chkEsFragil = document.getElementById("chkEsFragil")
-		let txtImpuesto1 = document.getElementById("txtImpuesto1")
-		let txtImpuesto2 = document.getElementById("txtImpuesto2")
-		let txtPrecioFinal = document.getElementById("txtPrecioFinal")
-		let txtformula = document.getElementById("formula")
-		
-		
-		
-		tipoABM.value= "M";
-		
-		idListaPrecioModalDet.value = idListaPrecio.value;
-		idListaPrecioDet.value= idDetalle.innerText;
-		txtLimiteMinimo.value=min.innerText;
-		txtLimiteMax.value=max.innerText;
-		magnitud.text = tipomagintud.innerText;
-		switch(magnitud.text){
-			case 'Volumen':
-			ocultarFormula()
-				magnitud.value="1"
-				break;
-			case 'Peso':
-			ocultarFormula()
-				magnitud.value="2"
-				break;
-			case 'Tamaño':
-			ocultarFormula()
-				magnitud.value="3"
-				break;	
-				case 'Descripcion':
-				ocultarElementos()
-				magnitud.value="4"
-				break;
-				
-		}
-		
-		
-		txtPrecio.value=precio.innerText;
-				txtformula.value=formula.innerText;
+    let indice = document.getElementById('indice');
+    indice.value = i;
 
-		if(fragil.innerText=="Si"){
-			chkEsFragil.checked=true
-		}
-		txtImpuesto1.value=impuesto1.innerText;
-		txtImpuesto2.value=impuesto2.innerText;
-		txtPrecioFinal.value=precioTotal.innerText;
-		
-		
-		ocultarBtnEnviarDet()
-		formularioModificarDet()
-	}
+    let idDetalle = document.getElementById('IdListaPrecioDet_' + i)
+    let idListaPrecio = document.getElementById('idListaPrecioListaPrincipal')
+    let min = document.getElementById('Min_' + i)
+    let max = document.getElementById('Max_' + i)
+    let tipomagintud = document.getElementById('Tipo_' + i)
+    let precio = document.getElementById('precio_' + i)
+    let fragil = document.getElementById('esfragil_' + i);
+    let impuesto1 = document.getElementById('impuesto1_' + i)
+    let impuesto2 = document.getElementById('impuesto2_' + i)
+    let precioTotal = document.getElementById('precioTotal_' + i)
+    let formula = document.getElementById('formula_' + i)
+
+    let tipoABM = document.getElementById('tipoABM')
+    let idListaPrecioModalDet = document.getElementById("idListaPrecioModalDet")
+    let idListaPrecioDet = document.getElementById("idListaPrecioDet")
+    let txtLimiteMinimo = document.getElementById("txtLimiteMinimo")
+    let txtLimiteMax = document.getElementById("txtLimiteMax")
+    let magnitud = document.getElementById("magnitud")
+    let txtPrecio = document.getElementById("txtPrecio")
+    let chkEsFragil = document.getElementById("chkEsFragil")
+    let txtImpuesto1 = document.getElementById("txtImpuesto1")
+    let txtImpuesto2 = document.getElementById("txtImpuesto2")
+    let txtPrecioFinal = document.getElementById("txtPrecioFinal")
+    let txtformula = document.getElementById("formula")
+
+    magnitud.disabled = false
+
+    tipoABM.value= "M";
+
+    idListaPrecioModalDet.value = idListaPrecio.value;
+    idListaPrecioDet.value= idDetalle.innerText;
+    txtLimiteMinimo.value=min.innerText;
+    txtLimiteMax.value=max.innerText;
+    magnitud.text = tipomagintud.innerText;
+
+    // Remove the 'Descripcion' option if the type is 'Volumen', 'Peso', or 'Tamaño'
+   
+   ocultarDescripcion(magnitud)
+
+    switch(magnitud.text){
+        case 'Volumen':
+            ocultarFormula();
+            magnitud.value="1";
+            break;
+        case 'Peso':
+            ocultarFormula();
+            magnitud.value="2";
+            break;
+        case 'Tamaño':
+            ocultarFormula();
+            magnitud.value="3";
+            break;
+        case 'Descripcion':
+            ocultarElementos();
+            magnitud.value="4";
+            break;
+    }
+
+    txtPrecio.value=precio.innerText;
+    txtformula.value=formula.innerText;
+
+    if(fragil.innerText=="Si"){
+        chkEsFragil.checked=true
+    }
+    txtImpuesto1.value=impuesto1.innerText;
+    txtImpuesto2.value=impuesto2.innerText;
+    txtPrecioFinal.value=precioTotal.innerText;
+
+    ocultarBtnEnviarDet();
+    formularioModificarDet();
+}
+
 	
 	function ocultarBtnEnviarDetFormula (){
 		let btnSubmitLista = document.getElementById('modificarListaPrecioDetalleF');
@@ -1657,8 +1678,6 @@ async function borrarListaDetF(btn){
 		let indice = btn.id.split('_');
 		let i=indice[1];
 		
-		let btnListaPrecioDetNueva = document.getElementById("btnListaPrecioDetNueva")
-		                btnListaPrecioDetNueva.disabled = false;
 
 		let idListaDet=document.getElementById('IdListaPrecioDet_'+i);
 		
@@ -1669,8 +1688,11 @@ async function borrarListaDetF(btn){
 		if (dato!=null){
 			armarListaDetalleFormula(dato);
 		}		
+		
+				                btnListaPrecioDetNueva.disabled = false;
 
 	}
+
 
 //	const tablaDet = document.getElementById('DetallePrecios');
 //	if(tablaDet){
