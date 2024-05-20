@@ -771,12 +771,62 @@ if (btnSubmitListaPrecioDetalle) {
           .then(response => response.json())
           .then(dato => {
             console.log(dato);
-            let allowGuardarLista = dato.some(element => {
-              return element.tipomagnitud === '4';
+                        let verificoValor = ListaPrecioDetalle.tipomagnitud;
+
+
+            if (!dato || dato.length === 0) {
+              if (verificoValor == 4) {
+								fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIODETALLE', {
+									method: 'POST',
+									headers: {
+										'Accept': 'application/json',
+										'Content-Type': 'application/json'
+									},
+									body: JSON.stringify(ListaPrecioDetalle)
+								})
+									.then(response => response.json())
+									.then(dato => {
+
+										cambiarCabeceraTablaDescripcion()
+										armarListaDetalleDescripcion(dato);
+									})
+
+									cambiarCabeceraTablaDescripcion()
+								armarListaDetalleDescripcion(dato);
+
+								return false
+							} else {
+
+								fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIODETALLE', {
+									method: 'POST',
+									headers: {
+										'Accept': 'application/json',
+										'Content-Type': 'application/json'
+									},
+									body: JSON.stringify(ListaPrecioDetalle)
+								})
+									.then(response => response.json())
+									.then(dato => {
+										armarListaDetalle(dato);
+									})
+								armarListaDetalle(dato);
+
+								return false
+
+
+							}
+            }
+
+            let hasTipoMagnitud4 = false;
+
+            // Verificar si algún elemento tiene tipomagnitud igual a '4'
+            dato.forEach(element => {
+              if (element.tipomagnitud === '4') {
+                hasTipoMagnitud4 = true;
+              }
             });
 
-            if (allowGuardarLista) {
-              let verificoValor = ListaPrecioDetalle.tipomagnitud;
+            if (hasTipoMagnitud4) {
               if (verificoValor === "4") {
                 fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIODETALLE', {
                   method: 'POST',
@@ -788,6 +838,7 @@ if (btnSubmitListaPrecioDetalle) {
                 })
                 .then(response => response.json())
                 .then(dato => {
+
                   armarListaDetalleDescripcion(dato);
                 })
                 .catch(error => {
@@ -797,7 +848,6 @@ if (btnSubmitListaPrecioDetalle) {
                 alert("No se puede guardar esta lista");
               }
             } else {
-              let verificoValor = ListaPrecioDetalle.tipomagnitud;
               if (verificoValor === "4") {
                 alert("No se puede guardar esta detalle ya que no puede ser descripcion");
               } else {
@@ -811,6 +861,7 @@ if (btnSubmitListaPrecioDetalle) {
                 })
                 .then(response => response.json())
                 .then(dato => {
+
                   armarListaDetalle(dato);
                 })
                 .catch(error => {
@@ -830,6 +881,7 @@ if (btnSubmitListaPrecioDetalle) {
     }
   });
 }
+
 
 	
 	// Función para ocultar elementos
