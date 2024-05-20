@@ -755,6 +755,9 @@ function restaurarCabeceraOriginal() {
 
 if (btnSubmitListaPrecioDetalle) {
   btnSubmitListaPrecioDetalle.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    
     let tipoABM = document.getElementById('tipoABM').value;
 
     switch (tipoABM) {
@@ -771,55 +774,53 @@ if (btnSubmitListaPrecioDetalle) {
           .then(response => response.json())
           .then(dato => {
             console.log(dato);
-                        let verificoValor = ListaPrecioDetalle.tipomagnitud;
-
+            let verificoValor = ListaPrecioDetalle.tipomagnitud;
 
             if (!dato || dato.length === 0) {
               if (verificoValor == 4) {
-								fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIODETALLE', {
-									method: 'POST',
-									headers: {
-										'Accept': 'application/json',
-										'Content-Type': 'application/json'
-									},
-									body: JSON.stringify(ListaPrecioDetalle)
-								})
-									.then(response => response.json())
-									.then(dato => {
+                fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIODETALLE', {
+                  method: 'POST',
+                  headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                  },
+                  body: JSON.stringify(ListaPrecioDetalle)
+                })
+                .then(response => response.json())
+                .then(dato => {
+                  cambiarCabeceraTablaDescripcion()
+                  armarListaDetalleDescripcion(dato);
+                  $('#modalListaPrecioDetalle').modal('hide');
+                })
+                .catch(error => {
+                  console.error('Error al agregar detalle de lista de precios:', error);
+                });
 
-										cambiarCabeceraTablaDescripcion()
-										armarListaDetalleDescripcion(dato);
-									})
+                return false;
+              } else {
+                fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIODETALLE', {
+                  method: 'POST',
+                  headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                  },
+                  body: JSON.stringify(ListaPrecioDetalle)
+                })
+                .then(response => response.json())
+                .then(dato => {
+                  armarListaDetalle(dato);
+                  $('#modalListaPrecioDetalle').modal('hide');
+                })
+                .catch(error => {
+                  console.error('Error al agregar detalle de lista de precios:', error);
+                });
 
-									cambiarCabeceraTablaDescripcion()
-								armarListaDetalleDescripcion(dato);
-
-								return false
-							} else {
-
-								fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=ALTALISTAPRECIODETALLE', {
-									method: 'POST',
-									headers: {
-										'Accept': 'application/json',
-										'Content-Type': 'application/json'
-									},
-									body: JSON.stringify(ListaPrecioDetalle)
-								})
-									.then(response => response.json())
-									.then(dato => {
-										armarListaDetalle(dato);
-									})
-								armarListaDetalle(dato);
-
-								return false
-
-
-							}
+                return false;
+              }
             }
 
             let hasTipoMagnitud4 = false;
 
-            // Verificar si algún elemento tiene tipomagnitud igual a '4'
             dato.forEach(element => {
               if (element.tipomagnitud === '4') {
                 hasTipoMagnitud4 = true;
@@ -838,8 +839,8 @@ if (btnSubmitListaPrecioDetalle) {
                 })
                 .then(response => response.json())
                 .then(dato => {
-
                   armarListaDetalleDescripcion(dato);
+                  $('#modalListaPrecioDetalle').modal('hide');
                 })
                 .catch(error => {
                   console.error('Error al agregar detalle de lista de precios:', error);
@@ -861,8 +862,8 @@ if (btnSubmitListaPrecioDetalle) {
                 })
                 .then(response => response.json())
                 .then(dato => {
-
                   armarListaDetalle(dato);
+                  $('#modalListaPrecioDetalle').modal('hide');
                 })
                 .catch(error => {
                   console.error('Error al agregar detalle de lista de precios:', error);
