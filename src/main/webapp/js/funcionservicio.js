@@ -67,7 +67,7 @@ async function llamadaLPFormula(){
             rtaLista.forEach((item, index) => {
                 const optionElement = document.createElement('option');
                 optionElement.textContent = item.nombreLista; 
-                optionElement.value = index; 
+                optionElement.value = item.idListaPrecio; 
 
                 selectElement.appendChild(optionElement);
             });
@@ -397,7 +397,7 @@ txtCobrarValor.addEventListener('change', (e)=>{
 	escribirHelperListaPrecios(descripcionListaPrecioValor,txtCobrarValor,datoNombreListaVal,datoFechaListaVal);
 	
 	if (document.getElementById('checkVolumen').checked) {
-						
+						 - 
 		seleccionarPrecioParaCalculo(txtCobrarValor,idListaSelectValor, 3)
 	}
 })
@@ -405,42 +405,75 @@ txtCobrarValor.addEventListener('change', (e)=>{
 
 /**FUNCION QUE SE UTILIZA PARA CARGAR TODOS LOS PRECIOS EN EL DETALLE DEL SERVICIO */
 const calcPrecio = async () => {
-
-	let esFragill = document.getElementById("txtEsFragil").checked ? 1 : 0;
-	//es fragil es checkbox, osea que habria q hacer un .checked o algo asi?
-	//Para peso
-	let txtPeso = document.getElementById("txtPeso").value
-
-	//Para Volumen
-
-
-	//Para Valor Declarado
-
-
-	let txtVolumen = document.getElementById("txtVolumen")
-	let txtAlto = document.getElementById("txtAlto").value
-	let txtAncho = document.getElementById("txtAncho").value
-	let txtLargo = document.getElementById("txtLargo").value
-	let txtVDeclarado = document.getElementById("txtVDeclarado").value
-	
-	txtCobrarValor.value = txtVDeclarado
-	txtCobrarPeso.value = txtPeso
-	txtCobrarVol.value = txtAlto * txtAncho * txtLargo
+	let usaFormula = document.getElementById("txtDesdeFormula");
+	let txtVolumen = document.getElementById("txtVolumen");
+	let txtAlto = document.getElementById("txtAlto").value;
+	let txtAncho = document.getElementById("txtAncho").value;
+	let txtLargo = document.getElementById("txtLargo").value;
+	let txtVDeclarado = document.getElementById("txtVDeclarado").value;
+	let txtPeso = document.getElementById("txtPeso").value;
+	let txtCobrarFormula = document.getElementById("txtCobrarFormula");
 	txtVolumen.value = txtAlto * txtAncho * txtLargo
-
-//	let uno = 1  //Volumen
-//	let dos = 2 //peso
-//	let tres = 3 //valor
-
 	
-	SeleccionarListaPrecioPeso(idEmpresa,txtPeso, esFragill)
+	if(usaFormula.checked){ 
+		//FORMULAPRECIO - 
+ 		let idFormula = document.getElementById("txtFormulasTraidasFetch").value;
+ 		
+		let jsonDato = {};
+	
+  		jsonDato.idListaPrecio=idFormula,
+  		jsonDato.peso= txtPeso,
+  		jsonDato.volumen= txtVolumen.value,
+  		jsonDato.valor= txtVDeclarado
+  		
+  			
+		
+		let cadena = "/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=FORMULAPRECIO&usuario='" + mnuIdUser
+		
+		fetch(cadena,{
+				method:'POST',
+				headers: {
+					'Accept': 'application/json',
+					'Content-type': 'application/json'
+				},
+				body: JSON.stringify(jsonDato)
+			}).then((response)=>response.json()	)
+			.then((dato)=>{
+				txtCobrarFormula.value = dato;
+				}
+			)
+	}else{
+		let esFragill = document.getElementById("txtEsFragil").checked ? 1 : 0;
+		//es fragil es checkbox, osea que habria q hacer un .checked o algo asi?
+		//Para peso
+		
+	
+		//Para Volumen
+	
+	
+		//Para Valor Declarado
+	
+		txtCobrarValor.value = txtVDeclarado
+		txtCobrarPeso.value = txtPeso
+		txtCobrarVol.value = txtAlto * txtAncho * txtLargo
+		
+	
+	//	let uno = 1  //Volumen
+	//	let dos = 2 //peso
+	//	let tres = 3 //valor
+	
+		
+		SeleccionarListaPrecioPeso(idEmpresa,txtPeso, esFragill)
+	
+		//Volumen
+		SaleccionarListaPrecioVolumen(idEmpresa,txtVolumen, esFragill)
+	    //Valor
+	    
+	    SeleccionarListaPrecioValor(idEmpresa,txtVDeclarado,esFragill)
 
-	//Volumen
-	SaleccionarListaPrecioVolumen(idEmpresa,txtVolumen, esFragill)
-    //Valor
-    
-    SeleccionarListaPrecioValor(idEmpresa,txtVDeclarado,esFragill)
-
+	}
+	
+	
 }
 
 

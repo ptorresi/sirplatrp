@@ -353,6 +353,7 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 			case "FORMULAPRECIO":
 				
 				try {
+					
 					Double precioByFormula = ServicioListaPrecio.CalcularPrecioPorFormula(req,resp, usuarioLogin);
 				} catch (SQLException e) {
 					// TODO Auto-generated catch block

@@ -22,6 +22,7 @@ import org.apache.bcel.generic.IF_ACMPEQ;
 import org.apache.log4j.Logger;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 
 import colecciones.Colecciones;
 import database.ClienteDAO;
@@ -1013,15 +1014,22 @@ public static void generarListasFormula(HttpServletRequest req, HttpServletRespo
 	Tools.JsonGenerator(resp, listas);
 }
 
-public static Double CalcularPrecioPorFormula(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws SQLException {
-	Double retorno = 0d;
-	String idListaPrecioOriginal = req.getParameter("id");
-	String sesFragil = req.getParameter("esFra");
-	String peso = req.getParameter("p");
-	String volumen = req.getParameter("v");
-	String valor = req.getParameter("val");
+public static Double CalcularPrecioPorFormula(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws SQLException, IOException {
 	
-	Boolean esFragil = (sesFragil.equals("1")?true:false);
+	//System.out.println(req.getParameter("idListaPrecio"));
+	
+	
+	JsonObject datoPrecio = Tools.JsonReciber(req, resp);
+	
+	
+	Double retorno = 0d;
+	String idListaPrecioOriginal = datoPrecio.get("idListaPrecio").getAsString();
+	//String sesFragil = req.getParameter("esFra");
+	String peso = datoPrecio.get("peso").getAsString();
+	String volumen = datoPrecio.get("volumen").getAsString();
+	String valor = datoPrecio.get("valor").getAsString();
+	
+	
 	/**
 	 *cargar clase para obtener la formula a resolver
 	 *
@@ -1076,7 +1084,7 @@ public static Double CalcularPrecioPorFormula(HttpServletRequest req, HttpServle
 		formula = item.getFormula();
 	}
 	
-	 formulaEnString= procesarFormula(formula, usuarioLogin, esFragil, peso, volumen, valor);
+	 formulaEnString= procesarFormula(formula, usuarioLogin, false, peso, volumen, valor);
 	
 	return retorno;
 }
@@ -1089,20 +1097,21 @@ private static ArrayList<String> procesarFormula(String formula, Usuario usuario
 	Double volumen = Double.parseDouble(cantidades[1]);
 	Double valor = Double.parseDouble(cantidades[2]);
 	
+	
 	for (String item : formulaBase) {
-		
-		//pregunto si la posicion termina en "-C"
-			switch(item.toUpperCase()) {
-			case "PESO":
+		if(!item.equals("")) {
+			
+			String auxItem = item.toString();
+			
+			if(auxItem.equals("PESO") || auxItem.equals("peso") || auxItem.equals("Peso")) {
 				retorno.add(peso.toString());
-				break;
-			case "VOLUMEN":
+			} else if (item.equals("VOLUMEN|volumen|Volumen")) {
 				retorno.add(volumen.toString());
-				break;
-			case "VALOR":
+			} else if (item.equals("VALOR|valor|Valor")) {
 				retorno.add(valor.toString());
-				break;
 			}
+			
+
 		
 			
 		// pregunto si es signo
@@ -1146,12 +1155,14 @@ private static ArrayList<String> procesarFormula(String formula, Usuario usuario
 				
 				retorno.add(Double.toString(beamPrecio.getPrecioTotal()));
 				
+			
+			}
 			}
 	
+		}
 	
 	
-	
-}
+
 	
 	return retorno;
 }
