@@ -125,16 +125,33 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 				+ " WHERE A." + Colecciones.servicioDet.IDLISTAPRECIO + " = ? ";
 			
 		
-//		SELECT listaprecio.fechaCreacion, listaprecio.nombre, listapreciodet.precioTotal
-//		FROM listaprecio INNER JOIN listapreciodet ON listaprecio.idlistaprecio = listapreciodet.IdListaPrecio
-//		WHERE listaprecio.idEmpresa = '0001' AND listaprecio.Estado=1
-//
-//
-//		 AND listapreciodet.tipoMagnitud = ?
-//		and ( ? >= listapreciodet.limiteMin and ? <= listapreciodet.limiteMax)
-//		and listapreciodet.esFragil = 1
+
+		
+		private static final String SQL_TRAER_PRECIO_FORMULA_BUSCAR = "SELECT " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID + " , "
+		+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.FECHA_DE_CREACION + " , " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.NOMBRE_LISTA + " , "
+		+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.CODIGO_LISTA + " , "
+		+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.TIPOMAGNITUD + " , "
+		+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.PRECIO_FINAL + " , " 
+		+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.LIMITEMIN + " , "
+		+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.LIMITEMAX + " , "
+		+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.ESFRAGIL
+		+ " FROM "
+		+ Colecciones.listaPrecios.NOMBRE_TABLA + " INNER JOIN " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA 
+		+ " ON " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.ID_LISTA_PRECIO + " = " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID 
+		+ " WHERE "
+		+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID_EMPRESA + " = ? AND "
+		+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ESTA_ACTIVA + " = 1 AND "
+		+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.TIPOMAGNITUD + " = ? AND "
+		+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.LIMITEMIN + " <= ? AND "
+		+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.LIMITEMAX + " >= ? AND "
+		+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.ESFRAGIL + " = ? AND "
+		+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.CODIGO_LISTA + " = ? ";
 		
 		
+
+		
+		
+				
 		private static final String SQL_TRAER_PRECIO = "SELECT " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID + " , " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.FECHA_DE_CREACION + " , " 
 				+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.NOMBRE_LISTA + " , " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." +  Colecciones.listaPreciosDetalle.PRECIO_FINAL 
 				+ " FROM "
@@ -691,7 +708,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 		 * @param codLista
 		 * @return
 		 */
-		public BeanPrecio precioEnListaDeCalculo (String idEmpresa, Boolean activa, Double cantidad, String magnitud, Boolean esFragil, String codLista) {
+		public BeanPrecio precioEnListaDeCalculo (String idEmpresa, Double cantidad, String magnitud, Boolean esFragil, String codLista) {
 			BeanPrecio retorno = new BeanPrecio();
 			
 			Connection cnn = null;
@@ -703,7 +720,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 				
 				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 				
-				ps=cnn.prepareStatement(SQL_TRAER_PRECIO + " AND " + BY_CODIGO_LISTA);
+				ps=cnn.prepareStatement(SQL_TRAER_PRECIO_FORMULA_BUSCAR);
 				ps.setString(1, idEmpresa);
 				ps.setString(2, magnitud);
 				ps.setDouble(3, cantidad);

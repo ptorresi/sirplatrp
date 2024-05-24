@@ -1,6 +1,7 @@
 package servicios;
 
 import java.io.BufferedReader;
+
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
@@ -23,6 +24,7 @@ import org.apache.log4j.Logger;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import com.mysql.cj.log.Log;
 
 import colecciones.Colecciones;
 import database.ClienteDAO;
@@ -42,6 +44,12 @@ import entities.beans.BeanCampoSelect;
 import entities.beans.BeanPrecio;
 import tools.Tools;
 import web.sirplaTransporteServletListaPrecio.ParametroActualizacion;
+import org.apache.commons.jexl3.*;
+
+
+
+
+
 
 public class ServicioListaPrecio implements Serializable {
 
@@ -1086,8 +1094,13 @@ public static Double CalcularPrecioPorFormula(HttpServletRequest req, HttpServle
 	
 	 formulaEnString= procesarFormula(formula, usuarioLogin, false, peso, volumen, valor);
 	
+	 retorno = resolverFormula(formulaEnString);
+	 
+	 
 	return retorno;
 }
+
+
 
 private static ArrayList<String> procesarFormula(String formula, Usuario usuarioLogin, boolean esFragil, String... cantidades) {
 	ArrayList<String> retorno = new ArrayList<String>() ;
@@ -1100,75 +1113,116 @@ private static ArrayList<String> procesarFormula(String formula, Usuario usuario
 	
 	for (String item : formulaBase) {
 		if(!item.equals("")) {
+			boolean yaEncontre = false;
 			
-			String auxItem = item.toString();
+			String auxItem = item.toString().trim();
 			
 			if(auxItem.equals("PESO") || auxItem.equals("peso") || auxItem.equals("Peso")) {
 				retorno.add(peso.toString());
-			} else if (item.equals("VOLUMEN|volumen|Volumen")) {
+				yaEncontre = true;
+			} else if (auxItem.equals("VOLUMEN") || auxItem.equals("volumen") || auxItem.equals("Volumen")) {
 				retorno.add(volumen.toString());
-			} else if (item.equals("VALOR|valor|Valor")) {
+				yaEncontre = true;
+			} else if (auxItem.equals("VALOR") || auxItem.equals("valor") || auxItem.equals("Valor")) {
 				retorno.add(valor.toString());
+				yaEncontre = true;
 			}
 			
 
 		
 			
 		// pregunto si es signo
-			if (item.equals("+")||item.equals("-")||item.equals("*")||item.equals("/")) {
+			if ((item.trim().equals("+")||item.trim().equals("-")||item.trim().equals("*")||item.trim().equals("/"))
+					&& (yaEncontre==false)) {
 				retorno.add(item);
+				yaEncontre=true;
 			}
 			
 		// pregunto si es numerico
-			 boolean esNumerico = item.matches("-?\\d+(\\.\\d+)?");
-			if(esNumerico) {
+			 boolean esNumerico = item.trim().matches("-?\\d+(\\.\\d+)?");
+			if(esNumerico && yaEncontre==false) {
 				retorno.add(item);
+				yaEncontre=true;
 			}
 		
 		// preguntar si es buscar
 			Double auxMagnitud = 0d;
-			if((item.substring(0, 6).toUpperCase()).equals("BUSCAR")) {
-				String auxBusq = item.substring(7);
-				auxBusq = auxBusq.substring(0, auxBusq.length()-1);
-				String[] busquedaLimpia = auxBusq.split(",");
-				
-				switch (busquedaLimpia[0].toUpperCase()) {
-					case "PESO":
-						auxMagnitud = peso;
+			if (yaEncontre==false) {
+				if(item.trim().length()>=6) {
+					if((item.trim().substring(0, 6).toUpperCase()).equals("BUSCAR")) {
+						String auxBusq = item.substring(7);
+						String codMagnitud="";
+						auxBusq = auxBusq.substring(0, auxBusq.length()-1);
+						String[] busquedaLimpia = auxBusq.split(",");
 						
-						break;
-					case "VOLUMEN":
-						auxMagnitud = volumen;
+						switch (busquedaLimpia[0].toUpperCase().trim()) {
+							case "PESO":
+								auxMagnitud = peso;
+								codMagnitud = Colecciones.PESO.toString();
+								break;
+								
+							case "VOLUMEN":
+								auxMagnitud = volumen;
+								codMagnitud = Colecciones.VOLUMEN.toString();
+								break;
+								
+							case "VALOR":
+								auxMagnitud = valor;
+								codMagnitud = Colecciones.VALOR.toString();
+								break;
+								
+						}
 						
-						break;
-					case "VALOR":
-						auxMagnitud = valor;
+						ListaPrecioDAO lpD = new ListaPrecioDAO();
+						BeanPrecio beamPrecio = new BeanPrecio();
+						beamPrecio = lpD.precioEnListaDeCalculo(usuarioLogin.getEmpresa().getIdEmpresa(),
+								 auxMagnitud, codMagnitud, esFragil, busquedaLimpia[1].trim());
 						
-						break;
-					
+						retorno.add(Double.toString(beamPrecio.getPrecioTotal()));
+						yaEncontre=true;
+					}
 				}
-				
-				ListaPrecioDAO lpD = new ListaPrecioDAO();
-				BeanPrecio beamPrecio = new BeanPrecio();
-				beamPrecio = lpD.precioEnListaDeCalculo(usuarioLogin.getEmpresa().getIdEmpresa(),
-						true, auxMagnitud, busquedaLimpia[0], esFragil, busquedaLimpia[1]);
-				
-				retorno.add(Double.toString(beamPrecio.getPrecioTotal()));
-				
-			
 			}
-			}
-	
 		}
+	}	
 	
 	
-
+	log.debug(retorno.toString());
 	
 	return retorno;
 }
 
 
-
+private static Double resolverFormula(ArrayList<String> formulaEnString) {
+	Double retorno=0d;
+	
+	StringBuilder formula = new StringBuilder();
+	for (String item : formulaEnString) {
+		formula.append(item);
+	}
+	
+	String expresion = formula.toString();
+	
+	try {
+		JexlEngine jexl = new JexlBuilder().create();
+		JexlContext context = new MapContext();
+		
+		JexlExpression e = jexl.createExpression(expresion);
+		Object result = e.evaluate(context);
+		
+		retorno = Double.parseDouble(result.toString());
+		log.debug(expresion);
+		log.debug(result);
+	
+	} catch (JexlException ex) {
+		log.error("Error al intentar resolver la expresion obtenida de la formula " + ex.getMessage() + " - " + ex.getCause());
+		return 1d;
+	}
+	
+	
+	
+	return null;
+}
 
 
 
