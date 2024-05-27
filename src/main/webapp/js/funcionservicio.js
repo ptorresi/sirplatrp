@@ -49,6 +49,65 @@ var contenedornota =""
 
 let tipoAbmModalDetalleServ = document.getElementById('tipoAbmModalDetalleServ');
 
+
+async function fetchUbicaciones() {
+            let strCadena = '/sirpla-transporte/sirplaTransporteServletUbicacion?accion=GENERARLISTA&usuario=' + mnuIdUser;
+
+            try {
+                let respuesta = await fetch(strCadena);
+                return await respuesta.json();
+            } catch (error) {
+                console.error('Error al cargar las opciones de ubicación:', error);
+                return [];
+            }
+        }
+
+        function updateSelect(selectId, ubicaciones, selectedId) {
+            let selectElement = document.getElementById(selectId);
+
+            // Vacía el select
+            selectElement.innerHTML = '';
+
+            // Agrega una opción vacía al principio del select
+            let emptyOption = document.createElement('option');
+            emptyOption.value = "sin ubicacion";
+            emptyOption.textContent = 'sin ubicacion';
+            selectElement.appendChild(emptyOption);
+
+            // Agrega las ubicaciones como opciones
+            ubicaciones.forEach(item => {
+                let option = document.createElement('option');
+                option.value = item.idUbicacion;
+                option.textContent = `${item.codUbicacion} - ${item.nombreUbicacion}`;
+                selectElement.appendChild(option);
+
+                // Verifica si el valor del cliente coincide con el valor actual de la opción
+                if (item.idUbicacion === selectedId) {
+                    selectElement.value = item.idUbicacion;
+                }
+            });
+        }
+
+        async function updateSelectOrigen(idUbicacion) {
+            let ubicaciones = await fetchUbicaciones();
+            updateSelect('selectUbicacionClienteOrigen', ubicaciones, idUbicacion);
+             let ubicacionSeleccionada = ubicaciones.find(item => item.idUbicacion === idUbicacion);
+    if (ubicacionSeleccionada) {
+        document.getElementById('codUbicacionOr').textContent = ubicacionSeleccionada.codUbicacion;
+    }
+        }
+
+        async function updateSelectDestino(idUbicacion) {
+            let ubicaciones = await fetchUbicaciones();
+            updateSelect('selectUbicacionClienteDestino', ubicaciones, idUbicacion);
+            let ubicacionSeleccionada = ubicaciones.find(item => item.idUbicacion === idUbicacion);
+    if (ubicacionSeleccionada) {
+        document.getElementById('codUbicacionDest').textContent = ubicacionSeleccionada.codUbicacion + "-"
+    }
+        }
+updateSelectOrigen()
+updateSelectDestino()
+
 async function llamadaLPFormula(){
         const checckbox = document.getElementById('txtDesdeFormula');
 
@@ -125,6 +184,7 @@ function cargarDataClientes(obj,data){
 		obj.ubicacion = data['ubicacion'];
 		obj.usuario = data['usuario'];
 		obj.barrio = data['barrio'];
+		obj.codUbicacion = data["codUbicacion"]
 
 }
 }
@@ -132,7 +192,7 @@ function cargarDataClientes(obj,data){
 //el registro del datatable
 function seleccionCliente(data) {
 	
-	
+	console.log(data)
 	let tipoBusqueda = document.getElementById('tipoBusqueda').value;
 
 
@@ -143,12 +203,17 @@ function seleccionCliente(data) {
 
 			destino.innerText = objDestino.nombre + ' ' + data['domicilio'] + ' - ' + objDestino.localidad + ' - '  
 			+ objDestino.provincia + ' ' + "Telefono: " + objDestino.telefono + ' ' + objDestino.tipoDoc + ' ' + objDestino.nroDoc;
+			
+                    updateSelectDestino(objDestino.codUbicacion);
 			break;
 		case "O":
 			let origen = document.getElementById('nsOrigen');
 			cargarDataClientes(objOrigen, data);
 			origen.innerText = objOrigen.nombre + ' ' + data['domicilio'] + ' - ' + objOrigen.localidad + ' - '
 			 + objOrigen.provincia + ' ' + "Telefono: " + objOrigen.telefono + ' ' + objOrigen.tipoDoc + ' ' + objOrigen.nroDoc;
+			 
+                    updateSelectOrigen(objOrigen.codUbicacion);
+			
 			break;
 
 	}
@@ -428,7 +493,7 @@ const calcPrecio = async () => {
   		
   			
 		
-		let cadena = "/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=FORMULAPRECIO&usuario='" + mnuIdUser
+		let cadena = "/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=FORMULAPRECIO&usuario=" + mnuIdUser
 		
 		fetch(cadena,{
 				method:'POST',

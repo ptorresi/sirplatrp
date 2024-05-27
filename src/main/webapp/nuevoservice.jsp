@@ -161,6 +161,12 @@ table td, table th {
 						<%
 					if (request.getAttribute("tipoABM") != "M") {
 					%>
+					      
+
+            
+    
+					
+					
 						<br> <label class="form-check-label" for="chkSeFracciona">
 							Se Fracciona? </label> <input class="form-check-input" type="checkbox"
 							value="" id="chkSeFracciona" name="chkSeFracciona">
@@ -174,6 +180,23 @@ table td, table th {
 						<%
 					}
 					%>
+					<div class="row">
+					<div class="col-md-5">
+					            <label for="selectUbicacionClienteDestino" class="form-label">Cod destino</label>
+					            <select id="selectUbicacionClienteDestino" name="selectUbicacionClienteDestino" aria-label="Default select example" class="form-select">
+					            </select>
+					        </div>
+					        <div class="col-md-5">
+					            <label for="selectUbicacionClienteOrigen" class="form-label">Cod origen</label>
+					            <select id="selectUbicacionClienteOrigen" name="selectUbicacionClienteOrigen" aria-label="Default select example" class="form-select">
+					            </select>
+					        </div>
+					        
+					    </div>
+					           <div class="d-flex">
+								    <p id="codUbicacionDest"></p>
+						            <p id="codUbicacionOr"></p>
+								</div>
 					</div>
 				</div>
 				<div class="d-grid" style="justify-content: center;">
@@ -298,6 +321,7 @@ table td, table th {
 							</p>
 						</div>
 					</div>
+					
 				</div>
 
 
@@ -720,7 +744,7 @@ table td, table th {
 					{ data: 'ubicacion', visible: false},
 					{ data: 'usuario', visible: false},
 					{ data: 'barrio', visible:false},
-					
+					{ data: "codUbicacion", visible:false},
 				]
 		    	
 		    });

@@ -40,6 +40,7 @@ public class BeanClienteSearch implements Serializable {
 	private String ubicacion;
 	private String usuario;
 	private String barrio; // Nuevo atributo "barrio"
+	private String codUbicacion;
 
     public BeanClienteSearch() {
     }
@@ -47,7 +48,7 @@ public class BeanClienteSearch implements Serializable {
     public BeanClienteSearch(String idCliente, String nombre, String telefono, String email, String domicilio,
             String tipoDoc, String documento, String tipoCliente, String apellido, String calle, String numero,
             String piso, String dto, String codPost, String localidad, String provincia, String pais, String ubicacion,
-            String usuario, String barrio) {
+            String usuario, String barrio, String codUbicacion) {
         this.idCliente = idCliente;
         this.nombre = nombre;
         this.telefono = telefono;
@@ -68,6 +69,7 @@ public class BeanClienteSearch implements Serializable {
         this.ubicacion = ubicacion;
         this.usuario = usuario;
         this.barrio = barrio;
+        this.codUbicacion = codUbicacion;
     }
 
 	public String getIdCliente() {
@@ -77,7 +79,14 @@ public class BeanClienteSearch implements Serializable {
 	public void setIdCliente(String idCliente) {
 		this.idCliente = idCliente;
 	}
+	
+	public String getcodUbicacion() {
+		return codUbicacion;
+	}
 
+	public void setcodUbicacion(String codUbicacion) {
+		this.codUbicacion = codUbicacion;
+	}
 	public String getNombre() {
 		return nombre;
 	}
@@ -236,7 +245,7 @@ public class BeanClienteSearch implements Serializable {
                 + ", tipoCliente=" + tipoCliente + ", apellido=" + apellido + ", calle=" + calle + ", numero=" + numero
                 + ", piso=" + piso + ", dto=" + dto + ", codPost=" + codPost + ", localidad=" + localidad
                 + ", provincia=" + provincia + ", pais=" + pais + ", ubicacion=" + ubicacion + ", usuario=" + usuario
-                + ", barrio=" + barrio + "]";
+                + ", barrio=" + barrio + ", codUbicacion=" + codUbicacion + "]";
     }
 	
 	

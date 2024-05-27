@@ -62,33 +62,37 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		private static final String BY_DOCUMENTO = Colecciones.Clientes.TIPO_DOCUMENTO + " = ? AND " + Colecciones.Clientes.DOCUMENTO + " = ? ";
 		
 
-		
-		private static final String SQL_SEARCH = "SELECT " + Colecciones.Clientes.ID + " , CONCAT( " + Colecciones.Clientes.NOMBRE + " , ' ' ," + Colecciones.Clientes.APELLIDO + " ) AS Nombre ,"
-												+ Colecciones.Clientes.TELEFONO + " , " + Colecciones.Clientes.EMAIL + " , CONCAT( " 
-												+ Colecciones.Clientes.CALLE + " , ' ' ," + Colecciones.Clientes.NUMERO + " , ' ' , " + Colecciones.Clientes.PISO + " , ' ' , " + Colecciones.Clientes.DEPARTAMENTO 
-												+ " ) as Direccion , " + Colecciones.Clientes.TIPO_DOCUMENTO + ", " + Colecciones.Clientes.DOCUMENTO + " , " + Colecciones.Clientes.TIPO_CLIENTE + " , " +   Colecciones.Clientes.APELLIDO + " , "
-												+ Colecciones.Clientes.CALLE + " , " + Colecciones.Clientes.NUMERO + " , " + Colecciones.Clientes.PISO + " , " + Colecciones.Clientes.DEPARTAMENTO + " , " + Colecciones.Clientes.CODIGO_POSTAL
-												+ " , " + Colecciones.Clientes.LOCALIDAD + " , " + Colecciones.Clientes.PROVINCIA + " , " + Colecciones.Clientes.PAIS + " , " + Colecciones.Clientes.UBICACION + " , " + Colecciones.Clientes.USUARIO + " , " + Colecciones.Clientes.BARRIO
-												+ " FROM "
-												+ Colecciones.Clientes.NOMBRE_TABLA 
-												+ " WHERE " //( "
-//												+ Colecciones.Clientes.NOMBRE + " LIKE ? OR "
-//												+ Colecciones.Clientes.APELLIDO + " LIKE ? OR "
-//												+ Colecciones.Clientes.TELEFONO + " LIKE ? OR "
-//												+ Colecciones.Clientes.EMAIL + " LIKE ? OR "
-//												+ Colecciones.Clientes.CALLE + " LIKE ? OR "
-//												+ Colecciones.Clientes.NUMERO + " LIKE ? OR " 
-//												+ Colecciones.Clientes.PISO + " LIKE ? OR "
-//												+ Colecciones.Clientes.DEPARTAMENTO + " LIKE ? OR "
-//												+ Colecciones.Clientes.LOCALIDAD + " LIKE ? OR "
-//												+ Colecciones.Clientes.PROVINCIA + " LIKE ? OR "
-//												+ Colecciones.Clientes.CODIGO_POSTAL + " LIKE ? OR "
-//												+ Colecciones.Clientes.TIPO_DOCUMENTO + " LIKE ? OR "
-//												+ Colecciones.Clientes.DOCUMENTO + " LIKE ? OR "
-//												+ Colecciones.Clientes.TIPO_CLIENTE + " LIKE ? ) AND "
-												+ Colecciones.Clientes.EMPRESA + " = ? ";
-												//+ " LIMIT 500";
-		
+		private static final String SQL_SEARCH = "SELECT " 
+			    + Colecciones.Clientes.ID + " , CONCAT( " 
+			    + Colecciones.Clientes.NOMBRE + " , ' ' ," 
+			    + Colecciones.Clientes.APELLIDO + " ) AS Nombre ,"
+			    + Colecciones.Clientes.TELEFONO + " , " 
+			    + Colecciones.Clientes.EMAIL + " , CONCAT( " 
+			    + Colecciones.Clientes.CALLE + " , ' ' ," 
+			    + Colecciones.Clientes.NUMERO + " , ' ' , " 
+			    + Colecciones.Clientes.PISO + " , ' ' , " 
+			    + Colecciones.Clientes.DEPARTAMENTO + " ) as Direccion , " 
+			    + Colecciones.Clientes.TIPO_DOCUMENTO + ", " 
+			    + Colecciones.Clientes.DOCUMENTO + " , " 
+			    + Colecciones.Clientes.TIPO_CLIENTE + " , " 
+			    + Colecciones.Clientes.APELLIDO + " , "
+			    + Colecciones.Clientes.CALLE + " , " 
+			    + Colecciones.Clientes.NUMERO + " , " 
+			    + Colecciones.Clientes.PISO + " , " 
+			    + Colecciones.Clientes.DEPARTAMENTO + " , " 
+			    + Colecciones.Clientes.CODIGO_POSTAL + " , " 
+			    + Colecciones.Clientes.LOCALIDAD + " , " 
+			    + Colecciones.Clientes.PROVINCIA + " , " 
+			    + Colecciones.Clientes.PAIS + " , " 
+			    + Colecciones.Clientes.UBICACION + " , " 
+			    + Colecciones.Clientes.USUARIO + " , " 
+			    + Colecciones.Clientes.BARRIO + " , "
+			    + Colecciones.Clientes.CODBUICACIONCLIENTE  // Agregar esta línea
+			    + " FROM "
+			    + Colecciones.Clientes.NOMBRE_TABLA 
+			    + " WHERE " 
+			    + Colecciones.Clientes.EMPRESA + " = ? ";
+
 		private static final String SQL_INSERT = 
 				"INSERT INTO " + Colecciones.Clientes.NOMBRE_TABLA + " ( "
 			            + Colecciones.Clientes.ID + " , "
@@ -697,8 +701,8 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 			    cliente.setPais(resultSet.getString(Colecciones.Clientes.PAIS));
 			    cliente.setUbicacion(resultSet.getString(Colecciones.Clientes.UBICACION));
 			    cliente.setUsuario(resultSet.getString(Colecciones.Clientes.USUARIO));
-			    cliente.setBarrio(resultSet.getString(Colecciones.Clientes.BARRIO));;
-			   
+			    cliente.setBarrio(resultSet.getString(Colecciones.Clientes.BARRIO));
+			    cliente.setcodUbicacion(resultSet.getString(Colecciones.Clientes.CODBUICACIONCLIENTE));
 			    clientesBusqueda.add(cliente);
 				
 			}
