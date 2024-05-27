@@ -86,6 +86,15 @@ async function fetchUbicaciones() {
                     selectElement.value = item.idUbicacion;
                 }
             });
+             selectElement.addEventListener('change', function() {
+        let selectedOption = selectElement.options[selectElement.selectedIndex];
+        if (selectId === 'selectUbicacionClienteOrigen') {
+            document.getElementById('codUbicacionOr').textContent = selectedOption.textContent.split(' - ')[0];
+        } else if (selectId === 'selectUbicacionClienteDestino') {
+            document.getElementById('codUbicacionDest').textContent = selectedOption.textContent.split(' - ')[0] + "-";
+        }
+    });
+            
         }
 
         async function updateSelectOrigen(idUbicacion) {
@@ -1426,12 +1435,13 @@ seFracciona.addEventListener('click', function(){
 function validarQueAllaOrigenDestino() {
   let nsOrigen = document.getElementById("nsOrigen");
   let nsDestino = document.getElementById("nsDestino");
- 
+ let selectUbicacionClienteOrigen = document.getElementById("selectUbicacionClienteOrigen")
+ let selectUbicacionClienteDestino = document.getElementById("selectUbicacionClienteDestino")
   
-  if (nsDestino.innerText == "" || nsOrigen.innerText == "") {
+  if (nsDestino.innerText == "" || nsOrigen.innerText == ""||selectUbicacionClienteOrigen.value=="sin ubicacion"||selectUbicacionClienteDestino.value=="sin ubicacion") {
      Swal.fire({
   icon: 'error',
-  title: 'Faltan origen o destino',
+  title: 'Faltan origen o destino, o sus codigos',
   text: 'Estos datos son obligatorios'
 })	
   } else {
@@ -1448,7 +1458,9 @@ async function altaNuevoServicio(){
 			let NuevoServ = new Object();
 			let NuevoDet = [];
 			let det = new Object();
-
+			let codUbicDest = document.getElementById("codUbicacionDest").textContent 
+			let codUbicOr =  document.getElementById("codUbicacionOr").textContent
+			
 			//	if(tipoABM=="A"){
 			NuevoServ.idservicio = '',
 				NuevoServ.nroservicio = '',
@@ -1485,6 +1497,7 @@ async function altaNuevoServicio(){
 				NuevoServ.cantbultos = document.getElementById('txtTotalBultos').value,
 				NuevoServ.montototal = document.getElementById('txtTotalCobrar').value;
 				NuevoServ.fecha = "";
+				NuevoServ.codigoRecorrido = codUbicDest + codUbicOr
 				
 			//	}else{
 			//Asignar fecha de pantalla
