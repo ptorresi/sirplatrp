@@ -26,6 +26,7 @@ public class Servicio implements Serializable  {
 	private Integer cantidadBultos;
 	private Double montoTotal;
 	private Date fechasolicitud;
+	private String codigoRecorrido;
 	
    public Servicio() {
 		
@@ -39,56 +40,62 @@ public class Servicio implements Serializable  {
 
 
 	public Servicio(String idServicio, Cliente origen, Cliente destino, Boolean seFracciona, String estadoDespacho,
-			String estadoCobro, String nota, String nroservicio, Usuario user, Empresa empresa, Double alicDescuento,
-			Double montoDescuento, Double alicSeguro, Double montoSeguro, Double alicIva, Double montoIva,
-			Double montoServicio, Integer cantidadBultos, Double montoTotal, Date fechasolicitud) {
-		this.idServicio = idServicio;
-		this.origen = origen;
-		this.destino = destino;
-		this.seFracciona = seFracciona;
-		this.estadoDespacho = estadoDespacho;
-		this.estadoCobro = estadoCobro;
-		this.nota = nota;
-		this.nroservicio = nroservicio;
-		this.user = user;
-		this.empresa = empresa;
-		this.alicDescuento = alicDescuento;
-		this.montoDescuento = montoDescuento;
-		this.alicSeguro = alicSeguro;
-		this.montoSeguro = montoSeguro;
-		this.alicIva = alicIva;
-		this.montoIva = montoIva;
-		this.montoServicio = montoServicio;
-		this.cantidadBultos = cantidadBultos;
-		this.montoTotal = montoTotal;
-		this.fechasolicitud = fechasolicitud;
-	}
+            String estadoCobro, String nota, String nroservicio, Usuario user, Empresa empresa, 
+            Double alicDescuento, Double montoDescuento, Double alicSeguro, Double montoSeguro, 
+            Double alicIva, Double montoIva, Double montoServicio, Integer cantidadBultos, 
+            Double montoTotal, Date fechasolicitud, String codigoRecorrido) { // Incluye codigoRecorrido
+this.idServicio = idServicio;
+this.origen = origen;
+this.destino = destino;
+this.seFracciona = seFracciona;
+this.estadoDespacho = estadoDespacho;
+this.estadoCobro = estadoCobro;
+this.nota = nota;
+this.nroservicio = nroservicio;
+this.user = user;
+this.empresa = empresa;
+this.alicDescuento = alicDescuento;
+this.montoDescuento = montoDescuento;
+this.alicSeguro = alicSeguro;
+this.montoSeguro = montoSeguro;
+this.alicIva = alicIva;
+this.montoIva = montoIva;
+this.montoServicio = montoServicio;
+this.cantidadBultos = cantidadBultos;
+this.montoTotal = montoTotal;
+this.fechasolicitud = fechasolicitud;
+this.codigoRecorrido = codigoRecorrido;
+}
+
 
 
 	public Servicio(Cliente origen, Cliente destino, Boolean seFracciona, String estadoDespacho, String estadoCobro,
-			String nota, String nroservicio, Usuario user, Empresa empresa, Double alicDescuento, Double montoDescuento,
-			Double alicSeguro, Double montoSeguro, Double alicIva, Double montoIva, Double montoServicio,
-			Integer cantidadBultos, Double montoTotal, Date fechasolicitud) {
-		this.origen = origen;
-		this.destino = destino;
-		this.seFracciona = seFracciona;
-		this.estadoDespacho = estadoDespacho;
-		this.estadoCobro = estadoCobro;
-		this.nota = nota;
-		this.nroservicio = nroservicio;
-		this.user = user;
-		this.empresa = empresa;
-		this.alicDescuento = alicDescuento;
-		this.montoDescuento = montoDescuento;
-		this.alicSeguro = alicSeguro;
-		this.montoSeguro = montoSeguro;
-		this.alicIva = alicIva;
-		this.montoIva = montoIva;
-		this.montoServicio = montoServicio;
-		this.cantidadBultos = cantidadBultos;
-		this.montoTotal = montoTotal;
-		this.fechasolicitud = fechasolicitud;
-	}
+            String nota, String nroservicio, Usuario user, Empresa empresa, Double alicDescuento, 
+            Double montoDescuento, Double alicSeguro, Double montoSeguro, Double alicIva, Double montoIva, 
+            Double montoServicio, Integer cantidadBultos, Double montoTotal, Date fechasolicitud, 
+            String codigoRecorrido) { // Incluye codigoRecorrido
+this.origen = origen;
+this.destino = destino;
+this.seFracciona = seFracciona;
+this.estadoDespacho = estadoDespacho;
+this.estadoCobro = estadoCobro;
+this.nota = nota;
+this.nroservicio = nroservicio;
+this.user = user;
+this.empresa = empresa;
+this.alicDescuento = alicDescuento;
+this.montoDescuento = montoDescuento;
+this.alicSeguro = alicSeguro;
+this.montoSeguro = montoSeguro;
+this.alicIva = alicIva;
+this.montoIva = montoIva;
+this.montoServicio = montoServicio;
+this.cantidadBultos = cantidadBultos;
+this.montoTotal = montoTotal;
+this.fechasolicitud = fechasolicitud;
+this.codigoRecorrido = codigoRecorrido;
+}
+
 
 
 	public String getIdServicio() {
@@ -289,50 +296,54 @@ public class Servicio implements Serializable  {
 	public void setFechasolicitud(Date fechasolicitud) {
 		this.fechasolicitud = fechasolicitud;
 	}
-
-
-	@Override
-	public int hashCode() {
-		return Objects.hash(alicDescuento, alicIva, alicSeguro, cantidadBultos, destino, empresa, estadoCobro,
-				estadoDespacho, fechasolicitud, idServicio, montoDescuento, montoIva, montoSeguro, montoServicio,
-				montoTotal, nota, nroservicio, origen, seFracciona, user);
-	}
-
-
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj)
-			return true;
-		if (obj == null)
-			return false;
-		if (getClass() != obj.getClass())
-			return false;
-		Servicio other = (Servicio) obj;
-		return Objects.equals(alicDescuento, other.alicDescuento) && Objects.equals(alicIva, other.alicIva)
-				&& Objects.equals(alicSeguro, other.alicSeguro) && Objects.equals(cantidadBultos, other.cantidadBultos)
-				&& Objects.equals(destino, other.destino) && Objects.equals(empresa, other.empresa)
-				&& Objects.equals(estadoCobro, other.estadoCobro)
-				&& Objects.equals(estadoDespacho, other.estadoDespacho)
-				&& Objects.equals(fechasolicitud, other.fechasolicitud) && Objects.equals(idServicio, other.idServicio)
-				&& Objects.equals(montoDescuento, other.montoDescuento) && Objects.equals(montoIva, other.montoIva)
-				&& Objects.equals(montoSeguro, other.montoSeguro) && Objects.equals(montoServicio, other.montoServicio)
-				&& Objects.equals(montoTotal, other.montoTotal) && Objects.equals(nota, other.nota)
-				&& Objects.equals(nroservicio, other.nroservicio) && Objects.equals(origen, other.origen)
-				&& Objects.equals(seFracciona, other.seFracciona) && Objects.equals(user, other.user);
-	}
-
-
-	@Override
-	public String toString() {
-		return "Servicio [idServicio=" + idServicio + ", origen=" + origen + ", destino=" + destino + ", seFracciona="
-				+ seFracciona + ", estadoDespacho=" + estadoDespacho + ", estadoCobro=" + estadoCobro + ", nota=" + nota
-				+ ", nroservicio=" + nroservicio + ", user=" + user + ", empresa=" + empresa + ", alicDescuento="
-				+ alicDescuento + ", montoDescuento=" + montoDescuento + ", alicSeguro=" + alicSeguro + ", montoSeguro="
-				+ montoSeguro + ", alicIva=" + alicIva + ", montoIva=" + montoIva + ", montoServicio=" + montoServicio
-				+ ", cantidadBultos=" + cantidadBultos + ", montoTotal=" + montoTotal + ", fechasolicitud="
-				+ fechasolicitud + "]";
-	}
-
-
 	
+	public String getCodigoRecorrido() {
+        return codigoRecorrido;
+    }
+
+    public void setCodigoRecorrido(String codigoRecorrido) {
+        this.codigoRecorrido = codigoRecorrido;
+    }
+
+
+	@Override
+	 public int hashCode() {
+        return Objects.hash(alicDescuento, alicIva, alicSeguro, cantidadBultos, destino, empresa, estadoCobro,
+                estadoDespacho, fechasolicitud, idServicio, montoDescuento, montoIva, montoSeguro, montoServicio,
+                montoTotal, nota, nroservicio, origen, seFracciona, user, codigoRecorrido);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        Servicio other = (Servicio) obj;
+        return Objects.equals(alicDescuento, other.alicDescuento) && Objects.equals(alicIva, other.alicIva)
+                && Objects.equals(alicSeguro, other.alicSeguro) && Objects.equals(cantidadBultos, other.cantidadBultos)
+                && Objects.equals(destino, other.destino) && Objects.equals(empresa, other.empresa)
+                && Objects.equals(estadoCobro, other.estadoCobro)
+                && Objects.equals(estadoDespacho, other.estadoDespacho)
+                && Objects.equals(fechasolicitud, other.fechasolicitud) && Objects.equals(idServicio, other.idServicio)
+                && Objects.equals(montoDescuento, other.montoDescuento) && Objects.equals(montoIva, other.montoIva)
+                && Objects.equals(montoSeguro, other.montoSeguro) && Objects.equals(montoServicio, other.montoServicio)
+                && Objects.equals(montoTotal, other.montoTotal) && Objects.equals(nota, other.nota)
+                && Objects.equals(nroservicio, other.nroservicio) && Objects.equals(origen, other.origen)
+                && Objects.equals(seFracciona, other.seFracciona) && Objects.equals(user, other.user)
+                && Objects.equals(codigoRecorrido, other.codigoRecorrido); // Incluye codigoRecorrido
+    }
+
+    @Override
+    public String toString() {
+        return "Servicio [idServicio=" + idServicio + ", origen=" + origen + ", destino=" + destino + ", seFracciona="
+                + seFracciona + ", estadoDespacho=" + estadoDespacho + ", estadoCobro=" + estadoCobro + ", nota=" + nota
+                + ", nroservicio=" + nroservicio + ", user=" + user + ", empresa=" + empresa + ", alicDescuento="
+                + alicDescuento + ", montoDescuento=" + montoDescuento + ", alicSeguro=" + alicSeguro + ", montoSeguro="
+                + montoSeguro + ", alicIva=" + alicIva + ", montoIva=" + montoIva + ", montoServicio=" + montoServicio
+                + ", cantidadBultos=" + cantidadBultos + ", montoTotal=" + montoTotal + ", fechasolicitud="
+                + fechasolicitud + ", codigoRecorrido=" + codigoRecorrido + "]"; // Incluye codigoRecorrido
+    }
 }

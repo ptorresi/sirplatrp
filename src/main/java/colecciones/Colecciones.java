@@ -94,7 +94,7 @@ public class Colecciones implements Serializable {
 		public static final String CANTIDAD_BULTOS = "cantbultos";
 		public static final String MONTO_TOTAL = "montototal";
 		public static final String FECHA_SERVICIO = "fechasolicitud";
-
+		public static final String CODIGO_RECORRIDO = "codigoRecorrido";
 
 		
 

@@ -720,6 +720,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 				
 				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 				
+				// pruebo esta consulta en la bd y no me muestra nada
 				ps=cnn.prepareStatement(SQL_TRAER_PRECIO_FORMULA_BUSCAR);
 				ps.setString(1, idEmpresa);
 				ps.setString(2, magnitud);
@@ -728,6 +729,8 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 				ps.setBoolean(5, esFragil);
 				ps.setString(6, codLista);
 				rs=ps.executeQuery();
+				
+				//no entra aca
 				while(rs.next()) {
 					
 					retorno.setIdLista(rs.getString(Colecciones.listaPrecios.ID));

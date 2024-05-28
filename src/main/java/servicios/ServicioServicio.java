@@ -138,7 +138,7 @@ public class ServicioServicio implements Serializable {
 		        servicio.setMontoServicio(cabeceraServicio.get(Colecciones.servicio.MONTO_SERVICIO).getAsDouble());
 		        servicio.setCantidadBultos(cabeceraServicio.get(Colecciones.servicio.CANTIDAD_BULTOS).getAsInt());
 		        servicio.setMontoTotal(cabeceraServicio.get(Colecciones.servicio.MONTO_TOTAL).getAsDouble());
-		        
+		        servicio.setCodigoRecorrido(cabeceraServicio.get(Colecciones.servicio.CODIGO_RECORRIDO).getAsString());
 	        //abrir transaccion
 	       
 	        	

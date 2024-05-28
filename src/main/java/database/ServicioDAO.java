@@ -126,10 +126,11 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.servicio.MONTO_SERVICIO + " , "
 				+ Colecciones.servicio.CANTIDAD_BULTOS + " , "
 				+ Colecciones.servicio.MONTO_TOTAL + " , "
-				+ Colecciones.servicio.FECHA_SERVICIO 
+				+ Colecciones.servicio.FECHA_SERVICIO + " , "
+				+ Colecciones.servicio.CODIGO_RECORRIDO 
 				+ " ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?,"
 				+ " ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,"
-				+ " ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )";
+				+ " ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )";
 		
 //EL UPDATE Y DELETE TODAVIA NO LO TOQUE, ME ESTOY CENTRANDO AHORA EN EL ALTA.
 		private static final String SQL_UPDATE = 
@@ -220,6 +221,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			ps.setInt(30, servicio.getCantidadBultos());
 			ps.setDouble(31, servicio.getMontoTotal());
 			ps.setDate(32,(Date) Tools.FechaHoy());
+			ps.setString(33, servicio.getCodigoRecorrido());
 
 //			
 //			+ Colecciones.servicio.FECHA_SERVICIO + " = CURSAT() "
