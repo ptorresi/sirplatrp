@@ -402,6 +402,34 @@ document.getElementById('txtCobrarMan').addEventListener('blur', ()=> {
 })
 
 
+
+
+document.getElementById('checkFormula').addEventListener('click', () => {
+    seleccionarPrecioFormula();
+});
+function seleccionarPrecioFormula() {
+    if (document.getElementById('checkFormula').checked) {
+        const txtCobrarFormula = document.getElementById('txtCobrarFormula');
+        montoParaCalculo = parseFloat(txtCobrarFormula.value) || 0;
+        tm = "Formula";
+        
+        txtTotal.value = montoParaCalculo.toFixed(2); // Actualizar el valor con dos decimales
+        calcTot()
+    }
+}
+
+document.getElementById('txtCobrarMan').addEventListener('blur', ()=> {
+	if(document.getElementById('checkManual').checked){
+		 const txtCobrarMan = document.getElementById('txtCobrarMan');
+        montoParaCalculo = parseFloat(txtCobrarMan.value) || 0;
+        tm = "Manual";
+        
+        txtTotal.value = montoParaCalculo.toFixed(2); // Actualizar el valor con dos decimales
+        calcTot()
+	}
+})
+
+
 /**
  * CADA VEZ QUE CAMBIA EL COMBO DEL PRECIO POR VOLUMEN
  */
@@ -621,6 +649,16 @@ function seleccionarPrecio() {
 			tm="Manual";
 	}
 	
+	
+	if(document.getElementById('checkFormula').checked){
+		montoParaCalculo = Number(document.getElementById('txtCobrarFormula').value);
+			txtTotal.value = montoParaCalculo;
+			idListaSeleccionada='Formula';
+			
+			tm="Formula";
+	}
+	
+	
 	calcTot();
 	
 
@@ -657,6 +695,7 @@ function blanquearDatosDetalle(){
 	let txtIva = document.getElementById("txtIva").value=0
 	let txtMontoIva = document.getElementById("txtMontoIva").value=0
 	document.getElementById('txtCobrarMan').value=0
+	document.getElementById("txtCobrarFormula").value=0
 	
 }
 
@@ -679,6 +718,7 @@ const accederAcamposParaGuardar = () => {
 	let txtIva = document.getElementById("txtIva").value;
 	let txtPrecioManual = document.getElementById("txtCobrarMan").value;
 	let chkesFragil = document.getElementById("txtEsFragil").checked ? 1 : 0;
+	let txtPrecioFormula = document.getElementById("txtCobrarFormula").value
 	//	let carro = {
 	// "color": "rojo",
 	// "typo": "cabrio",
@@ -720,7 +760,8 @@ const accederAcamposParaGuardar = () => {
 		"preciovol":txtCobrarVol.options[txtCobrarVol.selectedIndex].text,
 		"preciovalor":txtCobrarValor.options[txtCobrarValor.selectedIndex].text,
 		"preciomanual":txtPrecioManual,
-		"esFragil": chkesFragil	
+		"esFragil": chkesFragil	,
+		"precioformula": txtPrecioFormula
 		
 	}
 	memorias.push(memoria);
@@ -979,6 +1020,10 @@ txtDescuento.addEventListener("blur", calcTot);
 
  let txtCobrarMannn = document.getElementById('txtCobrarMan');
 txtCobrarMannn.addEventListener("blur",calcTot)
+
+
+let txtCobrarForrr = document.getElementById('txtCobrarFormula');
+txtCobrarForrr.addEventListener("blur",calcTot)
 // Asignar el evento change al campo txtSeguro
 let txtSeguro = document.getElementById("txtSeguro");
 txtSeguro.addEventListener("blur", calcTot);
@@ -1096,7 +1141,7 @@ const reemplazarEnMemoriaService = () =>{
   	let selectCobrarVolumen = document.getElementById('txtCobrarVol');
   	let selectCobrarValor = document.getElementById('txtCobrarValor');
   	let selectCobrarManual = document.getElementById('txtCobrarMan');
-  	
+  	let selectCobrarFormula = document.getElementById("txtCobrarFormula")
   	let helperListaPeso = document.getElementById('descripcionListaPeso');
   	let helperListaVolumen = document.getElementById('listaPrecioVol');
   	let helperListaValor = document.getElementById('listaPrecioValor');
@@ -1150,6 +1195,7 @@ const reemplazarEnMemoriaService = () =>{
 		memorias[i].preciovol=txtCobrarVol.options[txtCobrarVol.selectedIndex].text,
 		memorias[i].preciovalor=txtCobrarValor.options[txtCobrarValor.selectedIndex].text,
 		memorias[i].preciomanual = selectCobrarManual.value;
+		memorias[i].precioformula = selectCobrarFormula.value
 		memorias[i].esFragil= chkesFragil	
    
    	
