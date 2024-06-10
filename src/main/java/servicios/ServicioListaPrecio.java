@@ -1036,6 +1036,7 @@ public static Double CalcularPrecioPorFormula(HttpServletRequest req, HttpServle
 	String peso = datoPrecio.get("peso").getAsString();
 	String volumen = datoPrecio.get("volumen").getAsString();
 	String valor = datoPrecio.get("valor").getAsString();
+	String codigoRecorrido = datoPrecio.get("codigoRecorrido").getAsString();
 	
 	
 	/**
@@ -1092,7 +1093,7 @@ public static Double CalcularPrecioPorFormula(HttpServletRequest req, HttpServle
 		formula = item.getFormula();
 	}
 	
-	 formulaEnString= procesarFormula(formula, usuarioLogin, false, peso, volumen, valor);
+	 formulaEnString= procesarFormula(formula, usuarioLogin, false, peso, volumen, valor, codigoRecorrido);
 	
 	 retorno = resolverFormula(formulaEnString);
 	 
@@ -1109,6 +1110,7 @@ private static ArrayList<String> procesarFormula(String formula, Usuario usuario
 	Double peso = Double.parseDouble(cantidades[0]);
 	Double volumen = Double.parseDouble(cantidades[1]);
 	Double valor = Double.parseDouble(cantidades[2]);
+	String codigoRecorrido = cantidades[3];
 	
 	
 	for (String item : formulaBase) {
@@ -1132,7 +1134,8 @@ private static ArrayList<String> procesarFormula(String formula, Usuario usuario
 		
 			
 		// pregunto si es signo
-			if ((item.trim().equals("+")||item.trim().equals("-")||item.trim().equals("*")||item.trim().equals("/"))
+			if ((item.trim().equals("+")||item.trim().equals("-")||item.trim().equals("*")||item.trim().equals("/")
+					||item.trim().equals("(")||item.trim().equals(")") )
 					&& (yaEncontre==false)) {
 				retorno.add(item);
 				yaEncontre=true;
@@ -1146,37 +1149,47 @@ private static ArrayList<String> procesarFormula(String formula, Usuario usuario
 			}
 		
 		// preguntar si es buscar
-			Double auxMagnitud = 0d;
+			
 			if (yaEncontre==false) {
 				if(item.trim().length()>=6) {
 					if((item.trim().substring(0, 6).toUpperCase()).equals("BUSCAR")) {
-						String auxBusq = item.substring(7);
-						String codMagnitud="";
-						auxBusq = auxBusq.substring(0, auxBusq.length()-1);
+						String auxBusq = item.trim().substring(7);
+			
+						auxBusq = auxBusq.trim().substring(0, auxBusq.length()-1);
 						String[] busquedaLimpia = auxBusq.split(",");
-						
-						switch (busquedaLimpia[0].toUpperCase().trim()) {
-							case "PESO":
-								auxMagnitud = peso;
-								codMagnitud = Colecciones.PESO.toString();
-								break;
-								
-							case "VOLUMEN":
-								auxMagnitud = volumen;
-								codMagnitud = Colecciones.VOLUMEN.toString();
-								break;
-								
-							case "VALOR":
-								auxMagnitud = valor;
-								codMagnitud = Colecciones.VALOR.toString();
-								break;
-								
-						}
 						
 						ListaPrecioDAO lpD = new ListaPrecioDAO();
 						BeanPrecio beamPrecio = new BeanPrecio();
-						beamPrecio = lpD.precioEnListaDeCalculo(usuarioLogin.getEmpresa().getIdEmpresa(),
-								 auxMagnitud, codMagnitud, esFragil, busquedaLimpia[1].trim());
+						
+						switch (busquedaLimpia[0].toUpperCase().trim()) {
+							case "PESO":
+								beamPrecio = lpD.precioEnListaDeCalculo(usuarioLogin.getEmpresa().getIdEmpresa(),
+										 peso, Colecciones.PESO.toString(), esFragil, busquedaLimpia[1].trim());
+								
+								break;
+								
+							case "VOLUMEN":
+								beamPrecio = lpD.precioEnListaDeCalculo(usuarioLogin.getEmpresa().getIdEmpresa(),
+										 volumen, Colecciones.VOLUMEN.toString(), esFragil, busquedaLimpia[1].trim());
+								break;
+								
+							case "VALOR":
+								beamPrecio = lpD.precioEnListaDeCalculo(usuarioLogin.getEmpresa().getIdEmpresa(),
+										 valor, Colecciones.VALOR.toString(), esFragil, busquedaLimpia[1].trim());
+			
+								
+								break;
+								
+							case "CODIGORECORRIDO":
+								beamPrecio = lpD.precioEnListaDeCalculoPorDescripcion(usuarioLogin.getEmpresa().getIdEmpresa(),
+										codigoRecorrido, busquedaLimpia[1].trim());
+						
+								break;
+						}	
+						
+						
+						
+						
 						
 						retorno.add(Double.toString(beamPrecio.getPrecioTotal()));
 						yaEncontre=true;
@@ -1221,7 +1234,7 @@ private static Double resolverFormula(ArrayList<String> formulaEnString) {
 	
 	
 	
-	return null;
+	return retorno;
 }
 
 

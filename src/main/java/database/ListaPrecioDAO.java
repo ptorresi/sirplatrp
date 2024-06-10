@@ -147,8 +147,24 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 		+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.ESFRAGIL + " = ? AND "
 		+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.CODIGO_LISTA + " = ? ";
 		
-		
+		private static final String SQL_TRAER_PRECIO_POR_DESCRIPCION_BUSCAR = "SELECT " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID + " , "
+				+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.FECHA_DE_CREACION + " , " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.NOMBRE_LISTA + " , "
+				+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.CODIGO_LISTA + " , "
+				+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.TIPOMAGNITUD + " , "
+				+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.PRECIO_FINAL + " , " 
+				+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.FORMULA 
+				+ " FROM "
+				+ Colecciones.listaPrecios.NOMBRE_TABLA + " INNER JOIN " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA 
+				+ " ON " + Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.ID_LISTA_PRECIO + " = " + Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID 
+				+ " WHERE "
+				+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ID_EMPRESA + " = ? AND "
+				+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.ESTA_ACTIVA + " = 1 AND "
+				+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.TIPOMAGNITUD + " = 4 AND "
+				+ Colecciones.listaPreciosDetalle.NOMBRE_TABLA + "." + Colecciones.listaPreciosDetalle.FORMULA + " = ? AND "
+				+ Colecciones.listaPrecios.NOMBRE_TABLA + "." + Colecciones.listaPrecios.CODIGO_LISTA + " = ? ";
 
+		
+		
 		
 		
 				
@@ -753,6 +769,49 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			}
 		
 			return retorno;
+		}
+
+		public BeanPrecio precioEnListaDeCalculoPorDescripcion(String idEmpresa, String valor, String codLista) {
+			// TODO Auto-generated method stub
+			BeanPrecio beanPrecio = new BeanPrecio();
+			Connection cnn = null;
+			PreparedStatement ps = null;
+			ResultSet rs = null;
+			//BeanPrecio listaPrecio = null;
+			
+			try {
+				
+				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+				
+				// pruebo esta consulta en la bd y no me muestra nada
+				ps=cnn.prepareStatement(SQL_TRAER_PRECIO_POR_DESCRIPCION_BUSCAR);
+				ps.setString(1, idEmpresa);
+				ps.setString(2, valor);
+				ps.setString(3, codLista);
+				rs=ps.executeQuery();
+				
+				//no entra aca
+				while(rs.next()) {
+					
+					beanPrecio.setIdLista(rs.getString(Colecciones.listaPrecios.ID));
+					beanPrecio.setFechaCreacion(rs.getDate(Colecciones.listaPrecios.FECHA_DE_CREACION));
+					beanPrecio.setNombreLista(rs.getString(Colecciones.listaPrecios.NOMBRE_LISTA));
+					beanPrecio.setPrecioTotal(rs.getDouble(Colecciones.listaPreciosDetalle.PRECIO_FINAL));
+					
+				}
+			} catch(Exception e) {
+				log.error("Error al buscar un precio en una lista por codigo de lista - " + e.getMessage() 
+				+ e.getCause());
+				beanPrecio = null ;
+				
+			}finally{
+				Conex.close(rs);
+				Conex.close(ps);
+				if(connTrans == null) {
+					Conex.close(cnn);
+				}
+			}
+			return beanPrecio;
 		}
 		
 

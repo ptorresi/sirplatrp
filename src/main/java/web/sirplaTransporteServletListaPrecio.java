@@ -355,6 +355,9 @@ public class sirplaTransporteServletListaPrecio extends HttpServlet implements S
 				try {
 					
 					Double precioByFormula = ServicioListaPrecio.CalcularPrecioPorFormula(req,resp, usuarioLogin);
+					if(precioByFormula!=null) {
+						Tools.JsonGenerator(resp, precioByFormula);
+					}
 				} catch (SQLException e) {
 					// TODO Auto-generated catch block
 					log.error("Error al calcular el precio por formula " + e.getMessage() + " - " + e.getCause());

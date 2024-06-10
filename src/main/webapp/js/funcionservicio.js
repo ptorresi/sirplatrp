@@ -515,6 +515,9 @@ const calcPrecio = async () => {
 	let txtVDeclarado = document.getElementById("txtVDeclarado").value;
 	let txtPeso = document.getElementById("txtPeso").value;
 	let txtCobrarFormula = document.getElementById("txtCobrarFormula");
+	let codUbicDest = document.getElementById("codUbicacionDest").textContent; 
+	let codUbicOr =  document.getElementById("codUbicacionOr").textContent;
+	
 	txtVolumen.value = txtAlto * txtAncho * txtLargo
 	
 	if(usaFormula.checked){ 
@@ -526,7 +529,8 @@ const calcPrecio = async () => {
   		jsonDato.idListaPrecio=idFormula,
   		jsonDato.peso= txtPeso,
   		jsonDato.volumen= txtVolumen.value,
-  		jsonDato.valor= txtVDeclarado
+  		jsonDato.valor= txtVDeclarado,
+  		jsonDato.codigoRecorrido =  codUbicDest + codUbicOr
   		
   			
 		
