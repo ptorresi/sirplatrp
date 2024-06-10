@@ -311,6 +311,8 @@ public class Colecciones implements Serializable {
 	public static final Integer TIPOPERMISO_ADMINISTRADOR = 1;
 	public static final Integer TIPOPERMISO_SUPERUSUARIO = 2;
 	public static final Integer TIPOPERMISO_USUARIO = 3;
+	public static final Integer TIPOPERMISO_CONSULTA = 4;
+	public static final Integer TIPOPERMISO_LISTAFORMULA = 5;
 	
 	public static final String NUEVO_SERVICIO = "NUEVOSERVICIO";
 	public static final String NUEVO_DESPACHO = "ORDENDESPACHO";
