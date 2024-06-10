@@ -532,23 +532,31 @@ const calcPrecio = async () => {
   		jsonDato.valor= txtVDeclarado,
   		jsonDato.codigoRecorrido =  codUbicDest + codUbicOr
   		
-  			
 		
 		let cadena = "/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=FORMULAPRECIO&usuario=" + mnuIdUser
 		
-		fetch(cadena,{
-				method:'POST',
-				headers: {
-					'Accept': 'application/json',
-					'Content-type': 'application/json'
-				},
-				body: JSON.stringify(jsonDato)
-			}).then((response)=>response.json()	)
-			.then((dato)=>{
-				txtCobrarFormula.value = dato;
-				}
-			)
-	}else{
+		fetch(cadena, {
+    method: 'POST',
+    headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(jsonDato)
+})
+.then((response) => response.json())
+.then((dato) => {
+    txtCobrarFormula.value = dato;
+})
+.catch(() => {
+    // Muestra un SweetAlert en caso de error
+    Swal.fire({
+        icon: 'error',
+        title: 'Datos incorrectos',
+        text: 'Con estos codigos de ubicacion no se puede hacer la formula',
+    });
+});
+
+	}
 		let esFragill = document.getElementById("txtEsFragil").checked ? 1 : 0;
 		//es fragil es checkbox, osea que habria q hacer un .checked o algo asi?
 		//Para peso
@@ -577,7 +585,7 @@ const calcPrecio = async () => {
 	    
 	    SeleccionarListaPrecioValor(idEmpresa,txtVDeclarado,esFragill)
 
-	}
+	
 	
 	
 }
@@ -1112,20 +1120,25 @@ const guardarEnMemoriaService = () => {
 	if(tipoAbmModalDetalleServ=='A'){
 		if(validarQueHayaDatosModal()){
 			accederAcamposParaGuardar();
+			const modal = document.getElementById("modalServicioDetalle");
+    const bootstrapModal = bootstrap.Modal.getInstance(modal);
+    bootstrapModal.hide();
     		
 		};
  	 	calcularTotales()
   		calcularTotalPantalla()
+  		
 	
 	}else{
 		if(validarQueHayaDatosModal()){
 			reemplazarEnMemoriaService()	
+			const modal = document.getElementById("modalServicioDetalle");
+    const bootstrapModal = bootstrap.Modal.getInstance(modal);
+    bootstrapModal.hide();
 		}
 	}
   
-  	const modal = document.getElementById("modalServicioDetalle");
-    const bootstrapModal = bootstrap.Modal.getInstance(modal);
-    bootstrapModal.hide();
+  	
 };
 
 const reemplazarEnMemoriaService = () =>{
