@@ -191,7 +191,10 @@ public class ServicioServicio implements Serializable {
 	        	        detalle.setPorcentajeiva(detalleObj.get(Colecciones.servicioDet.PORCENTAJEIVA).getAsDouble());
 	        	        detalle.setPreciomanual(detalleObj.get(Colecciones.servicioDet.MONTOMANUAL).getAsDouble());
 	        	        detalle.setEsFragil(Integer.parseInt(detalleObj.get(Colecciones.servicioDet.ES_FRAGIL).getAsString()));
-	        	        
+	        	        detalle.setmontoCadete((detalleObj.get(Colecciones.servicioDet.MONTO_CADETERIA).getAsDouble()));
+	        	        detalle.setTipocadete("");
+	        	        detalle.setPrecioFormula(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_FORMULA).getAsDouble());
+	        	        detalle.setIdListaFormula(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_FORMULA).getAsString());
 	        	        sDetDAO = new ServicioDetalleDAO(cnn);
 	        	        
 	        	        
@@ -376,7 +379,11 @@ public class ServicioServicio implements Serializable {
     	        detalle.setPorcentajeiva(detalleObj.get(Colecciones.servicioDet.PORCENTAJEIVA).getAsDouble());
     	        detalle.setPreciomanual(detalleObj.get(Colecciones.servicioDet.MONTOMANUAL).getAsDouble());
     	        detalle.setEsFragil(detalleObj.get(Colecciones.servicioDet.ES_FRAGIL).getAsInt());
-    	        
+    	        detalle.setmontoCadete((detalleObj.get(Colecciones.servicioDet.MONTO_CADETERIA).getAsDouble()));
+    	        detalle.setTipocadete("");
+    	        detalle.setPrecioFormula(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_FORMULA).getAsDouble());
+    	        detalle.setIdListaFormula(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_FORMULA).getAsString());
+    	      
     	         
     	        detalle = (ServicioDet) sDetDAO.AgregarDatos(detalle, usuarioLogin);
     	        log.debug("se modifico un detalle del envio: " + detalle.toString());

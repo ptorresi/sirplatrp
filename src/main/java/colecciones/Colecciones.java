@@ -137,6 +137,8 @@ public class Colecciones implements Serializable {
 		public static final String ES_FRAGIL = "esfragil";
 		public static final String MONTO_CADETERIA = "montocadete"; 
 		public static final String TIPO_CADETERIA = "tipocadete"; 
+		public static final String PRECIO_POR_FORMULA = "precioformula";
+		public static final String ID_LISTA_POR_FORMULA = "idlistaformula";
 
 	}
 	//TODO Hacer Coleccion para listaPreciosDetalle

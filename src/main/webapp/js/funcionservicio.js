@@ -762,6 +762,7 @@ const accederAcamposParaGuardar = () => {
 	let txtPrecioManual = document.getElementById("txtCobrarMan").value;
 	let chkesFragil = document.getElementById("txtEsFragil").checked ? 1 : 0;
 	let txtPrecioFormula = document.getElementById("txtCobrarFormula").value
+	let txtMontoCadete = document.getElementById("txtPrecioCadete").value;
 	//	let carro = {
 	// "color": "rojo",
 	// "typo": "cabrio",
@@ -805,7 +806,8 @@ const accederAcamposParaGuardar = () => {
 		"preciovalor":txtCobrarValor.options[txtCobrarValor.selectedIndex].text,
 		"preciomanual":txtPrecioManual,
 		"esFragil": chkesFragil	,
-		"precioformula": txtPrecioFormula
+		"precioformula": txtPrecioFormula ,
+		"montoCadete" : txtMontoCadete
 		
 	}
 	memorias.push(memoria);
@@ -1040,6 +1042,7 @@ const calcTot = () => {
     let txtIva = document.getElementById("txtIva").value;
     let txtMontoIva = document.getElementById("txtMontoIva");
     let txtVDeclarado = document.getElementById("txtVDeclarado").value
+    let txtMontoCadete = document.getElementById("txtPrecioCadete").value;
     // 2000 20% 1.5%
     // 2000 - 2000 - (2000/(1+(20/100))) + (2000 *(1+(1.5/100)))
     // 2000 = 2000 - (2000/1.20) + (2000*1.015)
@@ -1054,7 +1057,7 @@ const calcTot = () => {
     txtMontoSeguro.value = cuentaSeg;
     txtMontoDescuento.value = cuentaDesc;
     txtMontoIva.value = cuentaIva;
-    txtTotal.value = (montoParaCalculo - cuentaDesc + cuentaSeg + cuentaIva) ;
+    txtTotal.value = (montoParaCalculo - cuentaDesc + cuentaSeg + cuentaIva + Number(txtMontoCadete)) ;
     calcularTotalPantalla()
     
 };
@@ -1641,6 +1644,7 @@ async function altaNuevoServicio(){
 				det.cantbultos = element.bultos;
 				det.preciomanual = element.preciomanual;
 				det.esfragil = element.esFragil;
+				det.montocadete = element.montoCadete;
 				//			} else {
 				//				det.idServDet = element.idServDet;
 				//			}

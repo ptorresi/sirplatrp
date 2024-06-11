@@ -99,7 +99,7 @@
 								Mostrar Precios</button>
 						</div>
 
-						<div class="col-md-3">
+						<div class="col-md-2">
 							<div class="d-flex">
 								<label for="" class="form-label">Peso</label>
 								<div class="form-check form-switch"
@@ -110,7 +110,7 @@
 							</div>
 							<div class="input-group mb-3">
 
-								<span class="input-group-text">$</span> <select
+								 <select
 									id="txtCobrarPeso" name="txtCobrarPeso" class="form-select">
 								</select> <br>
 								<p class="text-primary"
@@ -132,7 +132,7 @@
 
 							<div class="input-group mb-3">
 
-								<span class="input-group-text">$</span> <select
+								<select
 									id="txtCobrarVol" name="txtCobrarVol" class="form-select">
 								</select> <br>
 								<p class="text-primary"
@@ -157,7 +157,7 @@
 
 							<div class="input-group mb-3">
 
-								<span class="input-group-text">$</span> <select
+								<select
 									id="txtCobrarValor" name="txtCobrarValor" class="form-select">
 								</select> <br>
 								<p class="text-primary"
@@ -189,7 +189,7 @@
 
 						</div>
 
-						<div class="col-md-3">
+						<div class="col-md-2">
 							<div class="d-flex">
 								<label for="" class="form-label">Formula</label>
 								<div class="form-check form-switch"
@@ -200,9 +200,26 @@
 							</div>
 							<div class="input-group mb-3">
 
-								<span class="input-group-text">$</span> <input
-									id="txtCobrarFormula" name="txtCobrarFormula"
+								<input
+									id="txtCobrarFormula" name="txtCobrarFormula" disabled
 									class="form-control" style="background-color: silver;">
+
+								<br>
+								<p class="text-primary"
+									style="display: block ruby; font-size: 13px;"
+									id="descripcionListaFormula"></p>
+							</div>
+						</div>
+						<div class="col-md-2">
+							<div class="d-flex">
+								<label for="txtPrecioCadete" class="form-label">Cadeteria</label>
+								
+							</div>
+							<div class="input-group mb-3">
+
+								<input
+									type="number" id="txtPrecioCadete" name="txtPrecioCadete" value="0"
+									class="form-control" style="background-color: lightgrey;">
 
 								<br>
 								<p class="text-primary"
