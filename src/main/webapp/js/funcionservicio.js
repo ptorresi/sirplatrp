@@ -799,7 +799,7 @@ const accederAcamposParaGuardar = () => {
 		"idlistapeso":idListaSelectPeso,
 		"idlistavalor":idListaSelectValor,
 		"idlistavol":idListaSelectVolumen,
-		"idlistaformula":idListaSelectFormula,
+        "idlistaformula": idListaSelectFormula ?? "formula",
 		"preciopeso":txtCobrarPeso.options[txtCobrarPeso.selectedIndex].text,
 		"preciovol":txtCobrarVol.options[txtCobrarVol.selectedIndex].text,
 		"preciovalor":txtCobrarValor.options[txtCobrarValor.selectedIndex].text,
@@ -1631,11 +1631,13 @@ async function altaNuevoServicio(){
 				det.secobro = 0;
 				det.empresa = element.empresa;
 				det.idlistapeso = element.idlistapeso;
+				det.idlistaformula = element.idlistaformula
 				det.idlistavol = element.idlistavol;
 				det.idlistavalor =  element.idlistavalor;
 				det.preciopeso = element.preciopeso;
 				det.preciovol = element.preciovol;
 				det.preciovalor = element.preciovalor;
+				det.precioformula = element.precioformula
 				det.cantbultos = element.bultos;
 				det.preciomanual = element.preciomanual;
 				det.esfragil = element.esFragil;
