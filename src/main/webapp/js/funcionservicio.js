@@ -9,6 +9,7 @@ var montoParaCalculo = 0;
 var idListaSelectPeso;
 var idListaSelectValor;
 var idListaSelectVolumen;
+var idListaSelectFormula
 var datoIdListaVol = [];
 var mnuIdUser = document.getElementById('idUser').value;
 const idEmpresa = document.getElementById('mnuidEmpresa').value;
@@ -30,10 +31,15 @@ var datoNombreListaVal = [];
 var datoFechaListaVal = [];
 var datoIdListaVal = [];
 
+var datoNombreListaFormula = []
+var datoFechaListaFormula = []
+var datoIdListaFormula = []
+ 
 //Combo Lista Precio por Peso
 var txtCobrarPeso = document.getElementById("txtCobrarPeso");
 var txtCobrarVol = document.getElementById("txtCobrarVol")
 var txtCobrarValor = document.getElementById("txtCobrarValor")
+var txtCobrarFormula = document.getElementById("txtCobrarFormula")
 //Helper del combo lista Precio por Peso
 var descripcionListaPeso = document.getElementById("descripcionListaPeso");
 var descripcionListaPrecioValor = document.getElementById("listaPrecioValor")
@@ -136,16 +142,25 @@ async function llamadaLPFormula(){
                 const optionElement = document.createElement('option');
                 optionElement.textContent = item.nombreLista; 
                 optionElement.value = item.idListaPrecio; 
-
                 selectElement.appendChild(optionElement);
+                
+                datoNombreListaFormula.push(item.nombreLista);
+                datoFechaListaFormula.push(item.fechaCreacion);
+                 datoIdListaFormula.push(item.idListaPrecio);
+                 
+                 console.log(datoIdListaFormula)
             });
 
             if (rtaLista.length === 0) {
                 const optionElementNull = document.createElement('option');
                 optionElementNull.textContent = 'No hay resultados';
                 optionElementNull.value = '';
+                idListaSelectFormula = ""
                 selectElement.appendChild(optionElementNull);
-            }
+            }else{
+	idListaSelectFormula = datoIdListaFormula[selectElement.selectedIndex]
+	console.log(idListaSelectFormula)
+}
 
            
 
@@ -153,6 +168,22 @@ async function llamadaLPFormula(){
         } 
         
     }
+    
+    
+    let txtFormulasTraidasFetch = document.getElementById("txtFormulasTraidasFetch")
+    
+    txtFormulasTraidasFetch.addEventListener('change', (e)=>{
+	
+	idListaSelectFormula = datoIdListaFormula[txtFormulasTraidasFetch.selectedIndex]
+	
+		idListaSeleccionada=idListaSelectFormula;
+
+	//if (document.getElementById('checkPeso').checked) {
+						
+		//seleccionarPrecioParaCalculo(txtCobrarPeso,idListaSelectPeso,2);
+	//}	
+	
+})
 
 function BuscarClienteServicio(btn) {
 
@@ -665,7 +696,7 @@ function seleccionarPrecio() {
 	if(document.getElementById('checkFormula').checked){
 		montoParaCalculo = Number(document.getElementById('txtCobrarFormula').value);
 			txtTotal.value = montoParaCalculo;
-			idListaSeleccionada='Formula';
+			idListaSeleccionada=idListaSelectFormula;
 			
 			tm="Formula";
 	}
@@ -768,6 +799,7 @@ const accederAcamposParaGuardar = () => {
 		"idlistapeso":idListaSelectPeso,
 		"idlistavalor":idListaSelectValor,
 		"idlistavol":idListaSelectVolumen,
+		"idlistaformula":idListaSelectFormula,
 		"preciopeso":txtCobrarPeso.options[txtCobrarPeso.selectedIndex].text,
 		"preciovol":txtCobrarVol.options[txtCobrarVol.selectedIndex].text,
 		"preciovalor":txtCobrarValor.options[txtCobrarValor.selectedIndex].text,
@@ -778,6 +810,7 @@ const accederAcamposParaGuardar = () => {
 	}
 	memorias.push(memoria);
 	
+	console.log(memoria)
 
 	armarListaDetallePedido(memorias);
 
