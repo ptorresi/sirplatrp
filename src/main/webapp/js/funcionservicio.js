@@ -370,15 +370,15 @@ async function SaleccionarListaPrecioVolumen(idEmpresa, txtVolumen, esFragill){
 		.then(response => response.json())
 		.then(data => {
 			txtCobrarVol.length = 0;
-			data.forEach(item => {
+			data.forEach(item2 => {
 				const optionElement = document.createElement('option');
 				
-				optionElement.textContent = item.precioTotal; // Establece el valor del option como el id
+				optionElement.textContent = item2.precioTotal; // Establece el valor del option como el id
 				optionElement.value = i++;
 
-				datoNombreListaVol.push(item.nombreLista);
-				datoFechaListaVol.push(item.fechaCreacion);
-				datoIdListaVol.push(item.idLista)
+				datoNombreListaVol.push(item2.nombreLista);
+				datoFechaListaVol.push(item2.fechaCreacion);
+				datoIdListaVol.push(item2.idLista)
 				
 				txtCobrarVol.appendChild(optionElement);
 
@@ -563,6 +563,9 @@ const calcPrecio = async () => {
   		jsonDato.valor= txtVDeclarado,
   		jsonDato.codigoRecorrido =  codUbicDest + codUbicOr
   		
+  		if (!jsonDato.codigoRecorrido) {
+            jsonDato.codigoRecorrido = document.getElementById("codigoRecorrido").textContent; // Asignar valor desde otro elemento HTML
+        }
 		
 		let cadena = "/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=FORMULAPRECIO&usuario=" + mnuIdUser
 		
@@ -739,6 +742,18 @@ function blanquearDatosDetalle(){
 	let txtMontoIva = document.getElementById("txtMontoIva").value=0
 	document.getElementById('txtCobrarMan').value=0
 	document.getElementById("txtCobrarFormula").value=0
+	document.getElementById("txtDesdeFormula").checked=false
+	document.getElementById("txtFormulasTraidasFetch").value=""
+		document.getElementById("checkFormula").checked=false
+	document.getElementById("checkManual").checked=false
+	document.getElementById("checkValor").checked=false
+	document.getElementById("checkVolumen").checked=false
+		document.getElementById("checkPeso").checked=false
+		document.getElementById("txtPrecioCadete").value=0
+		document.getElementById("descripcionListaPeso").value=""
+				document.getElementById("listaPrecioVol").value=""
+		document.getElementById("listaPrecioValor").value=""
+
 	
 }
 
@@ -761,6 +776,8 @@ const accederAcamposParaGuardar = () => {
 	let txtIva = document.getElementById("txtIva").value;
 	let txtPrecioManual = document.getElementById("txtCobrarMan").value;
 	let chkesFragil = document.getElementById("txtEsFragil").checked ? 1 : 0;
+	let txtDesdeFormula = document.getElementById("txtDesdeFormula").checked ? 1 : 0;
+	
 	let txtPrecioFormula = document.getElementById("txtCobrarFormula").value
 	let txtMontoCadete = document.getElementById("txtPrecioCadete").value;
 	//	let carro = {
@@ -806,6 +823,7 @@ const accederAcamposParaGuardar = () => {
 		"preciovalor":txtCobrarValor.options[txtCobrarValor.selectedIndex].text,
 		"preciomanual":txtPrecioManual,
 		"esFragil": chkesFragil	,
+		"esFormula": txtDesdeFormula,
 		"precioformula": txtPrecioFormula ,
 		"montoCadete" : txtMontoCadete
 		
@@ -1083,6 +1101,8 @@ txtIva.addEventListener("blur", calcTot);
  let txtCantidadBultos = document.getElementById("txtCantidadBultos")
  txtCantidadBultos.addEventListener("blur", calcTot);
 
+let txtPrecioCadete = document.getElementById("txtPrecioCadete")
+txtPrecioCadete.addEventListener("blur", calcTot);
 
 
 const calcularTotalPantalla = () => {
@@ -1250,6 +1270,7 @@ const reemplazarEnMemoriaService = () =>{
 		memorias[i].preciomanual = selectCobrarManual.value;
 		memorias[i].precioformula = selectCobrarFormula.value
 		memorias[i].esFragil= chkesFragil	
+		
    
    	
    	
@@ -1403,6 +1424,8 @@ function asignarValoresDeMemoria(i){
   	let txtCantidadBultos = document.getElementById("txtCantidadBultos");
   	let txtDescripcionEnvio = document.getElementById("txtDescripcionEnvio");
   	let txtEsFragil = document.getElementById("txtEsFragil");
+  	  	let txtEsFormula = document.getElementById("txtDesdeFormula");
+
   	let txtVolumen = document.getElementById("txtVolumen");
   	let txtAlto = document.getElementById("txtAlto");
   	let txtAncho = document.getElementById("txtAncho");
@@ -1414,6 +1437,7 @@ function asignarValoresDeMemoria(i){
   	let selectCobrarVolumen = document.getElementById('txtCobrarVol');
   	let selectCobrarValor = document.getElementById('txtCobrarValor');
   	let selectCobrarManual = document.getElementById('txtCobrarMan');
+  	let txtFormulasTraidasFetch = document.getElementById("txtFormulasTraidasFetch")
   	
   	let helperListaPeso = document.getElementById('descripcionListaPeso');
   	let helperListaVolumen = document.getElementById('listaPrecioVol');
@@ -1427,7 +1451,8 @@ function asignarValoresDeMemoria(i){
   	let txtTotal = document.getElementById("txtTotal");
   	let txtIva = document.getElementById("txtIva");
   	let txtMontoIva = document.getElementById("txtMontoIva");
-  	
+  	let txtCobrarFormula = document.getElementById("txtCobrarFormula")
+  	let txtPrecioCadete = document.getElementById("txtPrecioCadete")
  	auxPosArray=i;
    	
    	//Aqui deberia cargar los valores actuales que tiene.
@@ -1447,6 +1472,21 @@ function asignarValoresDeMemoria(i){
 	   	idListaSelectValor = memorias[i].idlistavalor;
 	   	escribirHelperListaPreciosById(helperListaValor, memorias[i].idlistavalor );
 //   	
+
+  let optionExists = Array.from(txtFormulasTraidasFetch.options).some(option => option.value === memorias[i].precioformula);
+
+    if (optionExists) {
+        let optionElementForm = document.createElement('option');
+        optionElementForm.value = memorias[i].precioformula;
+        optionElementForm.text = memorias[i].precioformula;
+        txtFormulasTraidasFetch.appendChild(optionElementForm);
+    }
+
+    idListaSelectFormula = memorias[i].idlistaformula;
+    txtFormulasTraidasFetch.value = memorias[i].precioformula;
+
+
+
    	let optionElementVolumen = document.createElement('option');
 	   	optionElementVolumen.text = memorias[i].preciovol;
 	   	optionElementVolumen.value=i;
@@ -1456,12 +1496,14 @@ function asignarValoresDeMemoria(i){
  	  	escribirHelperListaPreciosById(helperListaVolumen, memorias[i].idlistavol);
    	
    		selectCobrarManual.value=memorias[i].preciomanual;
-
+   		txtCobrarFormula.value=memorias[i].precioformula
   	
   	txtDescripcionEnvio.value = memorias[i].descripcion;
   	txtCantidad.value = memorias[i].cantidad;
   	txtCantidadBultos.value=memorias[i].bultos;
   	txtEsFragil.checked = memorias[i].esFragil==1?true:false;
+  	  	txtEsFormula.checked = memorias[i].esFormula==1?true:false;
+  	
   	txtPeso.value = memorias[i].peso;
   	txtLargo.value = memorias[i].largo;
   	txtAncho.value = memorias[i].ancho;
@@ -1499,6 +1541,12 @@ function asignarValoresDeMemoria(i){
 				 chkVolumen.checked = true;
 			  }
 		  }
+		  else if (idListaSeleccionada == memorias[i].idlistaformula){
+			  let chkfor = document.getElementById('checkFormula');
+			  if(chkfor){
+				 chkfor.checked = true;
+			  }
+		  }
 	  }
 	  
 	  seleccionarPrecio();
@@ -1510,7 +1558,7 @@ function asignarValoresDeMemoria(i){
 	  txtIva.value = memorias[i].porcentajeIva;
 	  txtMontoIva.value=memorias[i].montoIva;
 	  txtTotal.value = memorias[i].total;
-  	
+  	txtPrecioCadete.value=memorias[i].montoCadete
 
   	
 }
@@ -1549,6 +1597,23 @@ function validarQueAllaOrigenDestino() {
 }
 
 
+
+function validarQueAllaOrigenDestinoMod(){
+	 let nsOrigen = document.getElementById("nsOrigen");
+  let nsDestino = document.getElementById("nsDestino");
+
+  
+  if (nsDestino.innerText == "" || nsOrigen.innerText == "") {
+     Swal.fire({
+  icon: 'error',
+  title: 'Faltan origen o destino',
+  text: 'Estos datos son obligatorios'
+})	
+  } else {
+    altaNuevoServicio();
+  }
+	
+}
 
 
 async function altaNuevoServicio(){
@@ -1742,6 +1807,7 @@ async function altaNuevoServicio(){
 				NuevoServ.montoservicio = document.getElementById('txtTotalServicio').value,
 				NuevoServ.cantbultos = document.getElementById('txtTotalBultos').value,
 				NuevoServ.montototal = document.getElementById('txtTotalCobrar').value;
+				NuevoServ.codigoRecorrido = document.getElementById("codigoRecorrido").textContent
 			NuevoServ.fecha = fecha
 
 			memorias.forEach((element) => {
@@ -1781,6 +1847,10 @@ async function altaNuevoServicio(){
 				det.cantbultos = element.bultos;
 				det.preciomanual = element.preciomanual;
 				det.esfragil = element.esFragil;
+				det.montocadete = element.montoCadete;
+				det.precioformula = element.precioformula
+				det.idlistaformula = element.idlistaformula
+
 				NuevoDet.push(det); // Agregamos el objeto det al array NuevoDet
 			});
 
@@ -1828,6 +1898,7 @@ function alCargar() {
     let datosDesdeServidor = JSON.parse(listaDetServReemplazada);
     
     // Modificar las claves "cantbultos" a "bultos" en los objetos obtenidos desde el servidor
+    console.log(datosDesdeServidor)
     datosDesdeServidor = datosDesdeServidor.map(obj => {
       if ("cantbultos" in obj) {
         obj["bultos"] = obj["cantbultos"];
@@ -1873,10 +1944,23 @@ function alCargar() {
         obj["idlistavalor"] = obj["idListaValor"];
         delete obj["idListaValor"];
       }
+      
+      if ("idListaFormula" in obj) {
+        obj["idlistaformula"] = obj["idListaFormula"];
+        delete obj["idListaFormula"];
+      }
+      
       if ("porcentajeiva" in obj) {
   obj["porcentajeIva"] = obj["porcentajeiva"];
   delete obj["porcentajeiva"];
 }
+
+  if ("precioFormula" in obj) {
+  obj["precioformula"] = obj["precioFormula"];
+  delete obj["precioFormula"];
+}
+
+
 
 if ("montoiva" in obj) {
   obj["montoIva"] = obj["montoiva"];
@@ -1893,6 +1977,7 @@ if ("montoiva" in obj) {
     } else {
       // Si `memorias` ya tiene datos, agrega los nuevos datos al final del array
       memorias.push(...datosDesdeServidor);
+      
       armarListaDetallePedido(memorias)
     }
   }

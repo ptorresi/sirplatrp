@@ -1045,8 +1045,8 @@ ocultarElementos()
 		console.log(formula.value)
 		Det.idListaPrecioDet = idListaPrecioDet.value;
 		Det.idListaPrecio = idListaPrecioModalDet.value;
-		Det.limitemin = 1
-		Det.limitemax = 1
+		Det.limitemin = 0
+		Det.limitemax = 0
 		Det.tipomagnitud = 1
 		Det.precio = 1
 		Det.esfragil = esFragil.checked;
@@ -1906,8 +1906,8 @@ async function enviarModificacionDetalleF(btn){
 		detalleListaPrecio.idListaPrecio = idListaPrecioModalDet.value;
 		detalleListaPrecio.formula = formula.value
 		
-		detalleListaPrecio.limitemin=1;
-		detalleListaPrecio.limitemax=2;
+		detalleListaPrecio.limitemin=0;
+		detalleListaPrecio.limitemax=0;
 		detalleListaPrecio.tipomagnitud=1;
 		detalleListaPrecio.precio=11;
 		detalleListaPrecio.esfragil=(chkEsFragil.checked?true:false);

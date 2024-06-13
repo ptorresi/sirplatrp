@@ -164,8 +164,9 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.servicio.MONTO_SEGURO + " = ? , "
 				+ Colecciones.servicio.MONTO_SERVICIO + " = ? , "
 				+ Colecciones.servicio.CANTIDAD_BULTOS + " = ? , "
-				+ Colecciones.servicio.MONTO_TOTAL + " = ? "
-				+ " WHERE " + Colecciones.servicio.ID + " = ?";
+				+ Colecciones.servicio.MONTO_TOTAL + " = ? , "
+			    + Colecciones.servicio.CODIGO_RECORRIDO + " = ? "
+			    + " WHERE " + Colecciones.servicio.ID + " = ?";
 		
 		private static final String SQL_DELETE = 
 				"DELETE FROM " + Colecciones.servicio.NOMBRE_TABLA
@@ -295,7 +296,8 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			ps.setDouble(28, servicio.getMontoServicio());
 			ps.setInt(29, servicio.getCantidadBultos());
 			ps.setDouble(30, servicio.getMontoTotal());
-			ps.setString(31, servicio.getIdServicio());
+			ps.setString(31, servicio.getCodigoRecorrido());
+			ps.setString(32, servicio.getIdServicio());
 
 
 
@@ -640,7 +642,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			serv.setCantidadBultos(rs.getInt(Colecciones.servicio.CANTIDAD_BULTOS));
 			serv.setMontoTotal(rs.getDouble(Colecciones.servicio.MONTO_TOTAL));
 			serv.setFecha(rs.getDate(Colecciones.servicio.FECHA_SERVICIO));
-			
+			serv.setCodigoRecorrido(rs.getString(Colecciones.servicio.CODIGO_RECORRIDO));
 		}
 	
 
@@ -680,6 +682,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			servicio.setMontoServicio(rs.getDouble(Colecciones.servicio.MONTO_SERVICIO));
 			servicio.setCantidadBultos(rs.getInt(Colecciones.servicio.CANTIDAD_BULTOS));
 			servicio.setMontoTotal(rs.getDouble(Colecciones.servicio.MONTO_TOTAL));
+			servicio.setCodigoRecorrido(rs.getString(Colecciones.servicio.CODIGO_RECORRIDO));
 			
 		}
 

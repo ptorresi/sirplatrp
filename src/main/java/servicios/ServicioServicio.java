@@ -318,6 +318,7 @@ public class ServicioServicio implements Serializable {
 	        servicio.setMontoServicio(cabeceraServicio.get(Colecciones.servicio.MONTO_SERVICIO).getAsDouble());
 	        servicio.setCantidadBultos(cabeceraServicio.get(Colecciones.servicio.CANTIDAD_BULTOS).getAsInt()); 
 	        servicio.setMontoTotal(cabeceraServicio.get(Colecciones.servicio.MONTO_TOTAL).getAsDouble());
+	        servicio.setCodigoRecorrido(cabeceraServicio.get(Colecciones.servicio.CODIGO_RECORRIDO).getAsString());
 	        servicio.setIdServicio(cabeceraServicio.get(Colecciones.servicio.ID).getAsString());
 	        
 		  //      Tools.DarFormatoFecha(servicio.setFechasolicitud(cabeceraServicio.get(Colecciones.servicio.FECHA_SERVICIO).getAsString()));

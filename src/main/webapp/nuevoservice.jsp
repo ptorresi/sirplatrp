@@ -180,7 +180,20 @@ table td, table th {
 						<%
 					}
 					%>
+					
+					
+					    <% if (request.getAttribute("tipoABM") != "M") { %>
+					
 					<div class="row">
+					
+					
+					    <% } else { %>
+										<div class="d-none">
+					
+					
+					    <% } %>
+					
+					
 					<div class="col-md-5">
 					            <label for="selectUbicacionClienteDestino" class="form-label">Cod destino</label>
 					            <select id="selectUbicacionClienteDestino" name="selectUbicacionClienteDestino" aria-label="Default select example" class="form-select">
@@ -194,9 +207,16 @@ table td, table th {
 					        
 					    </div>
 					           <div class="d-flex">
-								    <p id="codUbicacionDest"></p>
-						            <p id="codUbicacionOr"></p>
-								</div>
+    <% if (request.getAttribute("tipoABM") != "M") { %>
+        <p id="codUbicacionDest"></p>
+        <p id="codUbicacionOr"></p>
+    <% } else { %>
+    <p id="codUbicacionDest"></p>
+        <p id="codUbicacionOr"></p>
+        <p id="codigoRecorrido"><jsp:getProperty name='servicioCabecera' property='codigoRecorrido'/></p>
+    <% } %>
+</div>
+
 					</div>
 				</div>
 				<div class="d-grid" style="justify-content: center;">
@@ -660,7 +680,7 @@ table td, table th {
 					<%
 						if (request.getAttribute("tipoABM") == "M") {
 						%>
-					<button type="button" onclick="validarQueAllaOrigenDestino()"
+					<button type="button" onclick="validarQueAllaOrigenDestinoMod()"
 						id="submitModServicio" name="submitModServicio"
 						class="btn btn-primary">Modificar</button>
 					<%}	 else { %>
