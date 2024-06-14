@@ -3,7 +3,7 @@
 <fmt:setLocale value="es_AR" />
 	
 <!-- Bean de Usuario -->
-<jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>
+<jsp:useBean id="usuario" class="entities.Usuario" scope="session"></jsp:useBean>
 <jsp:useBean id="empresaUsuario" class="entities.Empresa" scope="session"></jsp:useBean>	
 <jsp:useBean id="beanConfiguracion" class="entities.beans.BeanConfiguracion" scope="session"></jsp:useBean>
 <jsp:useBean id="ubicacionUsuario" class="entities.Ubicacion" scope="session"></jsp:useBean>
@@ -36,9 +36,9 @@
                     role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         Archivos </a>
                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletUbicacion?accion=LISTARUBICACIONES&usuario=<%= usuariologin.getIdUsuario()%>">Ubicacion</a></li>
-                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletCamiones?accion=LISTARCAMIONES&usuario=<%= usuariologin.getIdUsuario()%>">Camiones</a></li>
-                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletChofer?accion=LISTARCHOFERES&usuario=<%= usuariologin.getIdUsuario()%>">Choferes</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletUbicacion?accion=LISTARUBICACIONES&usuario=<%= usuario.getIdUsuario()%>">Ubicacion</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletCamiones?accion=LISTARCAMIONES&usuario=<%= usuario.getIdUsuario()%>">Camiones</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletChofer?accion=LISTARCHOFERES&usuario=<%= usuario.getIdUsuario()%>">Choferes</a></li>
                         <li class="d-none"><a class="dropdown-item" href="#">Empresa</a></li>
                     </ul>
                 </li>
@@ -47,14 +47,14 @@
                     role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         Servicios </a>
                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletClientes?accion=LISTARCLIENTES&usuario=<%= usuariologin.getIdUsuario()%>">Clientes</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletClientes?accion=LISTARCLIENTES&usuario=<%= usuario.getIdUsuario()%>">Clientes</a></li>
                         
                         <c:if test="${usuariologin.tipoPermiso==1 || usuariologin.tipoPermiso==2 || usuariologin.tipoPermiso==5}">
-                        	<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=LISTARLISTAPRECIO&usuario=<%= usuariologin.getIdUsuario()%>">Lista Precio</a></li>
+                        	<li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletListaPrecio?accion=LISTARLISTAPRECIO&usuario=<%= usuario.getIdUsuario()%>">Lista Precio</a></li>
                         </c:if>
-                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=LISTARSERVICIOS&usuario=<%= usuariologin.getIdUsuario()%>">Servicios</a></li>
-                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESPENDIENTES&usuario=<%= usuariologin.getIdUsuario()%>">Orden de transporte</a></li>
-                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletEntregas?accion=LISTARENTREGAS&usuario=<%= usuariologin.getIdUsuario()%>">Entrega</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=LISTARSERVICIOS&usuario=<%= usuario.getIdUsuario()%>">Servicios</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESPENDIENTES&usuario=<%= usuario.getIdUsuario()%>">Orden de transporte</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletEntregas?accion=LISTARENTREGAS&usuario=<%= usuario.getIdUsuario()%>">Entrega</a></li>
                     </ul>
                 </li>
             </ul>
@@ -63,12 +63,12 @@
                 <li class="nav-item dropdown"><a
                     class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
                     role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                         <%= usuariologin.getNombre()%>
-                          <%= usuariologin.getApellido()%>
+                         <%= usuario.getNombre()%>
+                          <%= usuario.getApellido()%>
 
                     </a>
                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletConfiguracion?accion=LISTARCONFIGURACION&usuario=<%= usuariologin.getIdUsuario()%>">Configuracion</a></li>
+                        <li><a class="dropdown-item" href="${pageContext.request.contextPath}/sirplaTransporteServletConfiguracion?accion=LISTARCONFIGURACION&usuario=<%= usuario.getIdUsuario()%>">Configuracion</a></li>
                         <li><a class="dropdown-item" href="logout.jsp">Salir</a></li>							
                     </ul>
                 </li>
