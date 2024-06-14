@@ -1191,9 +1191,6 @@ const guardarEnMemoriaService = () => {
 			const modal = document.getElementById("modalServicioDetalle");
     const bootstrapModal = bootstrap.Modal.getInstance(modal);
     bootstrapModal.hide();
-    
-    calcularTotales()
-  		calcularTotalPantalla()
 		}
 	}
   
@@ -1230,7 +1227,6 @@ const reemplazarEnMemoriaService = () =>{
   	let txtTotal = document.getElementById("txtTotal");
   	let txtIva = document.getElementById("txtIva");
   	let txtMontoIva = document.getElementById("txtMontoIva");
-  	let txtPrecioCadete = document.getElementById("txtPrecioCadete")
   	
   	let chkesFragil = document.getElementById("txtEsFragil").checked ? 1 : 0;
   	
@@ -1239,7 +1235,7 @@ const reemplazarEnMemoriaService = () =>{
    	
    	//Aqui empiezo a reemplazar los valores de memoria
    
-        memorias[i].montoCadete = txtPrecioCadete.value
+  
 		memorias[i].cantidad= txtCantidad,
 		memorias[i].descripcionenvio='',
 		memorias[i].valorDeclarado= txtVDeclarado.value,
