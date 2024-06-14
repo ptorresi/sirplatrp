@@ -79,7 +79,7 @@ public class ServicioCliente implements Serializable {
 		}
 		
 		HttpSession session = req.getSession();
-		session.setAttribute("usuario", usuario);
+		session.setAttribute("usuariologin", usuario);
 		session.setAttribute("empresaUsuario", empresa );
 		session.setAttribute("ubicacionUsuario", usuario.getUbicacion());
 		session.setAttribute("beanConfiguracion", bConfig);

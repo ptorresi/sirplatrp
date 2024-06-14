@@ -106,7 +106,7 @@
 		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
 		        }, 
 		        ajax: {
-		        	url:'/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARLISTASERVPENDIENTE&uId=' + <%= usuario.getIdUsuario()%> ,
+		        	url:'/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARLISTASERVPENDIENTE&uId=' + <%= usuariologin.getIdUsuario()%> ,
 		        	dataSrc:''		
 		        },
 		        columns:[
@@ -128,8 +128,8 @@
 		        		  data: null,
 		        		  render: function(data, type, row) {
 		        		    var idServicio = row.idServicio; // Obtener el valor del ID del servicio de la fila
-		        		    var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=EDITARSERVICIO&usuario=<%= usuario.getIdUsuario()%>&id=" + idServicio;
-		        		    var borrarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=BORRARSERVICIO&usuario=<%= usuario.getIdUsuario()%>&id=" + idServicio;
+		        		    var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=EDITARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
+		        		    var borrarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=BORRARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
 		        		    return "<button type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Editar' id='btnEditarServicio' name='btnEditarServicio' onclick=\"location.href='" + editarHref + "'\"><i class='fa-solid fa-pen-to-square'></i></button>" 
 		        		         + "<button type='button' class='btn btn-light' data-bs-placement='top' title='Borrar' id='btnBorrarServ' name='btnBorrarServ' onclick=\"confirmarBorrar('" + borrarHref + "')\"><i class='fa-solid fa-trash-can'></i></button>";
 		        		  }
@@ -157,7 +157,7 @@
 		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
 		        }, 
 		        ajax: {
-		        	url:'/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARLISTASERVCAMINO&uId=' + <%= usuario.getIdUsuario()%> ,
+		        	url:'/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARLISTASERVCAMINO&uId=' + <%= usuariologin.getIdUsuario()%> ,
 		        	dataSrc:''		
 		        },
 		        columns:[
@@ -179,8 +179,8 @@
 		        		  data: null,
 		        		  render: function(data, type, row) {
 		        		    var idServicio = row.idServicio; // Obtener el valor del ID del servicio de la fila
-		        		    var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=EDITARSERVICIO&usuario=<%= usuario.getIdUsuario()%>&id=" + idServicio;
-		        		    var borrarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=BORRARSERVICIO&usuario=<%= usuario.getIdUsuario()%>&id=" + idServicio;
+		        		    var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=EDITARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
+		        		    var borrarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=BORRARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
 		        	        return "<button type='button' class='btn btn-light' data-bs-toggle='modal' data-bs-target='#detalleModal' data-id='" + idServicio + "' title='Detalle'><i class='fa-solid fa-list-ol'></i></button>";
 		        		  }
 		        		}
@@ -195,7 +195,7 @@
 
 			    // Hacer una solicitud AJAX para cargar los detalles del servicio
 			    $.ajax({
-			        url: "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=VERSERVICIOC&usuario=<%= usuario.getIdUsuario()%>&id=" + idServicio,
+			        url: "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=VERSERVICIOC&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio,
 			        success: function(response) {
 			            modal.find('#detalleContenido').html(response); 
 			            
@@ -224,7 +224,7 @@
 		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
 		        }, 
 		        ajax: {
-		        	url:'/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARLISTASERVREALIZADO&uId=' + <%= usuario.getIdUsuario()%> ,
+		        	url:'/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARLISTASERVREALIZADO&uId=' + <%= usuariologin.getIdUsuario()%> ,
 		        	dataSrc:''		
 		        }, columns:[
 		        	{
@@ -261,7 +261,7 @@
 
 			    // Hacer una solicitud AJAX para cargar los detalles del servicio
 			    $.ajax({
-			        url: "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=VERSERVICIOR&usuario=<%= usuario.getIdUsuario()%>&id=" + idServicio,
+			        url: "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=VERSERVICIOR&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio,
 			        success: function(response) {
 			            modal.find('#detalleContenido').html(response); 
 			            
