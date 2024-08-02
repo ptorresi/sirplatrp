@@ -1,19 +1,37 @@
-<div class="modal" id="modalServicioDetalle" tabindex="-1"
-	aria-labelledby="modalFichaListaPrecioTitle" aria-hidden="true">
-	<div class="modal-dialog modal-dialog-centered modal-lg">
-		<div class="modal-content">
-			<div class="modal-header">
-				<h5 class="modal-title" id="modalFichaListaPrecioTitle">Servicio
-					Detalle</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal"
-					aria-label="Close"></button>
-			</div>
-			<div class="modal-body">
+<div class="modal fade" id="modalServicioDetalle" tabindex="-1" aria-hidden="true" aria-labelledby="modalFichaListaPrecioTitle">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalFichaListaPrecioTitle">Servicio Detalle</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
 				<form id="frmFichaListaPrecioDet" method="post">
 
 					<input type="hidden" name="tipoAbmModalDetalleServ"
 						id="tipoAbmModalDetalleServ" /> <input type="hidden"
 						name="posArray" id="posArray" />
+						
+																	<div class="row">
+						
+						
+						
+						
+						<div class="col-md-10">
+							<label for="txtDescripcionEnvio" class="form-label">Cliente:
+								</label> <input id="txtClienteOrigenSelected" name="txtClienteOrigenSelected"
+								type="text" class="form-control" required />
+						</div>
+						
+						<div class="col-md-2">
+							<button style="margin-top: 30px;" class=" btn btn-primary" data-bs-toggle="modal"
+					id="clienteorigen" data-bs-placement="top"
+					data-bs-target="#modalSelectCliente"
+					onclick="BuscarClienteServicio(this)">Origen</button>
+
+						</div>
+												</div>
+						
 					<div class="row">
 						<div class="col-md-12">
 							<label for="txtDescripcionEnvio" class="form-label">Descripcion
@@ -294,7 +312,11 @@
 				</form>
 
 			</div>
-
-		</div>
-	</div>
+          
+        </div>
+    </div>
 </div>
+
+
+
+<!-- Modal Select Cliente -->

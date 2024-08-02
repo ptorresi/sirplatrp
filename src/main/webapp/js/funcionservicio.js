@@ -3,6 +3,8 @@
  */
   let tipoABM = document.getElementById('tipoAbm').value;
 var contFila = 1
+var contFilaDet = 1
+
 var contFilaServ=1
 var memorias = [];
 var montoParaCalculo = 0;
@@ -247,9 +249,9 @@ function seleccionCliente(data) {
                     updateSelectDestino(objDestino.codUbicacion);
 			break;
 		case "O":
-			let origen = document.getElementById('nsOrigen');
+			let origen = document.getElementById('txtClienteOrigenSelected');
 			cargarDataClientes(objOrigen, data);
-			origen.innerText = objOrigen.nombre + ' ' + data['domicilio'] + ' - ' + objOrigen.localidad + ' - '
+			origen.value = objOrigen.nombre + ' ' + data['domicilio'] + ' - ' + objOrigen.localidad + ' - '
 			 + objOrigen.provincia + ' ' + "Telefono: " + objOrigen.telefono + ' ' + objOrigen.tipoDoc + ' ' + objOrigen.nroDoc;
 			 
                     updateSelectOrigen(objOrigen.codUbicacion);
@@ -753,6 +755,7 @@ function blanquearDatosDetalle(){
 		document.getElementById("descripcionListaPeso").value=""
 				document.getElementById("listaPrecioVol").value=""
 		document.getElementById("listaPrecioValor").value=""
+		document.getElementById("txtClienteOrigenSelected").value=""
 
 	
 }
@@ -780,6 +783,7 @@ const accederAcamposParaGuardar = () => {
 	
 	let txtPrecioFormula = document.getElementById("txtCobrarFormula").value
 	let txtMontoCadete = document.getElementById("txtPrecioCadete").value;
+	let txtClienteOrigenSelected = document.getElementById("txtClienteOrigenSelected").value
 	//	let carro = {
 	// "color": "rojo",
 	// "typo": "cabrio",
@@ -825,7 +829,8 @@ const accederAcamposParaGuardar = () => {
 		"esFragil": chkesFragil	,
 		"esFormula": txtDesdeFormula,
 		"precioformula": txtPrecioFormula ,
-		"montoCadete" : txtMontoCadete
+		"montoCadete" : txtMontoCadete,
+		"txtClienteOrigenSelected":txtClienteOrigenSelected
 		
 	}
 	memorias.push(memoria);
@@ -1191,6 +1196,9 @@ const guardarEnMemoriaService = () => {
 			const modal = document.getElementById("modalServicioDetalle");
     const bootstrapModal = bootstrap.Modal.getInstance(modal);
     bootstrapModal.hide();
+    
+    calcularTotales()
+  		calcularTotalPantalla()
 		}
 	}
   
@@ -1227,6 +1235,7 @@ const reemplazarEnMemoriaService = () =>{
   	let txtTotal = document.getElementById("txtTotal");
   	let txtIva = document.getElementById("txtIva");
   	let txtMontoIva = document.getElementById("txtMontoIva");
+  	let txtPrecioCadete = document.getElementById("txtPrecioCadete")
   	
   	let chkesFragil = document.getElementById("txtEsFragil").checked ? 1 : 0;
   	
@@ -1235,7 +1244,7 @@ const reemplazarEnMemoriaService = () =>{
    	
    	//Aqui empiezo a reemplazar los valores de memoria
    
-  
+        memorias[i].montoCadete = txtPrecioCadete.value
 		memorias[i].cantidad= txtCantidad,
 		memorias[i].descripcionenvio='',
 		memorias[i].valorDeclarado= txtVDeclarado.value,
@@ -1318,9 +1327,11 @@ function validarQueHayaDatosModal() {
     mostrarMensajeError("cantidad de bultos");
   } else if (txtDescripcionEnvio === "") {
     mostrarMensajeError("descripcion del envio");
-  } else if (txtVolumen === "") {
-    mostrarMensajeError("volumen");
-  } else if (txtAlto === "") {
+} 
+//else if (txtVolumen === "") {
+//    mostrarMensajeError("volumen");
+// } 
+else if (txtAlto === "") {
     mostrarMensajeError("alto");
   } else if (txtAncho === "") {
     mostrarMensajeError("ancho");
@@ -1453,6 +1464,7 @@ function asignarValoresDeMemoria(i){
   	let txtMontoIva = document.getElementById("txtMontoIva");
   	let txtCobrarFormula = document.getElementById("txtCobrarFormula")
   	let txtPrecioCadete = document.getElementById("txtPrecioCadete")
+  	let txtClienteOrigenSelected = document.getElementById("txtClienteOrigenSelected")
  	auxPosArray=i;
    	
    	//Aqui deberia cargar los valores actuales que tiene.
@@ -1510,6 +1522,7 @@ function asignarValoresDeMemoria(i){
   	txtAlto.value = memorias[i].alto;
   	txtVolumen.value = memorias[i].volumen;
   	txtVDeclarado.value = memorias[i].valorDeclarado;
+  	txtClienteOrigenSelected.value=memorias[i].txtClienteOrigenSelected
   	
   	idListaSeleccionada = memorias[i].idListaPrecio;
   	
@@ -1580,12 +1593,11 @@ seFracciona.addEventListener('click', function(){
 	
 
 function validarQueAllaOrigenDestino() {
-  let nsOrigen = document.getElementById("nsOrigen");
   let nsDestino = document.getElementById("nsDestino");
  let selectUbicacionClienteOrigen = document.getElementById("selectUbicacionClienteOrigen")
  let selectUbicacionClienteDestino = document.getElementById("selectUbicacionClienteDestino")
   
-  if (nsDestino.innerText == "" || nsOrigen.innerText == ""||selectUbicacionClienteOrigen.value=="sin ubicacion"||selectUbicacionClienteDestino.value=="sin ubicacion") {
+  if (nsDestino.innerText == "" ||selectUbicacionClienteOrigen.value=="sin ubicacion"||selectUbicacionClienteDestino.value=="sin ubicacion") {
      Swal.fire({
   icon: 'error',
   title: 'Faltan origen o destino, o sus codigos',
@@ -1599,14 +1611,13 @@ function validarQueAllaOrigenDestino() {
 
 
 function validarQueAllaOrigenDestinoMod(){
-	 let nsOrigen = document.getElementById("nsOrigen");
   let nsDestino = document.getElementById("nsDestino");
 
   
-  if (nsDestino.innerText == "" || nsOrigen.innerText == "") {
+  if (nsDestino.innerText == "") {
      Swal.fire({
   icon: 'error',
-  title: 'Faltan origen o destino',
+  title: 'Falta destino',
   text: 'Estos datos son obligatorios'
 })	
   } else {
