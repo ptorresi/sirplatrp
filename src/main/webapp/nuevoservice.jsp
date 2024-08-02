@@ -153,9 +153,9 @@ table td, table th {
 
 					<button class="btn btn-primary" disabled id="clientedestino"
 						onclick="BuscarClienteServicio(this)">Destino</button>
-					<button class=" btn btn-primary" id="clienteorigen" disabled
-						onclick="BuscarClienteServicio(this)">Origen</button>
-					<div>
+<!-- 					<button class=" btn btn-primary" id="clienteorigen" disabled -->
+<!-- 						onclick="BuscarClienteServicio(this)">Origen</button> -->
+<!-- 					<div> -->
 
 						<%} %>
 						<%
