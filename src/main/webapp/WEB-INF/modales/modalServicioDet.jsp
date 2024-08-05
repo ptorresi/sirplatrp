@@ -13,9 +13,7 @@
 
 					<input type="hidden" name="tipoAbmModalDetalleServ"
 						id="tipoAbmModalDetalleServ" /> <input type="hidden"
-						name="posArray" id="posArray" />
-						
-						 <input type="hidden"
+						name="posArray" id="posArray" /> <input type="hidden"
 						name="idClienteOrigen" id=idClienteOrigen />
 
 					<div class="row">
@@ -31,18 +29,19 @@
 						</div>
 
 						<div class="col-md-3" style="margin-top: 30px;">
-							<button class=" btn btn-primary"
-								data-bs-toggle="modal" id="clienteorigen"
-								data-bs-placement="top" data-bs-target="#modalSelectCliente"
+							<button class=" btn btn-primary" data-bs-toggle="modal"
+								id="clienteorigen" data-bs-placement="top"
+								data-bs-target="#modalSelectCliente"
 								onclick="BuscarClienteServicio(this)">Origen</button>
-								<button style="margin-left: 10px;" id="limpiarClienteOrigen" class="btn btn-primary">
+							<button style="margin-left: 10px;" id="limpiarClienteOrigen"
+								class="btn btn-primary">
 								<i class='bx bx-trash'></i>
 							</button>
 
 						</div>
 
 
-							
+
 
 					</div>
 
@@ -108,6 +107,9 @@
 
 						</div>
 					</div>
+
+
+
 
 					<div class="row">
 
@@ -258,6 +260,37 @@
 						</div>
 
 					</div>
+
+
+					<div class="row">
+
+
+						<div class="col-md-4">
+							<label for="txtEmbalaje" class="form-label">Embalaje</label> <input
+								id="txtEmbalaje" name="" type="number" value="0"
+								class="form-control" />
+						</div>
+
+						<div class="col-md-4">
+							<label for="nrorecibo" class="form-label"> Nro recibo </label> <input
+								id="nrorecibo" name="nrorecibo" type="text" class="form-control" />
+						</div>
+
+						<div class="col-md-4">
+							<label for="tipoCadete" class="form-label">Tipo Cadete</label> <select
+								class="form-select" id="tipoCadete" name="tipoCadete">
+								<option value="moto">Moto</option>
+								<option value="camioneta">Camioneta</option>
+								<option value="remis">Remis</option>
+								<option value="otro">Otro</option>
+							</select>
+						</div>
+
+
+
+
+					</div>
+
 					<!-- valdar con javascript q si tocas uno el otro descheckeee ya que no encontre la forma de hacerlo con boostrap -->
 					<!-- tambien esto de lista de precio, cuando se agregue javascript agregarle cual es la lista llamada -->
 					<div class="row">

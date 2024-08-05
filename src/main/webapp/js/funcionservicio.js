@@ -743,6 +743,7 @@ function blanquearDatosDetalle(){
 	let txtTotal = document.getElementById("txtTotal").value = ""
 	let txtIva = document.getElementById("txtIva").value=0
 	let txtMontoIva = document.getElementById("txtMontoIva").value=0
+	document.getElementById("nrorecibo").value=""
 	document.getElementById('txtCobrarMan').value=0
 	document.getElementById("txtCobrarFormula").value=0
 	document.getElementById("txtDesdeFormula").checked=false
@@ -758,6 +759,7 @@ function blanquearDatosDetalle(){
 		document.getElementById("listaPrecioValor").value=""
 		document.getElementById("txtClienteOrigenSelected").value=""
 		document.getElementById("idClienteOrigen").value=""
+		document.getElementById("txtEmbalaje").value=0
 
 	
 }
@@ -768,7 +770,7 @@ document.getElementById("txtClienteOrigenSelected").value=""
 document.getElementById("idClienteOrigen").value=""
 })
 const accederAcamposParaGuardar = () => {
-
+	let nrorecibo = document.getElementById("nrorecibo").value
 	let txtCantidad = document.getElementById("txtCantidad").value
 	let txtCantidadBultos = document.getElementById("txtCantidadBultos").value
 	let txtDescripcionEnvio = document.getElementById("txtDescripcionEnvio").value
@@ -792,8 +794,8 @@ const accederAcamposParaGuardar = () => {
 	let txtMontoCadete = document.getElementById("txtPrecioCadete").value;
 	let txtClienteOrigenSelected = document.getElementById("txtClienteOrigenSelected").value
 	let idClienteOrigen = document.getElementById("idClienteOrigen").value
-	
-	
+	let txtEmbalaje = document.getElementById("txtEmbalaje").value
+	let tipoCadete = document.getElementById("tipoCadete").options[document.getElementById("tipoCadete").selectedIndex].text
 
 	//	let carro = {
 	// "color": "rojo",
@@ -826,6 +828,7 @@ const accederAcamposParaGuardar = () => {
 		"empresa": idEmpresa,
 		"bultos": Number(txtCantidadBultos),
 		"descripcion": txtDescripcionEnvio,
+		"nrorecibo": nrorecibo,
 		"total": Number(txtTotal.value),
 		"totalcompleto":Number(txtTotal.value) * Number(txtCantidadBultos),
 		"tmag": tm,
@@ -843,6 +846,8 @@ const accederAcamposParaGuardar = () => {
 		"montoCadete" : txtMontoCadete,
 		"txtClienteOrigenSelected":txtClienteOrigenSelected,
 		"idClienteOrigen":idClienteOrigen,
+		"montoEmbalaje":txtEmbalaje,
+		"tipocadete":tipoCadete,
 		
 	}
 	memorias.push(memoria);
@@ -1078,6 +1083,7 @@ const calcTot = () => {
     let txtMontoIva = document.getElementById("txtMontoIva");
     let txtVDeclarado = document.getElementById("txtVDeclarado").value
     let txtMontoCadete = document.getElementById("txtPrecioCadete").value;
+    let txtEmbalaje = document.getElementById("txtEmbalaje").value
     // 2000 20% 1.5%
     // 2000 - 2000 - (2000/(1+(20/100))) + (2000 *(1+(1.5/100)))
     // 2000 = 2000 - (2000/1.20) + (2000*1.015)
@@ -1092,7 +1098,7 @@ const calcTot = () => {
     txtMontoSeguro.value = cuentaSeg;
     txtMontoDescuento.value = cuentaDesc;
     txtMontoIva.value = cuentaIva;
-    txtTotal.value = (montoParaCalculo - cuentaDesc + cuentaSeg + cuentaIva + Number(txtMontoCadete)) ;
+    txtTotal.value = (montoParaCalculo - cuentaDesc + cuentaSeg + cuentaIva + Number(txtMontoCadete) + Number(txtEmbalaje)) ;
     calcularTotalPantalla()
     
 };
@@ -1121,6 +1127,8 @@ txtIva.addEventListener("blur", calcTot);
 let txtPrecioCadete = document.getElementById("txtPrecioCadete")
 txtPrecioCadete.addEventListener("blur", calcTot);
 
+let txtEmbalaje = document.getElementById("txtEmbalaje")
+txtEmbalaje.addEventListener("blur",calcTot)
 
 const calcularTotalPantalla = () => {
     let montoParaCalculoPantalla = document.getElementById("txtTotalServicio").value;
@@ -1218,7 +1226,8 @@ const guardarEnMemoriaService = () => {
 };
 
 const reemplazarEnMemoriaService = () =>{
-	
+	let tipoCadete = document.getElementById("tipoCadete")
+	let nrorecibo = document.getElementById("nrorecibo")
 	let txtCantidad = document.getElementById("txtCantidad").value;
   	let txtCantidadBultos = document.getElementById("txtCantidadBultos");
   	let txtDescripcionEnvio = document.getElementById("txtDescripcionEnvio");
@@ -1248,6 +1257,7 @@ const reemplazarEnMemoriaService = () =>{
   	let txtIva = document.getElementById("txtIva");
   	let txtMontoIva = document.getElementById("txtMontoIva");
   	let txtPrecioCadete = document.getElementById("txtPrecioCadete")
+  	let txtEmbalaje = document.getElementById("txtEmbalaje")
   	
   	let chkesFragil = document.getElementById("txtEsFragil").checked ? 1 : 0;
   	let idClienteOrigen = document.getElementById("idClienteOrigen")
@@ -1256,7 +1266,8 @@ const reemplazarEnMemoriaService = () =>{
  	
    	
    	//Aqui empiezo a reemplazar los valores de memoria
-   
+   	memorias[i].tipocadete = tipoCadete.options[tipoCadete.selectedIndex].text
+   	    memorias[i].montoEmbalaje = txtEmbalaje.value
         memorias[i].montoCadete = txtPrecioCadete.value
 		memorias[i].cantidad= txtCantidad,
 		memorias[i].descripcionenvio='',
@@ -1277,6 +1288,7 @@ const reemplazarEnMemoriaService = () =>{
 		memorias[i].empresa=idEmpresa,
 		memorias[i].bultos= Number(txtCantidadBultos.value),
 		memorias[i].descripcion= txtDescripcionEnvio.value,
+		memorias[i].nrorecibo = nrorecibo.value
 		memorias[i].total= Number(txtTotal.value),
 		memorias[i].totalcompleto = memorias[i].bultos * memorias[i].total;
 		memorias[i].tmag= tm,
@@ -1334,12 +1346,17 @@ function validarQueHayaDatosModal() {
   let txtTotal = document.getElementById("txtTotal").value;
   let txtIva = document.getElementById("txtIva").value;
   let txtMontoIva = document.getElementById("txtMontoIva").value;
+  let nrorecibo = document.getElementById("nrorecibo").value
 
  if (txtCantidad === "") {
     mostrarMensajeError("cantidad");
   } else if (txtCantidadBultos === "") {
     mostrarMensajeError("cantidad de bultos");
-  } else if (txtDescripcionEnvio === "") {
+  }
+  else if (nrorecibo===""){
+	mostrarMensajeError("numero de recibo")
+}
+   else if (txtDescripcionEnvio === "") {
     mostrarMensajeError("descripcion del envio");
 } 
 //else if (txtVolumen === "") {
@@ -1448,9 +1465,10 @@ function asignarValoresDeMemoria(i){
 	let txtCantidad = document.getElementById("txtCantidad");
   	let txtCantidadBultos = document.getElementById("txtCantidadBultos");
   	let txtDescripcionEnvio = document.getElementById("txtDescripcionEnvio");
+  	let nrorecibo = document.getElementById("nrorecibo")
   	let txtEsFragil = document.getElementById("txtEsFragil");
   	  	let txtEsFormula = document.getElementById("txtDesdeFormula");
-  	  	
+  	  	let txtEmbalaje = document.getElementById("txtEmbalaje")
   	let txtVolumen = document.getElementById("txtVolumen");
   	let txtAlto = document.getElementById("txtAlto");
   	let txtAncho = document.getElementById("txtAncho");
@@ -1480,7 +1498,7 @@ function asignarValoresDeMemoria(i){
   	let txtPrecioCadete = document.getElementById("txtPrecioCadete")
   	let txtClienteOrigenSelected = document.getElementById("txtClienteOrigenSelected")
  	auxPosArray=i;
- 	
+ 	let tipoCadete = document.getElementById("tipoCadete")
  	let idClienteOrigen = document.getElementById("idClienteOrigen")
    	
    	//Aqui deberia cargar los valores actuales que tiene.
@@ -1535,11 +1553,12 @@ memorias[i].txtClienteOrigenSelected=""
    		txtCobrarFormula.value=memorias[i].precioformula
   	
   	txtDescripcionEnvio.value = memorias[i].descripcion;
+  	nrorecibo.value = memorias[i].nrorecibo
   	txtCantidad.value = memorias[i].cantidad;
   	txtCantidadBultos.value=memorias[i].bultos;
   	txtEsFragil.checked = memorias[i].esFragil==1?true:false;
   	  	txtEsFormula.checked = memorias[i].esFormula==1?true:false;
-  	
+  	txtEmbalaje.value = memorias[i].montoEmbalaje
   	txtPeso.value = memorias[i].peso;
   	txtLargo.value = memorias[i].largo;
   	txtAncho.value = memorias[i].ancho;
@@ -1548,6 +1567,8 @@ memorias[i].txtClienteOrigenSelected=""
   	txtVDeclarado.value = memorias[i].valorDeclarado;
   	txtClienteOrigenSelected.value=memorias[i].txtClienteOrigenSelected
   	idClienteOrigen.value=memorias[i].idClienteOrigen
+  	 tipoCadete.options[document.getElementById("tipoCadete").selectedIndex].text=memorias[i].tipocadete
+
   	
   	idListaSeleccionada = memorias[i].idListaPrecio;
   	
