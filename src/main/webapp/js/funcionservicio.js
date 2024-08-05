@@ -740,7 +740,7 @@ function blanquearDatosDetalle(){
 	let txtSeguro = document.getElementById("txtSeguro").value = 0
 	let txtMontoSeguro = document.getElementById("txtMontoSeguro").value = 0
 	let txtCobrarValor = document.getElementById("txtCobrarValor").value = ""
-	let txtTotal = document.getElementById("txtTotal").value = ""
+	let txtTotal = document.getElementById("txtTotal").value = 0
 	let txtIva = document.getElementById("txtIva").value=0
 	let txtMontoIva = document.getElementById("txtMontoIva").value=0
 	document.getElementById("nrorecibo").value=""
@@ -797,20 +797,12 @@ const accederAcamposParaGuardar = () => {
 	let txtEmbalaje = document.getElementById("txtEmbalaje").value
 	let tipoCadete = document.getElementById("tipoCadete").options[document.getElementById("tipoCadete").selectedIndex].text
 
-	//	let carro = {
-	// "color": "rojo",
-	// "typo": "cabrio",
-	// "registroDia": new Date('2016-05-02'),
-	// "capacidad": 2
-	//}
-	//carros.push(carro);
-
 	let memoria = {
-		"idServDet":'',
-		"idServicio":'',
-		"lineaDetalle":0,
+		"idServDet": '',
+		"idServicio": '',
+		"lineaDetalle": 0,
 		"cantidad": txtCantidad,
-		"descripcionenvio":'',
+		"descripcionenvio": '',
 		"valorDeclarado": txtVDeclarado,
 		"peso": txtPeso,
 		"largo": txtLargo,
@@ -818,7 +810,7 @@ const accederAcamposParaGuardar = () => {
 		"alto": txtAlto,
 		"volumen": txtVolumen,
 		"idListaPrecio": idListaSeleccionada,
-		"precioEnvio":montoParaCalculo,
+		"precioEnvio": montoParaCalculo,
 		"porcentajeSeguro": txtSeguro,
 		"montoSeguro": txtMontoSeguro,
 		"porcentajeDto": txtDescuento,
@@ -830,193 +822,133 @@ const accederAcamposParaGuardar = () => {
 		"descripcion": txtDescripcionEnvio,
 		"nrorecibo": nrorecibo,
 		"total": Number(txtTotal.value),
-		"totalcompleto":Number(txtTotal.value) * Number(txtCantidadBultos),
+		"totalcompleto": Number(txtTotal.value) * Number(txtCantidadBultos),
 		"tmag": tm,
-		"idlistapeso":idListaSelectPeso,
-		"idlistavalor":idListaSelectValor,
-		"idlistavol":idListaSelectVolumen,
-        "idlistaformula": idListaSelectFormula ?? "formula",
-		"preciopeso":txtCobrarPeso.options[txtCobrarPeso.selectedIndex].text,
-		"preciovol":txtCobrarVol.options[txtCobrarVol.selectedIndex].text,
-		"preciovalor":txtCobrarValor.options[txtCobrarValor.selectedIndex].text,
-		"preciomanual":txtPrecioManual,
-		"esFragil": chkesFragil	,
+		"idlistapeso": idListaSelectPeso,
+		"idlistavalor": idListaSelectValor,
+		"idlistavol": idListaSelectVolumen,
+		"idlistaformula": idListaSelectFormula ?? "formula",
+		"preciopeso": txtCobrarPeso.options[txtCobrarPeso.selectedIndex].text,
+		"preciovol": txtCobrarVol.options[txtCobrarVol.selectedIndex].text,
+		"preciovalor": txtCobrarValor.options[txtCobrarValor.selectedIndex].text,
+		"preciomanual": txtPrecioManual,
+		"esFragil": chkesFragil,
 		"esFormula": txtDesdeFormula,
-		"precioformula": txtPrecioFormula ,
-		"montoCadete" : txtMontoCadete,
-		"txtClienteOrigenSelected":txtClienteOrigenSelected,
-		"idClienteOrigen":idClienteOrigen,
-		"montoEmbalaje":txtEmbalaje,
-		"tipocadete":tipoCadete,
-		
+		"precioformula": txtPrecioFormula,
+		"montoCadete": txtMontoCadete,
+		"txtClienteOrigenSelected": txtClienteOrigenSelected,
+		"idClienteOrigen": idClienteOrigen,
+		"montoEmbalaje": txtEmbalaje,
+		"tipocadete": tipoCadete,
 	}
 	memorias.push(memoria);
-	
 	console.log(memoria)
-
 	armarListaDetallePedido(memorias);
-
-
 }
-
 
 function armarListaDetallePedido(memo) {
 
-	let tabla = document.getElementById('DetalleService')
+	let tabla = document.getElementById('DetalleService');
 	let tbody = document.getElementById('tbodyDetalle');
 	let filas = tabla.getElementsByTagName('tr');
 
 	tbody.innerHTML = "";
 	let iX = filas.length;
 
-
 	memo.forEach((item) => {
-
 
 		let nuevaFila = document.createElement('tr');
 		nuevaFila.setAttribute("id", "miElemento_" + iX);
 
-		//Columna Orden
-		let nuevoOrden = document.createElement('td')
+		// Columna Orden
+		let nuevoOrden = document.createElement('td');
 		let nuevoOrdenText = document.createTextNode(iX);
 		nuevoOrden.appendChild(nuevoOrdenText);
-		nuevoOrden.setAttribute("id", 'columna1_' + iX)
+		nuevoOrden.setAttribute("id", 'columna1_' + iX);
 		nuevaFila.appendChild(nuevoOrden);
 
-		//Columna IdServicioDet
-		let nuevoIdServicio = document.createElement("td")
+		// Columna IdServicioDet
+		let nuevoIdServicio = document.createElement("td");
 		let nuevoTextIdServicio = document.createTextNode(iX);
-		//nuevoIdServicio.className += "visually-hidden"
 		nuevoIdServicio.setAttribute("hidden", "true");
-		nuevoIdServicio.appendChild(nuevoTextIdServicio)
-		nuevaFila.appendChild(nuevoIdServicio)
+		nuevoIdServicio.appendChild(nuevoTextIdServicio);
+		nuevaFila.appendChild(nuevoIdServicio);
 
 		// Columna cantidad
-
-		let nuevaCantidad = document.createElement("td")
-		let nuevoTextCantidad = document.createTextNode(item.cantidad)
-		nuevaCantidad.appendChild(nuevoTextCantidad)
-		nuevaFila.appendChild(nuevaCantidad)
+		let nuevaCantidad = document.createElement("td");
+		let nuevoTextCantidad = document.createTextNode(item.cantidad);
+		nuevaCantidad.appendChild(nuevoTextCantidad);
+		nuevaFila.appendChild(nuevaCantidad);
 
 		// Columna cantidad bultos
-
-		let nuevaCantidadBultos = document.createElement("td")
-		let nuevoTextCantidadBultos = document.createTextNode(item.bultos)
-		nuevaCantidadBultos.appendChild(nuevoTextCantidadBultos)
-		nuevaFila.appendChild(nuevaCantidadBultos)
+		let nuevaCantidadBultos = document.createElement("td");
+		let nuevoTextCantidadBultos = document.createTextNode(item.bultos);
+		nuevaCantidadBultos.appendChild(nuevoTextCantidadBultos);
+		nuevaFila.appendChild(nuevaCantidadBultos);
 
 		// Columna Descripcion
-		var preciocompletobien = item.totalcompleto
-		
-		console.log(preciocompletobien)
-
-		let nuevaDescripcion = document.createElement("td")
-		let nuevoTextDesc = document.createTextNode(item.descripcion)
-		nuevaDescripcion.appendChild(nuevoTextDesc)
-		nuevaFila.appendChild(nuevaDescripcion)
-
+		let nuevaDescripcion = document.createElement("td");
+		let nuevoTextDesc = document.createTextNode(item.descripcion);
+		nuevaDescripcion.appendChild(nuevoTextDesc);
+		nuevaFila.appendChild(nuevaDescripcion);
 
 		// Columna mag
+		let nuevaMag = document.createElement("td");
+		let nuevoTextMag = document.createTextNode(item.tmag);
+		nuevaMag.appendChild(nuevoTextMag);
+		nuevaFila.appendChild(nuevaMag);
 
-		let nuevaMag = document.createElement("td")
-		let nuevoTextMag = document.createTextNode(item.tmag)
-		nuevaMag.appendChild(nuevoTextMag)
-		nuevaFila.appendChild(nuevaMag)
-  
-        // HIDDEN DE ID
-        let nuevoId = document.createElement("td")
-		let nuevoTextid = document.createTextNode(item.cidListaPrecio)
-		nuevoId.setAttribute("hidden", "true");
-		nuevoId.appendChild(nuevoTextid)
-		nuevaFila.appendChild(nuevoId)
-		
-		//hidden volumen
-		
-		let nuevoVol = document.createElement("td")
-		let nuevoTextVol = document.createTextNode(item.volumen)
-		nuevoVol.setAttribute("hidden", "true");
-		nuevoVol.appendChild(nuevoTextVol)
-		nuevaFila.appendChild(nuevoVol)
+		// Hidden columnas
+		let hiddenFields = [
+			{ key: 'idListaPrecio', value: item.idListaPrecio },
+			{ key: 'volumen', value: item.volumen },
+			{ key: 'peso', value: item.peso },
+			{ key: 'valorDeclarado', value: item.valorDeclarado },
+			{ key: 'porcentajeDto', value: item.porcentajeDto },
+			{ key: 'porcentajeSeguro', value: item.porcentajeSeguro },
+			{ key: 'porcentajeIva', value: item.porcentajeIva },
+			{ key: 'montoSeguro', value: item.montoSeguro },
+			{ key: 'montoDescuento', value: item.montoDescuento },
+			{ key: 'montoIva', value: item.montoIva }
+		];
 
-       // hidden peso
-       
-		let nuevoP = document.createElement("td")
-		let nuevoTextP = document.createTextNode(item.peso)
-		nuevoP.setAttribute("hidden", "true");
-		nuevoP.appendChild(nuevoTextP)
-		nuevaFila.appendChild(nuevoP)
-        //hidden valor
-        
-        let nuevoV = document.createElement("td")
-		let nuevoTextV = document.createTextNode(item.valorDeclarado)
-		nuevoV.setAttribute("hidden", "true");
-		nuevoV.appendChild(nuevoTextV)
-		nuevaFila.appendChild(nuevoV)
-      
-      
-      //porcentaje dto hidden 
-        let nuevoPDTO = document.createElement("td")
-		let nuevoTextPDTO = document.createTextNode(item.porcentajeDto)
-		nuevoPDTO.setAttribute("hidden", "true");
-		nuevoPDTO.appendChild(nuevoTextPDTO)
-		nuevaFila.appendChild(nuevoPDTO)
-		
-		//porcentaje seg 
- 
-        let nuevoPSeg = document.createElement("td")
-		let nuevoTextPSEG = document.createTextNode(item.porcentajeSeguro)
-		nuevoPSeg.setAttribute("hidden", "true");
-		nuevoPSeg.appendChild(nuevoTextPSEG)
-		nuevaFila.appendChild(nuevoPSeg)
-       
-       //porcentaje iva 
- 
-        let nuevoPIVA = document.createElement("td")
-		let nuevoTextPiva = document.createTextNode(item.porcentajeIva)
-		nuevoPIVA.setAttribute("hidden", "true");
-		nuevoPIVA.appendChild(nuevoTextPiva)
-		nuevaFila.appendChild(nuevoPIVA)
-      
-      //m seg
-      
- 
-        let nuevoMSEG = document.createElement("td")
-		let nuevoTextMSEG = document.createTextNode(item.montoSeguro)
-		nuevoMSEG.setAttribute("hidden", "true");
-		nuevoMSEG.appendChild(nuevoTextMSEG)
-		nuevaFila.appendChild(nuevoMSEG)
-		
-		 //m desc
-      
- 
-        let nuevoMDESC = document.createElement("td")
-		let nuevoTextMDESC = document.createTextNode(item.montoDescuento)
-		nuevoMDESC.setAttribute("hidden", "true");
-		nuevoMDESC.appendChild(nuevoTextMDESC)
-		nuevaFila.appendChild(nuevoMDESC)
-		
-		//m iva
-		 let nuevoMIVA= document.createElement("td")
-		let nuevoTextMIVA = document.createTextNode(item.montoIva)
-		nuevoMIVA.setAttribute("hidden", "true");
-		nuevoMIVA.appendChild(nuevoTextMIVA)
-		nuevaFila.appendChild(nuevoMIVA)
+		hiddenFields.forEach(field => {
+			let cell = document.createElement("td");
+			cell.setAttribute("hidden", "true");
+			let textNode = document.createTextNode(field.value);
+			cell.appendChild(textNode);
+			nuevaFila.appendChild(cell);
+		});
+
 		// Columna total
+		let nuevaTotal = document.createElement("td");
+		let nuevoTextTotal = document.createTextNode(item.total);
+		nuevaTotal.setAttribute("id", "precioTot" + iX);
+		nuevaTotal.appendChild(nuevoTextTotal);
+		nuevaFila.appendChild(nuevaTotal);
 
-		let nuevaTotal = document.createElement("td")
-		let nuevoTextTotal = document.createTextNode(item.total)
-		nuevaTotal.setAttribute("id", "precioTot" + iX)
-		nuevaTotal.appendChild(nuevoTextTotal)
-		nuevaFila.appendChild(nuevaTotal)
-		
-		//Hidden es Fragil
-		let nuevoEsFragil = document.createElement("td")
-		let nuevoTextoEsFragil =document.createTextNode(item.esfragil);
+		// Hidden es Fragil
+		let nuevoEsFragil = document.createElement("td");
+		let nuevoTextoEsFragil = document.createTextNode(item.esFragil);
 		nuevoEsFragil.setAttribute("hidden", "true");
-		nuevoEsFragil.setAttribute("id", "esFragil" + iX)
-		nuevoEsFragil.appendChild(nuevoTextoEsFragil)
-		nuevaFila.appendChild(nuevoEsFragil)
+		nuevoEsFragil.setAttribute("id", "esFragil" + iX);
+		nuevoEsFragil.appendChild(nuevoTextoEsFragil);
+		nuevaFila.appendChild(nuevoEsFragil);
 
+		// Columna con checkbox si el total es 0
+		if (item.total === 0) {
+			let checkboxCell = document.createElement('td');
+			let checkbox = document.createElement('input');
+			checkbox.setAttribute('type', 'checkbox');
+			checkbox.setAttribute('data-peso', item.peso);
+			checkbox.setAttribute('data-volumen', item.volumen);
+			checkbox.setAttribute('data-valor-declarado', item.valorDeclarado);
+			checkbox.addEventListener('change', () => sumarMagnitudes());
+			checkboxCell.appendChild(checkbox);
+			nuevaFila.appendChild(checkboxCell);
+		}
+
+		// Botones de edición y eliminación
 		let botones = document.createElement("td");
 
 		let botonEdit = document.createElement("i");
@@ -1027,11 +959,11 @@ function armarListaDetallePedido(memo) {
 		botonEdit.setAttribute("onclick", 'editarServiceMem(this)');
 		botonEdit.setAttribute("data-bs-toggle", "modal");
 		botonEdit.setAttribute("data-bs-placement", "top");
-		botonEdit.setAttribute("data-bs-target", "#modalServicioDetalle")
-		
+		botonEdit.setAttribute("data-bs-target", "#modalServicioDetalle");
+
 		let nuevoIconoBotonEdit = document.createElement('i');
-		nuevoIconoBotonEdit.setAttribute("class", "fa-solid fa-pen-to-square cs")
-		
+		nuevoIconoBotonEdit.setAttribute("class", "fa-solid fa-pen-to-square cs");
+
 		botonEdit.appendChild(nuevoIconoBotonEdit);
 		botones.appendChild(botonEdit);
 
@@ -1040,37 +972,52 @@ function armarListaDetallePedido(memo) {
 		botonDelete.setAttribute("id", "btnDeleteDetalle_" + iX);
 		botonDelete.setAttribute("name", "btnDeleteDetalle");
 		botonDelete.setAttribute("title", "Borrar Detalle");
-		botonDelete.setAttribute("onclick", `borrarServiceMem(this)`)
+		botonDelete.setAttribute("onclick", `borrarServiceMem(this)`);
 
-		//botonDelete.setAttribute("href", "/sirplaTransporteServletListaPrecio?accion=BORRARDETALLE&&usuario=<%= usuario.getIdUsuario()%>&id=${listaPrecio.idListaPrecio}");
 		let nuevoIconoBotonDelete = document.createElement('i');
-		nuevoIconoBotonDelete.setAttribute("class", "fa-solid fa-trash-can cs")
+		nuevoIconoBotonDelete.setAttribute("class", "fa-solid fa-trash-can cs");
 
 		botonDelete.appendChild(nuevoIconoBotonDelete);
 		botones.appendChild(botonDelete);
 
-		let botonBorrar = document.createElement("i")
-
-		nuevaFila.appendChild(botones)
-
+		nuevaFila.appendChild(botones);
 
 		tbody.appendChild(nuevaFila);
 		tabla.appendChild(tbody);
 
 		iX++;
-
-
-		//		const th = document.createElement("th")
-		//		th.textContent = item
-		//		tbody.appendChild(th)
-		//		iX++
-		//
-		//		let nuevoIdDet = document.createElement('td');
-		//		nuevoIdDet.setAttribute("id", "Id_" + iX);
-		//		tbody.appendChild(nuevoIdDet);
-	})
-
+	});
 }
+
+function sumarMagnitudes() {
+	let checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+	let pesos = [];
+	let volúmenes = [];
+	let valoresDeclarados = [];
+
+	// Recorrer checkboxes seleccionados y llenar los arrays
+	checkboxes.forEach(checkbox => {
+		let peso = parseFloat(checkbox.getAttribute('data-peso')) || 0;
+		let volumen = parseFloat(checkbox.getAttribute('data-volumen')) || 0;
+		let valorDeclarado = parseFloat(checkbox.getAttribute('data-valor-declarado')) || 0;
+
+		pesos.push(peso);
+		volúmenes.push(volumen);
+		valoresDeclarados.push(valorDeclarado);
+	});
+
+	// Sumar valores de los arrays
+	let sumaPeso = pesos.reduce((acc, val) => acc + val, 0);
+	let sumaVolumen = volúmenes.reduce((acc, val) => acc + val, 0);
+	let sumaValorDeclarado = valoresDeclarados.reduce((acc, val) => acc + val, 0);
+
+	// Mostrar resultados en una alerta
+	let mensaje = `Suma de Magnitudes:\nPeso: ${sumaPeso}\nVolumen: ${sumaVolumen}\nValor Declarado: ${sumaValorDeclarado}`;
+	alert(mensaje);
+}
+
+
+
 
 const calcTot = () => {
     console.log(txtTotal.value);
