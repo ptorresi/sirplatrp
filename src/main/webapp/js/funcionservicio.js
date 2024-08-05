@@ -254,8 +254,8 @@ function seleccionCliente(data) {
 			origen.value = objOrigen.nombre + ' ' + data['domicilio'] + ' - ' + objOrigen.localidad + ' - '
 			 + objOrigen.provincia + ' ' + "Telefono: " + objOrigen.telefono + ' ' + objOrigen.tipoDoc + ' ' + objOrigen.nroDoc;
 			 
-                    updateSelectOrigen(objOrigen.codUbicacion);
-			
+			 let idClienteOrigen = document.getElementById("idClienteOrigen")
+			 idClienteOrigen.value=objOrigen.idCliente			
 			break;
 
 	}
@@ -360,6 +360,7 @@ txtCobrarPeso.addEventListener('change', (e)=>{
 	}	
 	
 })
+
 
 /**
  * FUNCION QUE ARMA EL COMBO DE PRECIO DISPONIBLE POR VOLUMEN
@@ -756,10 +757,16 @@ function blanquearDatosDetalle(){
 				document.getElementById("listaPrecioVol").value=""
 		document.getElementById("listaPrecioValor").value=""
 		document.getElementById("txtClienteOrigenSelected").value=""
+		document.getElementById("idClienteOrigen").value=""
 
 	
 }
+let limpiarClienteOrigen = document.getElementById("limpiarClienteOrigen")
+limpiarClienteOrigen.addEventListener("click", ()=>{
 
+document.getElementById("txtClienteOrigenSelected").value=""
+document.getElementById("idClienteOrigen").value=""
+})
 const accederAcamposParaGuardar = () => {
 
 	let txtCantidad = document.getElementById("txtCantidad").value
@@ -784,6 +791,10 @@ const accederAcamposParaGuardar = () => {
 	let txtPrecioFormula = document.getElementById("txtCobrarFormula").value
 	let txtMontoCadete = document.getElementById("txtPrecioCadete").value;
 	let txtClienteOrigenSelected = document.getElementById("txtClienteOrigenSelected").value
+	let idClienteOrigen = document.getElementById("idClienteOrigen").value
+	
+	
+
 	//	let carro = {
 	// "color": "rojo",
 	// "typo": "cabrio",
@@ -830,7 +841,8 @@ const accederAcamposParaGuardar = () => {
 		"esFormula": txtDesdeFormula,
 		"precioformula": txtPrecioFormula ,
 		"montoCadete" : txtMontoCadete,
-		"txtClienteOrigenSelected":txtClienteOrigenSelected
+		"txtClienteOrigenSelected":txtClienteOrigenSelected,
+		"idClienteOrigen":idClienteOrigen,
 		
 	}
 	memorias.push(memoria);
@@ -1238,7 +1250,8 @@ const reemplazarEnMemoriaService = () =>{
   	let txtPrecioCadete = document.getElementById("txtPrecioCadete")
   	
   	let chkesFragil = document.getElementById("txtEsFragil").checked ? 1 : 0;
-  	
+  	let idClienteOrigen = document.getElementById("idClienteOrigen")
+  	let txtClienteOrigenSelected = document.getElementById("txtClienteOrigenSelected")
   	let i=auxPosArray;
  	
    	
@@ -1279,7 +1292,8 @@ const reemplazarEnMemoriaService = () =>{
 		memorias[i].preciomanual = selectCobrarManual.value;
 		memorias[i].precioformula = selectCobrarFormula.value
 		memorias[i].esFragil= chkesFragil	
-		
+		memorias[i].txtClienteOrigenSelected = txtClienteOrigenSelected.value
+		memorias[i].idClienteOrigen = idClienteOrigen.value
    
    	
    	
@@ -1436,7 +1450,7 @@ function asignarValoresDeMemoria(i){
   	let txtDescripcionEnvio = document.getElementById("txtDescripcionEnvio");
   	let txtEsFragil = document.getElementById("txtEsFragil");
   	  	let txtEsFormula = document.getElementById("txtDesdeFormula");
-
+  	  	
   	let txtVolumen = document.getElementById("txtVolumen");
   	let txtAlto = document.getElementById("txtAlto");
   	let txtAncho = document.getElementById("txtAncho");
@@ -1466,6 +1480,8 @@ function asignarValoresDeMemoria(i){
   	let txtPrecioCadete = document.getElementById("txtPrecioCadete")
   	let txtClienteOrigenSelected = document.getElementById("txtClienteOrigenSelected")
  	auxPosArray=i;
+ 	
+ 	let idClienteOrigen = document.getElementById("idClienteOrigen")
    	
    	//Aqui deberia cargar los valores actuales que tiene.
    	let optionElementPeso = document.createElement('option');
@@ -1486,6 +1502,14 @@ function asignarValoresDeMemoria(i){
 //   	
 
   let optionExists = Array.from(txtFormulasTraidasFetch.options).some(option => option.value === memorias[i].precioformula);
+  
+  limpiarClienteOrigen.addEventListener("click", ()=>{
+
+document.getElementById("txtClienteOrigenSelected").value=""
+document.getElementById("idClienteOrigen").value=""
+memorias[i].idClienteOrigen=""
+memorias[i].txtClienteOrigenSelected=""
+})
 
     if (optionExists) {
         let optionElementForm = document.createElement('option');
@@ -1523,6 +1547,7 @@ function asignarValoresDeMemoria(i){
   	txtVolumen.value = memorias[i].volumen;
   	txtVDeclarado.value = memorias[i].valorDeclarado;
   	txtClienteOrigenSelected.value=memorias[i].txtClienteOrigenSelected
+  	idClienteOrigen.value=memorias[i].idClienteOrigen
   	
   	idListaSeleccionada = memorias[i].idListaPrecio;
   	
@@ -1572,7 +1597,8 @@ function asignarValoresDeMemoria(i){
 	  txtMontoIva.value=memorias[i].montoIva;
 	  txtTotal.value = memorias[i].total;
   	txtPrecioCadete.value=memorias[i].montoCadete
-
+  	
+  	
   	
 }
 

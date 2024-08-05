@@ -1,37 +1,51 @@
-<div class="modal fade" id="modalServicioDetalle" tabindex="-1" aria-hidden="true" aria-labelledby="modalFichaListaPrecioTitle">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="modalFichaListaPrecioTitle">Servicio Detalle</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
+<div class="modal fade" id="modalServicioDetalle" tabindex="-1"
+	aria-hidden="true" aria-labelledby="modalFichaListaPrecioTitle">
+	<div class="modal-dialog modal-dialog-centered modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="modalFichaListaPrecioTitle">Servicio
+					Detalle</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"
+					aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
 				<form id="frmFichaListaPrecioDet" method="post">
 
 					<input type="hidden" name="tipoAbmModalDetalleServ"
 						id="tipoAbmModalDetalleServ" /> <input type="hidden"
 						name="posArray" id="posArray" />
 						
-																	<div class="row">
-						
-						
-						
-						
-						<div class="col-md-10">
+						 <input type="hidden"
+						name="idClienteOrigen" id=idClienteOrigen />
+
+					<div class="row">
+
+
+
+
+						<div class="col-md-9">
 							<label for="txtDescripcionEnvio" class="form-label">Cliente:
-								</label> <input id="txtClienteOrigenSelected" name="txtClienteOrigenSelected"
-								type="text" class="form-control" required />
+							</label> <input id="txtClienteOrigenSelected"
+								name="txtClienteOrigenSelected" type="text" class="form-control"
+								required />
 						</div>
-						
-						<div class="col-md-2">
-							<button style="margin-top: 30px;" class=" btn btn-primary" data-bs-toggle="modal"
-					id="clienteorigen" data-bs-placement="top"
-					data-bs-target="#modalSelectCliente"
-					onclick="BuscarClienteServicio(this)">Origen</button>
+
+						<div class="col-md-3" style="margin-top: 30px;">
+							<button class=" btn btn-primary"
+								data-bs-toggle="modal" id="clienteorigen"
+								data-bs-placement="top" data-bs-target="#modalSelectCliente"
+								onclick="BuscarClienteServicio(this)">Origen</button>
+								<button style="margin-left: 10px;" id="limpiarClienteOrigen" class="btn btn-primary">
+								<i class='bx bx-trash'></i>
+							</button>
 
 						</div>
-												</div>
-						
+
+
+							
+
+					</div>
+
 					<div class="row">
 						<div class="col-md-12">
 							<label for="txtDescripcionEnvio" class="form-label">Descripcion
@@ -128,8 +142,8 @@
 							</div>
 							<div class="input-group mb-3">
 
-								 <select
-									id="txtCobrarPeso" name="txtCobrarPeso" class="form-select">
+								<select id="txtCobrarPeso" name="txtCobrarPeso"
+									class="form-select">
 								</select> <br>
 								<p class="text-primary"
 									style="display: block ruby; font-size: 13px;"
@@ -150,8 +164,8 @@
 
 							<div class="input-group mb-3">
 
-								<select
-									id="txtCobrarVol" name="txtCobrarVol" class="form-select">
+								<select id="txtCobrarVol" name="txtCobrarVol"
+									class="form-select">
 								</select> <br>
 								<p class="text-primary"
 									style="display: block ruby; font-size: 13px;"
@@ -175,8 +189,8 @@
 
 							<div class="input-group mb-3">
 
-								<select
-									id="txtCobrarValor" name="txtCobrarValor" class="form-select">
+								<select id="txtCobrarValor" name="txtCobrarValor"
+									class="form-select">
 								</select> <br>
 								<p class="text-primary"
 									style="display: block ruby; font-size: 13px;"
@@ -218,8 +232,7 @@
 							</div>
 							<div class="input-group mb-3">
 
-								<input
-									id="txtCobrarFormula" name="txtCobrarFormula" disabled
+								<input id="txtCobrarFormula" name="txtCobrarFormula" disabled
 									class="form-control" style="background-color: silver;">
 
 								<br>
@@ -231,15 +244,13 @@
 						<div class="col-md-2">
 							<div class="d-flex">
 								<label for="txtPrecioCadete" class="form-label">Cadeteria</label>
-								
+
 							</div>
 							<div class="input-group mb-3">
 
-								<input
-									type="number" id="txtPrecioCadete" name="txtPrecioCadete" value="0"
-									class="form-control" style="background-color: lightgrey;">
-
-								<br>
+								<input type="number" id="txtPrecioCadete" name="txtPrecioCadete"
+									value="0" class="form-control"
+									style="background-color: lightgrey;"> <br>
 								<p class="text-primary"
 									style="display: block ruby; font-size: 13px;"
 									id="descripcionListaFormula"></p>
@@ -312,9 +323,9 @@
 				</form>
 
 			</div>
-          
-        </div>
-    </div>
+
+		</div>
+	</div>
 </div>
 
 
