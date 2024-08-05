@@ -45,6 +45,12 @@ public class ServicioDet implements Serializable {
 	private String tipocadete;
 	private Double precioFormula;
 	private String idListaFormula;
+	private String idClienteRemite;
+	private String nombreClienteRemite;
+	private String idGrupo;
+	private Boolean principalengrupo;
+	private Double montoembalaje;
+	private String nroComprobante;
 	
 
 	public ServicioDet() {
@@ -58,7 +64,8 @@ public class ServicioDet implements Serializable {
 			Empresa empresa, String idListaPeso, String idListaVol, String idListaValor, Double precioPeso,
 			Double precioVol, Double precioValor, Integer cantbultos, Double preciomanual, Double porcentajeiva,
 			Double montoiva, Integer esFragil, Double montoCadete, String tipocadete, Double precioFormula,
-			String idListaFormula) {
+			String idListaFormula, String idClienteRemite, String nombreClienteRemite, String idGrupo,
+			Boolean principalengrupo, Double montoembalaje, String nroComprobante) {
 		this.idServDet = idServDet;
 		this.idServicio = idServicio;
 		this.lineaDetalle = lineaDetalle;
@@ -96,6 +103,17 @@ public class ServicioDet implements Serializable {
 		this.tipocadete = tipocadete;
 		this.precioFormula = precioFormula;
 		this.idListaFormula = idListaFormula;
+		this.idClienteRemite = idClienteRemite;
+		this.nombreClienteRemite = nombreClienteRemite;
+		this.idGrupo = idGrupo;
+		this.principalengrupo = principalengrupo;
+		this.montoembalaje = montoembalaje;
+		this.nroComprobante = nroComprobante;
+	}
+
+
+	public ServicioDet(String idServDet) {
+		this.idServDet = idServDet;
 	}
 
 
@@ -106,7 +124,8 @@ public class ServicioDet implements Serializable {
 			Empresa empresa, String idListaPeso, String idListaVol, String idListaValor, Double precioPeso,
 			Double precioVol, Double precioValor, Integer cantbultos, Double preciomanual, Double porcentajeiva,
 			Double montoiva, Integer esFragil, Double montoCadete, String tipocadete, Double precioFormula,
-			String idListaFormula) {
+			String idListaFormula, String idClienteRemite, String nombreClienteRemite, String idGrupo,
+			Boolean principalengrupo, Double montoembalaje, String nroComprobante) {
 		this.idServicio = idServicio;
 		this.lineaDetalle = lineaDetalle;
 		this.cantidad = cantidad;
@@ -143,11 +162,12 @@ public class ServicioDet implements Serializable {
 		this.tipocadete = tipocadete;
 		this.precioFormula = precioFormula;
 		this.idListaFormula = idListaFormula;
-	}
-
-
-	public ServicioDet(String idServDet) {
-		this.idServDet = idServDet;
+		this.idClienteRemite = idClienteRemite;
+		this.nombreClienteRemite = nombreClienteRemite;
+		this.idGrupo = idGrupo;
+		this.principalengrupo = principalengrupo;
+		this.montoembalaje = montoembalaje;
+		this.nroComprobante = nroComprobante;
 	}
 
 
@@ -481,12 +501,12 @@ public class ServicioDet implements Serializable {
 	}
 
 
-	public Double getmontoCadete() {
+	public Double getMontoCadete() {
 		return montoCadete;
 	}
 
 
-	public void setmontoCadete(Double montoCadete) {
+	public void setMontoCadete(Double montoCadete) {
 		this.montoCadete = montoCadete;
 	}
 
@@ -521,13 +541,74 @@ public class ServicioDet implements Serializable {
 	}
 
 
+	public String getIdClienteRemite() {
+		return idClienteRemite;
+	}
+
+
+	public void setIdClienteRemite(String idClienteRemite) {
+		this.idClienteRemite = idClienteRemite;
+	}
+
+
+	public String getNombreClienteRemite() {
+		return nombreClienteRemite;
+	}
+
+
+	public void setNombreClienteRemite(String nombreClienteRemite) {
+		this.nombreClienteRemite = nombreClienteRemite;
+	}
+
+
+	public String getIdGrupo() {
+		return idGrupo;
+	}
+
+
+	public void setIdGrupo(String idGrupo) {
+		this.idGrupo = idGrupo;
+	}
+
+
+	public Boolean getPrincipalengrupo() {
+		return principalengrupo;
+	}
+
+
+	public void setPrincipalengrupo(Boolean principalengrupo) {
+		this.principalengrupo = principalengrupo;
+	}
+
+
+	public Double getMontoembalaje() {
+		return montoembalaje;
+	}
+
+
+	public void setMontoembalaje(Double montoembalaje) {
+		this.montoembalaje = montoembalaje;
+	}
+
+
+	public String getNroComprobante() {
+		return nroComprobante;
+	}
+
+
+	public void setNroComprobante(String nroComprobante) {
+		this.nroComprobante = nroComprobante;
+	}
+
+
 	@Override
 	public int hashCode() {
-		return Objects.hash(alto, ancho, cantbultos, cantidad, descripcionenvio, empresa, esFragil, idListaFormula,
-				idListaPeso, idListaPrecio, idListaValor, idListaVol, idServDet, idServicio, largo, lineaDetalle,
-				montoDescuento, montoSeguro, montoTotal, montoCadete, montoiva, peso, porcentajeDto, porcentajeSeguro,
-				porcentajeiva, precioEnvio, precioFormula, precioPeso, precioValor, precioVol, preciomanual, referencia,
-				seCobro, seDespacho, tipocadete, valorDeclarado, volumen);
+		return Objects.hash(alto, ancho, cantbultos, cantidad, descripcionenvio, empresa, esFragil, idClienteRemite,
+				idGrupo, idListaFormula, idListaPeso, idListaPrecio, idListaValor, idListaVol, idServDet, idServicio,
+				largo, lineaDetalle, montoCadete, montoDescuento, montoSeguro, montoTotal, montoembalaje, montoiva,
+				nombreClienteRemite, nroComprobante, peso, porcentajeDto, porcentajeSeguro, porcentajeiva, precioEnvio,
+				precioFormula, precioPeso, precioValor, precioVol, preciomanual, principalengrupo, referencia, seCobro,
+				seDespacho, tipocadete, valorDeclarado, volumen);
 	}
 
 
@@ -543,23 +624,28 @@ public class ServicioDet implements Serializable {
 		return Objects.equals(alto, other.alto) && Objects.equals(ancho, other.ancho)
 				&& Objects.equals(cantbultos, other.cantbultos) && Objects.equals(cantidad, other.cantidad)
 				&& Objects.equals(descripcionenvio, other.descripcionenvio) && Objects.equals(empresa, other.empresa)
-				&& Objects.equals(esFragil, other.esFragil) && Objects.equals(idListaFormula, other.idListaFormula)
+				&& Objects.equals(esFragil, other.esFragil) && Objects.equals(idClienteRemite, other.idClienteRemite)
+				&& Objects.equals(idGrupo, other.idGrupo) && Objects.equals(idListaFormula, other.idListaFormula)
 				&& Objects.equals(idListaPeso, other.idListaPeso) && Objects.equals(idListaPrecio, other.idListaPrecio)
 				&& Objects.equals(idListaValor, other.idListaValor) && Objects.equals(idListaVol, other.idListaVol)
 				&& Objects.equals(idServDet, other.idServDet) && Objects.equals(idServicio, other.idServicio)
 				&& Objects.equals(largo, other.largo) && Objects.equals(lineaDetalle, other.lineaDetalle)
+				&& Objects.equals(montoCadete, other.montoCadete)
 				&& Objects.equals(montoDescuento, other.montoDescuento)
 				&& Objects.equals(montoSeguro, other.montoSeguro) && Objects.equals(montoTotal, other.montoTotal)
-				&& Objects.equals(montoCadete, other.montoCadete) && Objects.equals(montoiva, other.montoiva)
-				&& Objects.equals(peso, other.peso) && Objects.equals(porcentajeDto, other.porcentajeDto)
+				&& Objects.equals(montoembalaje, other.montoembalaje) && Objects.equals(montoiva, other.montoiva)
+				&& Objects.equals(nombreClienteRemite, other.nombreClienteRemite)
+				&& Objects.equals(nroComprobante, other.nroComprobante) && Objects.equals(peso, other.peso)
+				&& Objects.equals(porcentajeDto, other.porcentajeDto)
 				&& Objects.equals(porcentajeSeguro, other.porcentajeSeguro)
 				&& Objects.equals(porcentajeiva, other.porcentajeiva) && Objects.equals(precioEnvio, other.precioEnvio)
 				&& Objects.equals(precioFormula, other.precioFormula) && Objects.equals(precioPeso, other.precioPeso)
 				&& Objects.equals(precioValor, other.precioValor) && Objects.equals(precioVol, other.precioVol)
-				&& Objects.equals(preciomanual, other.preciomanual) && Objects.equals(referencia, other.referencia)
-				&& Objects.equals(seCobro, other.seCobro) && Objects.equals(seDespacho, other.seDespacho)
-				&& Objects.equals(tipocadete, other.tipocadete) && Objects.equals(valorDeclarado, other.valorDeclarado)
-				&& Objects.equals(volumen, other.volumen);
+				&& Objects.equals(preciomanual, other.preciomanual)
+				&& Objects.equals(principalengrupo, other.principalengrupo)
+				&& Objects.equals(referencia, other.referencia) && Objects.equals(seCobro, other.seCobro)
+				&& Objects.equals(seDespacho, other.seDespacho) && Objects.equals(tipocadete, other.tipocadete)
+				&& Objects.equals(valorDeclarado, other.valorDeclarado) && Objects.equals(volumen, other.volumen);
 	}
 
 
@@ -576,10 +662,12 @@ public class ServicioDet implements Serializable {
 				+ ", precioPeso=" + precioPeso + ", precioVol=" + precioVol + ", precioValor=" + precioValor
 				+ ", cantbultos=" + cantbultos + ", preciomanual=" + preciomanual + ", porcentajeiva=" + porcentajeiva
 				+ ", montoiva=" + montoiva + ", esFragil=" + esFragil + ", montoCadete=" + montoCadete + ", tipocadete="
-				+ tipocadete + ", precioFormula=" + precioFormula + ", idListaFormula=" + idListaFormula + "]";
+				+ tipocadete + ", precioFormula=" + precioFormula + ", idListaFormula=" + idListaFormula
+				+ ", idClienteRemite=" + idClienteRemite + ", nombreClienteRemite=" + nombreClienteRemite + ", idGrupo="
+				+ idGrupo + ", principalengrupo=" + principalengrupo + ", montoembalaje=" + montoembalaje
+				+ ", nroComprobante=" + nroComprobante + "]";
 	}
 
-	
 
 	
 	
