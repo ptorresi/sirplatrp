@@ -45,6 +45,10 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 	private static final String BY_ID = Colecciones.servicioDet.ID + " = ? ";
 	private static final String BY_IDSERVICIO = Colecciones.servicioDet.IDSERVICIO + " = ? ";
 	private static final String BY_IDEMPRESA = Colecciones.servicioDet.IDEMPRESA + " = ? ";
+	private static final String BY_IDGRUPO = Colecciones.servicioDet.ID_GRUPO + " = ? ";
+	private static final String BY_ESPRINCIPAL = Colecciones.servicioDet.ES_PRINCIPAL + " = 1 ";
+	private static final String BY_IDORIGEN = Colecciones.servicioDet.ID_ORIGEN + " = ? ";
+	private static final String BY_NROCOMPROBANTE = Colecciones.servicioDet.NRO_COMPROBANTE + " = ? ";
 	
 	private static final String SQL_SE_ENTREGO = "UPDATE " + Colecciones.servicioDet.NOMBRE_TABLA 
 			+ " SET " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.SEDESPACHO + " = ? "
@@ -90,10 +94,17 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 					+ Colecciones.servicioDet.MONTO_CADETERIA + " , "
 					+ Colecciones.servicioDet.TIPO_CADETERIA + " , "
 					+ Colecciones.servicioDet.PRECIO_POR_FORMULA + " , "
-					+ Colecciones.servicioDet.ID_LISTA_POR_FORMULA 
+					+ Colecciones.servicioDet.ID_LISTA_POR_FORMULA + " , "
+					+ Colecciones.servicioDet.ID_ORIGEN + " , "
+					+ Colecciones.servicioDet.ORIGEN + " , "
+					+ Colecciones.servicioDet.ID_GRUPO + " , "
+					+ Colecciones.servicioDet.ES_PRINCIPAL + " , "
+					+ Colecciones.servicioDet.MONTOEMBALAJE + " , "
+					+ Colecciones.servicioDet.NRO_COMPROBANTE
 					+ " ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, "
 					+ "?, ?, ?, ?, ?, ?, ?, ?, ?, ?,"
-					+ " ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )";
+					+ " ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, "
+					+ " ?, ?, ?, ?, ?, ?)";
 
 	private static final String SQL_UPDATE = 
 		    "UPDATE " + Colecciones.servicioDet.NOMBRE_TABLA + 
@@ -134,6 +145,12 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 			Colecciones.servicioDet.TIPO_CADETERIA + " = ?, " +
 		    Colecciones.servicioDet.PRECIO_POR_FORMULA + " = ?," +
 			Colecciones.servicioDet.ID_LISTA_POR_FORMULA + " = ? " +
+			Colecciones.servicioDet.ID_ORIGEN + " = ? , " +
+			Colecciones.servicioDet.ORIGEN + " = ? , " + 
+			Colecciones.servicioDet.ID_GRUPO + " = ? , " +
+			Colecciones.servicioDet.ES_PRINCIPAL + " = ? , " +
+			Colecciones.servicioDet.MONTOEMBALAJE + " = ?, " + 
+			Colecciones.servicioDet.NRO_COMPROBANTE + " = ? " +
 		    "WHERE " + Colecciones.servicioDet.ID + " = ?";
 
 	private static final String SQL_DELETE = 
@@ -191,10 +208,17 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		ps.setDouble(31, servicioDet.getPorcentajeiva());
 		ps.setDouble(32, servicioDet.getPreciomanual());
 		ps.setInt(33, servicioDet.getEsFragil());
-		ps.setDouble(34, servicioDet.getmontoCadete());
+		ps.setDouble(34, servicioDet.getMontoCadete());
 		ps.setString(35, servicioDet.getTipocadete());
 		ps.setDouble(36, servicioDet.getPrecioFormula());
 		ps.setString(37, servicioDet.getIdListaFormula());
+		ps.setString(38, servicioDet.getIdClienteRemite());
+		ps.setString(39, servicioDet.getNombreClienteRemite());
+		ps.setString(40, servicioDet.getIdGrupo());
+		ps.setInt(41, servicioDet.getPrincipalengrupo()==true?1:0);
+		ps.setDouble(42, servicioDet.getMontoembalaje());
+		ps.setString(43, servicioDet.getNroComprobante());
+		
 		registrosAfectados = ps.executeUpdate();
 		
 		if(registrosAfectados>0) {
@@ -297,11 +321,17 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		ps.setDouble(30, servicioDet.getPorcentajeiva());
 		ps.setDouble(31, servicioDet.getMontoiva());
 		ps.setInt(32, servicioDet.getEsFragil());
-		ps.setDouble(33, servicioDet.getmontoCadete());
+		ps.setDouble(33, servicioDet.getMontoCadete());
 		ps.setString(34, servicioDet.getTipocadete());
 		ps.setDouble(35, servicioDet.getPrecioFormula());
 		ps.setString(36, servicioDet.getIdListaFormula());
-		ps.setString(37, servicioDet.getIdServDet());
+		ps.setString(37, servicioDet.getIdClienteRemite());
+		ps.setString(38, servicioDet.getNombreClienteRemite());
+		ps.setString(39, servicioDet.getIdGrupo());
+		ps.setInt(40, servicioDet.getPrincipalengrupo()==true?1:0);
+		ps.setDouble(41, servicioDet.getMontoembalaje());
+		ps.setString(42, servicioDet.getNroComprobante());
+		ps.setString(43, servicioDet.getIdServDet());
 		
 		registrosAfectados = ps.executeUpdate();
 		
@@ -446,12 +476,132 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 			}
 		}
 	
-//		
-//		log.debug("Se genero la lista de choferes " + listaChoferes);
+
 		
 		return listaServicioDet;
 	}
 
+	
+	/**
+	 * Funcion que trae los datos del registro principal de un grupo
+	 * @param idGrupo
+	 * @param usuario
+	 * @return
+	 */
+	public ServicioDet CargarClaseDePrincipalDeGrupo(String idGrupo, Usuario usuario){
+		ServicioDet servicioDet = null;
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		
+		try {
+			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			ps=cnn.prepareStatement(SQL_BASE + " WHERE "  + BY_IDGRUPO + " AND " + BY_ESPRINCIPAL );
+			ps.setString(1, idGrupo);
+			rs=ps.executeQuery();
+			
+			while(rs.next()) {
+				CargarDatos(servicioDet, rs, usuario);
+			}
+			
+			
+			
+		} catch (SQLException e) {
+			log.error("Error al intentar cargar la clase del detalle principal de un grupo");
+			servicioDet = null;
+		} finally {
+			Conex.close(rs);
+			Conex.close(ps);
+			if(connTrans==null) {
+				Conex.close(cnn);
+			}
+		}
+		return servicioDet;
+	}
+	
+	
+	/**
+	 * Funcion que retorno una lista de Detalles con los detalles que tienen un mismo idGrupo
+	 * @param idGrupo - Id grupo utilizado para pasar presupuestos a todos juntos
+	 * @param usuario
+	 * @return
+	 */
+	public List<ServicioDet> ListarPorGrupo(String idGrupo, Usuario usuario){
+		List<ServicioDet> detalles = new ArrayList<ServicioDet>();
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		ServicioDet detalle = null;
+		
+		try {
+			cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
+			ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_IDGRUPO);
+			ps.setString(1, idGrupo);
+			rs = ps.executeQuery();
+			log.info("Se ejecuta la carga del detalle del servicio por id grupo");
+			
+			while(rs.next()) {
+				detalle = new ServicioDet();
+	            CargarDatos(detalle, rs, usuario);
+	            detalles.add(detalle);
+			}
+			
+		} catch (SQLException e) {
+			log.error("Error al generar la lista de detalles del servicio por id grupo - " + e.getMessage() + e.getCause());
+		    detalles = null;
+		} finally {
+	        Conex.close(rs);
+	        Conex.close(ps);
+	        if (connTrans == null) {
+	            Conex.close(cnn);
+	        }
+		
+		}
+		return detalles;
+	}
+	
+	/**
+	 * Funcion que retorna una lista de detalles por nro de comprobante
+	 * @param nroComprobante
+	 * @param usuario
+	 * @return
+	 */
+	public List<ServicioDet> ListarPorComprobante(String nroComprobante, Usuario usuario){
+		List<ServicioDet> detalles = new ArrayList<ServicioDet>();
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		ServicioDet detalle = null;
+		
+		try {
+			cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
+			ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_NROCOMPROBANTE + " AND " + BY_IDEMPRESA);
+			ps.setString(1, nroComprobante);
+			ps.setString(2, usuario.getEmpresa().getIdEmpresa());
+			rs = ps.executeQuery();
+			log.info("Se ejecuta la carga del detalle del servicio por comprobante");
+			
+			while(rs.next()) {
+				detalle = new ServicioDet();
+	            CargarDatos(detalle, rs, usuario);
+	            detalles.add(detalle);
+			}
+			
+		} catch (SQLException e) {
+			log.error("Error al generar la lista de detalles del servicio por comprobante - " + e.getMessage() + e.getCause());
+		    detalles = null;
+		} finally {
+	        Conex.close(rs);
+	        Conex.close(ps);
+	        if (connTrans == null) {
+	            Conex.close(cnn);
+	        }
+		
+		}
+		return detalles;
+	}
+	
+	
 	public List<ServicioDet> ListarPorServicio(BeanServicio servicio, Usuario usuario) {
 	    List<ServicioDet> listaServicioDet = new ArrayList<>();
 	    Connection cnn = null;
@@ -464,14 +614,10 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 	        ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_IDSERVICIO);
 	        ps.setString(1, servicio.getIdServicio());
 	        rs = ps.executeQuery();
-	        log.debug("Datos del ResultSet:");
+	        log.info("Datos del ResultSet:");
 
 	        while (rs.next()) {
-	        	 log.debug("ID: " + rs.getString(Colecciones.servicioDet.ID));
-	             log.debug("ID Servicio: " + rs.getString(Colecciones.servicioDet.IDSERVICIO));
-	             log.debug("Linea Detalle: " + rs.getString(Colecciones.servicioDet.LINEADETALLE));
-	            
-	            servicioDet = new ServicioDet();
+	        	 servicioDet = new ServicioDet();
 	            CargarDatos(servicioDet, rs, usuario);
 	            listaServicioDet.add(servicioDet);
 	        }
@@ -573,10 +719,16 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		sd.setPorcentajeiva(rs.getDouble(Colecciones.servicioDet.PORCENTAJEIVA));
 		sd.setPreciomanual(rs.getDouble(Colecciones.servicioDet.MONTOMANUAL));
 		sd.setEsFragil(rs.getInt(Colecciones.servicioDet.ES_FRAGIL));
-		sd.setmontoCadete(rs.getDouble(Colecciones.servicioDet.MONTO_CADETERIA));
+		sd.setMontoCadete(rs.getDouble(Colecciones.servicioDet.MONTO_CADETERIA));
 		sd.setTipocadete(rs.getString(Colecciones.servicioDet.TIPO_CADETERIA));
 		sd.setPrecioFormula(rs.getDouble(Colecciones.servicioDet.PRECIO_POR_FORMULA));
 		sd.setIdListaFormula(rs.getString(Colecciones.servicioDet.ID_LISTA_POR_FORMULA));
+		sd.setIdClienteRemite(rs.getString(Colecciones.servicioDet.ID_ORIGEN));
+		sd.setNombreClienteRemite(rs.getString(Colecciones.servicioDet.ORIGEN));
+		sd.setIdGrupo(rs.getString(Colecciones.servicioDet.ID_GRUPO));
+		sd.setPrincipalengrupo(rs.getInt(Colecciones.servicioDet.ES_PRINCIPAL)==1?true:false);
+		sd.setMontoembalaje(rs.getDouble(Colecciones.servicioDet.MONTOEMBALAJE));
+		sd.setNroComprobante(rs.getString(Colecciones.servicioDet.NRO_COMPROBANTE));
 	}
 ///pruebo si sube este archivo
 }
