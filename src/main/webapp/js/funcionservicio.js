@@ -861,11 +861,25 @@ function armarListaDetallePedido(memo) {
 		nuevaFila.setAttribute("id", "miElemento_" + iX);
 
 		// Columna Orden
-		let nuevoOrden = document.createElement('td');
+	let nuevoOrden = document.createElement('td');
+		
 		let nuevoOrdenText = document.createTextNode(iX);
 		nuevoOrden.appendChild(nuevoOrdenText);
 		nuevoOrden.setAttribute("id", 'columna1_' + iX);
+
+		if (item.total === 0) {
+			let checkbox = document.createElement('input');
+			checkbox.setAttribute('type', 'checkbox');
+			checkbox.setAttribute('data-peso', item.peso);
+			checkbox.setAttribute('data-volumen', item.volumen);
+			checkbox.setAttribute('data-valor-declarado', item.valorDeclarado);
+			checkbox.addEventListener('change', () => sumarMagnitudes());
+			checkbox.style.marginLeft = "10px"; // Añadir espacio entre el número y el checkbox
+			nuevoOrden.appendChild(checkbox);
+		}
+
 		nuevaFila.appendChild(nuevoOrden);
+
 
 		// Columna IdServicioDet
 		let nuevoIdServicio = document.createElement("td");
@@ -936,18 +950,7 @@ function armarListaDetallePedido(memo) {
 		nuevaFila.appendChild(nuevoEsFragil);
 
 		// Columna con checkbox si el total es 0
-		if (item.total === 0) {
-			let checkboxCell = document.createElement('td');
-			let checkbox = document.createElement('input');
-			checkbox.setAttribute('type', 'checkbox');
-			checkbox.setAttribute('data-peso', item.peso);
-			checkbox.setAttribute('data-volumen', item.volumen);
-			checkbox.setAttribute('data-valor-declarado', item.valorDeclarado);
-			checkbox.addEventListener('change', () => sumarMagnitudes());
-			checkboxCell.appendChild(checkbox);
-			nuevaFila.appendChild(checkboxCell);
-		}
-
+		
 		// Botones de edición y eliminación
 		let botones = document.createElement("td");
 

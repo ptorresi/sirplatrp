@@ -272,7 +272,7 @@
 						</div>
 
 						<div class="col-md-4">
-							<label for="nrorecibo" class="form-label"> Nro recibo </label> <input
+							<label for="nrorecibo" class="form-label"> Nro comprobante </label> <input
 								id="nrorecibo" name="nrorecibo" type="text" class="form-control" />
 						</div>
 

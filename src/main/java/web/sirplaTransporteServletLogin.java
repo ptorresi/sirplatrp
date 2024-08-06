@@ -47,7 +47,7 @@ public class sirplaTransporteServletLogin extends HttpServlet {
 		
 		log.debug("Validando Usuarios");
 		
-		//Conex.inicializarPool();
+		Conex.inicializarPool();
 		
 		if (accion != null) {
 			if(accion.equals("validar")) {
