@@ -9,8 +9,12 @@ var contFilaServ=1
 var memorias = [];
 var montoParaCalculo = 0;
 var idListaSelectPeso;
+var idListaSelectPesoCheck;
+
 var idListaSelectValor;
+var idListaSelectValorCheck
 var idListaSelectVolumen;
+var idListaSelectVolumenCheck
 var idListaSelectFormula
 var datoIdListaVol = [];
 var mnuIdUser = document.getElementById('idUser').value;
@@ -25,13 +29,25 @@ var datoNombreListaPeso = [];
 var datoFechaListaPeso = [];
 var datoIdListaPeso = [];
 
+var datoNombreListaPesoCheck = [];
+var datoFechaListaPesoCheck = [];
+var datoIdListaPesoCheck = [];
+
 var datoNombreListaVol = [];
 var datoFechaListaVol = [];
 var datoIdListaVol = [];
 
+var datoNombreListaVolCheck = [];
+var datoFechaListaVolCheck = [];
+var datoIdListaVolCheck = [];
+
 var datoNombreListaVal = [];
 var datoFechaListaVal = [];
 var datoIdListaVal = [];
+
+var datoNombreListaValCheck = [];
+var datoFechaListaValCheck = [];
+var datoIdListaValCheck = [];
 
 var datoNombreListaFormula = []
 var datoFechaListaFormula = []
@@ -41,11 +57,23 @@ var datoIdListaFormula = []
 var txtCobrarPeso = document.getElementById("txtCobrarPeso");
 var txtCobrarVol = document.getElementById("txtCobrarVol")
 var txtCobrarValor = document.getElementById("txtCobrarValor")
+
+
+var txtCobrarPesoCheck = document.getElementById("txtCobrarPesoCheck");
+var txtCobrarVolCheck = document.getElementById("txtCobrarVolCheck")
+var txtCobrarValorCheck = document.getElementById("txtCobrarValorCheck")
+
+
 var txtCobrarFormula = document.getElementById("txtCobrarFormula")
 //Helper del combo lista Precio por Peso
 var descripcionListaPeso = document.getElementById("descripcionListaPeso");
 var descripcionListaPrecioValor = document.getElementById("listaPrecioValor")
 var descripcionListaPrecioVol = document.getElementById("listaPrecioVol")
+
+var descripcionListaPesoCheck = document.getElementById("descripcionListaPesoCheck");
+var descripcionListaPrecioValorCheck = document.getElementById("listaPrecioValorCheck")
+var descripcionListaPrecioVolCheck = document.getElementById("listaPrecioVolCheck")
+
 
 var valorSeFracciona=false;
 let seFracciona = document.getElementById("chkSeFracciona");
@@ -125,67 +153,77 @@ async function fetchUbicaciones() {
 updateSelectOrigen()
 updateSelectDestino()
 
-async function llamadaLPFormula(){
-        const checckbox = document.getElementById('txtDesdeFormula');
+async function llamadaLPFormula() {
+    const checckbox = document.getElementById('txtDesdeFormula');
+    const txtDesdeFormulaCheck = document.getElementById('txtDesdeFormulaCheck');
+    const txtFormulasTraidasFetch = document.getElementById('txtFormulasTraidasFetch');
+    const txtFormulasTraidasFetchCheck = document.getElementById('txtFormulasTraidasFetchCheck');
 
-        if (checckbox.checked) {
-	
-	let strCadena = '/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=LISTASPRECIOSFORMULA&usuario=' + mnuIdUser
-		let respuesta = await fetch(strCadena);
-		let rtaLista =  await respuesta.json(); 
-	
-	console.log(rtaLista)
-	
-  const selectElement = document.getElementById('txtFormulasTraidasFetch');
-            selectElement.innerHTML = '';
+    if (checckbox.checked || txtDesdeFormulaCheck.checked) {
+        let strCadena = '/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=LISTASPRECIOSFORMULA&usuario=' + mnuIdUser;
+        let respuesta = await fetch(strCadena);
+        let rtaLista = await respuesta.json();
 
-            // Procesar la respuesta JSON y agregar nuevas opciones al select
-            rtaLista.forEach((item, index) => {
-                const optionElement = document.createElement('option');
-                optionElement.textContent = item.nombreLista; 
-                optionElement.value = item.idListaPrecio; 
-                selectElement.appendChild(optionElement);
-                
-                datoNombreListaFormula.push(item.nombreLista);
-                datoFechaListaFormula.push(item.fechaCreacion);
-                 datoIdListaFormula.push(item.idListaPrecio);
-                 
-                 console.log(datoIdListaFormula)
-            });
+        console.log(rtaLista);
 
-            if (rtaLista.length === 0) {
-                const optionElementNull = document.createElement('option');
-                optionElementNull.textContent = 'No hay resultados';
-                optionElementNull.value = '';
-                idListaSelectFormula = ""
-                selectElement.appendChild(optionElementNull);
-            }else{
-	idListaSelectFormula = datoIdListaFormula[selectElement.selectedIndex]
-	console.log(idListaSelectFormula)
+        let selectElement;
+
+        if (txtDesdeFormulaCheck.checked) {
+            selectElement = txtFormulasTraidasFetchCheck;
+        } else {
+            selectElement = txtFormulasTraidasFetch;
+        }
+
+        selectElement.innerHTML = '';
+
+        // Procesar la respuesta JSON y agregar nuevas opciones al select
+        rtaLista.forEach((item) => {
+            const optionElement = document.createElement('option');
+            optionElement.textContent = item.nombreLista;
+            optionElement.value = item.idListaPrecio;
+            selectElement.appendChild(optionElement);
+
+            datoNombreListaFormula.push(item.nombreLista);
+            datoFechaListaFormula.push(item.fechaCreacion);
+            datoIdListaFormula.push(item.idListaPrecio);
+
+            console.log(datoIdListaFormula);
+        });
+
+        if (rtaLista.length === 0) {
+            const optionElementNull = document.createElement('option');
+            optionElementNull.textContent = 'No hay resultados';
+            optionElementNull.value = '';
+            idListaSelectFormula = "";
+            selectElement.appendChild(optionElementNull);
+        } else {
+            idListaSelectFormula = datoIdListaFormula[selectElement.selectedIndex];
+            console.log(idListaSelectFormula);
+        }
+    }
 }
 
-           
+let txtFormulasTraidasFetch = document.getElementById("txtFormulasTraidasFetch");
+let txtFormulasTraidasFetchCheck = document.getElementById("txtFormulasTraidasFetchCheck");
 
-	
-        } 
-        
-    }
-    
-    
-    let txtFormulasTraidasFetch = document.getElementById("txtFormulasTraidasFetch")
-    
-    txtFormulasTraidasFetch.addEventListener('change', (e)=>{
-	
-	idListaSelectFormula = datoIdListaFormula[txtFormulasTraidasFetch.selectedIndex]
-	
-		idListaSeleccionada=idListaSelectFormula;
+txtFormulasTraidasFetch.addEventListener('change', (e) => {
+    idListaSelectFormula = datoIdListaFormula[txtFormulasTraidasFetch.selectedIndex];
+    idListaSeleccionada = idListaSelectFormula;
 
-	//if (document.getElementById('checkPeso').checked) {
-						
-		//seleccionarPrecioParaCalculo(txtCobrarPeso,idListaSelectPeso,2);
-	//}	
-	
-})
+    //if (document.getElementById('checkPeso').checked) {
+    //  seleccionarPrecioParaCalculo(txtCobrarPeso, idListaSelectPeso, 2);
+    //}
+});
+
+txtFormulasTraidasFetchCheck.addEventListener('change', (e) => {
+    idListaSelectFormula = datoIdListaFormula[txtFormulasTraidasFetchCheck.selectedIndex];
+    idListaSeleccionada = idListaSelectFormula;
+
+    //if (document.getElementById('checkPeso').checked) {
+    //  seleccionarPrecioParaCalculo(txtCobrarPeso, idListaSelectPeso, 2);
+    //}
+});
+
 
 function BuscarClienteServicio(btn) {
 
@@ -362,6 +400,62 @@ txtCobrarPeso.addEventListener('change', (e)=>{
 })
 
 
+async function SeleccionarListaPrecioPesoCheck(idEmpresa, txtPeso, esFragil){
+	const optionElementNull = document.createElement('option');
+	let respuesta = await fetch('/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=PRECIOACTIVO&iEm=' + idEmpresa + '&val=' + txtPeso + '&mgn=2&frg=' + esFragil);
+
+	let data = await respuesta.json();
+	let i = 0;
+	txtCobrarPesoCheck.length = 0;
+	data.forEach(item => {
+		
+		const optionElement = document.createElement('option');
+		optionElement.textContent = item.precioTotal; // Establece el valor del option como el id
+		optionElement.value = i++;
+
+		datoNombreListaPesoCheck.push(item.nombreLista);
+		datoFechaListaPesoCheck.push(item.fechaCreacion);
+		datoIdListaPesoCheck.push(item.idLista);
+				
+		txtCobrarPesoCheck.appendChild(optionElement);
+	})
+	
+	
+	if(i==0){
+		optionElementNull.textContent=0;
+		optionElementNull.value=i++;
+		txtCobrarPesoCheck.appendChild(optionElementNull);
+		
+		idListaSelectPesoCheck = '';
+		escribirHelperListaPrecios(descripcionListaPesoCheck,txtCobrarPesoCheck,datoNombreListaPesoCheck,datoFechaListaPesoCheck);
+		
+	} else {
+		
+		idListaSelectPesoCheck = datoIdListaPesoCheck[txtCobrarPesoCheck.selectedIndex]
+		escribirHelperListaPrecios(descripcionListaPesoCheck,txtCobrarPesoCheck,datoNombreListaPesoCheck,datoFechaListaPesoCheck);
+		
+	}
+
+}
+
+
+
+/**
+ * CADE VEZ QUE EL COMBO DE PRECIO POR PESO CAMBIA
+ */
+txtCobrarPesoCheck.addEventListener('change', (e)=>{
+	
+	idListaSelectPesoCheck = datoIdListaPesoCheck[txtCobrarPesoCheck.selectedIndex]
+	escribirHelperListaPrecios(descripcionListaPesoCheck,txtCobrarPesoCheck,datoNombreListaPesoCheck,datoFechaListaPesoCheck);
+	
+	if (document.getElementById('checkPesoCheck').checked) {
+						
+		seleccionarPrecioParaCalculo(txtCobrarPesoCheck,idListaSelectPesoCheck,2);
+	}	
+	
+})
+
+
 /**
  * FUNCION QUE ARMA EL COMBO DE PRECIO DISPONIBLE POR VOLUMEN
  */
@@ -400,6 +494,50 @@ async function SaleccionarListaPrecioVolumen(idEmpresa, txtVolumen, esFragill){
 			
 			idListaSelectVolumen=datoIdListaVol[txtCobrarVol.selectedIndex]
 			escribirHelperListaPrecios(descripcionListaPrecioVol,txtCobrarVol,datoNombreListaVol,datoFechaListaVol);
+			
+		}
+	
+		
+})
+}
+
+
+
+async function SaleccionarListaPrecioVolumenCheck(idEmpresa, txtVolumen, esFragill){
+	let i = 0;
+	
+	const optionElementNull = document.createElement('option');
+	await fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=PRECIOACTIVO&iEm=" + idEmpresa + "&val=" + txtVolumen + "&mgn=1&frg=" + esFragill)
+		.then(response => response.json())
+		.then(data => {
+			txtCobrarVolCheck.length = 0;
+			data.forEach(item2 => {
+				const optionElement = document.createElement('option');
+				
+				optionElement.textContent = item2.precioTotal; // Establece el valor del option como el id
+				optionElement.value = i++;
+
+				datoNombreListaVolCheck.push(item2.nombreLista);
+				datoFechaListaVolCheck.push(item2.fechaCreacion);
+				datoIdListaVolCheck.push(item2.idLista)
+				
+				txtCobrarVolCheck.appendChild(optionElement);
+
+			}
+		)
+		
+		if(i==0){
+			optionElementNull.textContent=0;
+			optionElementNull.value=i++;
+			txtCobrarVolCheck.appendChild(optionElementNull);
+			
+			idListaSelectVolumenCheck = '';
+			escribirHelperListaPrecios(descripcionListaPrecioVolCheck,txtCobrarVolCheck,datoNombreListaVolCheck,datoFechaListaVolCheck);
+			
+		} else {
+			
+			idListaSelectVolumenCheck=datoIdListaVolCheck[txtCobrarVolCheck.selectedIndex]
+			escribirHelperListaPrecios(descripcionListaPrecioVolCheck,txtCobrarVolCheck,datoNombreListaVolCheck,datoFechaListaVolCheck);
 			
 		}
 	
@@ -480,6 +618,19 @@ txtCobrarVol.addEventListener('change', (e)=>{
 	
 })
 
+txtCobrarVolCheck.addEventListener('change', (e)=>{
+	
+	idListaSelectVolumenCheck=datoIdListaVolCheck[txtCobrarVolCheck.selectedIndex]
+	escribirHelperListaPrecios(descripcionListaPrecioVol,txtCobrarVolCheck,datoNombreListaVolCheck,datoFechaListaVolCheck);
+	
+	if (document.getElementById('checkVolumenCheck').checked) {
+						
+		seleccionarPrecioParaCalculo(txtCobrarVolCheck,idListaSelectVolumenCheck,1);
+
+	}	
+	
+})
+
 /**
  * FUNCION QUE ARMA EL COMBO DE PRECIO POR VALOR
  */
@@ -525,16 +676,58 @@ async function SeleccionarListaPrecioValor(idEmpresa,txtVDeclarado,esFragill){
 
 }
 
+
+async function SeleccionarListaPrecioValorCheck(idEmpresa,txtVDeclarado,esFragill){
+	
+	let i = 0;
+	const optionElementNull = document.createElement('option');
+	await fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=PRECIOACTIVO&iEm=" + idEmpresa + "&val=" + txtVDeclarado + "&mgn=3&frg=" + esFragill)
+		.then(response => response.json())
+		.then(data => {
+			txtCobrarValorCheck.length = 0;
+			data.forEach(item => {
+				const optionElement = document.createElement('option');
+				optionElement.textContent = item.precioTotal; // Establece el valor del option como el id
+				optionElement.value = i++;
+
+				datoNombreListaValCheck.push(item.nombreLista);
+				datoFechaListaValCheck.push(item.fechaCreacion);
+				datoIdListaValCheck.push(item.idLista)
+				
+				txtCobrarValorCheck.appendChild(optionElement);
+
+			})
+			
+			if(i==0){
+				optionElementNull.textContent=0;
+				optionElementNull.value=i++;
+				txtCobrarValorCheck.appendChild(optionElementNull);
+	
+				idListaSelectValorCheck = '';			
+				escribirHelperListaPrecios(descripcionListaPrecioValorCheck,txtCobrarValorCheck,datoNombreListaValCheck,datoFechaListaValCheck);
+	
+			} else {
+				
+				idListaSelectValorCheck=datoIdListaValCheck[txtCobrarValorCheck.selectedIndex];
+				escribirHelperListaPrecios(descripcionListaPrecioValorCheck,txtCobrarValorCheck,datoNombreListaValCheck,datoFechaListaValCheck);
+				
+			}
+			
+			
+	})
+
+}
+
 /**
  * CADA VEZ QUE CAMBIA EL COMBO DE PRECIO DISPONIBLE POR VALOR
  */
-txtCobrarValor.addEventListener('change', (e)=>{
-	idListaSelectValor=datoIdListaVal[txtCobrarValor.selectedIndex];
-	escribirHelperListaPrecios(descripcionListaPrecioValor,txtCobrarValor,datoNombreListaVal,datoFechaListaVal);
+txtCobrarValorCheck.addEventListener('change', (e)=>{
+	idListaSelectValorCheck=datoIdListaValCheck[txtCobrarValorCheck.selectedIndex];
+	escribirHelperListaPrecios(descripcionListaPrecioValorCheck,txtCobrarValorCheck,datoNombreListaValCheck,datoFechaListaValCheck);
 	
-	if (document.getElementById('checkVolumen').checked) {
+	if (document.getElementById('checkVolumenCheck').checked) {
 						 - 
-		seleccionarPrecioParaCalculo(txtCobrarValor,idListaSelectValor, 3)
+		seleccionarPrecioParaCalculo(txtCobrarValor,idListaSelectValorCheck, 3)
 	}
 })
 
@@ -627,6 +820,86 @@ const calcPrecio = async () => {
 	
 }
 
+
+const calcPrecioCheck = async () => {
+	let usaFormula = document.getElementById("txtDesdeFormulaCheck");
+	let txtVolumen = document.getElementById("txtVolumenCheck").value
+	let txtVDeclarado = document.getElementById("txtVDeclaradoCheck").value;
+	let txtPeso = document.getElementById("txtPesoCheck").value;
+	let txtCobrarFormula = document.getElementById("txtCobrarFormulaCheck");
+	let codUbicDest = document.getElementById("codUbicacionDest").textContent; 
+	let codUbicOr =  document.getElementById("codUbicacionOr").textContent;
+	
+	txtVolumen.value = txtAlto * txtAncho * txtLargo
+	
+	if(usaFormula.checked){ 
+		//FORMULAPRECIO - 
+ 		let idFormula = document.getElementById("txtFormulasTraidasFetchCheck").value;
+ 		
+		let jsonDato = {};
+	
+  		jsonDato.idListaPrecio=idFormula,
+  		jsonDato.peso= txtPeso,
+  		jsonDato.volumen= txtVolumen.value,
+  		jsonDato.valor= txtVDeclarado,
+  		jsonDato.codigoRecorrido =  codUbicDest + codUbicOr
+  		
+  		if (!jsonDato.codigoRecorrido) {
+            jsonDato.codigoRecorrido = document.getElementById("codigoRecorrido").textContent; // Asignar valor desde otro elemento HTML
+        }
+		
+		let cadena = "/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=FORMULAPRECIO&usuario=" + mnuIdUser
+		
+		fetch(cadena, {
+    method: 'POST',
+    headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(jsonDato)
+})
+.then((response) => response.json())
+.then((dato) => {
+    txtCobrarFormula.value = dato;
+})
+.catch(() => {
+    // Muestra un SweetAlert en caso de error
+    Swal.fire({
+        icon: 'error',
+        title: 'Datos incorrectos',
+        text: 'Con estos codigos de ubicacion no se puede hacer la formula',
+    });
+});
+
+	}
+		let esFragill = document.getElementById("txtEsFragilCheck").checked ? 1 : 0;
+		//es fragil es checkbox, osea que habria q hacer un .checked o algo asi?
+		//Para peso
+		
+	
+		//Para Volumen
+	
+	
+		//Para Valor Declarado
+	
+		txtCobrarValorCheck.value = txtVDeclarado
+		txtCobrarPesoCheck.value = txtPeso
+		txtCobrarVolCheck.value = txtVolumen
+		
+	
+	//	let uno = 1  //Volumen
+	//	let dos = 2 //peso
+	//	let tres = 3 //valor
+	
+
+		
+		
+		SeleccionarListaPrecioPesoCheck(idEmpresa,txtPeso, esFragill)		
+		
+				SaleccionarListaPrecioVolumenCheck(idEmpresa,txtVolumen, esFragill)
+
+	    SeleccionarListaPrecioValorCheck(idEmpresa,txtVDeclarado,esFragill)	
+}
 
 /**FUNCION QUE ESCRIBE EN EL HELPER CADA VEZ QUE NO SE ENCUENTRA NADA. */
 function ponerDescripcionBlanca(campo, lista){
@@ -845,9 +1118,7 @@ const accederAcamposParaGuardar = () => {
 	console.log(memoria)
 	armarListaDetallePedido(memorias);
 }
-
 function armarListaDetallePedido(memo) {
-
 	let tabla = document.getElementById('DetalleService');
 	let tbody = document.getElementById('tbodyDetalle');
 	let filas = tabla.getElementsByTagName('tr');
@@ -856,13 +1127,11 @@ function armarListaDetallePedido(memo) {
 	let iX = filas.length;
 
 	memo.forEach((item) => {
-
 		let nuevaFila = document.createElement('tr');
 		nuevaFila.setAttribute("id", "miElemento_" + iX);
 
 		// Columna Orden
-	let nuevoOrden = document.createElement('td');
-		
+		let nuevoOrden = document.createElement('td');
 		let nuevoOrdenText = document.createTextNode(iX);
 		nuevoOrden.appendChild(nuevoOrdenText);
 		nuevoOrden.setAttribute("id", 'columna1_' + iX);
@@ -873,13 +1142,16 @@ function armarListaDetallePedido(memo) {
 			checkbox.setAttribute('data-peso', item.peso);
 			checkbox.setAttribute('data-volumen', item.volumen);
 			checkbox.setAttribute('data-valor-declarado', item.valorDeclarado);
+			checkbox.setAttribute('data-cantidad', item.cantidad);
+			checkbox.setAttribute('data-bultos', item.bultos);
+			checkbox.setAttribute('data-embalaje', item.montoEmbalaje);
+			checkbox.setAttribute('data-es-fragil', item.esFragil);
 			checkbox.addEventListener('change', () => sumarMagnitudes());
 			checkbox.style.marginLeft = "10px"; // Añadir espacio entre el número y el checkbox
 			nuevoOrden.appendChild(checkbox);
 		}
 
 		nuevaFila.appendChild(nuevoOrden);
-
 
 		// Columna IdServicioDet
 		let nuevoIdServicio = document.createElement("td");
@@ -950,7 +1222,7 @@ function armarListaDetallePedido(memo) {
 		nuevaFila.appendChild(nuevoEsFragil);
 
 		// Columna con checkbox si el total es 0
-		
+
 		// Botones de edición y eliminación
 		let botones = document.createElement("td");
 
@@ -990,38 +1262,68 @@ function armarListaDetallePedido(memo) {
 
 		iX++;
 	});
-}
-
-function sumarMagnitudes() {
+}function sumarMagnitudes() {
 	let checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
 	let pesos = [];
 	let volúmenes = [];
 	let valoresDeclarados = [];
+	let cantidades = [];
+	let bultos = [];
+	let embalajes = [];
+	let esFragil = false;
 
 	// Recorrer checkboxes seleccionados y llenar los arrays
 	checkboxes.forEach(checkbox => {
 		let peso = parseFloat(checkbox.getAttribute('data-peso')) || 0;
 		let volumen = parseFloat(checkbox.getAttribute('data-volumen')) || 0;
 		let valorDeclarado = parseFloat(checkbox.getAttribute('data-valor-declarado')) || 0;
+		let cantidad = parseInt(checkbox.getAttribute('data-cantidad')) || 0;
+		let bulto = parseInt(checkbox.getAttribute('data-bultos')) || 0;
+		let embalaje = parseInt(checkbox.getAttribute('data-embalaje')) || 0;
+		let fragil = checkbox.getAttribute('data-es-fragil') == 'true' || checkbox.getAttribute('data-es-fragil') == '1';
+
+		if (fragil) {
+			esFragil = true;
+		}
 
 		pesos.push(peso);
 		volúmenes.push(volumen);
 		valoresDeclarados.push(valorDeclarado);
+		cantidades.push(cantidad);
+		bultos.push(bulto);
+		embalajes.push(embalaje);
 	});
 
 	// Sumar valores de los arrays
 	let sumaPeso = pesos.reduce((acc, val) => acc + val, 0);
 	let sumaVolumen = volúmenes.reduce((acc, val) => acc + val, 0);
 	let sumaValorDeclarado = valoresDeclarados.reduce((acc, val) => acc + val, 0);
+	let sumaCantidad = cantidades.reduce((acc, val) => acc + val, 0);
+	let sumaBultos = bultos.reduce((acc, val) => acc + val, 0);
+	let embalajeList = embalajes.reduce((acc, val) => acc + val, 0);
 
-	// Mostrar resultados en una alerta
-	let mensaje = `Suma de Magnitudes:\nPeso: ${sumaPeso}\nVolumen: ${sumaVolumen}\nValor Declarado: ${sumaValorDeclarado}`;
-	alert(mensaje);
+	// Devolver los resultados
+	return {
+		sumaPeso,
+		sumaVolumen,
+		sumaValorDeclarado,
+		sumaCantidad,
+		sumaBultos,
+		embalajeList,
+		esFragil
+	};
 }
 
-
-
-
+function mostrarValoresSumados() {
+	const resultados = sumarMagnitudes();
+	document.getElementById('txtCantidadCheck').value = resultados.sumaCantidad;
+	document.getElementById('txtCantidadBultosCheck').value = resultados.sumaBultos;
+	document.getElementById('txtEsFragilCheck').checked = resultados.esFragil;
+	document.getElementById('txtPesoCheck').value = resultados.sumaPeso;
+	document.getElementById('txtVolumenCheck').value = resultados.sumaVolumen;
+	document.getElementById('txtEmbalajeCheck').value = resultados.embalajeList;
+	document.getElementById('txtVDeclaradoCheck').value = resultados.sumaValorDeclarado;
+}
 const calcTot = () => {
     console.log(txtTotal.value);
     let txtDescuento = document.getElementById("txtDescuento").value;

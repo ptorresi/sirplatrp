@@ -10,45 +10,46 @@
 			</div>
 			<div class="modal-body">
 
-					<input type="hidden" name="tipoAbmModalDetalleServ"
-						id="tipoAbmModalDetalleServ" /> <input type="hidden"
-						name="posArray" id="posArray" /> <input type="hidden"
-						name="idClienteOrigen" id=idClienteOrigen />
-
 					<div class="row">
 						<div class="col-md-5">
 							<label for="txtCantidad" class="form-label">Cantidad</label> <input
-								id="txtCantidad" name="txtCantidad" type="number"
+								id="txtCantidadCheck" name="txtCantidadCheck" type="number"
 								class="form-control" required />
 						</div>
 						<div class="col-md-5">
 							<label for="txtCantidadBultos" class="form-label">Cantidad
-								Bultos</label> <input id="txtCantidadBultos" name="txtCantidadBultos"
+								Bultos</label> <input id="txtCantidadBultosCheck" name="txtCantidadBultos"
 								type="number" class="form-control" required />
 						</div>
 						<div class="col-md-2">
 							<label for="txtEsFragil">Es Fragil </label> <input
-								id="txtEsFragil" name="txtEsFragil" type="checkbox"
-								class="form-check-input" required />
+								id="txtEsFragilCheck" name="txtEsFragil" type="checkbox"
+								class="form-check-input" />
 						</div>
 					</div>
 					<div class="row">
-						<div class="col-md-2">
+						<div class="col-md-3">
 							<label for="txtPeso" class="form-label">Peso (kg)</label> <input
-								id="txtPeso" name="txtPeso" type="number" class="form-control"
+								id="txtPesoCheck" name="txtPeso" type="number" class="form-control"
 								required />
-							<div class="invalid-feedback">Peso es requreida</div>
 						</div>
 					
 
-						<div class="col-md-2">
+						<div class="col-md-3">
 							<label for="txtVolumen" class="form-label">Volumen (m3)</label> <input
-								id="txtVolumen" name="txtVolumen" class="form-control" disabled />
+								id="txtVolumenCheck" name="txtVolumen" class="form-control"  />
 
 						</div>
-						<div class="col-md-2">
+						
+						<div class="col-md-3">
+							<label for="txtEmbalaje" class="form-label">Embalaje</label> <input
+								id="txtEmbalajeCheck" name="" type="number" value="0"
+								class="form-control" />
+						</div>
+						
+						<div class="col-md-3">
 							<label for="" class="form-label">V Declarado</label> <input
-								id="txtVDeclarado" name="txtVDeclarado" class="form-control" />
+								id="txtVDeclaradoCheck" name="txtVDeclarado" class="form-control" />
 
 						</div>
 					</div>
@@ -61,20 +62,20 @@
 						<div class="mt-3" style="display: flex; justify-content: center;">
 							<div class="col-md-2"
 								style="display: flex; align-items: center; margin-right: 100px;">
-								<input id="txtDesdeFormula" name="txtDesdeFormula"
+								<input id="txtDesdeFormulaCheck" name="txtDesdeFormula"
 									type="checkbox" class="form-check-input"
 									onclick="llamadaLPFormula()" /> <label for="txtDesdeFormula"
 									style="margin-left: 5px;">Desde Formula</label>
 							</div>
 							<div class="col-md-3" style="margin-right: 20px;">
 
-								<select id="txtFormulasTraidasFetch"
+								<select id="txtFormulasTraidasFetchCheck"
 									name="txtFormulasTraidasFetch" class="form-select">
 								</select>
 							</div>
 
 							<button class="btn btn-warning" type="button"
-								onclick="calcPrecio()" style="margin-left: 10px;">
+								onclick="calcPrecioCheck()" style="margin-left: 10px;">
 								Mostrar Precios</button>
 						</div>
 
@@ -84,17 +85,17 @@
 								<div class="form-check form-switch"
 									style="margin-left: 10px; margin-top: 1px;">
 									<input class="form-check-input" type="radio" id="checkPeso"
-										name="checkk" onclick="seleccionarPrecio()">
+										name="checkk" onclick="seleccionarPrecio()" value=0>
 								</div>
 							</div>
 							<div class="input-group mb-3">
 
-								<select id="txtCobrarPeso" name="txtCobrarPeso"
+								<select id="txtCobrarPesoCheck" name="txtCobrarPeso"
 									class="form-select">
 								</select> <br>
 								<p class="text-primary"
 									style="display: block ruby; font-size: 13px;"
-									id="descripcionListaPeso"></p>
+									id="descripcionListaPesoCheck"></p>
 							</div>
 						</div>
 
@@ -104,19 +105,19 @@
 
 								<div class="form-check form-switch"
 									style="margin-left: 10px; margin-top: 1px;">
-									<input class="form-check-input" type="radio" id="checkVolumen"
+									<input class="form-check-input" type="radio" id="checkVolumenCheck"
 										name="checkk" onclick="seleccionarPrecio()">
 								</div>
 							</div>
 
 							<div class="input-group mb-3">
 
-								<select id="txtCobrarVol" name="txtCobrarVol"
+								<select id="txtCobrarVolCheck" name="txtCobrarVol"
 									class="form-select">
 								</select> <br>
 								<p class="text-primary"
 									style="display: block ruby; font-size: 13px;"
-									id="listaPrecioVol"></p>
+									id="listaPrecioVolCheck"></p>
 							</div>
 
 
@@ -130,18 +131,18 @@
 								<div class="form-check form-switch"
 									style="margin-left: 10px; margin-top: 1px;">
 									<input class="form-check-input" type="radio" name="checkk"
-										id="checkValor" onclick="seleccionarPrecio()">
+										id="checkValorCheck" onclick="seleccionarPrecio()">
 								</div>
 							</div>
 
 							<div class="input-group mb-3">
 
-								<select id="txtCobrarValor" name="txtCobrarValor"
+								<select id="txtCobrarValorCheck" name="txtCobrarValor"
 									class="form-select">
 								</select> <br>
 								<p class="text-primary"
 									style="display: block ruby; font-size: 13px;"
-									id="listaPrecioValor"></p>
+									id="listaPrecioValorCheck"></p>
 							</div>
 
 
@@ -155,13 +156,13 @@
 								<div class="form-check form-switch"
 									style="margin-left: 10px; margin-top: 1px;">
 									<input class="form-check-input" type="radio" name="checkk"
-										id="checkManual" onclick="seleccionarPrecio()">
+										id="checkManualCheck" onclick="seleccionarPrecio()">
 								</div>
 							</div>
 
 							<div class="input-group mb-3">
 
-								<input class="form-control" type="number" id="txtCobrarMan">
+								<input class="form-control" type="number" id="txtCobrarManCheck" value=0>
 							</div>
 
 
@@ -173,14 +174,14 @@
 								<label for="" class="form-label">Formula</label>
 								<div class="form-check form-switch"
 									style="margin-left: 10px; margin-top: 1px;">
-									<input class="form-check-input" type="radio" id="checkFormula"
+									<input class="form-check-input" type="radio" id="checkFormulaCheck"
 										name="checkk">
 								</div>
 							</div>
 							<div class="input-group mb-3">
 
-								<input id="txtCobrarFormula" name="txtCobrarFormula" disabled
-									class="form-control" style="background-color: silver;">
+								<input id="txtCobrarFormulaCheck" name="txtCobrarFormula" disabled
+									class="form-control" style="background-color: silver;" value=0>
 
 								<br>
 								<p class="text-primary"
@@ -195,74 +196,62 @@
 							</div>
 							<div class="input-group mb-3">
 
-								<input type="number" id="txtPrecioCadete" name="txtPrecioCadete"
+								<input type="number" id="txtPrecioCadeteCheck" name="txtPrecioCadete"
 									value="0" class="form-control"
 									style="background-color: lightgrey;"> <br>
 								<p class="text-primary"
 									style="display: block ruby; font-size: 13px;"
-									id="descripcionListaFormula"></p>
+									id="descripcionListaFormulaCheck"></p>
 							</div>
 						</div>
 
 					</div>
 
 
-					<div class="row">
 
 
-						<div class="col-md-4">
-							<label for="txtEmbalaje" class="form-label">Embalaje</label> <input
-								id="txtEmbalaje" name="" type="number" value="0"
-								class="form-control" />
-						</div>
-
-						<div class="col-md-4">
 						
 
-					
-
-
-
-					</div>
+						
 
 					<!-- valdar con javascript q si tocas uno el otro descheckeee ya que no encontre la forma de hacerlo con boostrap -->
 					<!-- tambien esto de lista de precio, cuando se agregue javascript agregarle cual es la lista llamada -->
 					<div class="row">
 						<div class="col-md-2">
 							<label for="txtDescuento" class="form-label">Descuento</label> <input
-								id="txtDescuento" name="txtDescuento" type="number" value="0"
+								id="txtDescuentoCheck" name="txtDescuento" type="number" value="0"
 								class="form-control" />
 						</div>
 
 						<div class="col-md-2">
 							<label for="txtMontoDescuento" class="form-label">M
-								Descuento</label> <input id="txtMontoDescuento" name="txtMontoDescuento"
+								Descuento</label> <input id="txtMontoDescuentoCheck" name="txtMontoDescuento"
 								type="number" class="form-control" value="0" disabled />
 						</div>
 
 						<div class="col-md-2">
 							<label for="txtSeguro" class="form-label">Seguro</label> <input
-								id="txtSeguro" name="txtSeguro" type="number" value="0"
+								id="txtSeguroCheck" name="txtSeguro" type="number" value="0"
 								class="form-control" />
 						</div>
 
 
 						<div class="col-md-2">
 							<label for="txtMontoSeguro" class="form-label">M Seguro</label> <input
-								id="txtMontoSeguro" name="txtMontoSeguro" type="number"
+								id="txtMontoSeguroCheck" name="txtMontoSeguro" type="number"
 								class="form-control" disabled value="0" />
 						</div>
 
 						<div class="col-md-2">
 							<label for="txtIva" class="form-label">Iva</label> <input
-								id="txtIva" name="txtIva" type="number" class="form-control"
+								id="txtIvaCheck" name="txtIva" type="number" class="form-control"
 								value="0" />
 						</div>
 
 
 						<div class="col-md-2">
 							<label for="txtMontoIva" class="form-label">M Iva</label> <input
-								id="txtMontoIva" name="txtMontoIva" type="number"
+								id="txtMontoIvaCheck" name="txtMontoIva" type="number"
 								class="form-control" disabled value="0" />
 						</div>
 					</div>
@@ -271,7 +260,7 @@
 
 						<div class="col-md-4 ">
 							<label for="txtTotal" class="form-label">Total</label> <input
-								id="txtTotal" name="txtTotal" class="form-control" />
+								id="txtTotalCheck" name="txtTotal" class="form-control" />
 
 						</div>
 					</div>
@@ -280,7 +269,7 @@
 							data-bs-dismiss="modal">Cerrar</button>
 
 						<button type="button" class="btn btn-primary"
-							id="submitDetalleService">Aceptar</button>
+							id="submitDetalleServiceCheck">Aceptar</button>
 
 
 
@@ -288,7 +277,6 @@
 
 					</div>
 
-			</div>
 
 		</div>
 	</div>

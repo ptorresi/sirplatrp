@@ -358,7 +358,7 @@ table td, table th {
 							<i style="color: blue;" class="bx bx-notepad"></i>
 						</p>
 						<p class=" btn" data-bs-toggle="modal" data-bs-placement="top"
-							 data-bs-target="#modalCalculoPrecioCheck">
+							onclick="mostrarValoresSumados()" data-bs-target="#modalCalculoPrecioCheck">
 							<i  style="color: green;"  class='bx bx-money-withdraw'></i>
 						</p>
 						
@@ -698,9 +698,9 @@ table td, table th {
 
 
 		</div>
-<%--  		<jsp:include page="/WEB-INF/modales/modalCalculoPrecioCheck.jsp"></jsp:include> --%>
 		<jsp:include page="/WEB-INF/modales/modalCrearNota.jsp"></jsp:include>
 		<jsp:include page="/WEB-INF/modales/modalServicioDet.jsp"></jsp:include>
+ 		<jsp:include page="/WEB-INF/modales/modalCalculoPrecioCheck.jsp"></jsp:include> 
 
 
 	</div>
