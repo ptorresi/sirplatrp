@@ -8,6 +8,7 @@ var contFilaDet = 1
 var contFilaServ=1
 var memorias = [];
 var montoParaCalculo = 0;
+var montoParaCalculoCheck = 0
 var idListaSelectPeso;
 var idListaSelectPesoCheck;
 
@@ -450,7 +451,7 @@ txtCobrarPesoCheck.addEventListener('change', (e)=>{
 	
 	if (document.getElementById('checkPesoCheck').checked) {
 						
-		seleccionarPrecioParaCalculo(txtCobrarPesoCheck,idListaSelectPesoCheck,2);
+		seleccionarPrecioParaCalculoCheck(txtCobrarPesoCheck,idListaSelectPesoCheck,2);
 	}	
 	
 })
@@ -573,6 +574,31 @@ document.getElementById('txtCobrarMan').addEventListener('blur', ()=> {
 	}
 })
 
+document.getElementById('checkManualCheck').addEventListener('click', () => {
+    seleccionarPrecioManualCheck();
+});
+function seleccionarPrecioManualCheck() {
+    if (document.getElementById('checkManualCheck').checked) {
+        const txtCobrarMan = document.getElementById('txtCobrarManCheck');
+        montoParaCalculoCheck = parseFloat(txtCobrarMan.value) || 0;
+        tm = "Manual";
+        
+        txtTotalCheck.value = montoParaCalculoCheck.toFixed(2); // Actualizar el valor con dos decimales
+        calcTot()
+    }
+}
+
+document.getElementById('txtCobrarManCheck').addEventListener('blur', ()=> {
+	if(document.getElementById('checkManualCheck').checked){
+		 const txtCobrarMan = document.getElementById('txtCobrarManCheck');
+        montoParaCalculoCheck = parseFloat(txtCobrarMan.value) || 0;
+        tm = "Manual";
+        
+        txtTotalCheck.value = montoParaCalculoCheck.toFixed(2); // Actualizar el valor con dos decimales
+        calcTot()
+	}
+})
+
 
 
 
@@ -586,7 +612,7 @@ function seleccionarPrecioFormula() {
         tm = "Formula";
         
         txtTotal.value = montoParaCalculo.toFixed(2); // Actualizar el valor con dos decimales
-        calcTot()
+        calcTotCheck()
     }
 }
 
@@ -597,10 +623,35 @@ document.getElementById('txtCobrarMan').addEventListener('blur', ()=> {
         tm = "Manual";
         
         txtTotal.value = montoParaCalculo.toFixed(2); // Actualizar el valor con dos decimales
-        calcTot()
+        calcTotCheck()
 	}
 })
 
+
+document.getElementById('checkFormulaCheck').addEventListener('click', () => {
+    seleccionarPrecioFormulaCheck();
+});
+function seleccionarPrecioFormulaCheck() {
+    if (document.getElementById('checkFormulaCheck').checked) {
+        const txtCobrarFormula = document.getElementById('txtCobrarFormulaCheck');
+        montoParaCalculoCheck = parseFloat(txtCobrarFormula.value) || 0;
+        tm = "Formula";
+        
+        txtTotalCheck.value = montoParaCalculoCheck.toFixed(2); // Actualizar el valor con dos decimales
+        calcTotCheck()
+    }
+}
+
+document.getElementById('txtCobrarManCheck').addEventListener('blur', ()=> {
+	if(document.getElementById('checkManualCheck').checked){
+		 const txtCobrarMan = document.getElementById('txtCobrarManCheck');
+        montoParaCalculoCheck = parseFloat(txtCobrarMan.value) || 0;
+        tm = "Manual";
+        
+        txtTotalCheck.value = montoParaCalculo.toFixed(2); // Actualizar el valor con dos decimales
+        calcTotCheck()
+	}
+})
 
 /**
  * CADA VEZ QUE CAMBIA EL COMBO DEL PRECIO POR VOLUMEN
@@ -939,6 +990,29 @@ function seleccionarPrecioParaCalculo(cmbMonto, idSelList, tipo ){
 	
 }
 
+function seleccionarPrecioParaCalculoCheck(cmbMonto, idSelList, tipo ){
+//	let uno = 1  //Volumen
+//	let dos = 2 //peso
+//	let tres = 3 //valor
+	montoParaCalculoCheck = cmbMonto.options[cmbMonto.selectedIndex].text;
+	txtTotalCheck.value = cmbMonto.options[cmbMonto.selectedIndex].text;
+	idListaSeleccionada=idSelList;
+	//SWITCH NO ANDA. ABAJO SI ANDA
+	switch(tipo){
+		case '2':
+			tm = "Peso";
+			break;
+		case '1':
+			tm = "Volumen";
+			break;
+		case '3':
+			tm = "Valor";
+			break;
+		default:
+	}
+	
+}
+
 //fUNCION QUE SE LLAMA LA TILDAR EL SWITCH DE PRECIO SELECCIONADO
 function seleccionarPrecio() {
 	
@@ -946,6 +1020,13 @@ function seleccionarPrecio() {
 	if (document.getElementById('checkPeso').checked) {
 //		
 		seleccionarPrecioParaCalculo(txtCobrarPeso,idListaSelectPeso,2);
+					tm = "Peso";
+
+	}
+	
+	if (document.getElementById('checkPesoCheck').checked) {
+//		
+		seleccionarPrecioParaCalculoCheck(txtCobrarPesoCheck,idListaSelectPesoCheck,2);
 					tm = "Peso";
 
 	}
@@ -980,9 +1061,39 @@ function seleccionarPrecio() {
 			tm="Formula";
 	}
 	
+	if (document.getElementById('checkVolumenCheck').checked) {
+		
+		seleccionarPrecioParaCalculoCheck(txtCobrarVolCheck,idListaSelectVolumen,1);
+					tm = "Volumen";
+
+	}
+	if (document.getElementById('checkValorCheck').checked) {
+
+		
+		seleccionarPrecioParaCalculoCheck(txtCobrarValorCheck,idListaSelectValor,3);
+					tm = "Valor";
+
+	}
+	
+	if(document.getElementById('checkManualCheck').checked){
+		montoParaCalculoCheck = Number(document.getElementById('txtCobrarManCheck').value);
+			txtTotalCheck.value = montoParaCalculoCheck;
+			idListaSeleccionada='MANUAL';
+			
+			tm="Manual";
+	}
+	
+	
+	if(document.getElementById('checkFormulaCheck').checked){
+		montoParaCalculoCheck= Number(document.getElementById('txtCobrarFormulaCheck').value);
+			txtTotalCheck.value = montoParaCalculoCheck;
+			idListaSeleccionada=idListaSelectFormula;
+			
+			tm="Formula";
+	}
 	
 	calcTot();
-	
+	calcTotCheck()
 
 }
 
@@ -1355,6 +1466,39 @@ const calcTot = () => {
     
 };
 
+
+const calcTotCheck = () => {
+    console.log(txtTotalCheck.value);
+    let txtDescuento = document.getElementById("txtDescuentoCheck").value;
+    let txtMontoDescuento = document.getElementById("txtMontoDescuentoCheck");
+    let txtSeguro = document.getElementById("txtSeguroCheck").value;
+    let txtMontoSeguro = document.getElementById("txtMontoSeguroCheck");
+    //let txtCantidadBultos = document.getElementById("txtCantidadBultos").value;
+    let txtIva = document.getElementById("txtIvaCheck").value;
+    let txtMontoIva = document.getElementById("txtMontoIvaCheck");
+    let txtVDeclarado = document.getElementById("txtVDeclaradoCheck").value
+    let txtMontoCadete = document.getElementById("txtPrecioCadeteCheck").value;
+    let txtEmbalaje = document.getElementById("txtEmbalajeCheck").value
+    // 2000 20% 1.5%
+    // 2000 - 2000 - (2000/(1+(20/100))) + (2000 *(1+(1.5/100)))
+    // 2000 = 2000 - (2000/1.20) + (2000*1.015)
+
+    let cuentaDesc = (montoParaCalculoCheck * txtDescuento / 100);
+    let cuentaSeg = (txtVDeclarado * txtSeguro / 100);
+    let cuentaIva = (montoParaCalculoCheck * txtIva / 100);
+
+    console.log(cuentaDesc);
+    console.log(cuentaSeg);
+
+  txtMontoSeguro.value = cuentaSeg;
+
+      txtMontoDescuento.value = cuentaDesc;
+    txtMontoIva.value = cuentaIva;
+    txtTotalCheck.value = (montoParaCalculoCheck - cuentaDesc + cuentaSeg + cuentaIva + Number(txtMontoCadete) + Number(txtEmbalaje));
+    calcularTotalPantalla()
+    
+};
+
 // Asignar el evento change al campo txtDescuento
 let txtDescuento = document.getElementById("txtDescuento");
 txtDescuento.addEventListener("blur", calcTot);
@@ -1381,6 +1525,33 @@ txtPrecioCadete.addEventListener("blur", calcTot);
 
 let txtEmbalaje = document.getElementById("txtEmbalaje")
 txtEmbalaje.addEventListener("blur",calcTot)
+
+
+let txtDescuentoCheck = document.getElementById("txtDescuentoCheck");
+txtDescuentoCheck.addEventListener("blur", calcTotCheck);
+
+ let txtCobrarMannnCheck = document.getElementById('txtCobrarManCheck');
+txtCobrarMannnCheck.addEventListener("blur",calcTotCheck)
+
+
+let txtCobrarForrrCheck = document.getElementById('txtCobrarFormulaCheck');
+txtCobrarForrrCheck.addEventListener("blur",calcTotCheck)
+// Asignar el evento change al campo txtSeguro
+let txtSeguroCheckk = document.getElementById("txtSeguroCheck");
+txtSeguroCheckk.addEventListener("blur", calcTotCheck);
+
+// Asignar el evento change al campo txtIva
+let txtIvaCheck = document.getElementById("txtIvaCheck");
+txtIvaCheck.addEventListener("blur", calcTotCheck);
+
+ let txtCantidadBultosCheck = document.getElementById("txtCantidadBultosCheck")
+ txtCantidadBultosCheck.addEventListener("blur", calcTotCheck);
+
+let txtPrecioCadeteCheck = document.getElementById("txtPrecioCadeteCheck")
+txtPrecioCadeteCheck.addEventListener("blur", calcTotCheck);
+
+let txtEmbalajeCheck = document.getElementById("txtEmbalajeCheck")
+txtEmbalajeCheck.addEventListener("blur",calcTotCheck)
 
 const calcularTotalPantalla = () => {
     let montoParaCalculoPantalla = document.getElementById("txtTotalServicio").value;

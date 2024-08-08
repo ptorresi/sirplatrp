@@ -84,7 +84,7 @@
 								<label for="" class="form-label">Peso</label>
 								<div class="form-check form-switch"
 									style="margin-left: 10px; margin-top: 1px;">
-									<input class="form-check-input" type="radio" id="checkPeso"
+									<input class="form-check-input" type="radio" id="checkPesoCheck"
 										name="checkk" onclick="seleccionarPrecio()" value=0>
 								</div>
 							</div>
