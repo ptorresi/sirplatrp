@@ -4,7 +4,6 @@
   let tipoABM = document.getElementById('tipoAbm').value;
 var contFila = 1
 var contFilaDet = 1
-
 var contFilaServ=1
 var memorias = [];
 var montoParaCalculo = 0;
@@ -87,6 +86,10 @@ var submitDetalleServiceCheck = document.getElementById("submitDetalleServiceChe
 var contenedornota =""
 
 let tipoAbmModalDetalleServ = document.getElementById('tipoAbmModalDetalleServ');
+
+function generateShortId(length = 8) {
+    return Math.random().toString(36).substr(2, length);
+}
 
 
 async function fetchUbicaciones() {
@@ -1182,6 +1185,7 @@ const accederAcamposParaGuardar = () => {
 	let idClienteOrigen = document.getElementById("idClienteOrigen").value
 	let txtEmbalaje = document.getElementById("txtEmbalaje").value
 	let tipoCadete = document.getElementById("tipoCadete").options[document.getElementById("tipoCadete").selectedIndex].text
+		const newIdPosicion = generateShortId();
 
 	let memoria = {
 		"idServDet": '',
@@ -1226,6 +1230,9 @@ const accederAcamposParaGuardar = () => {
 		"idClienteOrigen": idClienteOrigen,
 		"montoEmbalaje": txtEmbalaje,
 		"tipocadete": tipoCadete,
+		"principalGrupo": false,
+		"idGrupo": 0,
+		"idPosicion": newIdPosicion // Asignar nuevo ID de posición
 	}
 	memorias.push(memoria);
 	console.log(memoria)
@@ -1259,6 +1266,8 @@ function armarListaDetallePedido(memo) {
 			checkbox.setAttribute('data-bultos', item.bultos);
 			checkbox.setAttribute('data-embalaje', item.montoEmbalaje);
 			checkbox.setAttribute('data-es-fragil', item.esFragil);
+			checkbox.setAttribute("data-monto-cadete", item.montoCadete)
+			checkbox.setAttribute('data-nuevo-orden-id', item.idPosicion);
 			checkbox.addEventListener('change', () => sumarMagnitudes());
 			checkbox.style.marginLeft = "10px"; // Añadir espacio entre el número y el checkbox
 			nuevoOrden.appendChild(checkbox);
@@ -1383,7 +1392,10 @@ function armarListaDetallePedido(memo) {
 	let cantidades = [];
 	let bultos = [];
 	let embalajes = [];
+	let cadeteria = []
 	let esFragil = false;
+		let nuevoOrdenIds = []; 
+
 
 	// Recorrer checkboxes seleccionados y llenar los arrays
 	checkboxes.forEach(checkbox => {
@@ -1394,17 +1406,23 @@ function armarListaDetallePedido(memo) {
 		let bulto = parseInt(checkbox.getAttribute('data-bultos')) || 0;
 		let embalaje = parseInt(checkbox.getAttribute('data-embalaje')) || 0;
 		let fragil = checkbox.getAttribute('data-es-fragil') == 'true' || checkbox.getAttribute('data-es-fragil') == '1';
-
+		let montoCadete = parseFloat(checkbox.getAttribute('data-monto-cadete')) || 0;
 		if (fragil) {
 			esFragil = true;
 		}
-
+		
+		let nuevoOrdenId = checkbox.getAttribute('data-nuevo-orden-id');
+		if (nuevoOrdenId) {
+			nuevoOrdenIds.push(nuevoOrdenId);
+		}
+		console.log(nuevoOrdenIds)
 		pesos.push(peso);
 		volúmenes.push(volumen);
 		valoresDeclarados.push(valorDeclarado);
 		cantidades.push(cantidad);
 		bultos.push(bulto);
 		embalajes.push(embalaje);
+		cadeteria.push(montoCadete)
 	});
 
 	// Sumar valores de los arrays
@@ -1414,7 +1432,7 @@ function armarListaDetallePedido(memo) {
 	let sumaCantidad = cantidades.reduce((acc, val) => acc + val, 0);
 	let sumaBultos = bultos.reduce((acc, val) => acc + val, 0);
 	let embalajeList = embalajes.reduce((acc, val) => acc + val, 0);
-
+	let sumaCadeteria = cadeteria.reduce((acc, val) => acc + val, 0);
 	// Devolver los resultados
 	return {
 		sumaPeso,
@@ -1423,7 +1441,9 @@ function armarListaDetallePedido(memo) {
 		sumaCantidad,
 		sumaBultos,
 		embalajeList,
-		esFragil
+		esFragil, 
+		sumaCadeteria,
+		nuevoOrdenIds
 	};
 }
 
@@ -1436,6 +1456,13 @@ function mostrarValoresSumados() {
 	document.getElementById('txtVolumenCheck').value = resultados.sumaVolumen;
 	document.getElementById('txtEmbalajeCheck').value = resultados.embalajeList;
 	document.getElementById('txtVDeclaradoCheck').value = resultados.sumaValorDeclarado;
+	if (resultados.sumaCadeteria > 0) {
+    let txtPrecioCadeteCheck = document.getElementById("txtPrecioCadeteCheck");
+    txtPrecioCadeteCheck.value = resultados.sumaCadeteria;
+    txtPrecioCadeteCheck.disabled = true;
+}
+    document.getElementById("idsAModificar").value=resultados.nuevoOrdenIds
+
 }
 const calcTot = () => {
     console.log(txtTotal.value);
@@ -1452,7 +1479,8 @@ const calcTot = () => {
     // 2000 20% 1.5%
     // 2000 - 2000 - (2000/(1+(20/100))) + (2000 *(1+(1.5/100)))
     // 2000 = 2000 - (2000/1.20) + (2000*1.015)
-
+    
+    
     let cuentaDesc = (montoParaCalculo * txtDescuento / 100);
     let cuentaSeg = (txtVDeclarado * txtSeguro / 100);
     let cuentaIva = (montoParaCalculo * txtIva / 100);
@@ -1463,7 +1491,10 @@ const calcTot = () => {
     txtMontoSeguro.value = cuentaSeg;
     txtMontoDescuento.value = cuentaDesc;
     txtMontoIva.value = cuentaIva;
-    txtTotal.value = (montoParaCalculo - cuentaDesc + cuentaSeg + cuentaIva + Number(txtMontoCadete) + Number(txtEmbalaje)) ;
+    let embalajeASumar = (txtTotal.value == 0) ? 0 : Number(txtEmbalaje);
+    let cadeteASumar = (txtTotal.value == 0) ? 0 : Number(txtMontoCadete);
+
+    txtTotal.value = (montoParaCalculo - cuentaDesc + cuentaSeg + cuentaIva + Number(cadeteASumar) + Number(embalajeASumar)) ;
     calcularTotalPantalla()
     
 };
@@ -1762,7 +1793,6 @@ const guardarEnMemoriaServiceCheck = () => {
 };
 
 submitDetalleServiceCheck.addEventListener("click", guardarEnMemoriaServiceCheck);
-
 const accederAcamposParaGuardarCheck = () => {
 	let txtCantidad = document.getElementById("txtCantidadCheck").value;
 	let txtCantidadBultos = document.getElementById("txtCantidadBultosCheck").value;
@@ -1778,23 +1808,28 @@ const accederAcamposParaGuardarCheck = () => {
 	let txtPrecioManual = document.getElementById("txtCobrarManCheck").value;
 	let chkesFragil = document.getElementById("txtEsFragilCheck").checked ? 1 : 0;
 	let txtDesdeFormula = document.getElementById("txtDesdeFormulaCheck").checked ? 1 : 0;
-
+    
 	let txtPrecioFormula = document.getElementById("txtCobrarFormulaCheck").value;
 	let txtMontoCadete = document.getElementById("txtPrecioCadeteCheck").value;
-	let txtEmbalaje = document.getElementById("txtEmbalaje").value;
+	let txtEmbalaje = document.getElementById("txtEmbalajeCheck").value;
+	let txtTotalCheck = document.getElementById("txtTotalCheck");
+	let idsAModificar = document.getElementById("idsAModificar").value;
+	const shortId = generateShortId(); // Generar un nuevo ID
 
 	let memoria = {
 		"idServDet": '',
 		"idServicio": '',
 		"lineaDetalle": 0,
 		"cantidad": txtCantidad,
-		"descripcionenvio": '',
-		"descripcion" : "Calculo multiples servicios",
+		"descripcionenvio": 'Calculo multiples servicios',
 		"valorDeclarado": txtVDeclarado,
 		"peso": txtPeso,
+		"largo": 0,
+		"ancho": 0,
+		"alto": 0,
 		"volumen": txtVolumen,
 		"idListaPrecio": idListaSeleccionada,
-		"precioEnvio": montoParaCalculo,
+		"precioEnvio": montoParaCalculoCheck,
 		"porcentajeSeguro": txtSeguro,
 		"montoSeguro": txtMontoSeguro,
 		"porcentajeDto": txtDescuento,
@@ -1803,6 +1838,8 @@ const accederAcamposParaGuardarCheck = () => {
 		"porcentajeIva": txtIva,
 		"empresa": idEmpresa,
 		"bultos": Number(txtCantidadBultos),
+		"descripcion": "Calculo multiples servicios",
+		"nrorecibo": "",
 		"total": Number(txtTotalCheck.value),
 		"totalcompleto": Number(txtTotalCheck.value) * Number(txtCantidadBultos),
 		"tmag": tm,
@@ -1818,8 +1855,22 @@ const accederAcamposParaGuardarCheck = () => {
 		"esFormula": txtDesdeFormula,
 		"precioformula": txtPrecioFormula,
 		"montoCadete": txtMontoCadete,
+		"txtClienteOrigenSelected": "",
+		"idClienteOrigen": "",
 		"montoEmbalaje": txtEmbalaje,
-	};
+		"tipocadete": "Otro",
+		"principalGrupo": true,
+		"idGrupo": shortId,
+		"idPosicion": ""
+	}
+
+	// Actualizar las IDs en el array memorias
+	memorias.forEach(item => {
+		if (idsAModificar.includes(item.idPosicion)) {
+			item.idGrupo = shortId; // Asignar el nuevo ID generado
+		}
+	});
+
 	memorias.push(memoria);
 	console.log(memoria);
 	armarListaDetallePedidoCheck(memorias);

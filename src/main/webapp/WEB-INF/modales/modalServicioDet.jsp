@@ -22,7 +22,7 @@
 
 
 						<div class="col-md-9">
-							<label for="txtDescripcionEnvio" class="form-label">Cliente:
+							<label for="txtDescripcionEnvio" class="form-label">Remitente:
 							</label> <input id="txtClienteOrigenSelected"
 								name="txtClienteOrigenSelected" type="text" class="form-control"
 								required />
@@ -273,7 +273,7 @@
 
 						<div class="col-md-4">
 							<label for="nrorecibo" class="form-label"> Nro comprobante </label> <input
-								id="nrorecibo" name="nrorecibo" type="text" class="form-control" />
+								id="nrorecibo" name="nrorecibo" type="text" class="form-control" maxlength="20" />
 						</div>
 
 						<div class="col-md-4">

@@ -9,6 +9,7 @@
 					aria-label="Close"></button>
 			</div>
 			<div class="modal-body">
+               <input type="hidden" id="idsAModificar" />
 
 					<div class="row">
 						<div class="col-md-5">
