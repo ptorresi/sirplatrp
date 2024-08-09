@@ -82,6 +82,8 @@ let seFracciona = document.getElementById("chkSeFracciona");
 var txtTotal = document.getElementById("txtTotal");
 var tm = "";
 
+var submitDetalleServiceCheck = document.getElementById("submitDetalleServiceCheck")
+
 var contenedornota =""
 
 let tipoAbmModalDetalleServ = document.getElementById('tipoAbmModalDetalleServ');
@@ -1749,8 +1751,225 @@ submitDetalleService.addEventListener("click", guardarEnMemoriaService);
 
 
 
+const guardarEnMemoriaServiceCheck = () => {
+	accederAcamposParaGuardarCheck();
+	const modal = document.getElementById("modalCalculoPrecioCheck");
+	const bootstrapModal = bootstrap.Modal.getInstance(modal);
+	bootstrapModal.hide();
 
+	calcularTotales();
+	calcularTotalPantalla();
+};
 
+submitDetalleServiceCheck.addEventListener("click", guardarEnMemoriaServiceCheck);
+
+const accederAcamposParaGuardarCheck = () => {
+	let txtCantidad = document.getElementById("txtCantidadCheck").value;
+	let txtCantidadBultos = document.getElementById("txtCantidadBultosCheck").value;
+	let txtVDeclarado = document.getElementById("txtVDeclaradoCheck").value;
+	let txtPeso = document.getElementById("txtPesoCheck").value;
+	let txtVolumen = document.getElementById("txtVolumenCheck").value;
+	let txtSeguro = document.getElementById("txtSeguroCheck").value;
+	let txtMontoSeguro = document.getElementById("txtMontoSeguroCheck").value;
+	let txtDescuento = document.getElementById("txtDescuentoCheck").value;
+	let txtMontoDescuento = document.getElementById("txtMontoDescuentoCheck").value;
+	let txtMontoIva = document.getElementById("txtMontoIvaCheck").value;
+	let txtIva = document.getElementById("txtIvaCheck").value;
+	let txtPrecioManual = document.getElementById("txtCobrarManCheck").value;
+	let chkesFragil = document.getElementById("txtEsFragilCheck").checked ? 1 : 0;
+	let txtDesdeFormula = document.getElementById("txtDesdeFormulaCheck").checked ? 1 : 0;
+
+	let txtPrecioFormula = document.getElementById("txtCobrarFormulaCheck").value;
+	let txtMontoCadete = document.getElementById("txtPrecioCadeteCheck").value;
+	let txtEmbalaje = document.getElementById("txtEmbalaje").value;
+
+	let memoria = {
+		"idServDet": '',
+		"idServicio": '',
+		"lineaDetalle": 0,
+		"cantidad": txtCantidad,
+		"descripcionenvio": '',
+		"descripcion" : "Calculo multiples servicios",
+		"valorDeclarado": txtVDeclarado,
+		"peso": txtPeso,
+		"volumen": txtVolumen,
+		"idListaPrecio": idListaSeleccionada,
+		"precioEnvio": montoParaCalculo,
+		"porcentajeSeguro": txtSeguro,
+		"montoSeguro": txtMontoSeguro,
+		"porcentajeDto": txtDescuento,
+		"montoDescuento": txtMontoDescuento,
+		"montoIva": txtMontoIva,
+		"porcentajeIva": txtIva,
+		"empresa": idEmpresa,
+		"bultos": Number(txtCantidadBultos),
+		"total": Number(txtTotalCheck.value),
+		"totalcompleto": Number(txtTotalCheck.value) * Number(txtCantidadBultos),
+		"tmag": tm,
+		"idlistapeso": idListaSelectPesoCheck,
+		"idlistavalor": idListaSelectValorCheck,
+		"idlistavol": idListaSelectVolumenCheck,
+		"idlistaformula": idListaSelectFormula ?? "formula",
+		"preciopeso": txtCobrarPesoCheck.options[txtCobrarPesoCheck.selectedIndex].text,
+		"preciovol": txtCobrarVolCheck.options[txtCobrarVolCheck.selectedIndex].text,
+		"preciovalor": txtCobrarValorCheck.options[txtCobrarValorCheck.selectedIndex].text,
+		"preciomanual": txtPrecioManual,
+		"esFragil": chkesFragil,
+		"esFormula": txtDesdeFormula,
+		"precioformula": txtPrecioFormula,
+		"montoCadete": txtMontoCadete,
+		"montoEmbalaje": txtEmbalaje,
+	};
+	memorias.push(memoria);
+	console.log(memoria);
+	armarListaDetallePedidoCheck(memorias);
+};
+
+function armarListaDetallePedidoCheck(memo) {
+	let tabla = document.getElementById('DetalleService');
+	let tbody = document.getElementById('tbodyDetalle');
+	let filas = tabla.getElementsByTagName('tr');
+
+	tbody.innerHTML = "";
+	let iX = filas.length;
+
+	memo.forEach((item) => {
+		let nuevaFila = document.createElement('tr');
+		nuevaFila.setAttribute("id", "miElemento_" + iX);
+
+		// Columna Orden
+		let nuevoOrden = document.createElement('td');
+		let nuevoOrdenText = document.createTextNode(iX);
+		nuevoOrden.appendChild(nuevoOrdenText);
+		nuevoOrden.setAttribute("id", 'columna1_' + iX);
+
+		if (item.total === 0) {
+			let checkbox = document.createElement('input');
+			checkbox.setAttribute('type', 'checkbox');
+			checkbox.setAttribute('data-peso', item.peso);
+			checkbox.setAttribute('data-volumen', item.volumen);
+			checkbox.setAttribute('data-valor-declarado', item.valorDeclarado);
+			checkbox.setAttribute('data-cantidad', item.cantidad);
+			checkbox.setAttribute('data-bultos', item.bultos);
+			checkbox.setAttribute('data-embalaje', item.montoEmbalaje);
+			checkbox.setAttribute('data-es-fragil', item.esFragil);
+			checkbox.addEventListener('change', () => sumarMagnitudes());
+			checkbox.style.marginLeft = "10px"; // AÃ±adir espacio entre el nÃºmero y el checkbox
+			nuevoOrden.appendChild(checkbox);
+		}
+
+		nuevaFila.appendChild(nuevoOrden);
+
+		// Columna IdServicioDet
+		let nuevoIdServicio = document.createElement("td");
+		let nuevoTextIdServicio = document.createTextNode(iX);
+		nuevoIdServicio.setAttribute("hidden", "true");
+		nuevoIdServicio.appendChild(nuevoTextIdServicio);
+		nuevaFila.appendChild(nuevoIdServicio);
+
+		// Columna cantidad
+		let nuevaCantidad = document.createElement("td");
+		let nuevoTextCantidad = document.createTextNode(item.cantidad);
+		nuevaCantidad.appendChild(nuevoTextCantidad);
+		nuevaFila.appendChild(nuevaCantidad);
+
+		// Columna cantidad bultos
+		let nuevaCantidadBultos = document.createElement("td");
+		let nuevoTextCantidadBultos = document.createTextNode(item.bultos);
+		nuevaCantidadBultos.appendChild(nuevoTextCantidadBultos);
+		nuevaFila.appendChild(nuevaCantidadBultos);
+
+		// Columna Descripcion
+		let nuevaDescripcion = document.createElement("td");
+		let nuevoTextDesc = document.createTextNode(item.descripcion);
+		nuevaDescripcion.appendChild(nuevoTextDesc);
+		nuevaFila.appendChild(nuevaDescripcion);
+
+		// Columna mag
+		let nuevaMag = document.createElement("td");
+		let nuevoTextMag = document.createTextNode(item.tmag);
+		nuevaMag.appendChild(nuevoTextMag);
+		nuevaFila.appendChild(nuevaMag);
+
+		// Hidden columnas
+		let hiddenFields = [
+			{ key: 'idListaPrecio', value: item.idListaPrecio },
+			{ key: 'volumen', value: item.volumen },
+			{ key: 'peso', value: item.peso },
+			{ key: 'valorDeclarado', value: item.valorDeclarado },
+			{ key: 'porcentajeDto', value: item.porcentajeDto },
+			{ key: 'porcentajeSeguro', value: item.porcentajeSeguro },
+			{ key: 'porcentajeIva', value: item.porcentajeIva },
+			{ key: 'montoSeguro', value: item.montoSeguro },
+			{ key: 'montoDescuento', value: item.montoDescuento },
+			{ key: 'montoIva', value: item.montoIva }
+		];
+
+		hiddenFields.forEach(field => {
+			let cell = document.createElement("td");
+			cell.setAttribute("hidden", "true");
+			let textNode = document.createTextNode(field.value);
+			cell.appendChild(textNode);
+			nuevaFila.appendChild(cell);
+		});
+
+		// Columna total
+		let nuevaTotal = document.createElement("td");
+		let nuevoTextTotal = document.createTextNode(item.total);
+		nuevaTotal.setAttribute("id", "precioTot" + iX);
+		nuevaTotal.appendChild(nuevoTextTotal);
+		nuevaFila.appendChild(nuevaTotal);
+
+		// Hidden es Fragil
+		let nuevoEsFragil = document.createElement("td");
+		let nuevoTextoEsFragil = document.createTextNode(item.esFragil);
+		nuevoEsFragil.setAttribute("hidden", "true");
+		nuevoEsFragil.setAttribute("id", "esFragil" + iX);
+		nuevoEsFragil.appendChild(nuevoTextoEsFragil);
+		nuevaFila.appendChild(nuevoEsFragil);
+
+		// Columna con checkbox si el total es 0
+
+		// Botones de ediciÃ³n y eliminaciÃ³n
+		let botones = document.createElement("td");
+
+		let botonEdit = document.createElement("i");
+		botonEdit.setAttribute("class", "btn btn-light");
+		botonEdit.setAttribute("id", "btnEditDetalle_" + iX);
+		botonEdit.setAttribute("name", "btnEditDetalle");
+		botonEdit.setAttribute("title", "Modificar Detalle");
+		botonEdit.setAttribute("onclick", 'editarServiceMem(this)');
+		botonEdit.setAttribute("data-bs-toggle", "modal");
+		botonEdit.setAttribute("data-bs-placement", "top");
+		botonEdit.setAttribute("data-bs-target", "#modalServicioDetalle");
+
+		let nuevoIconoBotonEdit = document.createElement('i');
+		nuevoIconoBotonEdit.setAttribute("class", "fa-solid fa-pen-to-square cs");
+
+		botonEdit.appendChild(nuevoIconoBotonEdit);
+		botones.appendChild(botonEdit);
+
+		let botonDelete = document.createElement("i");
+		botonDelete.setAttribute("class", "btn btn-light");
+		botonDelete.setAttribute("id", "btnDeleteDetalle_" + iX);
+		botonDelete.setAttribute("name", "btnDeleteDetalle");
+		botonDelete.setAttribute("title", "Borrar Detalle");
+		botonDelete.setAttribute("onclick", `borrarServiceMem(this)`);
+
+		let nuevoIconoBotonDelete = document.createElement('i');
+		nuevoIconoBotonDelete.setAttribute("class", "fa-solid fa-trash-can cs");
+
+		botonDelete.appendChild(nuevoIconoBotonDelete);
+		botones.appendChild(botonDelete);
+
+		nuevaFila.appendChild(botones);
+
+		tbody.appendChild(nuevaFila);
+		tabla.appendChild(tbody);
+
+		iX++;
+	});
+}
 function validarQueHayaDatosModal() {
 	let retorno =false;
   let txtCantidad = document.getElementById("txtCantidad").value;
@@ -1769,16 +1988,13 @@ function validarQueHayaDatosModal() {
   let txtTotal = document.getElementById("txtTotal").value;
   let txtIva = document.getElementById("txtIva").value;
   let txtMontoIva = document.getElementById("txtMontoIva").value;
-  let nrorecibo = document.getElementById("nrorecibo").value
 
  if (txtCantidad === "") {
     mostrarMensajeError("cantidad");
   } else if (txtCantidadBultos === "") {
     mostrarMensajeError("cantidad de bultos");
   }
-  else if (nrorecibo===""){
-	mostrarMensajeError("numero de recibo")
-}
+  
    else if (txtDescripcionEnvio === "") {
     mostrarMensajeError("descripcion del envio");
 } 
