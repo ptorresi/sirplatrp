@@ -398,9 +398,6 @@
 		$(document).ready(function() {
 		    var table = $('#listaDePrecios').DataTable( {
 		        responsive: true,
-		        language: {
-		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
-		        },
 		        ajax: {
 		        	url:'/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=LISTASPRECIOS&usuario=' + <jsp:getProperty name="usuario" property="idUsuario"></jsp:getProperty> ,
 		       		dataSrc:''            

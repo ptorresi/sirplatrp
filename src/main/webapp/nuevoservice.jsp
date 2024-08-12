@@ -777,8 +777,7 @@ table td, table th {
 		    var table = $('#clientesDatatable').DataTable( {
 		    	responsive: true,
 		    	  scrollX: true,
-				language: { url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
-				        },
+				
 		        ajax: {
 					url:'/sirpla-transporte/sirplaTransporteServletClientes?accion=BUSCARCLIENTESERVICE&uId=' + mnuIdUser + '&srh=',
 					dataSrc:''

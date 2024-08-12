@@ -305,7 +305,7 @@ public class UsuarioDAO  {
 	        
 	       String idUbicacion = r.getString(Colecciones.Usuarios.UBICACION);
 	       String idEmpresa = r.getString(Colecciones.Usuarios.EMPRESA);
-	       log.debug("ResultSet "+ idUbicacion);
+	       log.debug("Codigo Ubicacion: "+ idUbicacion);
 	       
 	       
 	        empresa = eD.cargarClase(idEmpresa,Colecciones.Empresas.ID);

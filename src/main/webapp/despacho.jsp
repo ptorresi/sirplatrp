@@ -150,19 +150,14 @@
 	<script>
 		$(document).ready(function(){
 			var table= $('#enviosPendientes').DataTable({
-				responsive: true,
-				languaje: {
-					 url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
-		        }
+				responsive: true
 			})
 			});
 		
 		$(document).ready(function(){
 			var table=$('#enviosEjecutandose').DataTable({
 				responsive: true,
-				language: {
-		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
-		        },
+				
 		        ajax: {
 		        	url:'/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARENTRANSITO&usuario=' + <%= usuariologin.getIdUsuario()%> ,
 		        	dataSrc:''		
@@ -212,9 +207,7 @@
 		$(document).ready(function(){
 			var table=$('#enviosEjecutados').DataTable({
 				responsive: true,
-				language: {
-		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
-		        },
+				
 		        ajax: {
 		        	url:'/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARREALIZADAS&usuario=' + <%= usuariologin.getIdUsuario()%> ,
 		        	dataSrc:''		

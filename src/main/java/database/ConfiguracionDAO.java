@@ -272,6 +272,16 @@ public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
 			CargarDatosConfiguracion(configuracion,rs,null);
 		}
 		
+		Conex.close(rs);
+		Conex.close(ps);
+		
+		if(connTrans == null) {
+			Conex.close(cnn);
+		}
+		
+		
+		
+		
 		return configuracion;
 	}
 	

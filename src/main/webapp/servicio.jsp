@@ -102,9 +102,7 @@
 		$(document).ready(function() {
 		    var table = $('#examplePendiente').DataTable( {
 		        responsive: true,
-		        language: {
-		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
-		        }, 
+		         
 		        ajax: {
 		        	url:'/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARLISTASERVPENDIENTE&uId=' + <%= usuariologin.getIdUsuario()%> ,
 		        	dataSrc:''		
@@ -153,9 +151,7 @@
 		$(document).ready(function() {
 		    var table = $('#examplecamino').DataTable( {
 		        responsive: true,
-		        language: {
-		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
-		        }, 
+		        
 		        ajax: {
 		        	url:'/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARLISTASERVCAMINO&uId=' + <%= usuariologin.getIdUsuario()%> ,
 		        	dataSrc:''		
@@ -220,9 +216,7 @@
 		$(document).ready(function() {
 		    var table = $('#exampleecho').DataTable( {
 		        responsive: true,
-		        language: {
-		            url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
-		        }, 
+		        
 		        ajax: {
 		        	url:'/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARLISTASERVREALIZADO&uId=' + <%= usuariologin.getIdUsuario()%> ,
 		        	dataSrc:''		
