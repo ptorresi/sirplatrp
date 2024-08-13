@@ -196,6 +196,12 @@ public class ServicioServicio implements Serializable {
 	        	        detalle.setTipocadete("");
 	        	        detalle.setPrecioFormula(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_FORMULA).getAsDouble());
 	        	        detalle.setIdListaFormula(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_FORMULA).getAsString());
+	        	        
+	        	        detalle.setIdClienteRemite(detalleObj.get(Colecciones.servicioDet.ID_ORIGEN).getAsString());
+	        	        detalle.setNombreClienteRemite(detalleObj.get(Colecciones.servicioDet.ORIGEN).getAsString());
+	        	        detalle.setIdGrupo(detalleObj.get(Colecciones.servicioDet.ID_GRUPO).getAsString());
+	        	        
+	        	        
 	        	        sDetDAO = new ServicioDetalleDAO(cnn);
 	        	        
 	        	        
