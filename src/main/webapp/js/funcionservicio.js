@@ -1238,15 +1238,66 @@ const accederAcamposParaGuardar = () => {
 	console.log(memoria)
 	armarListaDetallePedido(memorias);
 }
+function ordenarArrayPorGrupo(memo) {
+    let resultado = [];
+
+    // Agrupamos los elementos por idGrupo
+    let grupos = memo.reduce((acc, item) => {
+        if (!acc[item.idGrupo]) {
+            acc[item.idGrupo] = [];
+        }
+        acc[item.idGrupo].push(item);
+        return acc;
+    }, {});
+
+    // Reordenamos cada grupo colocando primero el elemento principal
+    Object.values(grupos).forEach(grupo => {
+        let principal = grupo.find(item => item.principalGrupo);
+        if (principal) {
+            resultado.push(principal);
+            grupo.forEach(item => {
+                if (item !== principal) {
+                    resultado.push(item);
+                }
+            });
+        } else {
+            resultado = resultado.concat(grupo);
+        }
+    });
+
+    return resultado; // Devolver el array ordenado
+}
+
+function manejarCheckboxes(memo, item, checkbox) {
+  const hayChequeados =  memo.some(otherItem => otherItem.idGrupo === item.idGrupo && otherItem.principalGrupo)
+
+    console.log('Item actual:', item);
+    console.log('Hay chequeados en el grupo?', hayChequeados);
+    // Si ya hay ítems chequeados en el grupo
+    if (hayChequeados) {
+        checkbox.checked = false;
+        checkbox.disabled = true;
+    } else {
+        // Si no hay ítems chequeados en el grupo
+        if (item.principalGrupo || memo.some(otherItem => otherItem.idGrupo === item.idGrupo && otherItem.principalGrupo)) {
+            checkbox.checked = false;
+            checkbox.disabled = true;
+        }
+    }
+}
+
+
 function armarListaDetallePedido(memo) {
+	//memo = ordenarArrayPorGrupo(memo)
     let tabla = document.getElementById('DetalleService');
     let tbody = document.getElementById('tbodyDetalle');
     let filas = tabla.getElementsByTagName('tr');
-
-    tbody.innerHTML = "";
+ tbody.innerHTML = "";
     let iX = filas.length;
 
-    memo.forEach((item, index) => {
+    // Primero, encontramos todos los ítems que deberían estar deshabilitados
+    
+ memo.forEach((item, index) => {
         let nuevaFila = document.createElement('tr');
         nuevaFila.setAttribute("id", "miElemento_" + iX);
 
@@ -1268,16 +1319,27 @@ function armarListaDetallePedido(memo) {
             checkbox.setAttribute('data-es-fragil', item.esFragil);
             checkbox.setAttribute("data-monto-cadete", item.montoCadete);
             checkbox.setAttribute('data-nuevo-orden-id', item.idPosicion);
-            checkbox.addEventListener('change', () => sumarMagnitudes());
-            checkbox.style.marginLeft = "10px"; // Añadir espacio entre el número y el checkbox
-            nuevoOrden.appendChild(checkbox);
-            if (item.principalGrupo || memo.some(otherItem => otherItem.idGrupo === item.idGrupo && otherItem.principalGrupo)) {
-                checkbox.checked = true;
+            checkbox.addEventListener('change', (event) => {
+                
+                // Puedes llamar a una función aquí si necesitas hacer algo con checkedItems
+                sumarMagnitudes();
+            });
+            checkbox.style.marginLeft = "10px";
+
+            // Verificar si es parte de un grupo con un ítem principal
+            const esPrincipalEnGrupo = memo.some(otherItem => {
+                return otherItem.idGrupo === item.idGrupo && otherItem.principalGrupo;
+            });
+
+            if (esPrincipalEnGrupo) {
+                checkbox.checked = false;
+                checkbox.disabled = true;
             }
+
+            nuevoOrden.appendChild(checkbox);
         }
 
         nuevaFila.appendChild(nuevoOrden);
-
         // Columna IdServicioDet
         let nuevoIdServicio = document.createElement("td");
         let nuevoTextIdServicio = document.createTextNode(iX);
