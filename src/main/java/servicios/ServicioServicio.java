@@ -194,8 +194,17 @@ public class ServicioServicio implements Serializable {
 	        	        detalle.setMontoCadete((detalleObj.get(Colecciones.servicioDet.MONTO_CADETERIA).getAsDouble()));
 	        	        
 	        	        detalle.setTipocadete("");
+	   
 	        	        detalle.setPrecioFormula(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_FORMULA).getAsDouble());
 	        	        detalle.setIdListaFormula(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_FORMULA).getAsString());
+	        	        
+	        	        detalle.setIdClienteRemite(detalleObj.get(Colecciones.servicioDet.ID_ORIGEN).getAsString());
+	        	        detalle.setNombreClienteRemite(detalleObj.get(Colecciones.servicioDet.ORIGEN).getAsString());
+	        	        detalle.setIdGrupo(detalleObj.get(Colecciones.servicioDet.ID_GRUPO).getAsString());
+	        	        detalle.setPrincipalengrupo(detalleObj.get(Colecciones.servicioDet.ES_PRINCIPAL).getAsBoolean());
+	        	        detalle.setMontoCadete(detalleObj.get(Colecciones.servicioDet.MONTOEMBALAJE).getAsDouble());
+	        	        detalle.setNroComprobante(detalleObj.get(Colecciones.servicioDet.NRO_COMPROBANTE).getAsString());
+	        	        
 	        	        sDetDAO = new ServicioDetalleDAO(cnn);
 	        	        
 	        	        
@@ -386,6 +395,13 @@ public class ServicioServicio implements Serializable {
     	        detalle.setPrecioFormula(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_FORMULA).getAsDouble());
     	        detalle.setIdListaFormula(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_FORMULA).getAsString());
     	      
+    	        detalle.setIdClienteRemite(detalleObj.get(Colecciones.servicioDet.ID_ORIGEN).getAsString());
+    	        detalle.setNombreClienteRemite(detalleObj.get(Colecciones.servicioDet.ORIGEN).getAsString());
+    	        detalle.setIdGrupo(detalleObj.get(Colecciones.servicioDet.ID_GRUPO).getAsString());
+    	        detalle.setPrincipalengrupo(detalleObj.get(Colecciones.servicioDet.ES_PRINCIPAL).getAsBoolean());
+    	        detalle.setMontoCadete(detalleObj.get(Colecciones.servicioDet.MONTOEMBALAJE).getAsDouble());
+    	        detalle.setNroComprobante(detalleObj.get(Colecciones.servicioDet.NRO_COMPROBANTE).getAsString());
+    	        
     	         
     	        detalle = (ServicioDet) sDetDAO.AgregarDatos(detalle, usuarioLogin);
     	        log.debug("se modifico un detalle del envio: " + detalle.toString());
