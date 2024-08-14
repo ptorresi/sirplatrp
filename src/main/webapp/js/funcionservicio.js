@@ -1294,9 +1294,22 @@ function armarListaDetallePedido(memo) {
     let filas = tabla.getElementsByTagName('tr');
  tbody.innerHTML = "";
     let iX = filas.length;
+        let contadorGrupos = {};
+    let checkboxesPorGrupo = {}; // Objeto para almacenar referencias de checkboxes
+    let gruposUnicos = new Set(); // Conjunto para almacenar idGrupos únicos
 
-    // Primero, encontramos todos los ítems que deberían estar deshabilitados
-    
+    // Contar ítems por grupo
+    memo.forEach(item => {
+        if (item.idGrupo) {
+            if (contadorGrupos[item.idGrupo]) {
+                contadorGrupos[item.idGrupo]++;
+            } else {
+                contadorGrupos[item.idGrupo] = 1;
+                checkboxesPorGrupo[item.idGrupo] = []; // Inicializar array para el grupo
+            }
+            gruposUnicos.add(item.idGrupo); // Agregar al conjunto de grupos únicos
+        }
+    });
  memo.forEach((item, index) => {
         let nuevaFila = document.createElement('tr');
         nuevaFila.setAttribute("id", "miElemento_" + iX);
@@ -1306,6 +1319,8 @@ function armarListaDetallePedido(memo) {
         let nuevoOrdenText = document.createTextNode(iX);
         nuevoOrden.appendChild(nuevoOrdenText);
         nuevoOrden.setAttribute("id", 'columna1_' + iX);
+        
+                let esParteDeGrupo = item.principalGrupo || memo.some(grupoItem => grupoItem.idGrupo === item.idGrupo && grupoItem.principalGrupo);
 
         if (item.total === 0) {
             let checkbox = document.createElement('input');
@@ -1319,24 +1334,21 @@ function armarListaDetallePedido(memo) {
             checkbox.setAttribute('data-es-fragil', item.esFragil);
             checkbox.setAttribute("data-monto-cadete", item.montoCadete);
             checkbox.setAttribute('data-nuevo-orden-id', item.idPosicion);
+            checkbox.setAttribute("data-id-grupo", item.idGrupo)
             checkbox.addEventListener('change', (event) => {
                 
-                // Puedes llamar a una función aquí si necesitas hacer algo con checkedItems
                 sumarMagnitudes();
             });
             checkbox.style.marginLeft = "10px";
-
-            // Verificar si es parte de un grupo con un ítem principal
-            const esPrincipalEnGrupo = memo.some(otherItem => {
-                return otherItem.idGrupo === item.idGrupo && otherItem.principalGrupo;
-            });
-
-            if (esPrincipalEnGrupo) {
-                checkbox.checked = false;
-                checkbox.disabled = true;
+       
+        if (item.idGrupo) {
+                checkboxesPorGrupo[item.idGrupo].push(checkbox);
             }
-
+    
             nuevoOrden.appendChild(checkbox);
+            
+               
+           
         }
 
         nuevaFila.appendChild(nuevoOrden);
@@ -1411,7 +1423,6 @@ function armarListaDetallePedido(memo) {
         let botones = document.createElement("td");
 
         // Verificar si el ítem actual es parte de un grupo
-        let esParteDeGrupo = item.principalGrupo || memo.some(grupoItem => grupoItem.idGrupo === item.idGrupo && grupoItem.principalGrupo);
 
         // Mostrar u ocultar botones de edición y eliminación según la descripción y si es parte de un grupo
         if (item.descripcion !== "Calculo multiples servicios" || item.principalGrupo) {
@@ -1465,73 +1476,94 @@ function armarListaDetallePedido(memo) {
 
         tbody.appendChild(nuevaFila);
         tabla.appendChild(tbody);
+        
+         Object.keys(checkboxesPorGrupo).forEach(grupoId => {
+        if (contadorGrupos[grupoId] >= 1 && grupoId !== 0) {
+            checkboxesPorGrupo[grupoId].forEach(cb => {
+                cb.disabled = true // Elimina el checkbox del DOM
+                console.log(checkboxesPorGrupo)
+                console.log(`Checkbox eliminado para idGrupo: ${grupoId}`);
+            });
+        }
+    });
 
         iX++;
     });
 }
 
 function sumarMagnitudes() {
-	let checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
-	let pesos = [];
-	let volúmenes = [];
-	let valoresDeclarados = [];
-	let cantidades = [];
-	let bultos = [];
-	let embalajes = [];
-	let cadeteria = []
-	let esFragil = false;
-		let nuevoOrdenIds = []; 
+    let checkboxes = document.querySelectorAll('input[type="checkbox"]:checked:not([disabled])'); // Selecciona solo los checkboxes que están marcados y no están deshabilitados
+    let pesos = [];
+    let volúmenes = [];
+    let valoresDeclarados = [];
+    let cantidades = [];
+    let bultos = [];
+    let embalajes = [];
+    let cadeteria = [];
+    let esFragil = false;
+    let nuevoOrdenIds = [];
+    let idGruposProcesados = new Set(); // Para almacenar los idGrupo procesados
 
+    // Recorrer checkboxes seleccionados y llenar los arrays
+    checkboxes.forEach(checkbox => {
+        let idGrupo = checkbox.getAttribute('data-id-grupo');
+        
+        // Verificar si el idGrupo ya ha sido procesado
+       
 
-	// Recorrer checkboxes seleccionados y llenar los arrays
-	checkboxes.forEach(checkbox => {
-		let peso = parseFloat(checkbox.getAttribute('data-peso')) || 0;
-		let volumen = parseFloat(checkbox.getAttribute('data-volumen')) || 0;
-		let valorDeclarado = parseFloat(checkbox.getAttribute('data-valor-declarado')) || 0;
-		let cantidad = parseInt(checkbox.getAttribute('data-cantidad')) || 0;
-		let bulto = parseInt(checkbox.getAttribute('data-bultos')) || 0;
-		let embalaje = parseInt(checkbox.getAttribute('data-embalaje')) || 0;
-		let fragil = checkbox.getAttribute('data-es-fragil') == 'true' || checkbox.getAttribute('data-es-fragil') == '1';
-		let montoCadete = parseFloat(checkbox.getAttribute('data-monto-cadete')) || 0;
-		if (fragil) {
-			esFragil = true;
-		}
-		
-		let nuevoOrdenId = checkbox.getAttribute('data-nuevo-orden-id');
-		if (nuevoOrdenId) {
-			nuevoOrdenIds.push(nuevoOrdenId);
-		}
-		console.log(nuevoOrdenIds)
-		pesos.push(peso);
-		volúmenes.push(volumen);
-		valoresDeclarados.push(valorDeclarado);
-		cantidades.push(cantidad);
-		bultos.push(bulto);
-		embalajes.push(embalaje);
-		cadeteria.push(montoCadete)
-	});
+        let peso = parseFloat(checkbox.getAttribute('data-peso')) || 0;
+        let volumen = parseFloat(checkbox.getAttribute('data-volumen')) || 0;
+        let valorDeclarado = parseFloat(checkbox.getAttribute('data-valor-declarado')) || 0;
+        let cantidad = parseInt(checkbox.getAttribute('data-cantidad')) || 0;
+        let bulto = parseInt(checkbox.getAttribute('data-bultos')) || 0;
+        let embalaje = parseInt(checkbox.getAttribute('data-embalaje')) || 0;
+        let fragil = checkbox.getAttribute('data-es-fragil') == 'true' || checkbox.getAttribute('data-es-fragil') == '1';
+        let montoCadete = parseFloat(checkbox.getAttribute('data-monto-cadete')) || 0;
 
-	// Sumar valores de los arrays
-	let sumaPeso = pesos.reduce((acc, val) => acc + val, 0);
-	let sumaVolumen = volúmenes.reduce((acc, val) => acc + val, 0);
-	let sumaValorDeclarado = valoresDeclarados.reduce((acc, val) => acc + val, 0);
-	let sumaCantidad = cantidades.reduce((acc, val) => acc + val, 0);
-	let sumaBultos = bultos.reduce((acc, val) => acc + val, 0);
-	let embalajeList = embalajes.reduce((acc, val) => acc + val, 0);
-	let sumaCadeteria = cadeteria.reduce((acc, val) => acc + val, 0);
-	// Devolver los resultados
-	return {
-		sumaPeso,
-		sumaVolumen,
-		sumaValorDeclarado,
-		sumaCantidad,
-		sumaBultos,
-		embalajeList,
-		esFragil, 
-		sumaCadeteria,
-		nuevoOrdenIds
-	};
+        if (fragil) {
+            esFragil = true;
+        }
+        
+        let nuevoOrdenId = checkbox.getAttribute('data-nuevo-orden-id');
+        if (nuevoOrdenId) {
+            nuevoOrdenIds.push(nuevoOrdenId);
+        }
+
+        pesos.push(peso);
+        volúmenes.push(volumen);
+        valoresDeclarados.push(valorDeclarado);
+        cantidades.push(cantidad);
+        bultos.push(bulto);
+        embalajes.push(embalaje);
+        cadeteria.push(montoCadete);
+
+        // Marcar el idGrupo como procesado
+        
+    });
+
+    // Sumar valores de los arrays
+    let sumaPeso = pesos.reduce((acc, val) => acc + val, 0);
+    let sumaVolumen = volúmenes.reduce((acc, val) => acc + val, 0);
+    let sumaValorDeclarado = valoresDeclarados.reduce((acc, val) => acc + val, 0);
+    let sumaCantidad = cantidades.reduce((acc, val) => acc + val, 0);
+    let sumaBultos = bultos.reduce((acc, val) => acc + val, 0);
+    let embalajeList = embalajes.reduce((acc, val) => acc + val, 0);
+    let sumaCadeteria = cadeteria.reduce((acc, val) => acc + val, 0);
+
+    // Devolver los resultados
+    return {
+        sumaPeso,
+        sumaVolumen,
+        sumaValorDeclarado,
+        sumaCantidad,
+        sumaBultos,
+        embalajeList,
+        esFragil, 
+        sumaCadeteria,
+        nuevoOrdenIds
+    };
 }
+
 
 function mostrarValoresSumados() {
 	const resultados = sumarMagnitudes();
