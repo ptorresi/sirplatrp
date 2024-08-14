@@ -1238,53 +1238,7 @@ const accederAcamposParaGuardar = () => {
 	console.log(memoria)
 	armarListaDetallePedido(memorias);
 }
-function ordenarArrayPorGrupo(memo) {
-    let resultado = [];
 
-    // Agrupamos los elementos por idGrupo
-    let grupos = memo.reduce((acc, item) => {
-        if (!acc[item.idGrupo]) {
-            acc[item.idGrupo] = [];
-        }
-        acc[item.idGrupo].push(item);
-        return acc;
-    }, {});
-
-    // Reordenamos cada grupo colocando primero el elemento principal
-    Object.values(grupos).forEach(grupo => {
-        let principal = grupo.find(item => item.principalGrupo);
-        if (principal) {
-            resultado.push(principal);
-            grupo.forEach(item => {
-                if (item !== principal) {
-                    resultado.push(item);
-                }
-            });
-        } else {
-            resultado = resultado.concat(grupo);
-        }
-    });
-
-    return resultado; // Devolver el array ordenado
-}
-
-function manejarCheckboxes(memo, item, checkbox) {
-  const hayChequeados =  memo.some(otherItem => otherItem.idGrupo === item.idGrupo && otherItem.principalGrupo)
-
-    console.log('Item actual:', item);
-    console.log('Hay chequeados en el grupo?', hayChequeados);
-    // Si ya hay ítems chequeados en el grupo
-    if (hayChequeados) {
-        checkbox.checked = false;
-        checkbox.disabled = true;
-    } else {
-        // Si no hay ítems chequeados en el grupo
-        if (item.principalGrupo || memo.some(otherItem => otherItem.idGrupo === item.idGrupo && otherItem.principalGrupo)) {
-            checkbox.checked = false;
-            checkbox.disabled = true;
-        }
-    }
-}
 
 
 function armarListaDetallePedido(memo) {
@@ -1294,8 +1248,8 @@ function armarListaDetallePedido(memo) {
     let filas = tabla.getElementsByTagName('tr');
  tbody.innerHTML = "";
     let iX = filas.length;
-        let contadorGrupos = {};
-    let checkboxesPorGrupo = {}; // Objeto para almacenar referencias de checkboxes
+        var contadorGrupos = {};
+    var checkboxesPorGrupo = {}; // Objeto para almacenar referencias de checkboxes
     let gruposUnicos = new Set(); // Conjunto para almacenar idGrupos únicos
 
     // Contar ítems por grupo
@@ -1316,9 +1270,9 @@ function armarListaDetallePedido(memo) {
 
         // Columna Orden
         let nuevoOrden = document.createElement('td');
-        let nuevoOrdenText = document.createTextNode(iX);
-        nuevoOrden.appendChild(nuevoOrdenText);
-        nuevoOrden.setAttribute("id", 'columna1_' + iX);
+        //let nuevoOrdenText = document.createTextNode(iX);
+        //nuevoOrden.appendChild(nuevoOrdenText);
+        //nuevoOrden.setAttribute("id", 'columna1_' + iX);
         
                 let esParteDeGrupo = item.principalGrupo || memo.some(grupoItem => grupoItem.idGrupo === item.idGrupo && grupoItem.principalGrupo);
 
@@ -1421,31 +1375,67 @@ function armarListaDetallePedido(memo) {
         nuevaFila.appendChild(nuevoEsFragil);
 
         let botones = document.createElement("td");
-
-        // Verificar si el ítem actual es parte de un grupo
-
-        // Mostrar u ocultar botones de edición y eliminación según la descripción y si es parte de un grupo
         if (item.descripcion !== "Calculo multiples servicios" || item.principalGrupo) {
-            // Botón de eliminación
             let botonDelete = document.createElement("i");
             botonDelete.setAttribute("class", "btn btn-light");
             botonDelete.setAttribute("id", "btnDeleteDetalle_" + iX);
             botonDelete.setAttribute("name", "btnDeleteDetalle");
             botonDelete.setAttribute("title", "Borrar Detalle");
-            botonDelete.setAttribute("onclick", `borrarServiceMem(this)`);
+            botonDelete.setAttribute("data-id-grupo", item.idGrupo); // Agregar id-grupo a los atributos de datos
+            
+            botonDelete.addEventListener('click', function() {
+                borrarServiceMem(this);
+                
+
+    // Recontar ítems por grupo
+    memorias.forEach(item => {
+        if (item.idGrupo) {
+            if (contadorGrupos[item.idGrupo]) {
+                contadorGrupos[item.idGrupo]++;
+            } else {
+                contadorGrupos[item.idGrupo] = 1;
+                checkboxesPorGrupo[item.idGrupo] = []; // Inicializar array para el grupo
+            }
+        }
+    });
+
+    // Actualizar estado de checkboxes
+    Object.keys(checkboxesPorGrupo).forEach(grupoId => {
+        // Verificar si queda al menos un ítem principal en el grupo
+        const hayPrincipal = memorias.some(item => item.idGrupo === grupoId && item.principalGrupo);
+
+        if (!hayPrincipal && contadorGrupos[grupoId] > 1) {
+            // Si no queda ningún ítem principal y hay más de un ítem en el grupo, habilita todos los checkboxes
+             checkboxesPorGrupo[grupoId].forEach(cb => {
+                    cb.disabled = false;
+                    cb.checked = false;
+                    console.log(`Checkbox habilitado para idGrupo: ${grupoId}`);
+                    console.log(cb);
+
+                    // Volver a agregar el checkbox al DOM
+                    let nuevaFila = document.createElement('tr');
+                    let nuevoOrden = document.createElement('td');
+                    nuevoOrden.appendChild(cb); // Agregar el checkbox a la nueva fila
+                    nuevaFila.appendChild(nuevoOrden);
+
+                    let tbody = document.getElementById('tbodyDetalle');
+                    tbody.appendChild(nuevaFila);
+                });
+        } 
+    });
+            })
 
             let nuevoIconoBotonDelete = document.createElement('i');
             nuevoIconoBotonDelete.setAttribute("class", "fa-solid fa-trash-can cs");
-
             botonDelete.appendChild(nuevoIconoBotonDelete);
 
-            // Ocultar el botón de eliminar si es parte de un grupo y no es el principal
             if (esParteDeGrupo && !item.principalGrupo) {
                 botonDelete.classList.add('d-none');
             }
 
             botones.appendChild(botonDelete);
         }
+
 
         if (!item.principalGrupo && item.descripcion !== "Calculo multiples servicios") {
             // Botón de edición
@@ -1480,7 +1470,7 @@ function armarListaDetallePedido(memo) {
          Object.keys(checkboxesPorGrupo).forEach(grupoId => {
         if (contadorGrupos[grupoId] >= 1 && grupoId !== 0) {
             checkboxesPorGrupo[grupoId].forEach(cb => {
-                cb.disabled = true // Elimina el checkbox del DOM
+                    cb.remove(); // Remueve el checkbox del DOM
                 console.log(checkboxesPorGrupo)
                 console.log(`Checkbox eliminado para idGrupo: ${grupoId}`);
             });
@@ -2079,24 +2069,61 @@ function forzarDosDecimales(inputBox){
  * FUNCION QUE BORRA LA LINEA DE DETALLE DEL SERVICIO
  */
 const borrarServiceMem = (btn) => {
+    let nameBtn = btn.id;
+    let pos = nameBtn.split('_');
+    let indice = pos[1] - 1;
+    
+    // Elimina el elemento del array
+    memorias.splice(indice, 1);
 
-	let nameBtn = btn.id;
-	let pos = nameBtn.split('_');
+    // Elimina el elemento del DOM
+    armarListaDetallePedido(memorias);
+    calcularTotales();
+    calcularTotalPantalla();
 
-	//var elementoAEliminar = document.getElementById('columna1_'+ pos[1]);
-
-	// Elimina el elemento del array
-	let indice = pos[1] - 1;
-	memorias.splice(indice, 1);
-
-
-	// Elimina el elemento del DOM
-
-	armarListaDetallePedido(memorias);
-	calcularTotales()
-	calcularTotalPantalla()
-
+    // Actualiza el estado de los checkboxes después de eliminar un ítem
+    //actualizarCheckboxesEstado();
 }
+
+const actualizarCheckboxesEstado = () => {
+    let contadorGrupos = {};
+    let checkboxesPorGrupo = {};
+
+    // Recontar ítems por grupo
+    memorias.forEach(item => {
+        if (item.idGrupo) {
+            if (contadorGrupos[item.idGrupo]) {
+                contadorGrupos[item.idGrupo]++;
+            } else {
+                contadorGrupos[item.idGrupo] = 1;
+                checkboxesPorGrupo[item.idGrupo] = []; // Inicializar array para el grupo
+            }
+        }
+    });
+
+    // Actualizar estado de checkboxes
+    Object.keys(checkboxesPorGrupo).forEach(grupoId => {
+        // Verificar si queda al menos un ítem principal en el grupo
+        const hayPrincipal = memorias.some(item => item.idGrupo === grupoId && item.principalGrupo);
+
+        if (!hayPrincipal && contadorGrupos[grupoId] > 1) {
+            // Si no queda ningún ítem principal y hay más de un ítem en el grupo, habilita todos los checkboxes
+            checkboxesPorGrupo[grupoId].forEach(cb => {
+                cb.disabled = false
+                cb.checked = false
+                console.log(`Checkbox habilitado para idGrupo: ${grupoId}`);
+                                console.log(cb);
+            });
+        } else if (contadorGrupos[grupoId] >= 1 && grupoId !== "0") {
+            // Si queda al menos un ítem principal, asegúrate de que los checkboxes se deshabiliten
+            checkboxesPorGrupo[grupoId].forEach(cb => {
+                cb.disabled = true;
+                console.log(`Checkbox deshabilitado para idGrupo: ${grupoId}`);
+            });
+        }
+    });
+}
+
 
 /**
  * FUNCION QUE MODIFICA EL DETALLE DEL SERVICIO
