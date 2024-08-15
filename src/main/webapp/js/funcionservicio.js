@@ -1240,17 +1240,44 @@ const accederAcamposParaGuardar = () => {
 }
 
 
+function ordenarArrayPorGrupoYPrincipal(array) {
+    return array.sort((a, b) => {
+        // Asegúrate de que idGrupo sea una cadena de texto
+        const idGrupoA = String(a.idGrupo);
+        const idGrupoB = String(b.idGrupo);
+
+        // Primero, ordenamos por idGrupo (alfanumérico)
+        if (idGrupoA.localeCompare(idGrupoB) !== 0) {
+            return idGrupoA.localeCompare(idGrupoB);
+        }
+
+        // Si ambos tienen el mismo idGrupo, ponemos primero los que tienen principalGrupo en true
+        if (a.principalGrupo && !b.principalGrupo) {
+            return -1;
+        }
+        if (!a.principalGrupo && b.principalGrupo) {
+            return 1;
+        }
+
+        // Si ambos tienen el mismo idGrupo y la misma condición de principalGrupo, se mantiene el orden
+        return 0;
+    });
+}
+
 
 function armarListaDetallePedido(memo) {
 	//memo = ordenarArrayPorGrupo(memo)
+	let arrayOrdenado = ordenarArrayPorGrupoYPrincipal(memorias);
+	console.log(arrayOrdenado)
     let tabla = document.getElementById('DetalleService');
     let tbody = document.getElementById('tbodyDetalle');
     let filas = tabla.getElementsByTagName('tr');
  tbody.innerHTML = "";
-    let iX = filas.length;
+    var iX = filas.length;
         var contadorGrupos = {};
     var checkboxesPorGrupo = {}; // Objeto para almacenar referencias de checkboxes
     let gruposUnicos = new Set(); // Conjunto para almacenar idGrupos únicos
+    var idInternosSeleccionados = []; // Array para almacenar los idInternos seleccionados
 
     // Contar ítems por grupo
     memo.forEach(item => {
@@ -1267,7 +1294,13 @@ function armarListaDetallePedido(memo) {
  memo.forEach((item, index) => {
         let nuevaFila = document.createElement('tr');
         nuevaFila.setAttribute("id", "miElemento_" + iX);
+            nuevaFila.setAttribute("data-id-interno", iX)
+    nuevaFila.classList.add("data-id-grupo-paraCheck", item.idGrupo); // Agrega las clases
 
+
+// if (item.idGrupo) {
+          //  nuevaFila.style.backgroundColor = "#f2f2f2"; // Color de fondo por defecto
+        //}
         // Columna Orden
         let nuevoOrden = document.createElement('td');
         //let nuevoOrdenText = document.createTextNode(iX);
@@ -1290,7 +1323,7 @@ function armarListaDetallePedido(memo) {
             checkbox.setAttribute('data-nuevo-orden-id', item.idPosicion);
             checkbox.setAttribute("data-id-grupo", item.idGrupo)
             checkbox.addEventListener('change', (event) => {
-                
+              
                 sumarMagnitudes();
             });
             checkbox.style.marginLeft = "10px";
@@ -1382,7 +1415,7 @@ function armarListaDetallePedido(memo) {
             botonDelete.setAttribute("name", "btnDeleteDetalle");
             botonDelete.setAttribute("title", "Borrar Detalle");
             botonDelete.setAttribute("data-id-grupo", item.idGrupo); // Agregar id-grupo a los atributos de datos
-            
+
             botonDelete.addEventListener('click', function() {
                 borrarServiceMem(this);
                 
@@ -1407,19 +1440,18 @@ function armarListaDetallePedido(memo) {
         if (!hayPrincipal && contadorGrupos[grupoId] > 1) {
             // Si no queda ningún ítem principal y hay más de un ítem en el grupo, habilita todos los checkboxes
              checkboxesPorGrupo[grupoId].forEach(cb => {
-                    cb.disabled = false;
-                    cb.checked = false;
-                    console.log(`Checkbox habilitado para idGrupo: ${grupoId}`);
-                    console.log(cb);
+          
 
-                    // Volver a agregar el checkbox al DOM
-                    let nuevaFila = document.createElement('tr');
-                    let nuevoOrden = document.createElement('td');
-                    nuevoOrden.appendChild(cb); // Agregar el checkbox a la nueva fila
-                    nuevaFila.appendChild(nuevoOrden);
-
-                    let tbody = document.getElementById('tbodyDetalle');
-                    tbody.appendChild(nuevaFila);
+let filas = document.querySelectorAll(`.data-id-grupo-paraCheck.${grupoId}`);
+	                
+                  filas.forEach(fila => {
+                let columna = fila.querySelector('td');
+                if (columna) {
+                    columna.innerHTML = ''; 
+                    columna.appendChild(cb); 
+                    console.log("paso");
+                }
+            });
                 });
         } 
     });
@@ -2377,15 +2409,15 @@ async function altaNuevoServicio(){
 			//	if(tipoABM=="A"){
 			NuevoServ.idservicio = '',
 				NuevoServ.nroservicio = '',
-				//NuevoServ.idclienteremite = objOrigen.idCliente,
-				//NuevoServ.nombreclienteremite = objOrigen.nombre,
-				//NuevoServ.apellidoclienteremite = objOrigen.apellido,
+				NuevoServ.idclienteremite = "s",
+				NuevoServ.nombreclienteremite = "a",
+				NuevoServ.apellidoclienteremite = "a",
 				//Posicion 2 al hacer split por "-" es el barrio
-				//NuevoServ.domicilioclienteremite = objOrigen.calle + ' ' + objOrigen.numero + ' ' + objOrigen.piso + objOrigen.dto + ' - ' + objOrigen.localidad + ' - ' + objOrigen.barrio + ' - ' + objOrigen.provincia + ' - ' + objOrigen.pais,
+				NuevoServ.domicilioclienteremite = "aa",
 				
-				//NuevoServ.emailclienteremite = objOrigen.email,
-				///NuevoServ.telefonoclienteremite = objOrigen.telefono,
-				//NuevoServ.idubicacionclienteremite = objOrigen.ubicacion,
+				NuevoServ.emailclienteremite = "s",
+				NuevoServ.telefonoclienteremite = "1122",
+				NuevoServ.idubicacionclienteremite = "111",
 				NuevoServ.idclientedestino = objDestino.idCliente,
 				NuevoServ.nombreclientedestino = objDestino.nombre,
 				NuevoServ.apellidoclientedestino = objDestino.apellido,
