@@ -1234,10 +1234,13 @@ const accederAcamposParaGuardar = () => {
 		"idGrupo": 0,
 		"idPosicion": newIdPosicion // Asignar nuevo ID de posición
 	}
+	
+
 	memorias.push(memoria);
 	console.log(memoria)
 	armarListaDetallePedido(memorias);
 }
+
 
 
 function ordenarArrayPorGrupoYPrincipal(array) {
@@ -1264,78 +1267,67 @@ function ordenarArrayPorGrupoYPrincipal(array) {
     });
 }
 
-
 function armarListaDetallePedido(memo) {
-	//memo = ordenarArrayPorGrupo(memo)
-	let arrayOrdenado = ordenarArrayPorGrupoYPrincipal(memorias);
-	console.log(arrayOrdenado)
+    let arrayOrdenado = ordenarArrayPorGrupoYPrincipal(memo);
+    console.log(arrayOrdenado);
+
     let tabla = document.getElementById('DetalleService');
     let tbody = document.getElementById('tbodyDetalle');
-    let filas = tabla.getElementsByTagName('tr');
+ let filas = tabla.getElementsByTagName('tr');
  tbody.innerHTML = "";
-    var iX = filas.length;
-        var contadorGrupos = {};
-    var checkboxesPorGrupo = {}; // Objeto para almacenar referencias de checkboxes
-    let gruposUnicos = new Set(); // Conjunto para almacenar idGrupos únicos
-    var idInternosSeleccionados = []; // Array para almacenar los idInternos seleccionados
-
-    // Contar ítems por grupo
-    memo.forEach(item => {
-        if (item.idGrupo) {
-            if (contadorGrupos[item.idGrupo]) {
-                contadorGrupos[item.idGrupo]++;
-            } else {
-                contadorGrupos[item.idGrupo] = 1;
-                checkboxesPorGrupo[item.idGrupo] = []; // Inicializar array para el grupo
-            }
-            gruposUnicos.add(item.idGrupo); // Agregar al conjunto de grupos únicos
-        }
-    });
- memo.forEach((item, index) => {
+    let iX = filas.length;
+    let checkboxesPorGrupo = {}; // Objeto para almacenar checkboxes por grupo
+    let coloresPorGrupo = {}; // Objeto para almacenar colores por grupo
+  function generarColorClaro() {
+        const r = Math.floor(Math.random() * 156) + 100;
+        const g = Math.floor(Math.random() * 156) + 100;
+        const b = Math.floor(Math.random() * 156) + 100;
+        return `rgb(${r}, ${g}, ${b})`;
+    }
+    arrayOrdenado.forEach((item, index) => {
         let nuevaFila = document.createElement('tr');
         nuevaFila.setAttribute("id", "miElemento_" + iX);
-            nuevaFila.setAttribute("data-id-interno", iX)
-    nuevaFila.classList.add("data-id-grupo-paraCheck", item.idGrupo); // Agrega las clases
-
-
-// if (item.idGrupo) {
-          //  nuevaFila.style.backgroundColor = "#f2f2f2"; // Color de fondo por defecto
-        //}
+        nuevaFila.setAttribute("data-id-interno", iX);
+        nuevaFila.classList.add("data-id-grupo-paraCheck", item.idGrupo);
+        
+        if (item.principalGrupo || coloresPorGrupo[item.idGrupo]) {
+            let color = coloresPorGrupo[item.idGrupo] || generarColorClaro();
+            coloresPorGrupo[item.idGrupo] = color;
+            nuevaFila.style.backgroundColor = color;
+        }
         // Columna Orden
         let nuevoOrden = document.createElement('td');
-        //let nuevoOrdenText = document.createTextNode(iX);
-        //nuevoOrden.appendChild(nuevoOrdenText);
-        //nuevoOrden.setAttribute("id", 'columna1_' + iX);
-        
-                let esParteDeGrupo = item.principalGrupo || memo.some(grupoItem => grupoItem.idGrupo === item.idGrupo && grupoItem.principalGrupo);
+        let checkbox = document.createElement('input');
+        checkbox.setAttribute('type', 'checkbox');
+        checkbox.setAttribute('data-peso', item.peso);
+        checkbox.setAttribute('data-volumen', item.volumen);
+        checkbox.setAttribute('data-valor-declarado', item.valorDeclarado);
+        checkbox.setAttribute('data-cantidad', item.cantidad);
+        checkbox.setAttribute('data-bultos', item.bultos);
+        checkbox.setAttribute('data-embalaje', item.montoEmbalaje);
+        checkbox.setAttribute('data-es-fragil', item.esFragil);
+        checkbox.setAttribute("data-monto-cadete", item.montoCadete);
+        checkbox.setAttribute('data-nuevo-orden-id', item.idPosicion);
+        checkbox.setAttribute("data-id-grupo", item.idGrupo);
 
+        checkbox.addEventListener('change', (event) => {
+            sumarMagnitudes();
+        });
+        checkbox.style.marginLeft = "10px";
+
+        // Checkear los checkboxes si el ítem es parte de un grupo con principalGrupo en true
         if (item.total === 0) {
-            let checkbox = document.createElement('input');
-            checkbox.setAttribute('type', 'checkbox');
-            checkbox.setAttribute('data-peso', item.peso);
-            checkbox.setAttribute('data-volumen', item.volumen);
-            checkbox.setAttribute('data-valor-declarado', item.valorDeclarado);
-            checkbox.setAttribute('data-cantidad', item.cantidad);
-            checkbox.setAttribute('data-bultos', item.bultos);
-            checkbox.setAttribute('data-embalaje', item.montoEmbalaje);
-            checkbox.setAttribute('data-es-fragil', item.esFragil);
-            checkbox.setAttribute("data-monto-cadete", item.montoCadete);
-            checkbox.setAttribute('data-nuevo-orden-id', item.idPosicion);
-            checkbox.setAttribute("data-id-grupo", item.idGrupo)
-            checkbox.addEventListener('change', (event) => {
-              
-                sumarMagnitudes();
-            });
-            checkbox.style.marginLeft = "10px";
-       
-        if (item.idGrupo) {
-                checkboxesPorGrupo[item.idGrupo].push(checkbox);
+            let esParteDeGrupo = item.principalGrupo || memo.some(grupoItem => grupoItem.idGrupo === item.idGrupo && grupoItem.principalGrupo);
+            if (esParteDeGrupo) {
+                checkbox.disabled = true;
             }
-    
             nuevoOrden.appendChild(checkbox);
-            
-               
-           
+
+            // Almacenar el checkbox en el objeto por grupo
+            if (!checkboxesPorGrupo[item.idGrupo]) {
+                checkboxesPorGrupo[item.idGrupo] = [];
+            }
+            checkboxesPorGrupo[item.idGrupo].push(checkbox);
         }
 
         nuevaFila.appendChild(nuevoOrden);
@@ -1407,70 +1399,42 @@ function armarListaDetallePedido(memo) {
         nuevoEsFragil.appendChild(nuevoTextoEsFragil);
         nuevaFila.appendChild(nuevoEsFragil);
 
-        let botones = document.createElement("td");
-        if (item.descripcion !== "Calculo multiples servicios" || item.principalGrupo) {
-            let botonDelete = document.createElement("i");
-            botonDelete.setAttribute("class", "btn btn-light");
-            botonDelete.setAttribute("id", "btnDeleteDetalle_" + iX);
-            botonDelete.setAttribute("name", "btnDeleteDetalle");
-            botonDelete.setAttribute("title", "Borrar Detalle");
-            botonDelete.setAttribute("data-id-grupo", item.idGrupo); // Agregar id-grupo a los atributos de datos
+          let botones = document.createElement("td");
 
-            botonDelete.addEventListener('click', function() {
-                borrarServiceMem(this);
-                
+        // Crear el botón de borrado
+        let botonDelete = document.createElement("i");
+        botonDelete.setAttribute("class", "btn btn-light");
+        botonDelete.setAttribute("id", "btnDeleteDetalle_" + iX);
+        botonDelete.setAttribute("name", "btnDeleteDetalle");
+        botonDelete.setAttribute("title", "Borrar Detalle");
+        botonDelete.setAttribute("data-id-grupo", item.idGrupo);
 
-    // Recontar ítems por grupo
-    memorias.forEach(item => {
-        if (item.idGrupo) {
-            if (contadorGrupos[item.idGrupo]) {
-                contadorGrupos[item.idGrupo]++;
-            } else {
-                contadorGrupos[item.idGrupo] = 1;
-                checkboxesPorGrupo[item.idGrupo] = []; // Inicializar array para el grupo
-            }
-        }
-    });
+        botonDelete.addEventListener('click', function() {
+            borrarServiceMem(this);
 
-    // Actualizar estado de checkboxes
-    Object.keys(checkboxesPorGrupo).forEach(grupoId => {
-        // Verificar si queda al menos un ítem principal en el grupo
-        const hayPrincipal = memorias.some(item => item.idGrupo === grupoId && item.principalGrupo);
-
-        if (!hayPrincipal && contadorGrupos[grupoId] > 1) {
-            // Si no queda ningún ítem principal y hay más de un ítem en el grupo, habilita todos los checkboxes
-             checkboxesPorGrupo[grupoId].forEach(cb => {
-          
-
-let filas = document.querySelectorAll(`.data-id-grupo-paraCheck.${grupoId}`);
-	                
-                  filas.forEach(fila => {
-                let columna = fila.querySelector('td');
-                if (columna) {
-                    columna.innerHTML = ''; 
-                    columna.appendChild(cb); 
-                    console.log("paso");
-                }
-            });
+            let grupoId = this.getAttribute('data-id-grupo');
+            if (checkboxesPorGrupo[grupoId]) {
+                checkboxesPorGrupo[grupoId].forEach(cb => {
+                    cb.checked = false;
                 });
-        } 
-    });
-            })
-
-            let nuevoIconoBotonDelete = document.createElement('i');
-            nuevoIconoBotonDelete.setAttribute("class", "fa-solid fa-trash-can cs");
-            botonDelete.appendChild(nuevoIconoBotonDelete);
-
-            if (esParteDeGrupo && !item.principalGrupo) {
-                botonDelete.classList.add('d-none');
             }
+        });
 
-            botones.appendChild(botonDelete);
+        let nuevoIconoBotonDelete = document.createElement('i');
+        nuevoIconoBotonDelete.setAttribute("class", "fa-solid fa-trash-can cs");
+        botonDelete.appendChild(nuevoIconoBotonDelete);
+
+        // Ocultar los botones de los ítems secundarios si hay un principal en el grupo
+        let hayPrincipalEnGrupo = memo.some(grupoItem => grupoItem.idGrupo === item.idGrupo && grupoItem.principalGrupo);
+
+        if (hayPrincipalEnGrupo && !item.principalGrupo) {
+            botonDelete.classList.add('d-none');
         }
 
+        botones.appendChild(botonDelete);
 
+        // Crear y añadir el botón de edición si es necesario
         if (!item.principalGrupo && item.descripcion !== "Calculo multiples servicios") {
-            // Botón de edición
             let botonEdit = document.createElement("i");
             botonEdit.setAttribute("class", "btn btn-light");
             botonEdit.setAttribute("id", "btnEditDetalle_" + iX);
@@ -1482,35 +1446,25 @@ let filas = document.querySelectorAll(`.data-id-grupo-paraCheck.${grupoId}`);
             botonEdit.setAttribute("data-bs-target", "#modalServicioDetalle");
 
             let nuevoIconoBotonEdit = document.createElement('i');
-            nuevoIconoBotonEdit.setAttribute("class", "fa-solid fa-pen-to-square cs");
-
+            botonEdit.setAttribute("class", "fa-solid fa-pen-to-square cs");
             botonEdit.appendChild(nuevoIconoBotonEdit);
 
-            // Ocultar el botón de edición si es parte de un grupo y no es el principal
-            if (esParteDeGrupo && !item.principalGrupo) {
+            // Ocultar el botón de edición si es parte de un grupo y hay un principal
+            if (hayPrincipalEnGrupo) {
                 botonEdit.classList.add('d-none');
             }
 
             botones.appendChild(botonEdit);
         }
+        
 
         nuevaFila.appendChild(botones);
-
         tbody.appendChild(nuevaFila);
         tabla.appendChild(tbody);
-        
-         Object.keys(checkboxesPorGrupo).forEach(grupoId => {
-        if (contadorGrupos[grupoId] >= 1 && grupoId !== 0) {
-            checkboxesPorGrupo[grupoId].forEach(cb => {
-                    cb.remove(); // Remueve el checkbox del DOM
-                console.log(checkboxesPorGrupo)
-                console.log(`Checkbox eliminado para idGrupo: ${grupoId}`);
-            });
-        }
+                    iX++;
+
     });
 
-        iX++;
-    });
 }
 
 function sumarMagnitudes() {
@@ -2004,13 +1958,16 @@ const accederAcamposParaGuardarCheck = () => {
 		"idPosicion": ""
 	}
 
-	// Actualizar las IDs en el array memorias
+	// Actualizar las IDs en el array memorias solo si es el mismo idPosicion
 	memorias.forEach(item => {
 		if (idsAModificar.includes(item.idPosicion)) {
-			item.idGrupo = shortId; // Asignar el nuevo ID generado
+			// Solo actualiza si el ítem es parte del grupo a modificar
+			if (!item.principalGrupo) {
+				item.idGrupo = shortId; // Asignar el nuevo ID generado
+			}
 		}
 	});
-
+	
 	memorias.push(memoria);
 	console.log(memoria);
 	armarListaDetallePedido(memorias);
