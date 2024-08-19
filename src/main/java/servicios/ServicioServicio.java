@@ -109,11 +109,11 @@ public class ServicioServicio implements Serializable {
 	        
 	        //servicio.setNroservicio(numeroServicio);
 	        cnn =  Conex.getConnection(true);
-	        origen.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString());
+	      //  origen.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString());
 	  
-				origen=(Cliente) cliD.CargarClase(origen, usuarioLogin);
+				//origen=(Cliente) cliD.CargarClase(origen, usuarioLogin);
 			
-				servicio.setOrigen(origen);
+				//servicio.setOrigen(origen);
 	        
 	        
 				destino.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEDESTINO).getAsString());
@@ -193,7 +193,7 @@ public class ServicioServicio implements Serializable {
 	        	        detalle.setEsFragil(Integer.parseInt(detalleObj.get(Colecciones.servicioDet.ES_FRAGIL).getAsString()));
 	        	        detalle.setMontoCadete((detalleObj.get(Colecciones.servicioDet.MONTO_CADETERIA).getAsDouble()));
 	        	        
-	        	        detalle.setTipocadete("");
+	        	        detalle.setTipocadete((detalleObj.get(Colecciones.servicioDet.TIPO_CADETERIA).getAsString()));
 	   
 	        	        detalle.setPrecioFormula(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_FORMULA).getAsDouble());
 	        	        detalle.setIdListaFormula(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_FORMULA).getAsString());
@@ -202,9 +202,8 @@ public class ServicioServicio implements Serializable {
 	        	        detalle.setNombreClienteRemite(detalleObj.get(Colecciones.servicioDet.ORIGEN).getAsString());
 	        	        detalle.setIdGrupo(detalleObj.get(Colecciones.servicioDet.ID_GRUPO).getAsString());
 	        	        detalle.setPrincipalengrupo(detalleObj.get(Colecciones.servicioDet.ES_PRINCIPAL).getAsBoolean());
-	        	        detalle.setMontoCadete(detalleObj.get(Colecciones.servicioDet.MONTOEMBALAJE).getAsDouble());
+	        	        detalle.setMontoembalaje(detalleObj.get(Colecciones.servicioDet.MONTOEMBALAJE).getAsDouble());
 	        	        detalle.setNroComprobante(detalleObj.get(Colecciones.servicioDet.NRO_COMPROBANTE).getAsString());
-	        	        
 	        	        sDetDAO = new ServicioDetalleDAO(cnn);
 	        	        
 	        	        

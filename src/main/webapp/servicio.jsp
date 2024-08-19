@@ -115,8 +115,7 @@
 		        	{ data: 'idServicio', visible:false},
 		        	{ data: 'nroservicio'},
 		        	{ data: 'fechaservicio'},
-		        	{ data: 'idclienteremite', visible:false},
-		        	{ data: 'origen'},
+		        	
 		        	{ data: 'idclientedestino', visible:false},
 		        	{ data: 'destino'},
 		        	{ data: 'montoServicio'},

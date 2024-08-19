@@ -1278,23 +1278,18 @@ function armarListaDetallePedido(memo) {
     let iX = filas.length;
     let checkboxesPorGrupo = {}; // Objeto para almacenar checkboxes por grupo
     let coloresPorGrupo = {}; // Objeto para almacenar colores por grupo
-  function generarColorClaro() {
-        const r = Math.floor(Math.random() * 156) + 100;
-        const g = Math.floor(Math.random() * 156) + 100;
-        const b = Math.floor(Math.random() * 156) + 100;
-        return `rgb(${r}, ${g}, ${b})`;
-    }
+ 
     arrayOrdenado.forEach((item, index) => {
         let nuevaFila = document.createElement('tr');
         nuevaFila.setAttribute("id", "miElemento_" + iX);
         nuevaFila.setAttribute("data-id-interno", iX);
+		
+		
         nuevaFila.classList.add("data-id-grupo-paraCheck", item.idGrupo);
-        
-        if (item.principalGrupo || coloresPorGrupo[item.idGrupo]) {
-            let color = coloresPorGrupo[item.idGrupo] || generarColorClaro();
-            coloresPorGrupo[item.idGrupo] = color;
-            nuevaFila.style.backgroundColor = color;
-        }
+		if (item.principalGrupo) {
+			nuevaFila.style.backgroundColor = "lightgray"; 
+		            nuevaFila.style.fontWeight = "bold";
+		        }
         // Columna Orden
         let nuevoOrden = document.createElement('td');
         let checkbox = document.createElement('input');
@@ -1915,7 +1910,7 @@ const accederAcamposParaGuardarCheck = () => {
 		"idServicio": '',
 		"lineaDetalle": 0,
 		"cantidad": txtCantidad,
-		"descripcionenvio": 'Calculo multiples servicios',
+		"descripcionenvio": 'Total servicios agrupados',
 		"valorDeclarado": txtVDeclarado,
 		"peso": txtPeso,
 		"largo": 0,
@@ -1932,7 +1927,7 @@ const accederAcamposParaGuardarCheck = () => {
 		"porcentajeIva": txtIva,
 		"empresa": idEmpresa,
 		"bultos": Number(txtCantidadBultos),
-		"descripcion": "Calculo multiples servicios",
+		"descripcion":  'Total servicios agrupados',
 		"nrorecibo": "",
 		"total": Number(txtTotalCheck.value),
 		"totalcompleto": Number(txtTotalCheck.value) * Number(txtCantidadBultos),
@@ -2448,13 +2443,13 @@ async function altaNuevoServicio(){
 				det.preciomanual = element.preciomanual;
 				det.esfragil = element.esFragil;
 				det.montocadete = element.montoCadete;
-				det.nrorecibo = element.nrorecibo;
+				det.nrocomprobante = element.nrorecibo;
 				det.totalcompleto = element.totalcompleto;
-				det.clienteorigenseleccionado = element.txtClienteOrigenSelected;
-				det.idclienterigen = element.idClienteOrigen;
+				det.nombreclienteremite = element.txtClienteOrigenSelected;
+				det.idclienteremite = element.idClienteOrigen;
 				det.montoembalaje = element.montoEmbalaje;
 				det.tipocadete = element.tipocadete;
-				det.principalgrupo = element.principalGrupo;
+				det.principalengrupo = element.principalGrupo;
 				det.idgrupo = element.idGrupo;
 				det.idposicion = element.idPosicion;
 

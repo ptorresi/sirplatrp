@@ -97,12 +97,12 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				"INSERT INTO " + Colecciones.servicio.NOMBRE_TABLA + " ( "
 				+ Colecciones.servicio.ID + ", "
 				+ Colecciones.servicio.NROSERVICIO + ", "
-				+ Colecciones.servicio.IDCLIENTEREMITE + ", "
-				+ Colecciones.servicio.APELLIDOCLIENTEREMITE + ", "
-				+ Colecciones.servicio.DOMICILIOCLIENTEREMITE + ", "
-				+ Colecciones.servicio.EMAILCLIENTEREMITE + ", "
-				+ Colecciones.servicio.TELEFONOCLIENTEREMITE + ", "
-				+ Colecciones.servicio.IDUBICACIONCLIENTEREMITE + ", "
+//				+ Colecciones.servicio.IDCLIENTEREMITE + ", "
+//				+ Colecciones.servicio.APELLIDOCLIENTEREMITE + ", "
+//				+ Colecciones.servicio.DOMICILIOCLIENTEREMITE + ", "
+//				+ Colecciones.servicio.EMAILCLIENTEREMITE + ", "
+//				+ Colecciones.servicio.TELEFONOCLIENTEREMITE + ", "
+//				+ Colecciones.servicio.IDUBICACIONCLIENTEREMITE + ", "
 				+ Colecciones.servicio.IDCLIENTEDESTINO + ", "
 				+ Colecciones.servicio.NOMBRECLIENTEDESTINO+ " , "
 				+ Colecciones.servicio.APELLIDOCLIENTEDESTINO+ " , "
@@ -114,7 +114,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.servicio.ESTADODESPACHO+ " , "
 				+ Colecciones.servicio.ESTADOCOBRO+ " , "
 				+ Colecciones.servicio.NOTA + " , "
-				+ Colecciones.servicio.NOMBRECLIENTEREMITE + " , "
+//				+ Colecciones.servicio.NOMBRECLIENTEREMITE + " , "
 				+ Colecciones.servicio.IDEMPRESA + " , "
 				+ Colecciones.servicio.USERNAME +  " , "
 				+ Colecciones.servicio.PORCENTAJE_DESCUENTO + " , "
@@ -130,18 +130,18 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.servicio.CODIGO_RECORRIDO 
 				+ " ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?,"
 				+ " ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,"
-				+ " ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )";
+				+ " ?, ?, ?, ?, ?, ? )";
 		
 //EL UPDATE Y DELETE TODAVIA NO LO TOQUE, ME ESTOY CENTRANDO AHORA EN EL ALTA.
 		private static final String SQL_UPDATE = 
 				"UPDATE " + Colecciones.servicio.NOMBRE_TABLA +
 				" SET " + Colecciones.servicio.NROSERVICIO + " = ? , "
-				+ Colecciones.servicio.IDCLIENTEREMITE + " = ? , "
-				+ Colecciones.servicio.APELLIDOCLIENTEREMITE + " = ? , "
-				+ Colecciones.servicio.DOMICILIOCLIENTEREMITE + " = ? , "
-				+ Colecciones.servicio.EMAILCLIENTEREMITE + " = ? , "
-				+ Colecciones.servicio.TELEFONOCLIENTEREMITE + " = ? , "
-				+ Colecciones.servicio.IDUBICACIONCLIENTEREMITE+ " = ? , "//no estoy seguro q se pueda cambiar, es un id
+//				+ Colecciones.servicio.IDCLIENTEREMITE + " = ? , "
+//				+ Colecciones.servicio.APELLIDOCLIENTEREMITE + " = ? , "
+//				+ Colecciones.servicio.DOMICILIOCLIENTEREMITE + " = ? , "
+//				+ Colecciones.servicio.EMAILCLIENTEREMITE + " = ? , "
+//				+ Colecciones.servicio.TELEFONOCLIENTEREMITE + " = ? , "
+//				+ Colecciones.servicio.IDUBICACIONCLIENTEREMITE+ " = ? , "//no estoy seguro q se pueda cambiar, es un id
 				+ Colecciones.servicio.IDCLIENTEDESTINO+ " = ? , " //no estoy seguro q se pueda cambiar, es un id
 				+ Colecciones.servicio.NOMBRECLIENTEDESTINO+" = ? , "
 				+ Colecciones.servicio.APELLIDOCLIENTEDESTINO+ " = ? , "
@@ -153,7 +153,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.servicio.ESTADODESPACHO + " = ? , "
 				+ Colecciones.servicio.ESTADOCOBRO +" = ? , "
 				+ Colecciones.servicio.NOTA +" = ? , "
-				+ Colecciones.servicio.NOMBRECLIENTEREMITE +" = ? , "
+//				+ Colecciones.servicio.NOMBRECLIENTEREMITE +" = ? , "
 				+ Colecciones.servicio.IDEMPRESA +" = ? , " //no estoy seguro q se pueda cambiar, es un id
 				+ Colecciones.servicio.USERNAME + " = ? , "
 				+ Colecciones.servicio.PORCENTAJE_DESCUENTO + " = ? , "
@@ -192,37 +192,37 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			
 			ps.setString(1, auxId);
 			ps.setString(2, servicio.getNroservicio());
-			ps.setString(3, servicio.getOrigen().getIdCliente());
-			ps.setString(4, servicio.getOrigen().getApellido()); 
-			ps.setString(5, servicio.getOrigen().getCalle() + " " + servicio.getOrigen().getNumero() + " "  + servicio.getOrigen().getPiso() + " " + servicio.getOrigen().getDto() + " - " + servicio.getOrigen().getCodPost() + " - " + servicio.getOrigen().getBarrio() + " - " +  servicio.getOrigen().getLocalidad() + " - " + servicio.getOrigen().getProvincia() + " - " + servicio.getOrigen().getPais() );
-			ps.setString(6, servicio.getOrigen().getEmail()); 
-			ps.setString(7, servicio.getOrigen().getTelefono());
-			ps.setString(8, servicio.getOrigen().getUsuario().getUbicacion().getIdUbicacion());
-			ps.setString(9, servicio.getDestino().getIdCliente());
-			ps.setString(10, servicio.getDestino().getNombre());
-			ps.setString(11, servicio.getDestino().getApellido());
-			ps.setString(12, servicio.getDestino().getCalle() + " " + servicio.getDestino().getNumero() + " " + servicio.getDestino().getPiso() + " " + servicio.getDestino().getDto() + " - " + servicio.getDestino().getCodPost() + " - " + servicio.getDestino().getBarrio() + " - " + servicio.getDestino().getLocalidad() + " - " + servicio.getDestino().getProvincia() + " - " + servicio.getDestino().getPais()); 
-			ps.setString(13, servicio.getDestino().getEmail());
-			ps.setString(14, servicio.getDestino().getTelefono());
-			ps.setString(15, servicio.getDestino().getUsuario().getUbicacion().getIdUbicacion());
-			ps.setBoolean(16, servicio.getSeFracciona());
-			ps.setString(17, servicio.getEstadoDespacho());
-			ps.setString(18, servicio.getEstadoCobro());
-			ps.setString(19, servicio.getNota());
-			ps.setString(20, servicio.getOrigen().getNombre()); 			
-			ps.setString(21, usuario.getEmpresa().getIdEmpresa());
-			ps.setString(22, usuario.getUserName());
-			ps.setDouble(23, servicio.getAlicDescuento());
-			ps.setDouble(24, servicio.getMontoDescuento());
-			ps.setDouble(25, servicio.getAlicIva());
-			ps.setDouble(26, servicio.getMontoIva());
-			ps.setDouble(27, servicio.getAlicSeguro());
-			ps.setDouble(28, servicio.getMontoSeguro());
-			ps.setDouble(29, servicio.getMontoServicio());
-			ps.setInt(30, servicio.getCantidadBultos());
-			ps.setDouble(31, servicio.getMontoTotal());
-			ps.setDate(32,(Date) Tools.FechaHoy());
-			ps.setString(33, servicio.getCodigoRecorrido());
+//			ps.setString(3, servicio.getOrigen().getIdCliente());
+//			ps.setString(4, servicio.getOrigen().getApellido()); 
+//			ps.setString(5, servicio.getOrigen().getCalle() + " " + servicio.getOrigen().getNumero() + " "  + servicio.getOrigen().getPiso() + " " + servicio.getOrigen().getDto() + " - " + servicio.getOrigen().getCodPost() + " - " + servicio.getOrigen().getBarrio() + " - " +  servicio.getOrigen().getLocalidad() + " - " + servicio.getOrigen().getProvincia() + " - " + servicio.getOrigen().getPais() );
+//			ps.setString(6, servicio.getOrigen().getEmail()); 
+//			ps.setString(7, servicio.getOrigen().getTelefono());
+//			ps.setString(8, servicio.getOrigen().getUsuario().getUbicacion().getIdUbicacion());
+			ps.setString(3, servicio.getDestino().getIdCliente());
+			ps.setString(4, servicio.getDestino().getNombre());
+			ps.setString(5, servicio.getDestino().getApellido());
+			ps.setString(6, servicio.getDestino().getCalle() + " " + servicio.getDestino().getNumero() + " " + servicio.getDestino().getPiso() + " " + servicio.getDestino().getDto() + " - " + servicio.getDestino().getCodPost() + " - " + servicio.getDestino().getBarrio() + " - " + servicio.getDestino().getLocalidad() + " - " + servicio.getDestino().getProvincia() + " - " + servicio.getDestino().getPais()); 
+			ps.setString(7, servicio.getDestino().getEmail());
+			ps.setString(8, servicio.getDestino().getTelefono());
+			ps.setString(9, servicio.getDestino().getUsuario().getUbicacion().getIdUbicacion());
+			ps.setBoolean(10, servicio.getSeFracciona());
+			ps.setString(11, servicio.getEstadoDespacho());
+			ps.setString(12, servicio.getEstadoCobro());
+			ps.setString(13, servicio.getNota());
+//			ps.setString(20, servicio.getOrigen().getNombre()); 			
+			ps.setString(14, usuario.getEmpresa().getIdEmpresa());
+			ps.setString(15, usuario.getUserName());
+			ps.setDouble(16, servicio.getAlicDescuento());
+			ps.setDouble(17, servicio.getMontoDescuento());
+			ps.setDouble(18, servicio.getAlicIva());
+			ps.setDouble(19, servicio.getMontoIva());
+			ps.setDouble(20, servicio.getAlicSeguro());
+			ps.setDouble(21, servicio.getMontoSeguro());
+			ps.setDouble(22, servicio.getMontoServicio());
+			ps.setInt(23, servicio.getCantidadBultos());
+			ps.setDouble(24, servicio.getMontoTotal());
+			ps.setDate(25,(Date) Tools.FechaHoy());
+			ps.setString(26, servicio.getCodigoRecorrido());
 
 //			
 //			+ Colecciones.servicio.FECHA_SERVICIO + " = CURSAT() "
@@ -267,37 +267,37 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			ps = cnn.prepareStatement(SQL_UPDATE);
 			
 			ps.setString(1, servicio.getNroservicio());
-			ps.setString(2, servicio.getOrigen().getIdCliente());
-			ps.setString(3, servicio.getOrigen().getApellido()); 
-			ps.setString(4, servicio.getOrigen().getCalle() + " " + servicio.getOrigen().getNumero() + " "  + servicio.getOrigen().getPiso() + " " + servicio.getOrigen().getDto() + " - " + servicio.getOrigen().getCodPost() + " - " + servicio.getOrigen().getBarrio() + " - " +  servicio.getOrigen().getLocalidad() + " - " + servicio.getOrigen().getProvincia() + " - " + servicio.getOrigen().getPais() );
-			ps.setString(5, servicio.getOrigen().getEmail()); 
-			ps.setString(6, servicio.getOrigen().getTelefono());
-			ps.setString(7, servicio.getOrigen().getUsuario().getUbicacion().getIdUbicacion());
-			ps.setString(8, servicio.getDestino().getIdCliente());
-			ps.setString(9, servicio.getDestino().getNombre());
-			ps.setString(10, servicio.getDestino().getApellido());
-			ps.setString(11, servicio.getDestino().getCalle() + " " + servicio.getDestino().getNumero() + " " + servicio.getDestino().getPiso() + " " + servicio.getDestino().getDto() + " - " + servicio.getDestino().getCodPost() + " - " + servicio.getDestino().getBarrio() + " - " + servicio.getDestino().getLocalidad() + " - " + servicio.getDestino().getProvincia() + " - " + servicio.getDestino().getPais()); 
-			ps.setString(12, servicio.getDestino().getEmail());
-			ps.setString(13, servicio.getDestino().getTelefono());
-			ps.setString(14, servicio.getDestino().getUsuario().getUbicacion().getIdUbicacion());
-			ps.setBoolean(15, servicio.getSeFracciona());
-			ps.setString(16, servicio.getEstadoDespacho());
-			ps.setString(17, servicio.getEstadoCobro());
-			ps.setString(18, servicio.getNota());
-			ps.setString(19, servicio.getOrigen().getNombre()); 			
-			ps.setString(20, usuario.getEmpresa().getIdEmpresa());
-			ps.setString(21, usuario.getUserName());
-			ps.setDouble(22, servicio.getAlicDescuento());
-			ps.setDouble(23, servicio.getMontoDescuento());
-			ps.setDouble(24, servicio.getAlicIva());
-			ps.setDouble(25, servicio.getMontoIva());
-			ps.setDouble(26, servicio.getAlicSeguro());
-			ps.setDouble(27, servicio.getMontoSeguro());
-			ps.setDouble(28, servicio.getMontoServicio());
-			ps.setInt(29, servicio.getCantidadBultos());
-			ps.setDouble(30, servicio.getMontoTotal());
-			ps.setString(31, servicio.getCodigoRecorrido());
-			ps.setString(32, servicio.getIdServicio());
+//			ps.setString(2, servicio.getOrigen().getIdCliente());
+//			ps.setString(3, servicio.getOrigen().getApellido()); 
+//			ps.setString(4, servicio.getOrigen().getCalle() + " " + servicio.getOrigen().getNumero() + " "  + servicio.getOrigen().getPiso() + " " + servicio.getOrigen().getDto() + " - " + servicio.getOrigen().getCodPost() + " - " + servicio.getOrigen().getBarrio() + " - " +  servicio.getOrigen().getLocalidad() + " - " + servicio.getOrigen().getProvincia() + " - " + servicio.getOrigen().getPais() );
+//			ps.setString(5, servicio.getOrigen().getEmail()); 
+//			ps.setString(6, servicio.getOrigen().getTelefono());
+//			ps.setString(7, servicio.getOrigen().getUsuario().getUbicacion().getIdUbicacion());
+			ps.setString(2, servicio.getDestino().getIdCliente());
+			ps.setString(3, servicio.getDestino().getNombre());
+			ps.setString(4, servicio.getDestino().getApellido());
+			ps.setString(5, servicio.getDestino().getCalle() + " " + servicio.getDestino().getNumero() + " " + servicio.getDestino().getPiso() + " " + servicio.getDestino().getDto() + " - " + servicio.getDestino().getCodPost() + " - " + servicio.getDestino().getBarrio() + " - " + servicio.getDestino().getLocalidad() + " - " + servicio.getDestino().getProvincia() + " - " + servicio.getDestino().getPais()); 
+			ps.setString(6, servicio.getDestino().getEmail());
+			ps.setString(7, servicio.getDestino().getTelefono());
+			ps.setString(8, servicio.getDestino().getUsuario().getUbicacion().getIdUbicacion());
+			ps.setBoolean(9, servicio.getSeFracciona());
+			ps.setString(10, servicio.getEstadoDespacho());
+			ps.setString(11, servicio.getEstadoCobro());
+			ps.setString(12, servicio.getNota());
+//			ps.setString(19, servicio.getOrigen().getNombre()); 			
+			ps.setString(13, usuario.getEmpresa().getIdEmpresa());
+			ps.setString(14, usuario.getUserName());
+			ps.setDouble(15, servicio.getAlicDescuento());
+			ps.setDouble(16, servicio.getMontoDescuento());
+			ps.setDouble(17, servicio.getAlicIva());
+			ps.setDouble(18, servicio.getMontoIva());
+			ps.setDouble(19, servicio.getAlicSeguro());
+			ps.setDouble(20, servicio.getMontoSeguro());
+			ps.setDouble(21, servicio.getMontoServicio());
+			ps.setInt(22, servicio.getCantidadBultos());
+			ps.setDouble(23, servicio.getMontoTotal());
+			ps.setString(24, servicio.getCodigoRecorrido());
+			ps.setString(25, servicio.getIdServicio());
 
 
 
