@@ -841,7 +841,7 @@ private static void mostrarServicioEnEdit(HttpServletRequest req, HttpServletRes
 	req.setAttribute("tipoABM", "M");
 	req.setAttribute("attribOrigen", origen);
 	req.setAttribute("attribDestino", destino);
-	req.setAttribute("idUbicacionOrigen",origen.getUsuario().getUbicacion().getIdUbicacion());
+	//req.setAttribute("idUbicacionOrigen",origen.getUsuario().getUbicacion().getIdUbicacion());
 	req.setAttribute("idUbicacionDestino", destino.getUsuario().getUbicacion().getIdUbicacion());
 	session.setAttribute("ocultarDto", ServicioConfiguracion.dondeSeMuestra(Colecciones.DESCUENTO,usuarioLogin)=="TO"?"NO":"SI");
 	session.setAttribute("ocultarSeguro", ServicioConfiguracion.dondeSeMuestra(Colecciones.SEGURO, usuarioLogin)=="TO"?"NO":"SI");
