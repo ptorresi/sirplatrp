@@ -211,22 +211,29 @@ public class ServicioServicio implements Serializable {
 	        	        //puse un punto aca, dirrctamente agarro el ultimo detalle. 
 	        	        detalle = (ServicioDet) sDetDAO.AgregarDatos(detalle, usuarioLogin);
 	        	        
-	        	        for (int i = 1; i <= detalle.getCantbultos(); i++) {
-	        	        	log.debug(i + " bulto ");
-	        	            bulto=new Bulto();
-	        	            bD=new BultoDAO(cnn);
-	        	            bulto.setIdempresa(usuarioLogin.getEmpresa().getIdEmpresa());
-	        	            bulto.setIdservdet(detalle.getIdServDet());
-	        	            bulto.setIdservicio(servicio.getIdServicio());
-	        	            bulto.setIdubicacion(usuarioLogin.getUbicacion().getIdUbicacion());
-	        	            
-	        	        	String numeroBulto = servicio.getNroservicio() + "-"+ detalle.getLineaDetalle() +"-" + i;
-	        	        	bulto.setIdbultos(numeroBulto);
-	        	            
-	        	        	bD.AgregarDatos(bulto, usuarioLogin);
-	        	        	
-	        	        	
-	        	            
+	        	        
+	        	        //esto se ejecuta unicamente con los registros que no son principales
+	        	        // o sea no son cabecera de grupo.
+	        	        if(!detalle.getPrincipalengrupo()) {
+	        	        
+		        	        for (int i = 1; i <= detalle.getCantbultos(); i++) {
+		        	        	log.debug(i + " bulto ");
+		        	            bulto=new Bulto();
+		        	            bD=new BultoDAO(cnn);
+		        	            bulto.setIdempresa(usuarioLogin.getEmpresa().getIdEmpresa());
+		        	            bulto.setIdservdet(detalle.getIdServDet());
+		        	            bulto.setIdservicio(servicio.getIdServicio());
+		        	            bulto.setIdubicacion(usuarioLogin.getUbicacion().getIdUbicacion());
+		        	            
+		        	        	String numeroBulto = servicio.getNroservicio() + "-"+ detalle.getLineaDetalle() +"-" + i;
+		        	        	bulto.setIdbultos(numeroBulto);
+		        	            
+		        	        	bD.AgregarDatos(bulto, usuarioLogin);
+		        	        	
+		        	        	
+		        	            
+		        	        }
+		        	        
 	        	        }
 	        	    }
 
@@ -280,7 +287,7 @@ public class ServicioServicio implements Serializable {
 	    Connection cnn = null;
 	    
 	    try {
-	      //aca mirando lo que tiene el json reciber, veo que esta mal. tiene el ultimo 
+	      
 	        jServicio = Tools.JsonReciber(req, resp);
 	        JsonObject cabeceraServicio = jServicio.getAsJsonObject("servicio");
 	        JsonArray detalleServicio = jServicio.getAsJsonArray("servicioDet");
@@ -302,9 +309,9 @@ public class ServicioServicio implements Serializable {
 	       //Asigno los valores supuestamente nuevos de la cabecera de servicio
 	      
 	       //Cargo Origen y Destino
-	        origen.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString());
-	  		origen=(Cliente) cliD.CargarClase(origen, usuarioLogin);
-			servicio.setOrigen(origen);
+//	        origen.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString());
+//	  		origen=(Cliente) cliD.CargarClase(origen, usuarioLogin);
+//			servicio.setOrigen(origen);
 	        
 			destino.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEDESTINO).getAsString());
 	        destino=(Cliente) cliD.CargarClase(destino, usuarioLogin);
@@ -406,6 +413,9 @@ public class ServicioServicio implements Serializable {
     	        log.debug("se modifico un detalle del envio: " + detalle.toString());
     	        
     	        //Una vez agregado el detalle, se agregan nuevamente los bultos
+    	        
+    	        //solamente para los registros que no son cabecera de grupo.
+    	        if(!detalle.getPrincipalengrupo()) {
 	        	        for (int i = 1; i <= detalle.getCantbultos(); i++) {
 	        	        	
 	        	            bulto=new Bulto();
@@ -425,7 +435,7 @@ public class ServicioServicio implements Serializable {
 	        	            
 	        	        }
 	        	    }
-
+	        	}	
 	        	      // Cerrar transacción
 	        	    cnn.commit();
 	        	    log.debug("Transacción de modificacion del servicio completada con éxito");	
