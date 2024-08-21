@@ -143,10 +143,10 @@
 								</div>
 							</div>
 							<div class="input-group mb-3">
-
-								<select id="txtCobrarPeso" name="txtCobrarPeso"
-									class="form-select">
-								</select> <br>
+<select id="txtCobrarPeso" name="txtCobrarPeso" class="form-select">
+    <option value="0" selected>0</option>
+    <!-- Otras opciones -->
+</select> <br>
 								<p class="text-primary"
 									style="display: block ruby; font-size: 13px;"
 									id="descripcionListaPeso"></p>
@@ -165,10 +165,10 @@
 							</div>
 
 							<div class="input-group mb-3">
-
-								<select id="txtCobrarVol" name="txtCobrarVol"
-									class="form-select">
-								</select> <br>
+<select id="txtCobrarVol" name="txtCobrarVol" class="form-select">
+    <option value="0" selected>0</option>
+    <!-- Otras opciones -->
+</select> <br>
 								<p class="text-primary"
 									style="display: block ruby; font-size: 13px;"
 									id="listaPrecioVol"></p>
@@ -191,9 +191,10 @@
 
 							<div class="input-group mb-3">
 
-								<select id="txtCobrarValor" name="txtCobrarValor"
-									class="form-select">
-								</select> <br>
+								<select id="txtCobrarValor" name="txtCobrarValor" class="form-select">
+    <option value="0" selected>0</option>
+    <!-- Otras opciones -->
+</select> <br>
 								<p class="text-primary"
 									style="display: block ruby; font-size: 13px;"
 									id="listaPrecioValor"></p>

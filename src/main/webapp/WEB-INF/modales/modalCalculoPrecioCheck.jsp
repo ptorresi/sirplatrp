@@ -10,7 +10,14 @@
 			</div>
 			<div class="modal-body">
                <input type="hidden" id="idsAModificar" />
+               <div class="row">
+						<div class="col-md-12">
+							<label for="txtDescripcionEnvio" class="form-label">Descripcion
+								Envio</label> <input id="txtDescripcionEnvioCheck" name="txtDescripcionEnvioCheck"
+								type="text" class="form-control" />
+						</div>
 
+					</div>
 					<div class="row">
 						<div class="col-md-5">
 							<label for="txtCantidad" class="form-label">Cantidad</label> <input
@@ -261,7 +268,7 @@
 
 						<div class="col-md-4 ">
 							<label for="txtTotal" class="form-label">Total</label> <input
-								id="txtTotalCheck" name="txtTotal" class="form-control" />
+								id="txtTotalCheck" name="txtTotal" class="form-control" value="0"/>
 
 						</div>
 					</div>

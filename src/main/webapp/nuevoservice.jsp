@@ -357,7 +357,7 @@ table td, table th {
 							onclick="notanueva()" data-bs-target="#modalNota">
 							<i style="color: blue;" class="bx bx-notepad"></i>
 						</p>
-						<p class=" btn" data-bs-toggle="modal" data-bs-placement="top"
+						<p class=" btn" data-bs-placement="top"
 							onclick="mostrarValoresSumados()" data-bs-target="#modalCalculoPrecioCheck">
 							<i  style="color: green;"  class='bx bx-money-withdraw'></i>
 						</p>

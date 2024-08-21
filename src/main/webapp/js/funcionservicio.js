@@ -879,15 +879,14 @@ const calcPrecio = async () => {
 
 const calcPrecioCheck = async () => {
 	let usaFormula = document.getElementById("txtDesdeFormulaCheck");
-	let txtVolumen = document.getElementById("txtVolumenCheck").value
-	let txtVDeclarado = document.getElementById("txtVDeclaradoCheck").value;
-	let txtPeso = document.getElementById("txtPesoCheck").value;
-	let txtCobrarFormula = document.getElementById("txtCobrarFormulaCheck");
-	let codUbicDest = document.getElementById("codUbicacionDest").textContent; 
-	let codUbicOr =  document.getElementById("codUbicacionOr").textContent;
-	
-	txtVolumen.value = txtAlto * txtAncho * txtLargo
-	
+		let txtVolumen = document.getElementById("txtVolumenCheck").value
+		let txtVDeclarado = document.getElementById("txtVDeclaradoCheck").value;
+		let txtPeso = document.getElementById("txtPesoCheck").value;
+		let txtCobrarFormula = document.getElementById("txtCobrarFormulaCheck");
+		let codUbicDest = document.getElementById("codUbicacionDest").textContent; 
+		let codUbicOr =  document.getElementById("codUbicacionOr").textContent;
+		
+		txtVolumen.value = txtAlto * txtAncho * txtLargo
 	if(usaFormula.checked){ 
 		//FORMULAPRECIO - 
  		let idFormula = document.getElementById("txtFormulasTraidasFetchCheck").value;
@@ -1111,6 +1110,28 @@ const btnNuevoServiceModal = () => {
 	
 }
 
+let txtVolumen = document.getElementById("txtVolumen");
+let txtAlto = document.getElementById("txtAlto");
+let txtAncho = document.getElementById("txtAncho");
+let txtLargo = document.getElementById("txtLargo");
+
+// Función para calcular el volumen
+function calcularVolumen() {
+    let alto = parseFloat(txtAlto.value);
+    let ancho = parseFloat(txtAncho.value);
+    let largo = parseFloat(txtLargo.value);
+
+    if (!isNaN(alto) && !isNaN(ancho) && !isNaN(largo)) {
+        txtVolumen.value = alto * ancho * largo;
+    } else {
+        txtVolumen.value = ''; // Limpia el valor si alguno de los inputs no es un número válido
+    }
+}
+
+// Asignar la función a los eventos blur de los inputs
+txtAlto.addEventListener('blur', calcularVolumen);
+txtAncho.addEventListener('blur', calcularVolumen);
+txtLargo.addEventListener('blur', calcularVolumen);
 function blanquearDatosDetalle(){
 	
 	let txtCantidad = document.getElementById("txtCantidad").value = ""
@@ -1120,15 +1141,15 @@ function blanquearDatosDetalle(){
 	let txtAlto = document.getElementById("txtAlto").value = 0
 	let txtAncho = document.getElementById("txtAncho").value = 0
 	let txtLargo = document.getElementById("txtLargo").value =0
-	let txtVDeclarado = document.getElementById("txtVDeclarado").value = ""
-	let txtCobrarPeso = document.getElementById("txtCobrarPeso").value = ""
+	let txtVDeclarado = document.getElementById("txtVDeclarado").value = "0"
+	document.getElementById("txtCobrarPeso").value = "0"
 	let txtPeso = document.getElementById("txtPeso").value = 0
-	let txtCobrarVol = document.getElementById("txtCobrarVol").value = ""
+	document.getElementById("txtCobrarVol").value = "0"
 	let txtDescuento = document.getElementById("txtDescuento").value = 0
 	let txtMontoDescuento = document.getElementById("txtMontoDescuento").value = 0
 	let txtSeguro = document.getElementById("txtSeguro").value = 0
 	let txtMontoSeguro = document.getElementById("txtMontoSeguro").value = 0
-	let txtCobrarValor = document.getElementById("txtCobrarValor").value = ""
+	document.getElementById("txtCobrarValor").value = "0"
 	let txtTotal = document.getElementById("txtTotal").value = 0
 	let txtIva = document.getElementById("txtIva").value=0
 	let txtMontoIva = document.getElementById("txtMontoIva").value=0
@@ -1441,7 +1462,7 @@ function armarListaDetallePedido(memo) {
             botonEdit.setAttribute("data-bs-target", "#modalServicioDetalle");
 
             let nuevoIconoBotonEdit = document.createElement('i');
-            botonEdit.setAttribute("class", "fa-solid fa-pen-to-square cs");
+            botonEdit.setAttribute("class", "btn fa-solid fa-pen-to-square cs");
             botonEdit.appendChild(nuevoIconoBotonEdit);
 
             // Ocultar el botón de edición si es parte de un grupo y hay un principal
@@ -1535,24 +1556,69 @@ function sumarMagnitudes() {
     };
 }
 
-
 function mostrarValoresSumados() {
-	const resultados = sumarMagnitudes();
-	document.getElementById('txtCantidadCheck').value = resultados.sumaCantidad;
-	document.getElementById('txtCantidadBultosCheck').value = resultados.sumaBultos;
-	document.getElementById('txtEsFragilCheck').checked = resultados.esFragil;
-	document.getElementById('txtPesoCheck').value = resultados.sumaPeso;
-	document.getElementById('txtVolumenCheck').value = resultados.sumaVolumen;
-	document.getElementById('txtEmbalajeCheck').value = resultados.embalajeList;
-	document.getElementById('txtVDeclaradoCheck').value = resultados.sumaValorDeclarado;
-	if (resultados.sumaCadeteria > 0) {
-    let txtPrecioCadeteCheck = document.getElementById("txtPrecioCadeteCheck");
-    txtPrecioCadeteCheck.value = resultados.sumaCadeteria;
-    txtPrecioCadeteCheck.disabled = true;
-}
-    document.getElementById("idsAModificar").value=resultados.nuevoOrdenIds
+	// Verificar si hay algún checkbox seleccionado que no esté deshabilitado
+	const hayItemChequeado = document.querySelector('input[type="checkbox"]:checked:not([disabled])') !== null;
 
+	if (hayItemChequeado) {
+		// Mostrar el modal
+		const modal = new bootstrap.Modal(document.getElementById('modalCalculoPrecioCheck'));
+		modal.show();
+
+		// Obtener los resultados de la función sumarMagnitudes()
+		const resultados = sumarMagnitudes();
+
+		// Asignar los valores a los campos del formulario
+		document.getElementById('txtCantidadCheck').value = resultados.sumaCantidad;
+		document.getElementById('txtCantidadBultosCheck').value = resultados.sumaBultos;
+		document.getElementById('txtEsFragilCheck').checked = resultados.esFragil;
+		document.getElementById('txtPesoCheck').value = resultados.sumaPeso;
+		document.getElementById('txtVolumenCheck').value = resultados.sumaVolumen;
+		document.getElementById('txtEmbalajeCheck').value = resultados.embalajeList;
+		document.getElementById('txtVDeclaradoCheck').value = resultados.sumaValorDeclarado;
+
+		// Si hay un valor de cadetería, lo asigna y deshabilita el campo
+		if (resultados.sumaCadeteria > 0) {
+		    let txtPrecioCadeteCheck = document.getElementById("txtPrecioCadeteCheck");
+		    txtPrecioCadeteCheck.value = resultados.sumaCadeteria;
+		    txtPrecioCadeteCheck.disabled = true;
+		}
+
+		// Asignar los ids ordenados
+		document.getElementById("idsAModificar").value = resultados.nuevoOrdenIds;
+	} else {
+		// Mostrar alerta y esconder el modal si no hay ítems seleccionados
+		Swal.fire({
+		  icon: 'warning',
+		  title: 'Atencion',
+		  text: 'No hay items para calcular precio',
+		  confirmButtonText: 'Aceptar',
+		  confirmButtonColor: '#3085d6',
+		});
+		let modal = new bootstrap.Modal(document.getElementById('modalCalculoPrecioCheck'));
+		modal.hide();
+
+		// Resetear todos los valores del formulario a sus valores predeterminados
+		document.getElementById('txtCantidadCheck').value = 0;
+		document.getElementById('txtCantidadBultosCheck').value = 0;
+		document.getElementById('txtEsFragilCheck').checked = false;
+		document.getElementById('txtPesoCheck').value = 0;
+		document.getElementById('txtVolumenCheck').value = 0;
+		document.getElementById('txtEmbalajeCheck').value = 0;
+		document.getElementById('txtVDeclaradoCheck').value = 0;
+		document.getElementById("txtPrecioCadeteCheck").value = 0;
+		document.getElementById("txtCobrarPesoCheck").value = "";
+		document.getElementById("txtCobrarVolCheck").value = "";
+		document.getElementById("txtCobrarValorCheck").value = "";
+		document.getElementById("checkPesoCheck").checked = false;
+		document.getElementById("checkVolumenCheck").checked = false;
+		document.getElementById("checkValorCheck").checked = false;
+		document.getElementById("checkManualCheck").checked = false;
+		document.getElementById("checkFormulaCheck").checked = false;
+		document.getElementById("txtTotalCheck").value = 0;
+	}
 }
+
 const calcTot = () => {
     console.log(txtTotal.value);
     let txtDescuento = document.getElementById("txtDescuento").value;
@@ -1897,20 +1963,23 @@ const accederAcamposParaGuardarCheck = () => {
 	let txtPrecioManual = document.getElementById("txtCobrarManCheck").value;
 	let chkesFragil = document.getElementById("txtEsFragilCheck").checked ? 1 : 0;
 	let txtDesdeFormula = document.getElementById("txtDesdeFormulaCheck").checked ? 1 : 0;
-    
+    let txtDescripcionEnvioCheck = document.getElementById("txtDescripcionEnvioCheck").value
 	let txtPrecioFormula = document.getElementById("txtCobrarFormulaCheck").value;
 	let txtMontoCadete = document.getElementById("txtPrecioCadeteCheck").value;
 	let txtEmbalaje = document.getElementById("txtEmbalajeCheck").value;
 	let txtTotalCheck = document.getElementById("txtTotalCheck");
 	let idsAModificar = document.getElementById("idsAModificar").value;
 	const shortId = generateShortId(); // Generar un nuevo ID
-
+	if (Number(txtTotalCheck.value) === 0) {
+		alert("El valor no puede ser 0")
+	       return; // Detener la ejecución si el total es 0
+	   }
 	let memoria = {
 		"idServDet": '',
 		"idServicio": '',
 		"lineaDetalle": 0,
 		"cantidad": txtCantidad,
-		"descripcionenvio": 'Total servicios agrupados',
+		"descripcionenvio": txtDescripcionEnvioCheck,
 		"valorDeclarado": txtVDeclarado,
 		"peso": txtPeso,
 		"largo": 0,
@@ -1927,7 +1996,7 @@ const accederAcamposParaGuardarCheck = () => {
 		"porcentajeIva": txtIva,
 		"empresa": idEmpresa,
 		"bultos": Number(txtCantidadBultos),
-		"descripcion":  'Total servicios agrupados',
+		"descripcion":  txtDescripcionEnvioCheck,
 		"nrorecibo": "",
 		"total": Number(txtTotalCheck.value),
 		"totalcompleto": Number(txtTotalCheck.value) * Number(txtCantidadBultos),
@@ -2299,12 +2368,29 @@ memorias[i].txtClienteOrigenSelected=""
 }
 
 
-// Obtén el elemento que deseas eliminar del DOM
 const calcularTotales = () => {
-	document.getElementById("txtTotalServicio").value = memorias.reduce((acumulador, producto) => acumulador + producto.total, 0);
-	document.getElementById("txtTotalBultos").value = memorias.reduce((acumulador, producto) => acumulador + producto.bultos, 0);
+    let totalServicio = 0;
+    let totalBultos = 0;
+    let gruposSumados = new Set();
 
-}
+    memorias.forEach((producto) => {
+        // Sumar el total del servicio normalmente
+        totalServicio += producto.total;
+
+        // Si el producto es principal en su grupo y aún no hemos sumado su grupo
+        if (producto.principalGrupo && !gruposSumados.has(producto.idGrupo)) {
+            totalBultos += producto.bultos;
+            gruposSumados.add(producto.idGrupo);
+        } 
+        // Si el producto no tiene un grupo o el grupo no es principal
+        else if (!producto.principalGrupo && !memorias.some(item => item.idGrupo === producto.idGrupo && item.principalGrupo)) {
+            totalBultos += producto.bultos;
+        }
+    });
+
+    document.getElementById("txtTotalServicio").value = totalServicio;
+    document.getElementById("txtTotalBultos").value = totalBultos;
+};
 
 
 seFracciona.addEventListener('click', function(){
