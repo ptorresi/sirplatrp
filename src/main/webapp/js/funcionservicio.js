@@ -128,14 +128,15 @@ async function fetchUbicaciones() {
                     selectElement.value = item.idUbicacion;
                 }
             });
-             selectElement.addEventListener('change', function() {
-        let selectedOption = selectElement.options[selectElement.selectedIndex];
-        if (selectId === 'selectUbicacionClienteOrigen') {
-            document.getElementById('codUbicacionOr').textContent = selectedOption.textContent.split(' - ')[0];
-        } else if (selectId === 'selectUbicacionClienteDestino') {
-            document.getElementById('codUbicacionDest').textContent = selectedOption.textContent.split(' - ')[0] + "-";
-        }
-    });
+             
+            selectElement.addEventListener('change', function() {
+        		let selectedOption = selectElement.options[selectElement.selectedIndex];
+        		if (selectId === 'selectUbicacionClienteOrigen') {
+            		document.getElementById('codUbicacionOr').textContent = selectedOption.textContent.split(' - ')[0] + "-";
+        		} else if (selectId === 'selectUbicacionClienteDestino') {
+            		document.getElementById('codUbicacionDest').textContent = selectedOption.textContent.split(' - ')[0] ;
+        	}
+    		});
             
         }
 
@@ -143,21 +144,24 @@ async function fetchUbicaciones() {
             let ubicaciones = await fetchUbicaciones();
             updateSelect('selectUbicacionClienteOrigen', ubicaciones, idUbicacion);
              let ubicacionSeleccionada = ubicaciones.find(item => item.idUbicacion === idUbicacion);
-    if (ubicacionSeleccionada) {
-        document.getElementById('codUbicacionOr').textContent = ubicacionSeleccionada.codUbicacion;
-    }
+		    if (ubicacionSeleccionada) {
+		        document.getElementById('codUbicacionOr').textContent = ubicacionSeleccionada.codUbicacion + "-";
+		    }
         }
 
         async function updateSelectDestino(idUbicacion) {
             let ubicaciones = await fetchUbicaciones();
             updateSelect('selectUbicacionClienteDestino', ubicaciones, idUbicacion);
             let ubicacionSeleccionada = ubicaciones.find(item => item.idUbicacion === idUbicacion);
-    if (ubicacionSeleccionada) {
-        document.getElementById('codUbicacionDest').textContent = ubicacionSeleccionada.codUbicacion + "-"
-    }
+		    if (ubicacionSeleccionada) {
+		        document.getElementById('codUbicacionDest').textContent = ubicacionSeleccionada.codUbicacion 
+		    }
         }
-updateSelectOrigen()
-updateSelectDestino()
+
+let idUbicacionUsuario = document.getElementById('idUbicacionUsuario').value;
+        
+updateSelectOrigen(idUbicacionUsuario);
+updateSelectDestino();
 
 async function llamadaLPFormula() {
     const checckbox = document.getElementById('txtDesdeFormula');
@@ -2480,7 +2484,7 @@ async function altaNuevoServicio(){
 				NuevoServ.cantbultos = document.getElementById('txtTotalBultos').value,
 				NuevoServ.montototal = document.getElementById('txtTotalCobrar').value;
 				NuevoServ.fecha = "";
-				NuevoServ.codigoRecorrido = codUbicDest + codUbicOr
+				NuevoServ.codigoRecorrido = codUbicOr + codUbicDest 
 				
 			//	}else{
 			//Asignar fecha de pantalla
@@ -2716,6 +2720,37 @@ async function altaNuevoServicio(){
 		}
 	}
 }
+
+const notanueva = () =>{
+	if (tipoABM === "M") {
+		if(alf.length>1){
+			const notaElement  = document.getElementById("notaAlevantar")
+			notaElement.value=alf	
+		}else{
+		 	const notaAlevantar  = document.getElementById("notaAlevantar").value
+			console.log(notaAlevantar)
+			
+		 	const nota = document.getElementById("nota")
+		 	nota.value=notaAlevantar
+		}
+	}
+}
+
+
+
+
+var alf = ""
+const guardarnotaModificacion = () =>{
+	if (tipoABM === "M") {
+		var a =document.getElementById("nota").value
+		console.log(a)
+
+		alf=a
+		console.log(alf)
+	}
+}
+
+
 function alCargar() {
   let listaDetServ = document.getElementById('listaServDet').value;
   console.log(tipoABM);
@@ -2796,6 +2831,34 @@ if ("montoiva" in obj) {
   delete obj["montoiva"];
 }
 
+if ("idClienteOrigen" in obj) {
+  obj["idClienteRemite"] = obj["idClienteOrigen"];
+  delete obj["idClienteOrigen"];
+}
+
+
+if ("nombreClienteRemite" in obj) {
+  obj["txtClienteOrigenSelected"] = obj["nombreClienteRemite"];
+  delete obj["nombreClienteRemite"];
+}
+
+
+if ("principalengrupo" in obj) {
+  obj["principalGrupo"] = obj["principalengrupo"];
+  delete obj["principalengrupo"];
+}
+
+if ("montoembalaje" in obj) {
+  obj["montoEmbalaje"] = obj["montoembalaje"];
+  delete obj["montoembalaje"];
+}
+
+
+if ("nroComprobante" in obj) {
+  obj["nrorecibo"] = obj["nroComprobante"];
+  delete obj["nroComprobante"];
+}
+
       
       return obj;
     });
@@ -2811,38 +2874,6 @@ if ("montoiva" in obj) {
     }
   }
 }
-
-const notanueva = () =>{
-	if (tipoABM === "M") {
-		if(alf.length>1){
-			const notaElement  = document.getElementById("notaAlevantar")
-			notaElement.value=alf	
-		}else{
-		 	const notaAlevantar  = document.getElementById("notaAlevantar").value
-			console.log(notaAlevantar)
-			
-		 	const nota = document.getElementById("nota")
-		 	nota.value=notaAlevantar
-		}
-	}
-}
-
-
-
-
-var alf = ""
-const guardarnotaModificacion = () =>{
-	if (tipoABM === "M") {
-		var a =document.getElementById("nota").value
-		console.log(a)
-
-		alf=a
-		console.log(alf)
-	}
-}
-
-
-
     
 
     

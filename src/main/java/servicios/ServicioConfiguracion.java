@@ -24,6 +24,7 @@ import database.UbicacionDAO;
 import database.UsuarioDAO;
 import entities.Cliente;
 import entities.Configuracion;
+import entities.Empresa;
 import entities.Ubicacion;
 import entities.Usuario;
 import tools.Tools;
@@ -75,6 +76,24 @@ public class ServicioConfiguracion implements Serializable {
 		return config;
 	}
 	
+	
+	private static Configuracion retornarConfiguracionActiva(String nombreConfig, Empresa empresa, String codUbicacion) {
+		Configuracion config = new Configuracion();
+		ConfiguracionDAO cD = new ConfiguracionDAO();
+		
+		config.setNombreConfiguracion(nombreConfig);
+		
+		try {
+			config = (Configuracion) cD.CargarClaseByNombreEmpUbi(config, empresa, codUbicacion);
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			log.error("No se pudo cargar la clase de configuracion: " + e.getMessage() + " - " + e.getCause());
+		}
+		
+		
+		return config;
+	}
+	
 	public static void incrementarSemilla(String nombreConfig, Usuario u) throws SQLException {
 		Configuracion c = new Configuracion();
 		ConfiguracionDAO cD= new ConfiguracionDAO();
@@ -83,6 +102,18 @@ public class ServicioConfiguracion implements Serializable {
 		sumador++;
 		c.setCodigoConfiguracion(sumador);
 		cD.ModificarDatos(c, u);
+		
+		
+	}
+	
+	public static void incrementarSemilla(String nombreConfig, Empresa empresa, String codUbicacion) throws SQLException {
+		Configuracion c = new Configuracion();
+		ConfiguracionDAO cD= new ConfiguracionDAO();
+		c = retornarConfiguracionActiva(nombreConfig, empresa, codUbicacion);
+		int sumador = c.getCodigoConfiguracion();
+		sumador++;
+		c.setCodigoConfiguracion(sumador);
+		cD.ModificarDatos(c, null);
 		
 		
 	}
@@ -132,6 +163,54 @@ public class ServicioConfiguracion implements Serializable {
 			log.error("Error al actualizar el componente numerico del codigo del documento " + e.getMessage() + " " + e.getCause());
 		}
 		return nuevoNumero;
+	}
+	
+	
+	public static String nuevoNumeroServicio(Empresa empresa, String codUbicacion) {
+		Configuracion config = new Configuracion();
+		String nuevoNumero = "";
+		String valorAComponer = "";
+		config = retornarConfiguracionActiva(Colecciones.NUEVO_SERVICIO, empresa, codUbicacion);
+		
+		String[] valoresConfig = config.getValorConfigurable().split("-");
+		
+		for(int i=0; i<3; i++) {
+		
+			if(valoresConfig[i].substring(0,1).equals("@") ) {
+				switch(valoresConfig[i]) {
+				case "@M":
+					//Aqui compone el codigo del mes
+					valorAComponer = codigoMes();
+					break;
+				case "@U":
+					valorAComponer = codUbicacion;
+					break;
+				case "":
+					valorAComponer = "";
+					break;
+				default:
+					valorAComponer = numeroDocumento(valoresConfig[i], config.getCodigoConfiguracion());
+					
+				}
+			}else {
+				valorAComponer += valoresConfig[i];
+			}
+			
+			if(i>0) {
+				nuevoNumero = nuevoNumero + "-" + valorAComponer;
+			}else {
+				nuevoNumero = nuevoNumero +  valorAComponer;
+			}
+			
+		}
+		try {
+			incrementarSemilla(Colecciones.NUEVO_SERVICIO, empresa, codUbicacion);
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			log.error("Error al actualizar el componente numerico del codigo del documento " + e.getMessage() + " " + e.getCause());
+		}
+		return nuevoNumero;
+		
 	}
 	
 	public static String nuevoNumeroServicio(Usuario u) {

@@ -74,7 +74,9 @@ table td, table th {
 		<input hidden="true" name="idUser" id="idUser"
 			value=<jsp:getProperty name="usuariologin" property="idUsuario"></jsp:getProperty>>
 
-
+		<input hidden="true" name="idUbicacionUsuario" id="idUbicacionUsuario"
+			value = "${requestScope.idUbicacionUsuario}">
+		
 
 		<input hidden="true" name="userName" id="userName"
 			value=<jsp:getProperty name="usuariologin" property="userName"></jsp:getProperty>>
@@ -161,13 +163,7 @@ table td, table th {
 						<%
 					if (request.getAttribute("tipoABM") != "M") {
 					%>
-					      
-
-            
-    
-					
-					
-						<br> <label class="form-check-label" for="chkSeFracciona">
+					    <br> <label class="form-check-label" for="chkSeFracciona">
 							Se Fracciona? </label> <input class="form-check-input" type="checkbox"
 							value="" id="chkSeFracciona" name="chkSeFracciona">
 						<%
@@ -180,42 +176,38 @@ table td, table th {
 						<%
 					}
 					%>
+										
+					<% if (request.getAttribute("tipoABM") != "M") { %>
+						<div class="row">
+					<% } else { %>
+						<div class="d-none">
+					<% } %>
 					
-					
-					    <% if (request.getAttribute("tipoABM") != "M") { %>
-					
-					<div class="row">
-					
-					
-					    <% } else { %>
-										<div class="d-none">
-					
-					
-					    <% } %>
-					
-					
-					<div class="col-md-5">
-					            <label for="selectUbicacionClienteDestino" class="form-label">Cod destino</label>
-					            <select id="selectUbicacionClienteDestino" name="selectUbicacionClienteDestino" aria-label="Default select example" class="form-select">
-					            </select>
-					        </div>
 					        <div class="col-md-5">
 					            <label for="selectUbicacionClienteOrigen" class="form-label">Cod origen</label>
 					            <select id="selectUbicacionClienteOrigen" name="selectUbicacionClienteOrigen" aria-label="Default select example" class="form-select">
 					            </select>
 					        </div>
+							<div class="col-md-5">
+					            <label for="selectUbicacionClienteDestino" class="form-label">Cod destino</label>
+					            <select id="selectUbicacionClienteDestino" name="selectUbicacionClienteDestino" aria-label="Default select example" class="form-select">
+					            </select>
+					        </div>
+					        
 					        
 					    </div>
-					           <div class="d-flex">
-    <% if (request.getAttribute("tipoABM") != "M") { %>
-        <p id="codUbicacionDest"></p>
-        <p id="codUbicacionOr"></p>
-    <% } else { %>
-    <p id="codUbicacionDest"></p>
-        <p id="codUbicacionOr"></p>
-        <p id="codigoRecorrido"><jsp:getProperty name='servicioCabecera' property='codigoRecorrido'/></p>
-    <% } %>
-</div>
+					    <div class="d-flex">
+						    <% if (request.getAttribute("tipoABM") != "M") { %>
+						        
+						        <p id="codUbicacionOr"></p>
+						        <p id="codUbicacionDest"></p>
+						        
+						    <% } else { %>
+						    	<p id="codUbicacionOr"></p>
+						    	<p id="codUbicacionDest"></p>						        
+						        <p id="codigoRecorrido"><jsp:getProperty name='servicioCabecera' property='codigoRecorrido'/></p>
+						    <% } %>
+						</div>
 
 					</div>
 				</div>

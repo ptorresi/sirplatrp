@@ -13,6 +13,7 @@ import org.apache.xalan.templates.ElemForEach;
 
 import colecciones.Colecciones;
 import entities.Configuracion;
+import entities.Empresa;
 import entities.Usuario;
 import entities.beans.BeanConfiguracion;
 import tools.Tools;
@@ -62,6 +63,7 @@ public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
 	
 	private static final String BY_NOT_UBICACION = Colecciones.configuracion.ID_UBICACION + " != ? ";
 	
+	private static final String BY_CODIGO_UBICACION = Colecciones.configuracion.CODIGO_UBICACION + " = ? ";
 	
 	public static final String SQL_INSERT =
 		        "INSERT INTO " + Colecciones.configuracion.NOMBRE_TABLA + " (" +
@@ -251,6 +253,30 @@ public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
 		
 		return configuracion;
 	}
+	
+	public Object CargarClaseByNombreEmpUbi(Object o, Empresa empresa, String codUbicacion) throws SQLException {
+		Configuracion configuracion = null;
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		
+		configuracion=(Configuracion) o;
+		
+		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+		
+		ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_NOMBRE + " AND " + BY_EMPRESA + " AND " + BY_CODIGO_UBICACION);
+		ps.setString(1, configuracion.getNombreConfiguracion());
+		ps.setString(2, empresa.getIdEmpresa());
+		ps.setString(3, codUbicacion);
+		
+		rs=ps.executeQuery();
+		while(rs.next()) {
+			CargarDatosConfiguracion(configuracion,rs,null);
+		}
+		
+		return configuracion;
+	}
+	
 	
 	public Configuracion CargarClase(Object o, String idEmpresa, String idUbicacion) throws SQLException {
 		Configuracion configuracion = null;

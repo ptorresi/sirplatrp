@@ -99,9 +99,7 @@ public class ServicioServicio implements Serializable {
 	        log.debug(cabeceraServicio.toString());
 	        log.debug(detalleServicio.toString());
 	        
-	        //Pedir numero de servicio
-	        
-	        String numeroServicio=ServicioConfiguracion.nuevoNumeroServicio(usuarioLogin);
+	       
 	        //String fecha =
 	        //Aqui hay que armar los datos de servicio cabecera
 	        
@@ -126,7 +124,7 @@ public class ServicioServicio implements Serializable {
 		        servicio.setEstadoDespacho(cabeceraServicio.get(Colecciones.servicio.ESTADODESPACHO).getAsString());
 				servicio.setEstadoCobro(cabeceraServicio.get(Colecciones.servicio.ESTADOCOBRO).getAsString());
 		        servicio.setNota(cabeceraServicio.get(Colecciones.servicio.NOTA).getAsString());
-		        servicio.setNroservicio(numeroServicio);
+		        
 		        servicio.setUser(usuarioLogin);
 		        servicio.setEmpresa(usuarioLogin.getEmpresa());
 		        servicio.setAlicDescuento(cabeceraServicio.get(Colecciones.servicio.PORCENTAJE_DESCUENTO).getAsDouble());
@@ -139,7 +137,18 @@ public class ServicioServicio implements Serializable {
 		        servicio.setCantidadBultos(cabeceraServicio.get(Colecciones.servicio.CANTIDAD_BULTOS).getAsInt());
 		        servicio.setMontoTotal(cabeceraServicio.get(Colecciones.servicio.MONTO_TOTAL).getAsDouble());
 		        servicio.setCodigoRecorrido(cabeceraServicio.get(Colecciones.servicio.CODIGO_RECORRIDO).getAsString());
-	        //abrir transaccion
+	        
+		        
+		        String codUbi = servicio.getCodigoRecorrido();
+		        String auxCod[] = codUbi.split("-");
+		        
+		        
+		        //Pedir numero de servicio
+		        
+		        servicio.setNroservicio(ServicioConfiguracion.nuevoNumeroServicio(usuarioLogin.getEmpresa(), auxCod[0] ));
+		        
+		        
+		        //abrir transaccion
 	       
 	        	
 	        	ServicioDAO sDAO= new ServicioDAO(cnn);
@@ -1001,6 +1010,8 @@ public static void nuevoServicio(HttpServletRequest req, HttpServletResponse res
 	HttpSession session = req.getSession();
 	session.setAttribute("usuario", usuarioLogin);
 	session.setAttribute("clientes", Clientes);
+	
+	req.setAttribute("idUbicacionUsuario", usuarioLogin.getUbicacion().getIdUbicacion());
 	
 	session.setAttribute("ocultarDto", ServicioConfiguracion.dondeSeMuestra(Colecciones.DESCUENTO,usuarioLogin)=="TO"?"NO":"SI");
 	session.setAttribute("ocultarSeguro", ServicioConfiguracion.dondeSeMuestra(Colecciones.SEGURO, usuarioLogin)=="TO"?"NO":"SI");
