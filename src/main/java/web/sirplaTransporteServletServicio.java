@@ -139,6 +139,7 @@ protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws S
 		if(accion!=null) {
 			if(accion.equals("ALTASERVICIO")) {
 				ServicioServicio.altaNuevoServicio(req,resp,usuarioLogin);
+				
 			}
 			if(accion.equals("EDICIONERVICIO")) {
 				try {
