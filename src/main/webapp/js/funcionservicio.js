@@ -2679,6 +2679,7 @@ async function altaNuevoServicio(){
 				det.montocadete = element.montoCadete;
 				det.precioformula = element.precioformula
 				det.idlistaformula = element.idlistaformula
+				
 
 				NuevoDet.push(det); // Agregamos el objeto det al array NuevoDet
 			});
@@ -2794,6 +2795,34 @@ function alCargar() {
 if ("montoiva" in obj) {
   obj["montoIva"] = obj["montoiva"];
   delete obj["montoiva"];
+}
+
+if ("idClienteOrigen" in obj) {
+  obj["idClienteRemite"] = obj["idClienteOrigen"];
+  delete obj["idClienteOrigen"];
+}
+
+
+if ("nombreClienteRemite" in obj) {
+  obj["txtClienteOrigenSelected"] = obj["nombreClienteRemite"];
+  delete obj["nombreClienteRemite"];
+}
+
+
+if ("principalengrupo" in obj) {
+  obj["principalGrupo"] = obj["principalengrupo"];
+  delete obj["principalengrupo"];
+}
+
+if ("montoembalaje" in obj) {
+  obj["montoEmbalaje"] = obj["montoembalaje"];
+  delete obj["montoembalaje"];
+}
+
+
+if ("nroComprobante" in obj) {
+  obj["nrorecibo"] = obj["nroComprobante"];
+  delete obj["nroComprobante"];
 }
 
       
