@@ -2683,6 +2683,7 @@ async function altaNuevoServicio(){
 				det.montocadete = element.montoCadete;
 				det.precioformula = element.precioformula
 				det.idlistaformula = element.idlistaformula
+				
 
 				NuevoDet.push(det); // Agregamos el objeto det al array NuevoDet
 			});
