@@ -2592,14 +2592,7 @@ async function altaNuevoServicio(){
 			let numeroServicio = document.getElementById("numeroServicio").innerText
 			let fecha = document.getElementById("fecha").innerText
 			let idServ = document.getElementById("idServicio").value
-			let callemodOr = document.getElementById("callemodOr").value
-			let numeromodOr = document.getElementById("numeromodOr").value
-			let pisomodOr = document.getElementById("pisomodOr").value
-			let dtomodOr = document.getElementById("dtomodOr").value
-			let locmodOr = document.getElementById("locmodOr").value
-			let provmodOr = document.getElementById("provmodOr").value
-			let paismodOr = document.getElementById("paismodOr").value
-			let barrioOr = document.getElementById("barrioOr").value;
+			
 			
 			let callemodDes = document.getElementById("callemodDes").value
 			let numeromodDes = document.getElementById("numeromodDes").value
@@ -2611,13 +2604,13 @@ async function altaNuevoServicio(){
 			let barrioDes = document.getElementById("barrioDes").value;
 			NuevoServ.idservicio = idServ,
 				NuevoServ.nroservicio = numeroServicio,
-				NuevoServ.idclienteremite = document.getElementById('idmodOr').value,
-				NuevoServ.nombreclienteremite = document.getElementById('nombremodOr').value,
-				NuevoServ.apellidoclienteremite = document.getElementById('apellidomodOr').value,
-				NuevoServ.domicilioclienteremite = callemodOr + ' ' + numeromodOr + ' ' + pisomodOr + dtomodOr + ' - ' + locmodOr + ' - ' + barrioOr + ' - ' + provmodOr + ' - ' + paismodOr,
-				NuevoServ.emailclienteremite =  document.getElementById("emailmodOr").value,
-				NuevoServ.telefonoclienteremite = document.getElementById("telefmodOr").value,
-				NuevoServ.idubicacionclienteremite = document.getElementById("idUbicacionOrigen").value,
+				NuevoServ.idclienteremite ="a",
+				NuevoServ.nombreclienteremite = "a",
+				NuevoServ.apellidoclienteremite = "a",
+				NuevoServ.domicilioclienteremite ="a",
+				NuevoServ.emailclienteremite = "a",
+				NuevoServ.telefonoclienteremite ="a",
+				NuevoServ.idubicacionclienteremite ="a",
 				NuevoServ.idclientedestino = document.getElementById('idmodDes').value,
 				NuevoServ.nombreclientedestino = document.getElementById('nombremodDes').value,
 				NuevoServ.apellidoclientedestino = document.getElementById('apellidomodDes').value,
@@ -2648,41 +2641,50 @@ async function altaNuevoServicio(){
 
 				// Asignamos los valores del elemento actual a det
 				det.idServDet = element.idServDet;
-				det.idServicio = element.idServicio;
-				det.lineaDetalle = element.lineaDetalle;
-				det.cantidad = element.cantidad;
-				det.referencia = element.tmag;
-				det.descripcionenvio = element.descripcion;
-				det.valordeclarado = element.valorDeclarado;
-				det.peso = element.peso;
-				det.largo = element.largo;
-				det.ancho = element.ancho;
-				det.alto = element.alto;
-				det.volumen = element.volumen;
-				det.idlistaprecio = element.idListaPrecio;
-                det.precioenvio = element.precioEnvio !== undefined ? element.precioEnvio : element.total;
-				det.porcentajeseguro = element.porcentajeSeguro;
-				det.montoseguro = element.montoSeguro;
-				det.porcentajedto = element.porcentajeDto;
-				det.montodescuento = element.montoDescuento;
-				det.porcentajeiva = element.porcentajeIva;
-				det.montoiva = element.montoIva;
-				det.montototal = element.total;
-				det.sedespacho = 0;
-				det.secobro = 0;
-				det.empresa = element.empresa;
-				det.idlistapeso = element.idlistapeso;
-				det.idlistavol = element.idlistavol;
-				det.idlistavalor = element.idlistavalor;
-				det.preciopeso = element.preciopeso;
-				det.preciovol = element.preciovol;
-				det.preciovalor = element.preciovalor;
-				det.cantbultos = element.bultos;
-				det.preciomanual = element.preciomanual;
-				det.esfragil = element.esFragil;
-				det.montocadete = element.montoCadete;
-				det.precioformula = element.precioformula
-				det.idlistaformula = element.idlistaformula
+				   det.idServicio = element.idServicio;
+				   det.lineaDetalle = element.lineaDetalle;
+				   det.cantidad = element.cantidad;
+				   det.referencia = element.tmag;
+				   det.descripcionenvio = element.descripcion;
+				   det.valordeclarado = element.valorDeclarado;
+				   det.peso = element.peso;
+				   det.largo = element.largo;
+				   det.ancho = element.ancho;
+				   det.alto = element.alto;
+				   det.volumen = element.volumen;
+				   det.idlistaprecio = element.idListaPrecio;
+				   det.precioenvio = element.precioEnvio !== undefined ? element.precioEnvio : element.total; // Usa precioEnvio si está definido, sino total
+				   det.porcentajeseguro = element.porcentajeSeguro;
+				   det.montoseguro = element.montoSeguro;
+				   det.porcentajedto = element.porcentajeDto;
+				   det.montodescuento = element.montoDescuento;
+				   det.porcentajeiva = element.porcentajeIva;
+				   det.montoiva = element.montoIva;
+				   det.montototal = element.total;
+				   det.sedespacho = 0;
+				   det.secobro = 0;
+				   det.empresa = element.empresa;
+				   det.idlistapeso = element.idlistapeso;
+				   det.idlistaformula = element.idlistaformula;
+				   det.idlistavol = element.idlistavol;
+				   det.idlistavalor = element.idlistavalor;
+				   det.preciopeso = element.preciopeso;
+				   det.preciovol = element.preciovol;
+				   det.preciovalor = element.preciovalor;
+				   det.precioformula = element.precioformula;
+				   det.cantbultos = element.bultos;
+				   det.preciomanual = element.preciomanual;
+				   det.esfragil = element.esFragil;
+				   det.montocadete = element.montoCadete;
+				   det.nrocomprobante = element.nrorecibo;
+				   det.totalcompleto = element.totalcompleto;
+				   det.nombreclienteremite = element.txtClienteOrigenSelected;
+				   det.idclienteremite = element.idClienteOrigen ?? "-";
+				   det.montoembalaje = element.montoEmbalaje;
+				   det.tipocadete = element.tipocadete;
+				   det.principalengrupo = element.principalGrupo;
+				   det.idgrupo = element.idGrupo;
+
 				
 
 				NuevoDet.push(det); // Agregamos el objeto det al array NuevoDet

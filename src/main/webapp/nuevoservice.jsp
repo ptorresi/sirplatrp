@@ -157,7 +157,7 @@ table td, table th {
 						onclick="BuscarClienteServicio(this)">Destino</button>
 <!-- 					<button class=" btn btn-primary" id="clienteorigen" disabled -->
 <!-- 						onclick="BuscarClienteServicio(this)">Origen</button> -->
-<!-- 					<div> -->
+				<div> 
 
 						<%} %>
 						<%
@@ -274,62 +274,7 @@ table td, table th {
 							</p>
 						</div>
 						<div>
-<!-- 							<strong> Origen: </strong> -->
-<!-- 							<p id="nsOrigen" class="origenParrafo"> -->
-<%-- 								<% --%>
-<%-- 								%> --%>
-<!-- 								<input hidden="true" id="idmodOr" -->
-<!-- 									value=<jsp:getProperty name="attribOrigen" property="idCliente"></jsp:getProperty>> -->
-<!-- 								<input hidden="true" id="nombremodOr" -->
-<!-- 									value=<jsp:getProperty name="attribOrigen" property="nombre"></jsp:getProperty>> -->
-<!-- 								<input hidden="true" id="apellidomodOr" -->
-<!-- 									value=<jsp:getProperty name="attribOrigen" property="apellido"></jsp:getProperty>> -->
-<!-- 								<input hidden="true" id="callemodOr" -->
-<!-- 									value=<jsp:getProperty name="attribOrigen" property="calle"></jsp:getProperty>> -->
-<!-- 								<input hidden="true" id="numeromodOr" -->
-<!-- 									value=<jsp:getProperty name="attribOrigen" property="numero"></jsp:getProperty>> -->
-<!-- 								<input hidden="true" id="pisomodOr" -->
-<!-- 									value=<jsp:getProperty name="attribOrigen" property="piso"></jsp:getProperty>> -->
-<!-- 								<input hidden="true" id="dtomodOr" -->
-<!-- 									value=<jsp:getProperty name="attribOrigen" property="dto"></jsp:getProperty>> -->
-<!-- 								<input hidden="true" id="locmodOr"								 -->
-<!-- 									value=<jsp:getProperty name="attribOrigen" property="localidad"></jsp:getProperty>> -->
-<!-- 								<input hidden="true" id="barrioOr" -->
-<!-- 									value=<jsp:getProperty name="attribOrigen" property="barrio"></jsp:getProperty>> -->
-<!-- 								<input hidden="true" id="provmodOr" -->
-<!-- 									value=<jsp:getProperty name="attribOrigen" property="provincia"></jsp:getProperty>> -->
-<!-- 								<input hidden="true" id="paismodOr" -->
-<!-- 									value=<jsp:getProperty name="attribOrigen" property="pais"></jsp:getProperty>> -->
-<!-- 								<input hidden="true" id="emailmodOr" -->
-<!-- 									value=<jsp:getProperty name="attribOrigen" property="email"></jsp:getProperty>> -->
-<!-- 								<input hidden="true" id="telefmodOr" -->
-<!-- 									value=<jsp:getProperty name="attribOrigen" property="telefono"></jsp:getProperty>> -->
-<!-- 								<input hidden="true" id="docmodOr" -->
-<!-- 									value=<jsp:getProperty name="attribOrigen" property="documento"></jsp:getProperty>> -->
-<!-- 								<input hidden="true" id="idUbicacionOrigen" -->
-<!-- 									name="idUbicacionOrigen" -->
-<%-- 									value="${requestScope.idUbicacionOrigen}" /> --%>
 
-<%-- 								<jsp:getProperty name="attribOrigen" property="nombre"></jsp:getProperty> --%>
-<%-- 								<jsp:getProperty name="attribOrigen" property="apellido"></jsp:getProperty> --%>
-<%-- 								<jsp:getProperty name="attribOrigen" property="calle"></jsp:getProperty> --%>
-<%-- 								<jsp:getProperty name="attribOrigen" property="numero"></jsp:getProperty> --%>
-<%-- 								<jsp:getProperty name="attribOrigen" property="piso"></jsp:getProperty> --%>
-<%-- 								<jsp:getProperty name="attribOrigen" property="dto"></jsp:getProperty> --%>
-<!-- 								- -->
-<%-- 								<jsp:getProperty name="attribOrigen" property="localidad"></jsp:getProperty> --%>
-<!-- 								- -->
-<%-- 								<jsp:getProperty name="attribOrigen" property="provincia"></jsp:getProperty> --%>
-
-
-<!-- 								Telefono: -->
-<%-- 								<jsp:getProperty name="attribOrigen" property="telefono"></jsp:getProperty> --%>
-<!-- 								DNI -->
-<%-- 								<jsp:getProperty name="attribOrigen" property="documento"></jsp:getProperty> --%>
-<%-- 								<% --%>
-<!-- // 								} -->
-<%-- 								%> --%>
-<!-- 							</p> -->
 						</div>
 					</div>
 					
