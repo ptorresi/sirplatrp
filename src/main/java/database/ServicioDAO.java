@@ -373,7 +373,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			rs=ps.executeQuery();
 			
 			while(rs.next()) {
-				CargarDatos(servicio, rs, usuario);
+				CargarDatos(servicio, rs, usuario, cnn);
 			}
 			
 			Conex.close(rs);
@@ -429,7 +429,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			
 			while(rs.next()) {
 				retorno=new Servicio();
-				CargarDatos(retorno, rs, usuario);
+				CargarDatos(retorno, rs, usuario, cnn);
 			}
 			Conex.close(rs);
 			Conex.close(ps);
@@ -492,7 +492,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				rs=ps.executeQuery();
 				while(rs.next()) {
 					servicio=new Servicio();
-					CargarDatos(servicio,rs,usuario);
+					CargarDatos(servicio,rs,usuario, cnn);
 					listaServicio.add(servicio);
 				}
 			} catch(Exception e) {
@@ -647,7 +647,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 	
 
 
-		private void CargarDatos(Servicio servicio, ResultSet rs, Usuario usuario) throws SQLException {
+		private void CargarDatos(Servicio servicio, ResultSet rs, Usuario usuario, Connection cnn) throws SQLException {
 			
 			
 			
@@ -655,7 +655,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			Cliente origen = new Cliente();
 			
 			
-			ClienteDAO cD = new ClienteDAO();
+			ClienteDAO cD = new ClienteDAO(cnn);
 			origen.setIdCliente(rs.getString(Colecciones.servicio.IDCLIENTEREMITE));
 			origen=(Cliente) cD.CargarClase(origen, usuario);
 			

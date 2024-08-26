@@ -190,7 +190,7 @@ public class UsuarioDAO  {
 			ps.setString(2, idEmpresa);
 			rs=ps.executeQuery();
 			while(rs.next()) {
-				CargarDatosClase(usuario, rs,false);
+				CargarDatosClase(usuario, rs,false, cnn);
 			}
 		}finally {
 		
@@ -220,7 +220,7 @@ public class UsuarioDAO  {
             ps.setString(1, u.getIdUsuario());
             rs=ps.executeQuery();
             while(rs.next()){
-                CargarDatosClase(retorno, rs, false);
+                CargarDatosClase(retorno, rs, false, cnn);
             }
             
             
@@ -249,7 +249,7 @@ public class UsuarioDAO  {
             rs=ps.executeQuery();
             while(rs.next()){
                 usu = new Usuario();
-                CargarDatosClase(usu,rs,false);
+                CargarDatosClase(usu,rs,false, cnn);
                 listaUsuarioAccesss.add(usu);
             }
         } finally{
@@ -278,7 +278,7 @@ public class UsuarioDAO  {
             ps.setString(3, password);
             rs=ps.executeQuery();
             while(rs.next()){
-                CargarDatosClase(usuario, rs, true);
+                CargarDatosClase(usuario, rs, true, cnn);
             }
             
         }catch(SQLException e) {
@@ -296,12 +296,12 @@ public class UsuarioDAO  {
 		
 	
 	
-	 private void CargarDatosClase (Usuario u, java.sql.ResultSet r, boolean muestroPws) throws SQLException {
+	 private void CargarDatosClase (Usuario u, java.sql.ResultSet r, boolean muestroPws, Connection cnn) throws SQLException {
 	        Empresa empresa = new Empresa();
-	        EmpresaDAO eD = new EmpresaDAO();
+	        EmpresaDAO eD = new EmpresaDAO(cnn);
 		 
 	       Ubicacion ubicacion = new Ubicacion();
-	       UbicacionDAO uD = new UbicacionDAO();
+	       UbicacionDAO uD = new UbicacionDAO(cnn);
 	        
 	       String idUbicacion = r.getString(Colecciones.Usuarios.UBICACION);
 	       String idEmpresa = r.getString(Colecciones.Usuarios.EMPRESA);

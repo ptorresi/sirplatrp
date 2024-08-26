@@ -1,6 +1,7 @@
 package entities;
 
 import java.io.Serializable;
+import java.sql.Connection;
 import java.util.Objects;
 
 public class Cliente implements Serializable {
@@ -58,6 +59,7 @@ public class Cliente implements Serializable {
  this.barrio = barrio;
  this.codUbicacionCliente = codUbicacionCliente; // Inicializar nueva propiedad
 }
+
 
 public String getIdCliente() {
  return idCliente;

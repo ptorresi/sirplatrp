@@ -329,7 +329,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 				rs=ps.executeQuery();
 				while(rs.next()) {
 					listaPrecio = new ListaPrecio();
-					CargarDatos(listaPrecio, rs, usuario);
+					CargarDatos(listaPrecio, rs, usuario,cnn);
 					listaPrecios.add(listaPrecio);
 				}	
 				
@@ -367,7 +367,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			rs=ps.executeQuery();
 			
 			while(rs.next()) {
-				CargarDatos(listaPrecio, rs, usuario);
+				CargarDatos(listaPrecio, rs, usuario,cnn);
 			}
 			
 			Conex.close(rs);
@@ -397,7 +397,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			
 			while(rs.next()) {
 				retorno=new ListaPrecio();
-				CargarDatos(retorno, rs, usuario);
+				CargarDatos(retorno, rs, usuario,cnn);
 				
 			}
 			
@@ -467,7 +467,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 			
 			while(rs.next()) {
 				retorno=new ListaPrecio();
-				CargarDatos(retorno, rs, usuario);
+				CargarDatos(retorno, rs, usuario,cnn);
 				
 			}
 			
@@ -504,7 +504,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 				rs=ps.executeQuery();
 				while(rs.next()) {
 					listaPrecio=new ListaPrecio();
-					CargarDatos(listaPrecio,rs,usuario);
+					CargarDatos(listaPrecio,rs,usuario,cnn);
 					listaChoferes.add(listaPrecio);
 				}
 			} catch(Exception e) {
@@ -546,7 +546,7 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 				rs=ps.executeQuery();
 				while(rs.next()) {
 					listaPrecio=new ListaPrecio();
-					CargarDatos(listaPrecio,rs,usuario);
+					CargarDatos(listaPrecio,rs,usuario, cnn);
 					lp.add(listaPrecio);
 				}
 			} catch(Exception e) {
@@ -618,16 +618,16 @@ public class ListaPrecioDAO extends FuncionesConex implements Serializable {
 
 		
 		
-		private void CargarDatos(ListaPrecio listaPrecio, ResultSet rs, Usuario usuario) throws SQLException {
+		private void CargarDatos(ListaPrecio listaPrecio, ResultSet rs, Usuario usuario, Connection cnn) throws SQLException {
 			
 			Usuario usu = new Usuario();
-			UsuarioDAO uD = new UsuarioDAO();
+			UsuarioDAO uD = new UsuarioDAO(cnn);
 			
 			Ubicacion ubi = new Ubicacion();
-			UbicacionDAO ubiD = new UbicacionDAO();
+			UbicacionDAO ubiD = new UbicacionDAO(cnn);
 			
 			Empresa empresa = new Empresa();
-			EmpresaDAO eD = new EmpresaDAO();
+			EmpresaDAO eD = new EmpresaDAO(cnn);
 			
 			usu.setIdUsuario(rs.getString(Colecciones.listaPrecios.ID_USUARIO));
 			usu = uD.CargarClase(usu);

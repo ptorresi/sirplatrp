@@ -429,7 +429,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		rs=ps.executeQuery();
 		
 		while(rs.next()) {
-			CargarDatos(servicioDet, rs, usuario);
+			CargarDatos(servicioDet, rs, usuario, cnn);
 		}
 		
 		Conex.close(rs);
@@ -460,7 +460,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 			rs=ps.executeQuery();
 			while(rs.next()) {
 				servicioDet=new ServicioDet();
-				CargarDatos(servicioDet,rs,usuario);
+				CargarDatos(servicioDet,rs,usuario, cnn);
 				listaServicioDet.add(servicioDet);
 			}
 		} catch(Exception e) {
@@ -501,7 +501,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 			rs=ps.executeQuery();
 			
 			while(rs.next()) {
-				CargarDatos(servicioDet, rs, usuario);
+				CargarDatos(servicioDet, rs, usuario, cnn);
 			}
 			
 			
@@ -542,7 +542,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 			
 			while(rs.next()) {
 				detalle = new ServicioDet();
-	            CargarDatos(detalle, rs, usuario);
+	            CargarDatos(detalle, rs, usuario, cnn);
 	            detalles.add(detalle);
 			}
 			
@@ -583,7 +583,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 			
 			while(rs.next()) {
 				detalle = new ServicioDet();
-	            CargarDatos(detalle, rs, usuario);
+	            CargarDatos(detalle, rs, usuario, cnn);
 	            detalles.add(detalle);
 			}
 			
@@ -618,7 +618,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 
 	        while (rs.next()) {
 	        	 servicioDet = new ServicioDet();
-	            CargarDatos(servicioDet, rs, usuario);
+	            CargarDatos(servicioDet, rs, usuario, cnn);
 	            listaServicioDet.add(servicioDet);
 	        }
 	        
@@ -655,7 +655,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 			rs=ps.executeQuery();
 			while(rs.next()) {
 				servicioDet=new ServicioDet();
-				CargarDatos(servicioDet,rs,usuario);
+				CargarDatos(servicioDet,rs,usuario,cnn);
 				listaServicioDet.add(servicioDet);
 			}
 		} catch(Exception e) {
@@ -678,9 +678,9 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 	}
 	
 
-	private void CargarDatos(ServicioDet sd, ResultSet rs, Usuario usuario) throws SQLException {
+	private void CargarDatos(ServicioDet sd, ResultSet rs, Usuario usuario, Connection cnn) throws SQLException {
 		Empresa emp = new Empresa();
-		EmpresaDAO eD = new EmpresaDAO();
+		EmpresaDAO eD = new EmpresaDAO(cnn);
 		
 		emp.setIdEmpresa(rs.getString(Colecciones.servicioDet.IDEMPRESA));
 		

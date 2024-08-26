@@ -364,7 +364,7 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 			rs=ps.executeQuery();
 			while(rs.next()) {
 				cliente = new Cliente();
-				CargarDatos(cliente, rs, usuario);
+				CargarDatos(cliente, rs, usuario, cnn);
 				clientes.add(cliente);
 			}	
 			
@@ -401,7 +401,7 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		rs=ps.executeQuery();
 		
 		while(rs.next()) {
-			CargarDatos(cliente, rs, usuario);
+			CargarDatos(cliente, rs, usuario, cnn);
 		}
 		
 		Conex.close(rs);
@@ -438,7 +438,7 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		rs=ps.executeQuery();
 		while(rs.next()) {
 			retorno=new Cliente();
-			CargarDatos(retorno,rs,usuario);
+			CargarDatos(retorno,rs,usuario, cnn);
 			
 		}
 		
@@ -473,7 +473,7 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 			rs=ps.executeQuery();
 			while(rs.next()) {
 				cli = new Cliente();
-				CargarDatos(cli, rs, usuario);
+				CargarDatos(cli, rs, usuario, cnn);
 				listaClientes.add(cli);
 			}
 		} catch (SQLException e) {
@@ -494,11 +494,11 @@ public class ClienteDAO extends FuncionesConex implements Serializable {
 		return listaClientes;
 	}
 
-	private void CargarDatos(Cliente cli, ResultSet rs, Usuario usu) throws SQLException {
+	private void CargarDatos(Cliente cli, ResultSet rs, Usuario usu, Connection cnn) throws SQLException {
 		Usuario userOwner = new Usuario();
-		UsuarioDAO uD = new UsuarioDAO();
+		UsuarioDAO uD = new UsuarioDAO(cnn);
 		Empresa empresa = new Empresa();
-		EmpresaDAO eD = new EmpresaDAO();
+		EmpresaDAO eD = new EmpresaDAO(cnn);
 		
 		empresa.setIdEmpresa(rs.getString(Colecciones.Clientes.EMPRESA));
 		empresa=eD.cargarClase(empresa.getIdEmpresa(), Colecciones.Empresas.ID);
