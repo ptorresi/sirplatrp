@@ -265,10 +265,21 @@ public class ServicioServicio implements Serializable {
 	        
 	    } catch (IOException e) {
 	        log.error("Error de transaccion en el alta de servicio: " + e.getMessage() + " " + e.getCause());
-	    
+	        try {
+				cnn.rollback();
+			} catch (SQLException e1) {
+				log.error("Error al hacer rollback de una transaccion" );
+				cnn=null;
+			}
+	        
 	    } catch(Exception e) {
 	    	log.error("Error desconocido al generar el alta del servicio: " + e.getMessage() + " - " + e.getCause());
-	        
+	    	try {
+				cnn.rollback();
+			} catch (SQLException e1) {
+				log.error("Error al hacer rollback de una transaccion" );
+				cnn=null;
+			}
 	    }finally {
 	    	Conex.close(cnn);
 	    }
@@ -277,7 +288,15 @@ public class ServicioServicio implements Serializable {
 	
 	
 	
-	
+	/**
+	 * Funcion que guarda los datos modificados del servicio
+	 * @param req request del servlet
+	 * @param resp response del servlet
+	 * @param usuarioLogin usuario que esta conectado a la base de datos
+	 * @throws java.text.ParseException
+	 * @throws ParseException
+	 */
+	@SuppressWarnings("null")
 	public static void edicionServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws java.text.ParseException, ParseException {
 	    BeanServicio bServicio = new BeanServicio();
 	    JsonObject jServicio = new JsonObject();
@@ -459,6 +478,12 @@ public class ServicioServicio implements Serializable {
 			        
 			    } catch (IOException e) {
 			        log.error("Error al intentar generar la modificacion del servicio: " + e.getMessage() + " " + e.getCause());
+			        try {
+						cnn.rollback();
+					} catch (SQLException e1) {
+						log.error("Error al hacer rollback de una transaccion" );
+						cnn=null;
+					}
 			    }finally {
 			    	Conex.close(cnn);
 			    }
@@ -603,6 +628,14 @@ private static Servicio AsignarDatosServicio(HttpServletRequest req, HttpServlet
 
 
 
+
+/**
+ * Funcion que llama a la pantalla de edicion con todos los datos cargados
+ * @param req
+ * @param resp
+ * @param usuarioLogin
+ * @throws IOException
+ */
 public static void editarServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws IOException {
 	String idServicio = req.getParameter("id");
 	BeanServicio ser = new BeanServicio();
@@ -610,38 +643,48 @@ public static void editarServicio(HttpServletRequest req, HttpServletResponse re
 	List<ServicioDet>servicioDetalles = new ArrayList<ServicioDet>();
 	Cliente origen = new Cliente();
 	Cliente destino = new Cliente();
-	ClienteDAO cD = new ClienteDAO();
-	ServicioDetalleDAO sdD = new ServicioDetalleDAO();
+	ClienteDAO cD = null;
+	ServicioDetalleDAO sdD = null;
+	ServicioDAO lD = null;
+	Connection cnn = null;
+	try {
+		cnn = Conex.getConnection(false);
+		cD=new ClienteDAO(cnn);
+		sdD = new ServicioDetalleDAO(cnn);
+		lD = new ServicioDAO(cnn);
+	} catch (SQLException e) {
+		log.error("No se genero la conexion en la clase de Servicios. " + e.getMessage() + " - " + e.getCause());
+		cD=new ClienteDAO();
+		sdD = new ServicioDetalleDAO();
+		lD = new ServicioDAO();
+	}
 	
+
 	
-//	Servicio serNew = new Servicio();
-	ServicioDAO lD = new ServicioDAO();
 	try {
 //	
 		ser.setIdServicio(idServicio);
 	
 		ser = (BeanServicio) lD.cargarClase(idServicio, usuarioLogin);
 		
-		origen.setIdCliente(ser.getIdclienteremite());
+		//origen.setIdCliente(ser.getIdclienteremite());
 		
 		destino.setIdCliente(ser.getIdclientedestino());
 		
-		origen=(Cliente) cD.CargarClase(origen, usuarioLogin);
+		//origen=(Cliente) cD.CargarClase(origen, usuarioLogin);
+		
+		
 		destino=(Cliente) cD.CargarClase(destino, usuarioLogin);
 		
 		servicioDetalles = sdD.ListarPorServicio(ser, usuarioLogin);
 		
 		mostrarServicioEnEdit(req, resp, usuarioLogin, ser, servicioDetalles,origen,destino);	
-		//Tools.JsonGenerator(resp, servicioDetalles);
-		
-		
-		
-		
-		
-//
+
 	} catch (SQLException e) {
 		log.error("Error al intentar mostrar el servicio en edicion: " + e.getMessage() + " " + e.getCause());
 		
+	} finally{
+		Conex.close(cnn);
 	}
 			
 }
@@ -697,12 +740,24 @@ public static void editarServicioC(HttpServletRequest req, HttpServletResponse r
 	List<ServicioDet>servicioDetalles = new ArrayList<ServicioDet>();
 	Cliente origen = new Cliente();
 	Cliente destino = new Cliente();
-	ClienteDAO cD = new ClienteDAO();
-	ServicioDetalleDAO sdD = new ServicioDetalleDAO();
+	ClienteDAO cD = null;
+	ServicioDetalleDAO sdD = null;
+	ServicioDAO lD = null;
+	Connection cnn_Servicios = null;
 	
+	try {
+		cnn_Servicios = Conex.getConnection(false);
+		sdD = new ServicioDetalleDAO(cnn_Servicios);
+		lD = new ServicioDAO(cnn_Servicios);
+		cD = new ClienteDAO(cnn_Servicios);
+	} catch (SQLException e) {
+		log.error("Error al abrir conexion de la clase de servicios." + e.getMessage() + " - " + e.getCause());
+		sdD = new ServicioDetalleDAO();
+		lD = new ServicioDAO();
+		cD = new ClienteDAO();
+	}
+
 	
-//	Servicio serNew = new Servicio();
-	ServicioDAO lD = new ServicioDAO();
 	try {
 //	
 		ser.setIdServicio(idServicio);
@@ -719,16 +774,12 @@ public static void editarServicioC(HttpServletRequest req, HttpServletResponse r
 		servicioDetalles = sdD.ListarPorServicio(ser, usuarioLogin);
 		
 		mostrarServicioEnEditC(req, resp, usuarioLogin, ser, servicioDetalles,origen,destino);	
-		//Tools.JsonGenerator(resp, servicioDetalles);
 		
-		
-		
-		
-		
-//
 	} catch (SQLException e) {
 		log.error("Error al intentar mostrar el servicio en edicion: " + e.getMessage() + " " + e.getCause());
 		
+	} finally{
+		Conex.close(cnn_Servicios);
 	}
 			
 }
@@ -774,12 +825,25 @@ public static void editarServicioR(HttpServletRequest req, HttpServletResponse r
 	List<ServicioDet>servicioDetalles = new ArrayList<ServicioDet>();
 	Cliente origen = new Cliente();
 	Cliente destino = new Cliente();
-	ClienteDAO cD = new ClienteDAO();
-	ServicioDetalleDAO sdD = new ServicioDetalleDAO();
+	ClienteDAO cD = null;
+	ServicioDetalleDAO sdD = null;
+	ServicioDAO lD = null;
+	Connection cnn_Servicios = null;
 	
 	
-//	Servicio serNew = new Servicio();
-	ServicioDAO lD = new ServicioDAO();
+	try {
+		cnn_Servicios = Conex.getConnection(false);
+		sdD = new ServicioDetalleDAO(cnn_Servicios);
+		lD = new ServicioDAO(cnn_Servicios);
+		cD = new ClienteDAO(cnn_Servicios);
+	} catch (SQLException e) {
+		log.error("Error al abrir conexion de la clase de servicios." + e.getMessage() + " - " + e.getCause());
+		sdD = new ServicioDetalleDAO();
+		lD = new ServicioDAO();
+		cD = new ClienteDAO();
+	}
+			
+			
 	try {
 //	
 		ser.setIdServicio(idServicio);
@@ -796,16 +860,12 @@ public static void editarServicioR(HttpServletRequest req, HttpServletResponse r
 		servicioDetalles = sdD.ListarPorServicio(ser, usuarioLogin);
 		
 		mostrarServicioEnEditR(req, resp, usuarioLogin, ser, servicioDetalles,origen,destino);	
-		//Tools.JsonGenerator(resp, servicioDetalles);
-		
-		
-		
-		
-		
-//
+	
 	} catch (SQLException e) {
 		log.error("Error al intentar mostrar el servicio en edicion: " + e.getMessage() + " " + e.getCause());
 		
+	}finally {
+		Conex.close(cnn_Servicios);
 	}
 			
 }

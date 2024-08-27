@@ -90,7 +90,9 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 		
 		private static final String BY_IDEMPRESA = Colecciones.servicio.IDEMPRESA + " = ? ";
 		
+		private static final String ORDER_BY_FECHA_DESC = Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.FECHA_SERVICIO + " DESC ";
 		
+		private static final String ORDER_BY_COD_SERV_DESC = Colecciones.servicio.NOMBRE_TABLA + "." + Colecciones.servicio.NROSERVICIO + " DESC ";
 		
 
 		private static final String SQL_INSERT =
@@ -567,7 +569,8 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 //				
 				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 //				
-				ps=cnn.prepareStatement(SQL_LISTASERVICIOPENDIENTE + " WHERE " + BY_IDEMPRESA + " AND " + BY_ESTADODESPACHO);
+				ps=cnn.prepareStatement(SQL_LISTASERVICIOPENDIENTE + " WHERE " + BY_IDEMPRESA + " AND " + BY_ESTADODESPACHO 
+										+ " ORDER BY " + ORDER_BY_FECHA_DESC + " , " + ORDER_BY_COD_SERV_DESC);
 				ps.setString(1, usuario.getEmpresa().getIdEmpresa());
 				ps.setString(2, estadoDespacho);
 				rs=ps.executeQuery();
