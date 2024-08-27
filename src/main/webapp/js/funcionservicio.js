@@ -1136,6 +1136,8 @@ function calcularVolumen() {
 txtAlto.addEventListener('blur', calcularVolumen);
 txtAncho.addEventListener('blur', calcularVolumen);
 txtLargo.addEventListener('blur', calcularVolumen);
+
+
 function blanquearDatosDetalle(){
 	
 	let txtCantidad = document.getElementById("txtCantidad").value = ""
@@ -1183,6 +1185,8 @@ limpiarClienteOrigen.addEventListener("click", ()=>{
 document.getElementById("txtClienteOrigenSelected").value=""
 document.getElementById("idClienteOrigen").value=""
 })
+
+
 const accederAcamposParaGuardar = () => {
 	let nrorecibo = document.getElementById("nrorecibo").value
 	let txtCantidad = document.getElementById("txtCantidad").value
@@ -1239,9 +1243,9 @@ const accederAcamposParaGuardar = () => {
 		"total": Number(txtTotal.value),
 		"totalcompleto": Number(txtTotal.value) * Number(txtCantidadBultos),
 		"tmag": tm,
-		"idlistapeso": idListaSelectPeso,
-		"idlistavalor": idListaSelectValor,
-		"idlistavol": idListaSelectVolumen,
+		"idlistapeso": idListaSelectPeso ?? '',
+		"idlistavalor": idListaSelectValor ?? '',
+		"idlistavol": idListaSelectVolumen ?? '',
 		"idlistaformula": idListaSelectFormula ?? "formula",
 		"preciopeso": txtCobrarPeso.options[txtCobrarPeso.selectedIndex].text,
 		"preciovol": txtCobrarVol.options[txtCobrarVol.selectedIndex].text,
@@ -2492,6 +2496,9 @@ async function altaNuevoServicio(){
 			//		NuevoServ.idservicio = document.getElementById('') ,
 			//		NuevoServ.nroservicio = document.getElementById('') ,
 			//	}
+			
+			console.log(memorias);
+			
 			memorias.forEach((element) => {
 				//if(tipoABM == 'A') {
 				const det = {}; // Creamos un nuevo objeto en cada iteración
