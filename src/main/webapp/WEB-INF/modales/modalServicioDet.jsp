@@ -338,7 +338,7 @@
 
 						<div class="col-md-4 ">
 							<label for="txtTotal" class="form-label">Total</label> <input
-								id="txtTotal" name="txtTotal" class="form-control" />
+								id="txtTotal" name="txtTotal" class="form-control" value="0"/>
 
 						</div>
 					</div>

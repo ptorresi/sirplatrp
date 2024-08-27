@@ -414,7 +414,7 @@ public class ServicioServicio implements Serializable {
     	        detalle.setNombreClienteRemite(detalleObj.get(Colecciones.servicioDet.ORIGEN).getAsString());
     	        detalle.setIdGrupo(detalleObj.get(Colecciones.servicioDet.ID_GRUPO).getAsString());
     	        detalle.setPrincipalengrupo(detalleObj.get(Colecciones.servicioDet.ES_PRINCIPAL).getAsBoolean());
-    	        detalle.setMontoCadete(detalleObj.get(Colecciones.servicioDet.MONTOEMBALAJE).getAsDouble());
+    	        detalle.setMontoembalaje(detalleObj.get(Colecciones.servicioDet.MONTOEMBALAJE).getAsDouble());
     	        detalle.setNroComprobante(detalleObj.get(Colecciones.servicioDet.NRO_COMPROBANTE).getAsString());
     	        
     	         

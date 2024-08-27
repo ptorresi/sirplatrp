@@ -1126,7 +1126,7 @@ function calcularVolumen() {
     let largo = parseFloat(txtLargo.value);
 
     if (!isNaN(alto) && !isNaN(ancho) && !isNaN(largo)) {
-        txtVolumen.value = alto * ancho * largo;
+		txtVolumen.value = (alto * ancho * largo).toFixed(2);
     } else {
         txtVolumen.value = ''; // Limpia el valor si alguno de los inputs no es un número válido
     }
@@ -1775,10 +1775,13 @@ const calcularTotalPantalla = () => {
 
     let totalCompletoMemorias = 0;
 
-    for (let i = 0; i < memorias.length; i++) {
-        totalCompletoMemorias += memorias[i].bultos * memorias[i].total;
-    }
-
+	for (let i = 0; i < memorias.length; i++) {
+		if (memorias[i].principalGrupo) {
+			totalCompletoMemorias += memorias[i].total;
+		} else {
+			totalCompletoMemorias += memorias[i].bultos * memorias[i].total;
+		}
+	}
     console.log("Total Completo Memorias:", totalCompletoMemorias);
 
     // Actualizar el valor de 'txtTotalCobrar' con la suma total de 'totalcompleto'
