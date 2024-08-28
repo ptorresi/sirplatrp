@@ -52,6 +52,8 @@
 				<ul class="nav nav-tabs" id="myTab">
 					<li class="nav-item"><a href="#home" class="nav-link active"
 						data-bs-toggle="tab">Pendiente</a></li>
+						<li class="nav-item"><a href="#despachandose" class="nav-link"
+						data-bs-toggle="tab">Despachandose</a></li>
 					<li class="nav-item"><a href="#profile" class="nav-link"
 						data-bs-toggle="tab">En camino</a></li>
 					<li class="nav-item"><a href="#messages" class="nav-link"
@@ -72,6 +74,9 @@
 			<div class="tab-pane fade" id="messages">
  				<jsp:include page="/WEB-INF/listas/echo.jsp"></jsp:include> 
 			
+			</div>
+			<div class="tab-pane fade" id="despachandose">
+ 				<jsp:include page="/WEB-INF/listas/despachandose.jsp"></jsp:include> 
 			</div>
  		</div> 
 
@@ -145,6 +150,58 @@
     
   }
 </script>
+
+<script>
+    $(document).ready(function() {
+        var table = $('#exampleDespachandose').DataTable({
+            responsive: true,
+            ajax: {
+                url: '/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARLISTASERVPENDIENTE&uId=' + <%= usuariologin.getIdUsuario()%>,
+                dataSrc: ''
+            },
+            columns: [
+                {
+                    data: null,
+                    render: function() { return contFilaServ++; }
+                },
+                { data: 'idServicio', visible: false },
+                { data: 'nroservicio' },
+                { data: 'fechaservicio' },
+                { data: 'idclientedestino', visible: false },
+                { data: 'destino' },
+                { data: 'montoServicio' },
+                { data: 'montoSeguro' },
+                { data: 'montoTotal' },
+                {
+                    data: null,
+                    render: function(data, type, row) {
+                        var idServicio = row.idServicio; // Obtener el valor del ID del servicio de la fila
+                        var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=EDITARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
+                        return "<button type='button' class='btn btn-light' data-bs-placement='top' title='Editar' onclick=\"location.href='" + editarHref + "'\"><i class='fa-solid fa-pen-to-square'></i></button>"
+                             + "<button type='button' class='btn btn-light' data-bs-toggle='modal' data-bs-target='#detalleModalDes' data-id='" + idServicio + "' title='Detalle'><i class='fa-solid fa-list-ol'></i></button>";
+                    }
+                }
+            ]
+        });
+
+        $('#detalleModalDes').on('show.bs.modal', function(event) {
+            var button = $(event.relatedTarget);
+            var idServicio = button.data('id'); 
+            var modal = $(this); 
+
+            $.ajax({
+                url: "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=VERSERVICIOR&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio,
+                success: function(response) {
+                    modal.find('#detalleContenido').html(response); 
+                },
+                error: function() {
+                    modal.find('#detalleContenido').html("Error al cargar los detalles. Espere unos segundos y vuelva a probar");
+                }
+            });
+        });  
+    });
+</script>
+
 	<script>
 	
 		$(document).ready(function() {
@@ -175,7 +232,6 @@
 		        		  render: function(data, type, row) {
 		        		    var idServicio = row.idServicio; // Obtener el valor del ID del servicio de la fila
 		        		    var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=EDITARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
-		        		    var borrarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=BORRARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
 		        	        return "<button type='button' class='btn btn-light' data-bs-toggle='modal' data-bs-target='#detalleModal' data-id='" + idServicio + "' title='Detalle'><i class='fa-solid fa-list-ol'></i></button>";
 		        		  }
 		        		}
