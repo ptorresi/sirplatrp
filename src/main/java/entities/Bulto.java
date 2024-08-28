@@ -16,12 +16,14 @@ public class Bulto implements Serializable {
 	private String idordencargadet ;
 	private String idempresa ;
 	private String idubicacion ;
+	private String nrocomprobante;
+	private String estadodespacho;
 	
 	public Bulto() {
 	}
 
 	public Bulto(String idbultos, String idservicio, String idservdet, String idordencarga, String idordencargadet,
-			String idempresa, String idubicacion) {
+			String idempresa, String idubicacion, String nrocomprobante, String estadodespacho) {
 		this.idbultos = idbultos;
 		this.idservicio = idservicio;
 		this.idservdet = idservdet;
@@ -29,20 +31,24 @@ public class Bulto implements Serializable {
 		this.idordencargadet = idordencargadet;
 		this.idempresa = idempresa;
 		this.idubicacion = idubicacion;
+		this.nrocomprobante = nrocomprobante;
+		this.estadodespacho = estadodespacho;
+	}
+
+	public Bulto(String idservicio, String idservdet, String idordencarga, String idordencargadet, String idempresa,
+			String idubicacion, String nrocomprobante, String estadodespacho) {
+		this.idservicio = idservicio;
+		this.idservdet = idservdet;
+		this.idordencarga = idordencarga;
+		this.idordencargadet = idordencargadet;
+		this.idempresa = idempresa;
+		this.idubicacion = idubicacion;
+		this.nrocomprobante = nrocomprobante;
+		this.estadodespacho = estadodespacho;
 	}
 
 	public Bulto(String idbultos) {
 		this.idbultos = idbultos;
-	}
-
-	public Bulto(String idservicio, String idservdet, String idordencarga, String idordencargadet, String idempresa,
-			String idubicacion) {
-		this.idservicio = idservicio;
-		this.idservdet = idservdet;
-		this.idordencarga = idordencarga;
-		this.idordencargadet = idordencargadet;
-		this.idempresa = idempresa;
-		this.idubicacion = idubicacion;
 	}
 
 	public String getIdbultos() {
@@ -101,9 +107,26 @@ public class Bulto implements Serializable {
 		this.idubicacion = idubicacion;
 	}
 
+	public String getNrocomprobante() {
+		return nrocomprobante;
+	}
+
+	public void setNrocomprobante(String nrocomprobante) {
+		this.nrocomprobante = nrocomprobante;
+	}
+
+	public String getEstadodespacho() {
+		return estadodespacho;
+	}
+
+	public void setEstadodespacho(String estadodespacho) {
+		this.estadodespacho = estadodespacho;
+	}
+
 	@Override
 	public int hashCode() {
-		return Objects.hash(idbultos, idempresa, idordencarga, idordencargadet, idservdet, idservicio, idubicacion);
+		return Objects.hash(estadodespacho, idbultos, idempresa, idordencarga, idordencargadet, idservdet, idservicio,
+				idubicacion, nrocomprobante);
 	}
 
 	@Override
@@ -115,18 +138,21 @@ public class Bulto implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		Bulto other = (Bulto) obj;
-		return Objects.equals(idbultos, other.idbultos) && Objects.equals(idempresa, other.idempresa)
-				&& Objects.equals(idordencarga, other.idordencarga)
+		return Objects.equals(estadodespacho, other.estadodespacho) && Objects.equals(idbultos, other.idbultos)
+				&& Objects.equals(idempresa, other.idempresa) && Objects.equals(idordencarga, other.idordencarga)
 				&& Objects.equals(idordencargadet, other.idordencargadet) && Objects.equals(idservdet, other.idservdet)
-				&& Objects.equals(idservicio, other.idservicio) && Objects.equals(idubicacion, other.idubicacion);
+				&& Objects.equals(idservicio, other.idservicio) && Objects.equals(idubicacion, other.idubicacion)
+				&& Objects.equals(nrocomprobante, other.nrocomprobante);
 	}
 
 	@Override
 	public String toString() {
 		return "Bulto [idbultos=" + idbultos + ", idservicio=" + idservicio + ", idservdet=" + idservdet
 				+ ", idordencarga=" + idordencarga + ", idordencargadet=" + idordencargadet + ", idempresa=" + idempresa
-				+ ", idubicacion=" + idubicacion + "]";
+				+ ", idubicacion=" + idubicacion + ", nrocomprobante=" + nrocomprobante + ", estadodespacho="
+				+ estadodespacho + "]";
 	}
+	
 	
 	
 

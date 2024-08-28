@@ -252,6 +252,8 @@ public class Colecciones implements Serializable {
 		public static final String ID_ORDEN_CARGA_DET="idordencargadet"; 
 		public static final String ID_EMPRESA="idempresa"; 
 		public static final String ID_UBICACION="idubicacion";
+		public static final String NRO_COMPROBANTE = "nrocomprobante";
+		public static final String ESTADO = "estadodespacho";
 	}
 	
 	public static class OrdenCarga {
