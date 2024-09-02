@@ -342,6 +342,34 @@ public class Colecciones implements Serializable {
 	public static final String ESTADO_DESPACHO_CAMINO = "C";
 	public static final String ESTADO_DESPACHO_RECIBIDO = "R";
 	
+	public enum ESTADO_SERVICIO{
+		Pendiente("P",""),
+		Despachandose("D","D"),
+		EnCamino("C","F"),
+		Realizado("R","");
+
+		private final String letra;
+	    private final String nombreCampo;
+		
+		
+		ESTADO_SERVICIO(String letra, String nombreCampo) {
+			this.letra = letra;
+			this.nombreCampo = nombreCampo;
+		}
+
+
+		public String getLetra() {
+			return letra;
+		}
+
+
+		public String getNombreCampo() {
+			return nombreCampo;
+		}
+		
+		
+	}
+	
 }
 //let uno = 1  //Volumen
 //let dos = 2 //peso

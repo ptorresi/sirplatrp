@@ -46,7 +46,8 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 		
 		try {
 			usuarioLogin=uD.CargarClase(usuarioLogin);
-			log.info("Se cargo la clase usuario: " + usuarioLogin.toString());
+			log.info("id usuario: " + usuarioId + 					
+					"Se cargo la clase usuario: " + usuarioLogin.toString());
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			log.error("Error al cargar la clase de usuarios" + e.getMessage() + " " + e.getCause());
@@ -85,10 +86,10 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 				try {
 					ServicioServicio.cargarListaServiciosPendientes( req, resp, userId);
 				} catch (IOException e) {
-					// TODO Auto-generated catch block
+					// TODO llamar a pantalla de error
 					e.printStackTrace();
 				} catch (SQLException e) {
-					// TODO Auto-generated catch block
+					// TODO llamar a pantalla de error
 					e.printStackTrace();
 				}
 			}
@@ -96,8 +97,8 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 				String userId = req.getParameter("uId");
 				try {
 					ServicioServicio.cargarListaServiciosCamino(req,resp,userId);
-				} catch (IOException | SQLException e) {
-					// TODO Auto-generated catch block
+				} catch (SQLException e) {
+					// TODO llamar a pantalla de error
 					e.printStackTrace();
 				}
 			}
@@ -107,10 +108,22 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 				String userId = req.getParameter("uId");
 				try {
 					ServicioServicio.cargarListaServiciosRealizados(req,resp,userId);
-				} catch (IOException | SQLException e) {
-					// TODO Auto-generated catch block
+				} catch (SQLException e) {
+					// TODO llamar a pantalla de error
 					e.printStackTrace();
 				}
+			}
+			
+			if(accion.equals("MOSTRARLISTASERVDESPACHANDOSE")) {
+				String userId = req.getParameter("uID");
+				try {
+					ServicioServicio.CargarListaServiciosEnDespacho(req, resp, userId);
+				} catch (SQLException e) {
+					// TODO llamar a pantalla de error
+					e.printStackTrace();
+				}
+				
+				
 			}
 		}
 		

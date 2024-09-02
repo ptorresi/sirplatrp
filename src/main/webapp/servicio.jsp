@@ -156,7 +156,7 @@
         var table = $('#exampleDespachandose').DataTable({
             responsive: true,
             ajax: {
-                url: '/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARLISTASERVPENDIENTE&uId=' + <%= usuariologin.getIdUsuario()%>,
+                url: '/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARLISTASERVDESPACHANDOSE&uId=' + <%= usuariologin.getIdUsuario()%>,
                 dataSrc: ''
             },
             columns: [
@@ -166,12 +166,14 @@
                 },
                 { data: 'idServicio', visible: false },
                 { data: 'nroservicio' },
-                { data: 'fechaservicio' },
+                { data: 'fechasolicitud' },
                 { data: 'idclientedestino', visible: false },
                 { data: 'destino' },
                 { data: 'montoServicio' },
                 { data: 'montoSeguro' },
                 { data: 'montoTotal' },
+                { data: 'D', visible: false},
+                { data: 'F', visible: false},
                 {
                     data: null,
                     render: function(data, type, row) {

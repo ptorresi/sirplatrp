@@ -50,6 +50,7 @@ public class BeanServicio implements Serializable {
 	private Double montoTotal;
 	private Date fecha;
 	private String codigoRecorrido;
+	private String destino;
 	private List<ServicioDet> detalles;
 	
 	public BeanServicio() {
@@ -98,6 +99,7 @@ this.montoTotal = montoTotal;
 this.fecha = fecha;
 this.detalles = detalles;
 this.codigoRecorrido = codigoRecorrido;  // Inicialización del nuevo campo
+this.destino = nombreclientedestino + " " + apellidoclientedestino + " " + domicilioclientedestino ;
 }
 
 	/**
@@ -561,26 +563,17 @@ this.codigoRecorrido = codigoRecorrido;  // Inicialización del nuevo campo
 	public void setDetalles(List<ServicioDet> detalles) {
 		this.detalles = detalles;
 	}
+	
+	
+	public String getDestino() {
+		return destino;
+	}
 
-	@Override
-	   public String toString() {
-        return "BeanServicio [idServicio=" + idServicio + ", idclienteremite=" + idclienteremite
-                + ", nombreclienteremite=" + nombreclienteremite + ", apellidoclienteremite=" + apellidoclienteremite
-                + ", domicilioclienteremite=" + domicilioclienteremite + ", emailclienteremite=" + emailclienteremite
-                + ", telefonoclienteremite=" + telefonoclienteremite + ", idubicacionclienteremite="
-                + idubicacionclienteremite + ", idclientedestino=" + idclientedestino + ", nombreclientedestino="
-                + nombreclientedestino + ", apellidoclientedestino=" + apellidoclientedestino
-                + ", domicilioclientedestino=" + domicilioclientedestino + ", emailclientedestino="
-                + emailclientedestino + ", telefonoclientedestino=" + telefonoclientedestino + ", idubicaciondestino="
-                + idubicaciondestino + ", seFracciona=" + seFracciona + ", estadoDespacho=" + estadoDespacho
-                + ", estadoCobro=" + estadoCobro + ", nota=" + nota + ", nroservicio=" + nroservicio + ", iduser="
-                + iduser + ", idempresa=" + idempresa + ", alicDescuento=" + alicDescuento + ", montoDescuento="
-                + montoDescuento + ", alicSeguro=" + alicSeguro + ", montoSeguro=" + montoSeguro + ", alicIva="
-                + alicIva + ", montoIva=" + montoIva + ", montoServicio=" + montoServicio + ", cantidadBultos="
-                + cantidadBultos + ", montoTotal=" + montoTotal + ", fecha=" + fecha + ", detalles=" + detalles
-                + ", codigoRecorrido=" + codigoRecorrido + "]";  // Inclusión del nuevo campo en toString
-    }
+	public void setDestino(String destino) {
+		this.destino = destino;
+	}
 
+	
     // Getters y Setters para el nuevo campo
     public String getCodigoRecorrido() {
         return codigoRecorrido;
@@ -589,6 +582,28 @@ this.codigoRecorrido = codigoRecorrido;  // Inicialización del nuevo campo
     public void setCodigoRecorrido(String codigoRecorrido) {
         this.codigoRecorrido = codigoRecorrido;
     }
+
+	@Override
+	public String toString() {
+		return "BeanServicio [idServicio=" + idServicio + ", idclienteremite=" + idclienteremite
+				+ ", nombreclienteremite=" + nombreclienteremite + ", apellidoclienteremite=" + apellidoclienteremite
+				+ ", domicilioclienteremite=" + domicilioclienteremite + ", emailclienteremite=" + emailclienteremite
+				+ ", telefonoclienteremite=" + telefonoclienteremite + ", idubicacionclienteremite="
+				+ idubicacionclienteremite + ", idclientedestino=" + idclientedestino + ", nombreclientedestino="
+				+ nombreclientedestino + ", apellidoclientedestino=" + apellidoclientedestino
+				+ ", domicilioclientedestino=" + domicilioclientedestino + ", emailclientedestino="
+				+ emailclientedestino + ", telefonoclientedestino=" + telefonoclientedestino + ", idubicaciondestino="
+				+ idubicaciondestino + ", seFracciona=" + seFracciona + ", estadoDespacho=" + estadoDespacho
+				+ ", estadoCobro=" + estadoCobro + ", nota=" + nota + ", nroservicio=" + nroservicio + ", iduser="
+				+ iduser + ", idempresa=" + idempresa + ", alicDescuento=" + alicDescuento + ", montoDescuento="
+				+ montoDescuento + ", alicSeguro=" + alicSeguro + ", montoSeguro=" + montoSeguro + ", alicIva="
+				+ alicIva + ", montoIva=" + montoIva + ", montoServicio=" + montoServicio + ", cantidadBultos="
+				+ cantidadBultos + ", montoTotal=" + montoTotal + ", fecha=" + fecha + ", codigoRecorrido="
+				+ codigoRecorrido + ", destino=" + destino + ", detalles=" + detalles + "]";
+	}
+
 	
+    
+    
 	
 }

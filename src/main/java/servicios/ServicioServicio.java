@@ -27,6 +27,7 @@ import com.google.gson.*;
 import com.google.protobuf.TextFormat.ParseException;
 
 import colecciones.Colecciones;
+import colecciones.Colecciones.ESTADO_SERVICIO;
 import database.BultoDAO;
 import database.ClienteDAO;
 import database.Conex;
@@ -1150,7 +1151,66 @@ try {
 	}
 	
 public static void cargarListaServiciosCamino(HttpServletRequest req, HttpServletResponse resp,
-		String userId) throws IOException, SQLException {
+		String userId) throws SQLException {
+		
+		Usuario user = new Usuario();
+		UsuarioDAO uD = new UsuarioDAO();
+		
+		user.setIdUsuario(userId);
+		user = uD.CargarClase(user);
+		
+		
+		ServicioDAO sD = new ServicioDAO();
+		//List<BeanServicioListaPendiente> servicios = new ArrayList<BeanServicioListaPendiente>();
+		List<ServicioDAO.BeanBultosConEstado> servicios = new ArrayList<ServicioDAO.BeanBultosConEstado>(); 
+		
+		servicios = (List<ServicioDAO.BeanBultosConEstado>) sD.ListarDespachandoseEnCamino(user, ESTADO_SERVICIO.EnCamino.getNombreCampo());
+			
+		try {
+			Tools.JsonGenerator(resp, servicios);
+		} catch (IOException e) {
+			try {
+				resp.sendError(resp.SC_FORBIDDEN, "No pudo armarse el Json de Servicios en Camino.");
+				log.error("Error al intentar armar el Json de Servicios en Camino " + e.getMessage() + " - " + e.getCause());
+			} catch (IOException e1) {
+				log.error("Error al enviar mensaje de error de generacion de Json de Servicios en Camino " + e1.getMessage() + " - " + e1.getCause());
+			}
+		}
+			
+	
+			
+}
+
+@SuppressWarnings("static-access")
+public static void CargarListaServiciosEnDespacho(HttpServletRequest req, HttpServletResponse resp, String userId) throws SQLException {
+	Usuario user = new Usuario();
+	UsuarioDAO  uD = new UsuarioDAO();
+	user.setIdUsuario(userId);
+	
+	user = uD.CargarClase(user);
+	
+	ServicioDAO sD = new ServicioDAO();
+	List<ServicioDAO.BeanBultosConEstado> servicios = new ArrayList<ServicioDAO.BeanBultosConEstado>();
+	
+	servicios = (List<ServicioDAO.BeanBultosConEstado>) sD.ListarDespachandoseEnCamino(user, ESTADO_SERVICIO.Despachandose.getNombreCampo());
+	
+	try {
+		Tools.JsonGenerator(resp, servicios);
+	} catch (IOException e) {
+		try {
+			resp.sendError(resp.SC_FORBIDDEN, "No pudo armarse el Json de Servicios en Despacho.");
+			log.error("Error al intentar armar el Json de Servicios en Despacho " + e.getMessage() + " - " + e.getCause());
+		} catch (IOException e1) {
+			log.error("Error al enviar mensaje de error de generacion de Json de Servicios en Despacho " + e1.getMessage() + " - " + e1.getCause());
+		}
+	}
+	
+	
+}
+
+	@SuppressWarnings("static-access")
+	public static void cargarListaServiciosRealizados(HttpServletRequest req, HttpServletResponse resp,
+		String userId) throws SQLException {
 		
 		Usuario user = new Usuario();
 		UsuarioDAO uD = new UsuarioDAO();
@@ -1162,48 +1222,23 @@ public static void cargarListaServiciosCamino(HttpServletRequest req, HttpServle
 		ServicioDAO sD = new ServicioDAO();
 		List<BeanServicioListaPendiente> servicios = new ArrayList<BeanServicioListaPendiente>();
 		
-	//	//crear bean camino
-		//preguntar a pablo que le ponemos a en camino, si c o que?
-	try {
-			servicios = (List<BeanServicioListaPendiente>) sD.ListarPendientes(user,"C");
-			
+		servicios = (List<BeanServicioListaPendiente>) sD.ListarPendientes(user,"R");
+	
+		try {
 			Tools.JsonGenerator(resp, servicios);
-			
-		} catch (SQLException e) {
-			log.error("Error al generar la lista de servicios " + e.getMessage() + " " + e.getCause());
-			
-		}
-			
-		}
-
-
-
-public static void cargarListaServiciosRealizados(HttpServletRequest req, HttpServletResponse resp,
-		String userId) throws IOException, SQLException {
-		
-		Usuario user = new Usuario();
-		UsuarioDAO uD = new UsuarioDAO();
-		
-		user.setIdUsuario(userId);
-		user = uD.CargarClase(user);
-		
-		
-		ServicioDAO sD = new ServicioDAO();
-		List<BeanServicioListaPendiente> servicios = new ArrayList<BeanServicioListaPendiente>();
-		
-	//	//crear bean camino
-		//preguntar a pablo que le ponemos a en camino, si c o que?
-	try {
-			servicios = (List<BeanServicioListaPendiente>) sD.ListarPendientes(user,"R");
-			
-			Tools.JsonGenerator(resp, servicios);
-			
-		} catch (SQLException e) {
-			log.error("Error al generar la lista de servicios " + e.getMessage() + " " + e.getCause());
+		} catch (IOException e) {
+			try {
+				resp.sendError(resp.SC_FORBIDDEN, "No pudo armarse el Json de Servicios Realizados");
+				log.error("Error al intentar armar el Json de Servicios Realizados " + e.getMessage() + " - " + e.getCause());
+			} catch (IOException e1) {
+				log.error("Error al enviar mensaje de error de generacion de Json de Servicios Realizados " + e1.getMessage() + " - " + e1.getCause());
+			}
 			
 		}
 			
-		}
+		
+			
+	}
 
 public static BeanServicio cargarClase(String idServicio, Usuario usuarioLogin) throws SQLException {
 	BeanServicio retorno = new BeanServicio();

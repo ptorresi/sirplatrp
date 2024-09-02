@@ -175,6 +175,43 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				+ " WHERE " + Colecciones.servicio.ID + " = ?" ;
 
 		
+// Consulta que retorna los servicios con la cantidad de bultos Despachandose y En camino		
+		
+		private static final String SQL_CANTESTADOS_DE_BULTOS =
+				"SELECT * FROM ( "
+				+ "SELECT s.* , bultos_despacho.D , bultos_transito.F " 
+				+ "FROM " + Colecciones.servicio.NOMBRE_TABLA + " as s " 
+				+ " LEFT JOIN ( "
+				+ "SELECT " + Colecciones.bultos.ID_SERVICIO + " , " + "COUNT( " + Colecciones.bultos.ID_SERVICIO + " ) AS D "
+				+ "FROM " + Colecciones.bultos.NOMBRE_TABLA 
+				+ " WHERE " + Colecciones.bultos.ESTADO + " = 'D' "
+				+ "GROUP BY " + Colecciones.bultos.ID_SERVICIO
+				+ " ) AS bultos_despacho ON s." + Colecciones.bultos.ID_SERVICIO + " = bultos_despacho." + Colecciones.bultos.ID_SERVICIO 
+				+ " LEFT JOIN ("
+				+ " SELECT " + Colecciones.bultos.ID_SERVICIO + " , " + "COUNT( " + Colecciones.bultos.ID_SERVICIO + " ) AS F "
+				+ "FROM " + Colecciones.bultos.NOMBRE_TABLA 
+				+ " WHERE " + Colecciones.bultos.ESTADO + " = 'C' "
+				+ "GROUP BY " + Colecciones.bultos.ID_SERVICIO
+				+ " ) AS bultos_transito ON s." + Colecciones.bultos.ID_SERVICIO + " = bultos_transito." + Colecciones.bultos.ID_SERVICIO
+				+ " ) AS EstadoBultos "
+				+ " WHERE ";
+		
+//	SELECT s.*, 
+//	  bultos_despacho.D, 
+//	  bultos_transito.F
+//	FROM servicio AS s
+//	LEFT JOIN (
+//	    SELECT idservicio, COUNT(idservicio) AS D
+//	    FROM bultos
+//	    WHERE estadodespacho = 'D'
+//	    GROUP BY idservicio
+//	) AS bultos_despacho ON s.idservicio = bultos_despacho.idservicio
+//	LEFT JOIN (
+//	    SELECT idservicio, COUNT(idservicio) AS F
+//	    FROM bultos
+//	    WHERE estadodespacho = 'C'
+//	    GROUP BY idservicio
+//	) AS bultos_transito ON s.idservicio = bultos_transito.idservicio;
 		
 		
 		@Override
@@ -558,6 +595,60 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			
 		}
 		
+		
+		/**
+		 * Funcion que arma la lista de servicios dependiendo de la cantidad de bultos
+		 * que haya en los estados Despachandose o En Camino (D o C).
+		 * @param usuario Usuario que esta conectado
+		 * @param campoAValidar Es el campo en la consulta que contiene la cantidad de bultos en estado D o C
+		 * los campos pueden ser "bultos_despacho" o "bultos_transito"
+		 * @return Lista con los servicios que tengan bultos en dicho estado > 0
+		 */
+		public List<BeanBultosConEstado> ListarDespachandoseEnCamino (Usuario usuario, String campoAValidar){
+			List<BeanBultosConEstado> retorno = new ArrayList<BeanBultosConEstado>();
+			Connection cnn = null;
+			PreparedStatement ps = null;
+			ResultSet rs = null;
+			
+			BeanBultosConEstado bBultosConEstado = null;
+			
+			try {
+				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+				ps = cnn.prepareStatement(SQL_CANTESTADOS_DE_BULTOS + campoAValidar + " > 0 ");
+				rs=ps.executeQuery();
+				while(rs.next()) {
+					bBultosConEstado = new BeanBultosConEstado();
+					CargarBultosConEstado(rs, bBultosConEstado, usuario);
+					retorno.add(bBultosConEstado);
+				}
+			} catch(Exception e) {
+				log.error("Error al generar la lista de bultos - " + e.getMessage() 
+				+ e.getCause());
+				retorno = null ;
+//				
+			}finally{
+				Conex.close(rs);
+				Conex.close(ps);
+				if(connTrans == null) {
+					Conex.close(cnn);
+				}
+			}
+		
+			
+			
+			return retorno;
+		}
+		
+		
+	
+
+		/**
+		 * Funcion que carga la lista de servicio pendientes
+		 * @param usuario
+		 * @param estadoDespacho
+		 * @return
+		 * @throws SQLException
+		 */
 		public List<BeanServicioListaPendiente> ListarPendientes(Usuario usuario, String estadoDespacho) throws SQLException {
 			List<BeanServicioListaPendiente> listaServicios = new ArrayList<BeanServicioListaPendiente>();
 			Connection cnn = null;
@@ -690,9 +781,61 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 		}
 
 		
+		private void CargarBultosConEstado(ResultSet rs, BeanBultosConEstado bbce, Usuario usuario) throws SQLException {
+			
+			CargarDatosBeanServicio(bbce,rs,usuario);
+			
+			bbce.setCantidadEnDespacho(rs.getInt("D"));
+			bbce.setCantidadEnViaje(rs.getInt("F"));
+			
+			
+		
+		}
+		
 
 		
 
+public static class BeanBultosConEstado extends BeanServicio {
+	private int cantidadEnDespacho;
+	private int cantidadEnViaje;
+	
+	public BeanBultosConEstado() {
+		super();
+	}
 
+	public BeanBultosConEstado(int cantidadEnDespacho, int cantidadEnViaje) {
+		super();
+		this.cantidadEnDespacho = cantidadEnDespacho;
+		this.cantidadEnViaje = cantidadEnViaje;
+	}
+
+	public int getCantidadEnDespacho() {
+		return cantidadEnDespacho;
+	}
+
+	public void setCantidadEnDespacho(int cantidadEnDespacho) {
+		this.cantidadEnDespacho = cantidadEnDespacho;
+	}
+
+	public int getCantidadEnViaje() {
+		return cantidadEnViaje;
+	}
+
+	public void setCantidadEnViaje(int cantidadEnViaje) {
+		this.cantidadEnViaje = cantidadEnViaje;
+	}
+
+	@Override
+	public String toString() {
+		return "BeanBultosConEstado [cantidadEnDespacho=" + cantidadEnDespacho + ", cantidadEnViaje=" + cantidadEnViaje
+				+ "]";
+	}
+	
+	
+	
+	
+}
 
 }
+
+
