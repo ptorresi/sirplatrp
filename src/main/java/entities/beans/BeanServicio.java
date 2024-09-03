@@ -64,43 +64,43 @@ public class BeanServicio implements Serializable {
              Boolean seFracciona, String estadoDespacho, String estadoCobro, String nota, String nroservicio,
              String iduser, String idempresa, Double alicDescuento, Double montoDescuento, Double alicSeguro,
              Double montoSeguro, Double alicIva, Double montoIva, Double montoServicio, Integer cantidadBultos,
-             Double montoTotal, Date fecha, List<ServicioDet> detalles, String codigoRecorrido) {
-this.idServicio = idServicio;
-this.idclienteremite = idclienteremite;
-this.nombreclienteremite = nombreclienteremite;
-this.apellidoclienteremite = apellidoclienteremite;
-this.domicilioclienteremite = domicilioclienteremite;
-this.emailclienteremite = emailclienteremite;
-this.telefonoclienteremite = telefonoclienteremite;
-this.idubicacionclienteremite = idubicacionclienteremite;
-this.idclientedestino = idclientedestino;
-this.nombreclientedestino = nombreclientedestino;
-this.apellidoclientedestino = apellidoclientedestino;
-this.domicilioclientedestino = domicilioclientedestino;
-this.emailclientedestino = emailclientedestino;
-this.telefonoclientedestino = telefonoclientedestino;
-this.idubicaciondestino = idubicaciondestino;
-this.seFracciona = seFracciona;
-this.estadoDespacho = estadoDespacho;
-this.estadoCobro = estadoCobro;
-this.nota = nota;
-this.nroservicio = nroservicio;
-this.iduser = iduser;
-this.idempresa = idempresa;
-this.alicDescuento = alicDescuento;
-this.montoDescuento = montoDescuento;
-this.alicSeguro = alicSeguro;
-this.montoSeguro = montoSeguro;
-this.alicIva = alicIva;
-this.montoIva = montoIva;
-this.montoServicio = montoServicio;
-this.cantidadBultos = cantidadBultos;
-this.montoTotal = montoTotal;
-this.fecha = fecha;
-this.detalles = detalles;
-this.codigoRecorrido = codigoRecorrido;  // Inicialización del nuevo campo
-this.destino = nombreclientedestino + " " + apellidoclientedestino + " " + domicilioclientedestino ;
-}
+             Double montoTotal, Date fecha, List<ServicioDet> detalles, String codigoRecorrido, String destino) {
+		this.idServicio = idServicio;
+		this.idclienteremite = idclienteremite;
+		this.nombreclienteremite = nombreclienteremite;
+		this.apellidoclienteremite = apellidoclienteremite;
+		this.domicilioclienteremite = domicilioclienteremite;
+		this.emailclienteremite = emailclienteremite;
+		this.telefonoclienteremite = telefonoclienteremite;
+		this.idubicacionclienteremite = idubicacionclienteremite;
+		this.idclientedestino = idclientedestino;
+		this.nombreclientedestino = nombreclientedestino;
+		this.apellidoclientedestino = apellidoclientedestino;
+		this.domicilioclientedestino = domicilioclientedestino;
+		this.emailclientedestino = emailclientedestino;
+		this.telefonoclientedestino = telefonoclientedestino;
+		this.idubicaciondestino = idubicaciondestino;
+		this.seFracciona = seFracciona;
+		this.estadoDespacho = estadoDespacho;
+		this.estadoCobro = estadoCobro;
+		this.nota = nota;
+		this.nroservicio = nroservicio;
+		this.iduser = iduser;
+		this.idempresa = idempresa;
+		this.alicDescuento = alicDescuento;
+		this.montoDescuento = montoDescuento;
+		this.alicSeguro = alicSeguro;
+		this.montoSeguro = montoSeguro;
+		this.alicIva = alicIva;
+		this.montoIva = montoIva;
+		this.montoServicio = montoServicio;
+		this.cantidadBultos = cantidadBultos;
+		this.montoTotal = montoTotal;
+		this.fecha = fecha;
+		this.detalles = detalles;
+		this.codigoRecorrido = codigoRecorrido;  // Inicialización del nuevo campo
+		this.destino = destino ;
+	}
 
 	/**
 	 * @return the idServicio
@@ -570,7 +570,7 @@ this.destino = nombreclientedestino + " " + apellidoclientedestino + " " + domic
 	}
 
 	public void setDestino(String destino) {
-		this.destino = destino;
+		this.destino=destino;
 	}
 
 	

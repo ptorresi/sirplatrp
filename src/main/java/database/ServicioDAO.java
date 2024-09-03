@@ -737,6 +737,10 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			serv.setMontoTotal(rs.getDouble(Colecciones.servicio.MONTO_TOTAL));
 			serv.setFecha(rs.getDate(Colecciones.servicio.FECHA_SERVICIO));
 			serv.setCodigoRecorrido(rs.getString(Colecciones.servicio.CODIGO_RECORRIDO));
+			serv.setDestino(rs.getString(Colecciones.servicio.NOMBRECLIENTEDESTINO) + " " + 
+					rs.getString(Colecciones.servicio.APELLIDOCLIENTEDESTINO) + " " +
+					rs.getString(Colecciones.servicio.DOMICILIOCLIENTEDESTINO));
+			
 		}
 	
 
