@@ -14,11 +14,11 @@
 <title>Insert title here</title>
 </head>
 <body>
-<h5>Servicios Pendientes</h5>
+<h5>Servicios despachandose</h5>
 
 <div class="container">
 
-<table id="exampleDespachandose" class="display" style="width:100%">
+<table id="exampleDespach" class="display" style="width:100%">
         <thead>
             <tr>
                 <th data-priority="1">#</th>

@@ -48,6 +48,7 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 			usuarioLogin=uD.CargarClase(usuarioLogin);
 			log.info("id usuario: " + usuarioId + 					
 					"Se cargo la clase usuario: " + usuarioLogin.toString());
+			log.debug(accion);
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			log.error("Error al cargar la clase de usuarios" + e.getMessage() + " " + e.getCause());
@@ -115,9 +116,10 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 			}
 			
 			if(accion.equals("MOSTRARLISTASERVDESPACHANDOSE")) {
-				String userId = req.getParameter("uID");
+				String userId = req.getParameter("uId");
 				try {
 					ServicioServicio.CargarListaServiciosEnDespacho(req, resp, userId);
+					log.debug("pasa");
 				} catch (SQLException e) {
 					// TODO llamar a pantalla de error
 					e.printStackTrace();
