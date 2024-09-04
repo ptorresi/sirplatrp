@@ -176,7 +176,7 @@
                     data: null,
                     render: function(data, type, row) {
                         var idServicio = row.idServicio; // Obtener el valor del ID del servicio de la fila
-                        var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=EDITARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
+                        var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=EDITARSERVICIODESPACHANDOSE&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
                         return "<button type='button' class='btn btn-light' data-bs-placement='top' title='Editar' onclick=\"location.href='" + editarHref + "'\"><i class='fa-solid fa-pen-to-square'></i></button>"
                              + "<button type='button' class='btn btn-light' data-bs-toggle='modal' data-bs-target='#detalleModalDes' data-id='" + idServicio + "' title='Detalle'><i class='fa-solid fa-list-ol'></i></button>";
                     }

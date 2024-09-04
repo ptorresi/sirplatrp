@@ -692,6 +692,61 @@ public static void editarServicio(HttpServletRequest req, HttpServletResponse re
 			
 }
 
+public static void editarServicioDespachandose(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws IOException {
+	String idServicio = req.getParameter("id");
+	BeanServicio ser = new BeanServicio();
+	//Servicio ser = new Servicio();
+	List<ServicioDet>servicioDetalles = new ArrayList<ServicioDet>();
+	Cliente origen = new Cliente();
+	Cliente destino = new Cliente();
+	ClienteDAO cD = null;
+	ServicioDetalleDAO sdD = null;
+	ServicioDAO lD = null;
+	BultoDAO bD = null;
+	Connection cnn = null;
+	try {
+		cnn = Conex.getConnection(false);
+		cD=new ClienteDAO(cnn);
+		sdD = new ServicioDetalleDAO(cnn);
+		lD = new ServicioDAO(cnn);
+		bD = new BultoDAO(cnn);
+	} catch (SQLException e) {
+		log.error("No se genero la conexion en la clase de Servicios. " + e.getMessage() + " - " + e.getCause());
+		cD=new ClienteDAO();
+		sdD = new ServicioDetalleDAO();
+		lD = new ServicioDAO();
+		bD = new BultoDAO();
+	}
+	
+
+	
+	try {
+//	
+		ser.setIdServicio(idServicio);
+	
+		ser = (BeanServicio) lD.cargarClase(idServicio, usuarioLogin);
+		
+		//origen.setIdCliente(ser.getIdclienteremite());
+		
+		destino.setIdCliente(ser.getIdclientedestino());
+		
+		//origen=(Cliente) cD.CargarClase(origen, usuarioLogin);
+		
+		
+		destino=(Cliente) cD.CargarClase(destino, usuarioLogin);
+		
+		servicioDetalles = bD.ListarBultosDespachandose(ser, usuarioLogin);
+		
+		mostrarServicioEnEdit(req, resp, usuarioLogin, ser, servicioDetalles,origen,destino);	
+
+	} catch (SQLException e) {
+		log.error("Error al intentar mostrar el servicio en edicion: " + e.getMessage() + " " + e.getCause());
+		
+	} finally{
+		Conex.close(cnn);
+	}
+			
+}
 
 
 public static void mostrarBultosPorEstado(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws IOException {
