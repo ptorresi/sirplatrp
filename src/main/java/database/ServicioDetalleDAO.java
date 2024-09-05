@@ -11,6 +11,7 @@ import java.util.List;
 import org.apache.log4j.Logger;
 
 import colecciones.Colecciones;
+import colecciones.Colecciones.bultos;
 import entities.Empresa;
 import entities.Servicio;
 import entities.ServicioDet;
@@ -159,6 +160,38 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 	
 	private static final String SQL_DELETE_BASE = 
 			"DELETE FROM " + Colecciones.servicioDet.NOMBRE_TABLA;
+	
+	
+	private static final String SQL_SERVDET_ESTADOS = 
+			" SELECT " + Colecciones.servicioDet.NOMBRE_TABLA + ".* , " +
+			"bultos_pendientes.P , bultos_despacho.D , bultos_camino.C , bultos.realizados.R " +
+			"FROM " + Colecciones.servicioDet.NOMBRE_TABLA + 
+			" LEFT JOIN ( SELECT " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + " , " +
+			" COUNT( " + Colecciones.bultos.ID_SERVDET + " , AS P FROM " + Colecciones.bultos.NOMBRE_TABLA +
+			" WHERE " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ESTADO + " = 'P' " + 
+			"GROUP BY " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + 
+			" ) AS bultos_pendientes ON " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID + "=" +
+			" bultos_pendientes." + Colecciones.bultos.ID_SERVDET + 
+			" LEFT JOIN ( SELECT " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + " , " +
+			" COUNT( " + Colecciones.bultos.ID_SERVDET + ") AS D FROM " + Colecciones.bultos.NOMBRE_TABLA +
+			" WHERE " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ESTADO + " = 'D' " +
+			"GROUP BY " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + 
+			" ) AS bultos_despacho ON " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID + "=" +
+			" bultos_despacho ON " + Colecciones.bultos.ID_SERVDET + 
+			" LEFT JOIN ( SELECT " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + " , " +
+			" COUNT( " + Colecciones.bultos.ID_SERVDET + ") AS C FROM " + Colecciones.bultos.NOMBRE_TABLA +
+			" WHERE " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ESTADO + " = 'C' " +
+			"GROUP BY " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + 
+			" ) AS bultos_camino ON " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID + "=" +
+			" bultos_camino ON " + Colecciones.bultos.ID_SERVDET +
+			" LEFT JOIN ( SELECT " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + " , " +
+			" COUNT( " + Colecciones.bultos.ID_SERVDET + ") AS R FROM " + Colecciones.bultos.NOMBRE_TABLA +
+			" WHERE " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ESTADO + " = 'R' " +
+			"GROUP BY " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + 
+			" ) AS bultos_realizados ON " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID + "=" +
+			" bultos_realizados ON " + Colecciones.bultos.ID_SERVDET;
+			
+		
 
 	@Override
 	public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
