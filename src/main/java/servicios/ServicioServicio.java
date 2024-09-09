@@ -164,6 +164,7 @@ public class ServicioServicio implements Serializable {
 	        	    Integer AuxLinea = 0;
 	        	    for (JsonElement detalleElement : detalleServicio) {
 	        	        JsonObject detalleObj = detalleElement.getAsJsonObject();
+	        	        log.debug(detalleObj.toString());
 	        	        AuxLinea++;
 	        	        ServicioDet detalle = new ServicioDet();
 		        	    //String idServDet = detalle.getIdServDet();
@@ -227,20 +228,21 @@ public class ServicioServicio implements Serializable {
 	        	        if(!detalle.getPrincipalengrupo()) {
 	        	        
 		        	        for (int i = 1; i <= detalle.getCantbultos(); i++) {
-		        	        	log.debug(i + " bulto ");
+		        	        	
 		        	            bulto=new Bulto();
 		        	            bD=new BultoDAO(cnn);
 		        	            bulto.setIdempresa(usuarioLogin.getEmpresa().getIdEmpresa());
 		        	            bulto.setIdservdet(detalle.getIdServDet());
 		        	            bulto.setIdservicio(servicio.getIdServicio());
 		        	            bulto.setIdubicacion(usuarioLogin.getUbicacion().getIdUbicacion());
+		        	            bulto.setEstadodespacho(Colecciones.ESTADO_DESPACHO_PENDIENTE);
 		        	            
 		        	        	String numeroBulto = servicio.getNroservicio() + "-"+ detalle.getLineaDetalle() +"-" + i;
 		        	        	bulto.setIdbultos(numeroBulto);
 		        	            
 		        	        	bD.AgregarDatos(bulto, usuarioLogin);
 		        	        	
-		        	        	
+		        	        	log.debug(i + " bulto ");
 		        	            
 		        	        }
 		        	        
@@ -453,7 +455,7 @@ public class ServicioServicio implements Serializable {
 	        	            bulto.setIdservdet(detalle.getIdServDet());
 	        	            bulto.setIdservicio(servicio.getIdServicio());
 	        	            bulto.setIdubicacion(usuarioLogin.getUbicacion().getIdUbicacion());
-	        	            
+	        	            ;
 	        	        	String numeroBulto = servicio.getNroservicio() + "-"+ detalle.getLineaDetalle() +"-" + i;
 	        	        	bulto.setIdbultos(numeroBulto);
 	        	            
@@ -692,6 +694,58 @@ public static void editarServicio(HttpServletRequest req, HttpServletResponse re
 
 
 
+public static void mostrarBultosPorEstado(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws IOException {
+	String idServicio = req.getParameter("id");
+	BeanServicio ser = new BeanServicio();
+	//Servicio ser = new Servicio();
+	List<ServicioDet>servicioDetalles = new ArrayList<ServicioDet>();
+	Cliente origen = new Cliente();
+	Cliente destino = new Cliente();
+	ClienteDAO cD = null;
+	ServicioDetalleDAO sdD = null;
+	ServicioDAO lD = null;
+	Connection cnn = null;
+	try {
+		cnn = Conex.getConnection(false);
+		cD=new ClienteDAO(cnn);
+		sdD = new ServicioDetalleDAO(cnn);
+		lD = new ServicioDAO(cnn);
+	} catch (SQLException e) {
+		log.error("No se genero la conexion en la clase de Servicios. " + e.getMessage() + " - " + e.getCause());
+		cD=new ClienteDAO();
+		sdD = new ServicioDetalleDAO();
+		lD = new ServicioDAO();
+	}
+	
+
+	
+	try {
+//	
+		ser.setIdServicio(idServicio);
+	
+		ser = (BeanServicio) lD.cargarClase(idServicio, usuarioLogin);
+		
+		//origen.setIdCliente(ser.getIdclienteremite());
+		
+		destino.setIdCliente(ser.getIdclientedestino());
+		
+		//origen=(Cliente) cD.CargarClase(origen, usuarioLogin);
+		
+		
+		destino=(Cliente) cD.CargarClase(destino, usuarioLogin);
+		
+		servicioDetalles = sdD.ListarPorBultosEnDespacho(ser, usuarioLogin);
+		
+		mostrarServicioEnEdit(req, resp, usuarioLogin, ser, servicioDetalles,origen,destino);	
+
+	} catch (SQLException e) {
+		log.error("Error al intentar mostrar el servicio en edicion: " + e.getMessage() + " " + e.getCause());
+		
+	} finally{
+		Conex.close(cnn);
+	}
+			
+}
 /**
  * FUNCION QUE MODIFICA EL ESTADO DE DESPACHO DEL DETALLE DEL SERVICIO.
  * @param idServicioDet IDENTIFICADOR DEL SERVICIO

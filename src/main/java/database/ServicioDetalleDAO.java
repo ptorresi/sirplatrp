@@ -672,6 +672,42 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 	}
 
 	
+	public List<ServicioDet> ListarPorBultosEnDespacho(BeanServicio servicio, Usuario usuario) {
+	    List<ServicioDet> listaServicioDet = new ArrayList<>();
+	    Connection cnn = null;
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    ServicioDet servicioDet = null;
+
+	    try {
+	        cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
+	        ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_IDSERVICIO);
+	        ps.setString(1, servicio.getIdServicio());
+	        rs = ps.executeQuery();
+	        log.info("Datos del ResultSet:");
+
+	        while (rs.next()) {
+	        	 servicioDet = new ServicioDet();
+	            CargarDatos(servicioDet, rs, usuario, cnn);
+	            listaServicioDet.add(servicioDet);
+	        }
+	        
+	        log.info(listaServicioDet); // Mueve este log aquí para obtener los resultados completos
+
+	    } catch (Exception e) {
+	        log.error("Error al generar la lista de servicios Detalle por Servicio - " + e.getMessage() + e.getCause());
+	        listaServicioDet = null;
+	    } finally {
+	        Conex.close(rs);
+	        Conex.close(ps);
+	        if (connTrans == null) {
+	            Conex.close(cnn);
+	        }
+	    }
+	    
+	    return listaServicioDet;
+	}
+	
 	public List<ServicioDet> ListarPorServicio (Servicio servicio, Usuario usuario ){
 		List<ServicioDet> listaServicioDet = new ArrayList<ServicioDet>();
 		Connection cnn = null;
@@ -683,7 +719,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 //			
 			cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
 //			
-			ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_IDSERVICIO);
+			ps=cnn.prepareStatement(SQL_SERVDET_ESTADOS);
 			ps.setString(1,servicio.getIdServicio());
 			rs=ps.executeQuery();
 			while(rs.next()) {

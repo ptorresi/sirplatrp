@@ -2764,11 +2764,22 @@ const guardarnotaModificacion = () =>{
 }
 
 
-function alCargar() {
+async function alCargar() {
   let listaDetServ = document.getElementById('listaServDet').value;
   console.log(tipoABM);
 
   if (tipoABM === "M") {
+	
+	if(seFracciona){
+		 let strCadena = '/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARBULTOSPORESTADO' ;
+        let respuesta = await fetch(strCadena);
+        let rtaLista = await respuesta.json();
+
+        console.log(rtaLista);
+	}
+	else{
+		
+	
     let listaDetServReemplazada = listaDetServ.replace(/'/g, "\"");
 
     // Parsear el JSON reemplazado en un array de objetos JavaScript
@@ -2888,7 +2899,7 @@ if ("nroComprobante" in obj) {
   }
 }
     
-
+}
     
 
     

@@ -75,6 +75,24 @@ public class ServicioBulto implements Serializable {
 		
 		return bultos;
 	}
+	
+	
+	@SuppressWarnings("unchecked")
+	public static List<Bulto> bultosDeDespacho(String idDespacho, Usuario usuarioLogin, Connection cnn) throws SQLException {
+		List<Bulto> bultos = new ArrayList<Bulto>();
+		BultoDAO bD = new BultoDAO(cnn);
+		Bulto bulto = new Bulto();
+		
+		try {
+			bultos=(List<Bulto>) bD.Listar(idDespacho, usuarioLogin);
+		} catch (SQLException e) {
+			log.error("Error al generar el array de Bultos " + e.getMessage() + " " + e.getCause());
+			bultos=null;
+			throw new SQLException("Error al generar el array de Bultos");
+		}
+		
+		return bultos;
+	}
 
 	public static boolean existenBultosPendientesEnServicio(String idServicio, String idServicioDet, Connection cnn,
 			Usuario usuarioLogin) {

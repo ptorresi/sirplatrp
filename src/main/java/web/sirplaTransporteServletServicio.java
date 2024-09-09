@@ -80,6 +80,10 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 				ServicioServicio.nuevoServicio(req,resp,usuarioLogin);
 			}
 			
+			if(accion.equals("MOSTRARBULTOSPORESTADO")) {
+				ServicioServicio.mostrarBultosPorEstado(req,resp,usuarioLogin);
+			}
+			
 			if(accion.equals("MOSTRARLISTASERVPENDIENTE")) {
 				String userId = req.getParameter("uId");
 				

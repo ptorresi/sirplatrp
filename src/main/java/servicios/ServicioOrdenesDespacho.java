@@ -350,6 +350,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 		oDetalle.setMontoSeguro(item.get("montoSeguro").getAsDouble());
 		oDetalle.setFechaDespacho(Tools.FechaHoy());
 		
+		
 
 
 
@@ -363,8 +364,12 @@ public class ServicioOrdenesDespacho implements Serializable {
 		
 		JsonArray retorno = new JsonArray();
 		
+		
+		
+		
 		List<Bulto> bultos = new ArrayList<Bulto>();
-		bultos=ServicioBulto.bultosDeDespacho(idOrdenCarga, usuarioLogin);
+		
+		bultos=ServicioBulto.bultosDeDespacho(idOrdenCarga, usuarioLogin, cnn);
 		
 		retorno=filtrarBultosNuevos(cnn,detalleDespacho,bultos);
 		
