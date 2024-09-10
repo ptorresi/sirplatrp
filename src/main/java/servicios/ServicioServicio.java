@@ -749,12 +749,20 @@ public static void editarServicioDespachandose(HttpServletRequest req, HttpServl
 }
 
 
-public static void mostrarBultosPorEstado(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws IOException {
+/**
+ * FUNCION QUE ARMA LA LISTA DE DETALLES CON LA CANTIDAD DE BULTOS EN CADA ESTADO
+ * @param req
+ * @param resp
+ * @param usuarioLogin
+ * @throws IOException
+ */
+
+public static List<ServicioDetalleDAO.BeanDetalleServicioConEstado> mostrarBultosPorEstado(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws IOException, SQLException {
 	String idServicio = req.getParameter("id");
 	BeanServicio ser = new BeanServicio();
 	//Servicio ser = new Servicio();
-	List<ServicioDet>servicioDetalles = new ArrayList<ServicioDet>();
-	Cliente origen = new Cliente();
+	List<ServicioDetalleDAO.BeanDetalleServicioConEstado>servicioDetalles = new ArrayList<ServicioDetalleDAO.BeanDetalleServicioConEstado>();
+	
 	Cliente destino = new Cliente();
 	ClienteDAO cD = null;
 	ServicioDetalleDAO sdD = null;
@@ -774,8 +782,8 @@ public static void mostrarBultosPorEstado(HttpServletRequest req, HttpServletRes
 	
 
 	
-	try {
 //	
+	try {
 		ser.setIdServicio(idServicio);
 	
 		ser = (BeanServicio) lD.cargarClase(idServicio, usuarioLogin);
@@ -792,16 +800,14 @@ public static void mostrarBultosPorEstado(HttpServletRequest req, HttpServletRes
 		servicioDetalles = sdD.ListarPorBultosEnDespacho((BeanServicio) ser, usuarioLogin);
 		
 		
-		
-		
-		//mostrarServicioEnEdit(req, resp, usuarioLogin, ser, servicioDetalles,origen,destino);	
-
 	} catch (SQLException e) {
-		log.error("Error al intentar mostrar el servicio en edicion: " + e.getMessage() + " " + e.getCause());
-		
+		servicioDetalles = null;
+		throw new SQLException("Error al intentar cargar los detalles con estado.");
 	} finally{
 		Conex.close(cnn);
 	}
+	
+	return servicioDetalles;
 			
 }
 /**

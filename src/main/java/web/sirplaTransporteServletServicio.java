@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.io.Serializable;
 import java.sql.SQLException;
 import java.text.ParseException;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -12,13 +14,16 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import org.apache.log4j.Logger;
+import org.jfree.util.Log;
 
+import database.ServicioDetalleDAO;
 import database.UsuarioDAO;
 import entities.Usuario;
 import servicios.ServicioCamion;
 import servicios.ServicioLogin;
 import servicios.ServicioServicio;
 import servicios.ServicioUbicacion;
+import tools.Tools;
 
 
 @WebServlet("/sirplaTransporteServletServicio")
@@ -84,7 +89,20 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 			}
 			
 			if(accion.equals("MOSTRARBULTOSPORESTADO")) {
-				ServicioServicio.mostrarBultosPorEstado(req,resp,usuarioLogin);
+				List<ServicioDetalleDAO.BeanDetalleServicioConEstado> detallesConEstado = new ArrayList<ServicioDetalleDAO.BeanDetalleServicioConEstado>(); 
+				    
+						try {
+							detallesConEstado=ServicioServicio.mostrarBultosPorEstado(req,resp,usuarioLogin);
+							
+							Tools.JsonGenerator(resp, detallesConEstado);
+							
+						} catch (IOException | SQLException e) {
+							
+							Log.error("Error al mostrar detalle de servicio para editar. " + e.getMessage() + e.getCause());
+							//Mostramos ventana error
+							
+						}
+					
 			}
 			
 			if(accion.equals("MOSTRARLISTASERVPENDIENTE")) {

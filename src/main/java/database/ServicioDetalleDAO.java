@@ -7,6 +7,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import org.apache.log4j.Logger;
 
@@ -671,24 +672,25 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 	}
 
 	
-	public List<ServicioDet> ListarPorBultosEnDespacho(BeanServicio servicio, Usuario usuario) {
-	    List<ServicioDet> listaServicioDet = new ArrayList<>();
+	public List<BeanDetalleServicioConEstado> ListarPorBultosEnDespacho(BeanServicio servicio, Usuario usuario) {
+	    List<BeanDetalleServicioConEstado> listaServicioDet = new ArrayList<>();
 	    Connection cnn = null;
 	    PreparedStatement ps = null;
 	    ResultSet rs = null;
-	    ServicioDet servicioDet = new ServicioDet();
-
+	    //ServicioDet servicioDet = new ServicioDet();
+	    BeanDetalleServicioConEstado servicioDet;
 	    try {
 	        //String idServ = listaServicioDet.get();  // Asegúrate de que BeanServicio tiene un método getIdServ()
 
 	        cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
-	        ps = cnn.prepareStatement(SQL_SERVDET_ESTADOS  + " WHERE "  + BY_ID);
-	        ps.setString(1, servicioDet.getIdServDet());
+	        ps = cnn.prepareStatement(SQL_SERVDET_ESTADOS  + " WHERE "  + BY_IDSERVICIO);
+	        ps.setString(1, servicio.getIdServicio());
 	        rs = ps.executeQuery();
 	        log.info("Datos del ResultSet:");
+	        
 
 	        while (rs.next()) {
-	        	 servicioDet = new ServicioDet();
+	        	 servicioDet = new BeanDetalleServicioConEstado();
 	            CargarDatos(servicioDet, rs, usuario, cnn);
 	            listaServicioDet.add(servicioDet);
 	        }
@@ -801,4 +803,107 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		sd.setNroComprobante(rs.getString(Colecciones.servicioDet.NRO_COMPROBANTE));
 	}
 ///pruebo si sube este archivo
+	
+	
+	
+	@SuppressWarnings("unused")
+	private void cargarDatosDetalleConEstado (BeanDetalleServicioConEstado servicios, ResultSet rs, Usuario usuario, Connection cnn) throws SQLException {
+		
+		CargarDatos(servicios,rs,usuario, cnn);
+		
+		servicios.setPendientes(rs.getInt("P"));
+		servicios.setDespachandose(rs.getInt("D"));
+		servicios.setEncamino(rs.getInt("C"));
+		servicios.setRealizados(rs.getInt("R"));
+		
+	}
+	
+	
+	
+	public static class BeanDetalleServicioConEstado extends ServicioDet {
+		
+		private int pendientes = 0;
+		private int despachandose = 0;
+		private int encamino = 0;
+		private int realizados = 0;
+		
+		
+		public BeanDetalleServicioConEstado() {
+			super();
+		}
+
+		public BeanDetalleServicioConEstado(int pendientes, int despachandose, int encamino, int realizados) {
+			super();
+			this.pendientes = pendientes;
+			this.despachandose = despachandose;
+			this.encamino = encamino;
+			this.realizados = realizados;
+		}
+
+		public int getPendientes() {
+			return pendientes;
+		}
+
+		public void setPendientes(int pendientes) {
+			this.pendientes = pendientes;
+		}
+
+		public int getDespachandose() {
+			return despachandose;
+		}
+
+		public void setDespachandose(int despachandose) {
+			this.despachandose = despachandose;
+		}
+
+		public int getEncamino() {
+			return encamino;
+		}
+
+		public void setEncamino(int encamino) {
+			this.encamino = encamino;
+		}
+
+		public int getRealizados() {
+			return realizados;
+		}
+
+		public void setRealizados(int realizados) {
+			this.realizados = realizados;
+		}
+
+		@Override
+		public int hashCode() {
+			final int prime = 31;
+			int result = super.hashCode();
+			result = prime * result + Objects.hash(despachandose, encamino, pendientes, realizados);
+			return result;
+		}
+
+		@Override
+		public boolean equals(Object obj) {
+			if (this == obj)
+				return true;
+			if (!super.equals(obj))
+				return false;
+			if (getClass() != obj.getClass())
+				return false;
+			BeanDetalleServicioConEstado other = (BeanDetalleServicioConEstado) obj;
+			return despachandose == other.despachandose && encamino == other.encamino && pendientes == other.pendientes
+					&& realizados == other.realizados;
+		}
+
+		@Override
+		public String toString() {
+			return "BeanDetalleServicioConEstado [pendientes=" + pendientes + ", despachandose=" + despachandose
+					+ ", encamino=" + encamino + ", realizados=" + realizados + "]";
+		}
+		
+		
+		
+	}
+	
+	
+	
+	
 }
