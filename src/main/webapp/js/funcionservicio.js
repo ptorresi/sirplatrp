@@ -2770,8 +2770,9 @@ async function alCargar() {
 
   if (tipoABM === "M") {
 	
-	if(seFracciona){
-		 let strCadena = '/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARBULTOSPORESTADO' ;
+	if(seFracciona.checked){
+		let idServicio = document.getElementById("idServicio").value
+		let strCadena = `/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARBULTOSPORESTADO&id=${idServicio}`;
         let respuesta = await fetch(strCadena);
         let rtaLista = await respuesta.json();
 

@@ -789,9 +789,12 @@ public static void mostrarBultosPorEstado(HttpServletRequest req, HttpServletRes
 		
 		destino=(Cliente) cD.CargarClase(destino, usuarioLogin);
 		
-		servicioDetalles = sdD.ListarPorBultosEnDespacho(ser, usuarioLogin);
+		servicioDetalles = sdD.ListarPorBultosEnDespacho((BeanServicio) ser, usuarioLogin);
 		
-		mostrarServicioEnEdit(req, resp, usuarioLogin, ser, servicioDetalles,origen,destino);	
+		
+		
+		
+		//mostrarServicioEnEdit(req, resp, usuarioLogin, ser, servicioDetalles,origen,destino);	
 
 	} catch (SQLException e) {
 		log.error("Error al intentar mostrar el servicio en edicion: " + e.getMessage() + " " + e.getCause());

@@ -161,36 +161,35 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 	private static final String SQL_DELETE_BASE = 
 			"DELETE FROM " + Colecciones.servicioDet.NOMBRE_TABLA;
 	
-	
 	private static final String SQL_SERVDET_ESTADOS = 
-			" SELECT " + Colecciones.servicioDet.NOMBRE_TABLA + ".* , " +
-			"bultos_pendientes.P , bultos_despacho.D , bultos_camino.C , bultos.realizados.R " +
-			"FROM " + Colecciones.servicioDet.NOMBRE_TABLA + 
-			" LEFT JOIN ( SELECT " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + " , " +
-			" COUNT( " + Colecciones.bultos.ID_SERVDET + " , AS P FROM " + Colecciones.bultos.NOMBRE_TABLA +
-			" WHERE " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ESTADO + " = 'P' " + 
-			"GROUP BY " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + 
-			" ) AS bultos_pendientes ON " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID + "=" +
-			" bultos_pendientes." + Colecciones.bultos.ID_SERVDET + 
-			" LEFT JOIN ( SELECT " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + " , " +
-			" COUNT( " + Colecciones.bultos.ID_SERVDET + ") AS D FROM " + Colecciones.bultos.NOMBRE_TABLA +
-			" WHERE " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ESTADO + " = 'D' " +
-			"GROUP BY " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + 
-			" ) AS bultos_despacho ON " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID + "=" +
-			" bultos_despacho ON " + Colecciones.bultos.ID_SERVDET + 
-			" LEFT JOIN ( SELECT " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + " , " +
-			" COUNT( " + Colecciones.bultos.ID_SERVDET + ") AS C FROM " + Colecciones.bultos.NOMBRE_TABLA +
-			" WHERE " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ESTADO + " = 'C' " +
-			"GROUP BY " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + 
-			" ) AS bultos_camino ON " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID + "=" +
-			" bultos_camino ON " + Colecciones.bultos.ID_SERVDET +
-			" LEFT JOIN ( SELECT " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + " , " +
-			" COUNT( " + Colecciones.bultos.ID_SERVDET + ") AS R FROM " + Colecciones.bultos.NOMBRE_TABLA +
-			" WHERE " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ESTADO + " = 'R' " +
-			"GROUP BY " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + 
-			" ) AS bultos_realizados ON " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID + "=" +
-			" bultos_realizados ON " + Colecciones.bultos.ID_SERVDET;
-			
+		    " SELECT " + Colecciones.servicioDet.NOMBRE_TABLA + ".* , " +
+		    "bultos_pendientes.P , bultos_despacho.D , bultos_camino.C , bultos_realizados.R " +
+		    "FROM " + Colecciones.servicioDet.NOMBRE_TABLA + 
+		    " LEFT JOIN ( SELECT " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + " , " +
+		    " COUNT( " + Colecciones.bultos.ID_SERVDET + ") AS P FROM " + Colecciones.bultos.NOMBRE_TABLA +
+		    " WHERE " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ESTADO + " = 'P' " + 
+		    "GROUP BY " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + 
+		    " ) AS bultos_pendientes ON " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID + " = " +
+		    " bultos_pendientes." + Colecciones.bultos.ID_SERVDET + 
+		    " LEFT JOIN ( SELECT " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + " , " +
+		    " COUNT( " + Colecciones.bultos.ID_SERVDET + ") AS D FROM " + Colecciones.bultos.NOMBRE_TABLA +
+		    " WHERE " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ESTADO + " = 'D' " +
+		    "GROUP BY " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + 
+		    " ) AS bultos_despacho ON " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID + " = " +
+		    " bultos_despacho." + Colecciones.bultos.ID_SERVDET + 
+		    " LEFT JOIN ( SELECT " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + " , " +
+		    " COUNT( " + Colecciones.bultos.ID_SERVDET + ") AS C FROM " + Colecciones.bultos.NOMBRE_TABLA +
+		    " WHERE " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ESTADO + " = 'C' " +
+		    "GROUP BY " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + 
+		    " ) AS bultos_camino ON " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID + " = " +
+		    " bultos_camino." + Colecciones.bultos.ID_SERVDET +
+		    " LEFT JOIN ( SELECT " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + " , " +
+		    " COUNT( " + Colecciones.bultos.ID_SERVDET + ") AS R FROM " + Colecciones.bultos.NOMBRE_TABLA +
+		    " WHERE " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ESTADO + " = 'R' " +
+		    "GROUP BY " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + 
+		    " ) AS bultos_realizados ON " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID + " = " +
+		    " bultos_realizados." + Colecciones.bultos.ID_SERVDET;
+
 		
 
 	@Override
@@ -677,12 +676,14 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 	    Connection cnn = null;
 	    PreparedStatement ps = null;
 	    ResultSet rs = null;
-	    ServicioDet servicioDet = null;
+	    ServicioDet servicioDet = new ServicioDet();
 
 	    try {
+	        //String idServ = listaServicioDet.get();  // Asegúrate de que BeanServicio tiene un método getIdServ()
+
 	        cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
-	        ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_IDSERVICIO);
-	        ps.setString(1, servicio.getIdServicio());
+	        ps = cnn.prepareStatement(SQL_SERVDET_ESTADOS  + " WHERE "  + BY_ID);
+	        ps.setString(1, servicioDet.getIdServDet());
 	        rs = ps.executeQuery();
 	        log.info("Datos del ResultSet:");
 
