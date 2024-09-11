@@ -639,7 +639,7 @@ private static Servicio AsignarDatosServicio(HttpServletRequest req, HttpServlet
  * @param usuarioLogin
  * @throws IOException
  */
-public static void editarServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws IOException {
+public static void editarServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String parametro) throws IOException {
 	String idServicio = req.getParameter("id");
 	BeanServicio ser = new BeanServicio();
 	//Servicio ser = new Servicio();
@@ -681,7 +681,7 @@ public static void editarServicio(HttpServletRequest req, HttpServletResponse re
 		
 		servicioDetalles = sdD.ListarPorServicio(ser, usuarioLogin);
 		
-		mostrarServicioEnEdit(req, resp, usuarioLogin, ser, servicioDetalles,origen,destino);	
+		mostrarServicioEnEdit(req, resp, usuarioLogin, ser, servicioDetalles,origen,destino,parametro);	
 
 	} catch (SQLException e) {
 		log.error("Error al intentar mostrar el servicio en edicion: " + e.getMessage() + " " + e.getCause());
@@ -1023,7 +1023,7 @@ private static void mostrarServicioEnEditC(HttpServletRequest req, HttpServletRe
 
 
 private static void mostrarServicioEnEdit(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
-		BeanServicio ser, List<ServicioDet> servicioDetalles, Cliente origen, Cliente destino) {
+		BeanServicio ser, List<ServicioDet> servicioDetalles, Cliente origen, Cliente destino, String parametro) {
 	List<Cliente>Clientes = new ArrayList<Cliente>();
 	
   	HttpSession session = req.getSession();
@@ -1036,7 +1036,7 @@ private static void mostrarServicioEnEdit(HttpServletRequest req, HttpServletRes
 	jsonListaDetalle = jsonListaDetalle.replace("\"", "'");
 	
 	req.setAttribute("listaServDet", jsonListaDetalle);
-	req.setAttribute("tipoABM", "M");
+	req.setAttribute("tipoABM", parametro);
 	req.setAttribute("attribOrigen", origen);
 	req.setAttribute("attribDestino", destino);
 	//req.setAttribute("idUbicacionOrigen",origen.getUsuario().getUbicacion().getIdUbicacion());

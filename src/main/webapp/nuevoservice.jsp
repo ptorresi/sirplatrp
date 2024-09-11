@@ -88,7 +88,7 @@ table td, table th {
 			name="listaCabeceraSer" id="listaCabeceraSer"
 			value="${requestScope.servicioCabecera}" />
 
-		<% if (request.getAttribute("tipoABM") == "M") { %>
+<% if ("M".equals(request.getAttribute("tipoABM")) || "D".equals(request.getAttribute("tipoABM"))) { %>
 		<input type="hidden" name="notaAlevantar" id="notaAlevantar"
 			value="<jsp:getProperty name='servicioCabecera' property='nota'/>">
 		<input type="hidden" name="idServicio" id="idServicio"
@@ -96,7 +96,7 @@ table td, table th {
 		<%}	%>
 
 
-		<% if (request.getAttribute("tipoABM") != "M") { %>
+<% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
 
 		<h5 class="modal-title" id="modalFichaChoferesTitle">Nuevo
 			Servicio</h5>
@@ -113,7 +113,8 @@ table td, table th {
 			<div
 				style="justify-content: end; display: grid; margin-right: 103px; margin-top: -14px;">
 
-				<strong id="numeroServicio"> <% if (request.getAttribute("tipoABM") != "M") { %>
+				<strong id="numeroServicio"> <% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
+
 					<!-- Si no es de tipo modificación, ocultar el elemento strong -->
 					<span hidden="true"></span> <% } else { %> <jsp:getProperty
 						name="servicioCabecera" property="nroservicio"></jsp:getProperty>
@@ -126,7 +127,8 @@ table td, table th {
 
 			<div style="justify-content: end; display: grid; margin-right: 103px">
 
-				<strong id="fecha" name="fechaServicio"> <% if (request.getAttribute("tipoABM") != "M") { %>
+				<strong id="fecha" name="fechaServicio"><% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
+
 					<!-- Si no es de tipo modificación, ocultar el elemento strong -->
 					<span hidden="true"></span> <% } else { %> <jsp:getProperty
 						name="servicioCabecera" property="fecha"></jsp:getProperty> <%}%>
@@ -137,9 +139,8 @@ table td, table th {
 		</div>
 		<div class="d-grid" style="grid-template-columns: 1fr 1fr 1fr;">
 			<div>
-				<%
-					if (request.getAttribute("tipoABM") != "M") {
-					%>
+				<% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
+
 				<button class="btn btn-primary" data-bs-toggle="modal"
 					id="clientedestino" data-bs-placement="top"
 					data-bs-target="#modalSelectCliente"
@@ -160,9 +161,8 @@ table td, table th {
 				<div> 
 
 						<%} %>
-						<%
-					if (request.getAttribute("tipoABM") != "M") {
-					%>
+						<% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
+
 					    <br> <label class="form-check-label" for="chkSeFracciona">
 							Se Fracciona? </label> <input class="form-check-input" type="checkbox"
 							value="" id="chkSeFracciona" name="chkSeFracciona">
@@ -177,7 +177,7 @@ table td, table th {
 					}
 					%>
 										
-					<% if (request.getAttribute("tipoABM") != "M") { %>
+<% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
 						<div class="row">
 					<% } else { %>
 						<div class="d-none">
@@ -197,7 +197,7 @@ table td, table th {
 					        
 					    </div>
 					    <div class="d-flex">
-						    <% if (request.getAttribute("tipoABM") != "M") { %>
+<% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
 						        
 						        <p id="codUbicacionOr"></p>
 						        <p id="codUbicacionDest"></p>
@@ -216,9 +216,8 @@ table td, table th {
 						<div>
 							<strong> Destino: </strong>
 							<p id="nsDestino" class="destinoParrafo">
-								<%
-								if (request.getAttribute("tipoABM") == "M") {
-								%>
+								<% if ("M".equals(request.getAttribute("tipoABM")) || "D".equals(request.getAttribute("tipoABM"))) { %>
+
 								<input hidden="true" id="idmodDes"
 									value=<jsp:getProperty name="attribDestino" property="idCliente"></jsp:getProperty>>
 								<input hidden="true" id="nombremodDes"
@@ -365,7 +364,7 @@ table td, table th {
 			<div class="modal-footer">
 
 
-				<% if(request.getAttribute("tipoABM")=="M"){ %>
+<% if ("M".equals(request.getAttribute("tipoABM")) || "D".equals(request.getAttribute("tipoABM"))) { %>
 
 				<div class="row">
 					<c:if test="${sessionScope.ocultarDto == 'SI'}">
@@ -579,9 +578,8 @@ table td, table th {
 				<div class="centradoResponsive">
 					<br>
 
-					<%
-				if (request.getAttribute("tipoABM") == "M") {
-				%>
+					<% if ("M".equals(request.getAttribute("tipoABM")) || "D".equals(request.getAttribute("tipoABM"))) { %>
+
 
 
 					<label for="txtTotal" class="form-label">Total del Servicio</label>
@@ -618,9 +616,8 @@ table td, table th {
 
 				</div>
 				<div style="margin-top: auto;">
-					<%
-						if (request.getAttribute("tipoABM") == "M") {
-						%>
+				<% if ("M".equals(request.getAttribute("tipoABM")) || "D".equals(request.getAttribute("tipoABM"))) { %>
+
 					<button type="button" onclick="validarQueAllaOrigenDestinoMod()"
 						id="submitModServicio" name="submitModServicio"
 						class="btn btn-primary">Modificar</button>

@@ -1477,11 +1477,26 @@ function armarListaDetallePedido(memo) {
             if (hayPrincipalEnGrupo) {
                 botonEdit.classList.add('d-none');
             }
+			
+			if (tipoABM == 'D' && item.idServDet.length > 10 ) {
+			    botonDelete.classList.add('d-none');
+			if (botonEdit) {
+			    botonEdit.classList.add('d-none');
+			}
+			}
+			
+			if(item.encamino >= 1 || item.realizados >= 1){
+				botonDelete.classList.add('d-none');
+					if (botonEdit) {
+			    botonEdit.classList.add('d-none');
+			}
+			
+			}						
 
             botones.appendChild(botonEdit);
+		
         }
-        
-
+		
         nuevaFila.appendChild(botones);
         tbody.appendChild(nuevaFila);
         tabla.appendChild(tbody);
@@ -2309,8 +2324,18 @@ memorias[i].txtClienteOrigenSelected=""
   	
   	txtDescripcionEnvio.value = memorias[i].descripcion;
   	nrorecibo.value = memorias[i].nrorecibo
-  	txtCantidad.value = memorias[i].cantidad;
-  	txtCantidadBultos.value=memorias[i].bultos;
+	if(memorias[i].despachandose >= 1){
+		txtCantidad.value = memorias[i].cantidad;
+		txtCantidad.disabled = true;
+		  	txtCantidadBultos.value=memorias[i].bultos;
+			txtCantidadBultos.disabled = true;
+
+	}
+	else{
+		txtCantidad.value = memorias[i].cantidad;
+		  	txtCantidadBultos.value=memorias[i].bultos;
+	}
+  	
   	txtEsFragil.checked = memorias[i].esFragil==1?true:false;
   	  	txtEsFormula.checked = memorias[i].esFormula==1?true:false;
   	txtEmbalaje.value = memorias[i].montoEmbalaje
@@ -2763,31 +2788,27 @@ const guardarnotaModificacion = () =>{
 	}
 }
 
-
 async function alCargar() {
-  let listaDetServ = document.getElementById('listaServDet').value;
   console.log(tipoABM);
 
-  if (tipoABM === "M") {
-	
-	if(seFracciona.checked){
-		let idServicio = document.getElementById("idServicio").value
-		let strCadena = `/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARBULTOSPORESTADO&id=${idServicio}`;
-        let respuesta = await fetch(strCadena);
-        let rtaLista = await respuesta.json();
+  let datosDesdeServidor;
 
-        console.log(rtaLista);
-	}
-	else{
-		
-	
-    let listaDetServReemplazada = listaDetServ.replace(/'/g, "\"");
+  if (tipoABM == "M" || tipoABM=="D") {
+    if (seFracciona.checked) {
+      let idServicio = document.getElementById("idServicio").value;
+      let strCadena = `/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARBULTOSPORESTADO&id=${idServicio}`;
+      let respuesta = await fetch(strCadena);
+      datosDesdeServidor = await respuesta.json();
+    } else {
+		let listaDetServ = document.getElementById('listaServDet').value;
 
-    // Parsear el JSON reemplazado en un array de objetos JavaScript
-    let datosDesdeServidor = JSON.parse(listaDetServReemplazada);
-    
-    // Modificar las claves "cantbultos" a "bultos" en los objetos obtenidos desde el servidor
-    console.log(datosDesdeServidor)
+      let listaDetServReemplazada = listaDetServ.replace(/'/g, "\"");
+
+      // Parsear el JSON reemplazado en un array de objetos JavaScript
+      datosDesdeServidor = JSON.parse(listaDetServReemplazada);
+    }
+
+    // Modificar las claves en los objetos obtenidos desde el servidor
     datosDesdeServidor = datosDesdeServidor.map(obj => {
       if ("cantbultos" in obj) {
         obj["bultos"] = obj["cantbultos"];
@@ -2797,8 +2818,7 @@ async function alCargar() {
         obj["descripcion"] = obj["descripcionenvio"];
         delete obj["descripcionenvio"];
       }
-      
-       if ("referencia" in obj) {
+      if ("referencia" in obj) {
         obj["tmag"] = obj["referencia"];
         delete obj["referencia"];
       }
@@ -2806,7 +2826,6 @@ async function alCargar() {
         obj["total"] = obj["montoTotal"];
         delete obj["montoTotal"];
       }
-      
       if ("precioPeso" in obj) {
         obj["preciopeso"] = obj["precioPeso"];
         delete obj["precioPeso"];
@@ -2819,9 +2838,7 @@ async function alCargar() {
         obj["preciovol"] = obj["precioVol"];
         delete obj["precioVol"];
       }
-      
-      
-       if ("idListaPeso" in obj) {
+      if ("idListaPeso" in obj) {
         obj["idlistapeso"] = obj["idListaPeso"];
         delete obj["idListaPeso"];
       }
@@ -2833,57 +2850,42 @@ async function alCargar() {
         obj["idlistavalor"] = obj["idListaValor"];
         delete obj["idListaValor"];
       }
-      
       if ("idListaFormula" in obj) {
         obj["idlistaformula"] = obj["idListaFormula"];
         delete obj["idListaFormula"];
       }
-      
       if ("porcentajeiva" in obj) {
-  obj["porcentajeIva"] = obj["porcentajeiva"];
-  delete obj["porcentajeiva"];
-}
-
-  if ("precioFormula" in obj) {
-  obj["precioformula"] = obj["precioFormula"];
-  delete obj["precioFormula"];
-}
-
-
-
-if ("montoiva" in obj) {
-  obj["montoIva"] = obj["montoiva"];
-  delete obj["montoiva"];
-}
-
-if ("idClienteOrigen" in obj) {
-  obj["idClienteRemite"] = obj["idClienteOrigen"];
-  delete obj["idClienteOrigen"];
-}
-
-
-if ("nombreClienteRemite" in obj) {
-  obj["txtClienteOrigenSelected"] = obj["nombreClienteRemite"];
-  delete obj["nombreClienteRemite"];
-}
-
-
-if ("principalengrupo" in obj) {
-  obj["principalGrupo"] = obj["principalengrupo"];
-  delete obj["principalengrupo"];
-}
-
-if ("montoembalaje" in obj) {
-  obj["montoEmbalaje"] = obj["montoembalaje"];
-  delete obj["montoembalaje"];
-}
-
-
-if ("nroComprobante" in obj) {
-  obj["nrorecibo"] = obj["nroComprobante"];
-  delete obj["nroComprobante"];
-}
-
+        obj["porcentajeIva"] = obj["porcentajeiva"];
+        delete obj["porcentajeiva"];
+      }
+      if ("precioFormula" in obj) {
+        obj["precioformula"] = obj["precioFormula"];
+        delete obj["precioFormula"];
+      }
+      if ("montoiva" in obj) {
+        obj["montoIva"] = obj["montoiva"];
+        delete obj["montoiva"];
+      }
+      if ("idClienteOrigen" in obj) {
+        obj["idClienteRemite"] = obj["idClienteOrigen"];
+        delete obj["idClienteOrigen"];
+      }
+      if ("nombreClienteRemite" in obj) {
+        obj["txtClienteOrigenSelected"] = obj["nombreClienteRemite"];
+        delete obj["nombreClienteRemite"];
+      }
+      if ("principalengrupo" in obj) {
+        obj["principalGrupo"] = obj["principalengrupo"];
+        delete obj["principalengrupo"];
+      }
+      if ("montoembalaje" in obj) {
+        obj["montoEmbalaje"] = obj["montoembalaje"];
+        delete obj["montoembalaje"];
+      }
+      if ("nroComprobante" in obj) {
+        obj["nrorecibo"] = obj["nroComprobante"];
+        delete obj["nroComprobante"];
+      }
       
       return obj;
     });
@@ -2894,14 +2896,9 @@ if ("nroComprobante" in obj) {
     } else {
       // Si `memorias` ya tiene datos, agrega los nuevos datos al final del array
       memorias.push(...datosDesdeServidor);
-      
-      armarListaDetallePedido(memorias)
     }
+
+    // Llama a la función para armar la lista
+    armarListaDetallePedido(memorias);
   }
 }
-    
-}
-    
-
-    
-    
