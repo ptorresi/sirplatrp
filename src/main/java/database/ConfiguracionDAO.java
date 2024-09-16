@@ -254,6 +254,49 @@ public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
 		return configuracion;
 	}
 	
+	public Object CargarClaseByNombreEmpUbiConCNN(Object o, Usuario usuario, Connection cnn) throws SQLException {
+	    Configuracion configuracion = (Configuracion) o;
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+
+	    try {
+	        // Preparar la consulta SQL utilizando la conexión pasada como parámetro
+	        ps = cnn.prepareStatement(SQL_BASE + " WHERE " + BY_NOMBRE + " AND " + BY_EMPRESA + " AND " + BY_UBICACION);
+	        ps.setString(1, configuracion.getNombreConfiguracion());
+	        ps.setString(2, usuario.getEmpresa().getIdEmpresa());
+	        ps.setString(3, usuario.getUbicacion().getIdUbicacion());
+
+	        // Ejecutar la consulta y cargar los datos
+	        rs = ps.executeQuery();
+	        while (rs.next()) {
+	            CargarDatosConfiguracion(configuracion, rs, usuario);
+	        }
+
+	    } catch (SQLException e) {
+	        log.error("Error al cargar la configuración por nombre, empresa y ubicación: " + e.getMessage(), e);
+	        throw e; // Relanzamos la excepción para que el manejador superior pueda gestionarla
+	    } finally {
+	        // Cerrar ResultSet y PreparedStatement
+	        if (rs != null) {
+	            try {
+	                rs.close();
+	            } catch (SQLException e) {
+	                log.error("Error al cerrar el ResultSet: " + e.getMessage(), e);
+	            }
+	        }
+	        if (ps != null) {
+	            try {
+	                ps.close();
+	            } catch (SQLException e) {
+	                log.error("Error al cerrar el PreparedStatement: " + e.getMessage(), e);
+	            }
+	        }
+	    }
+
+	    return configuracion;
+	}
+
+	
 	public Object CargarClaseByNombreEmpUbi(Object o, Empresa empresa, String codUbicacion) throws SQLException {
 		Configuracion configuracion = null;
 		Connection cnn = null;

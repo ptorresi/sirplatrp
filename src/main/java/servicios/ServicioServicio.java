@@ -1063,6 +1063,8 @@ private static void mostrarServicioEnEdit(HttpServletRequest req, HttpServletRes
 	
 }
 
+//esta tal vez le falta el cierre
+
 public static boolean  CambiarEnEjecucion(String idServicio, Usuario usuarioLogin, Connection cnn)throws SQLException {
 	ServicioDAO sD = new ServicioDAO(cnn);
 	boolean retorno = false;
@@ -1213,13 +1215,17 @@ public static void nuevoServicio(HttpServletRequest req, HttpServletResponse res
 	
 }
 
+//esta
 public static void borrarServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String idser) {
     Servicio servicio = new Servicio();
     ServicioDAO servDao = new ServicioDAO();
     BultoDAO bultoDao = new BultoDAO(); // Importa tu BultoDAO y crea una instancia
     
+    Connection cnn = null;
+    
     try {
-        Connection cnn = Conex.getConnection(true);
+        // Obtén la conexión fuera del bloque try para usarla en finally
+        cnn = Conex.getConnection(true);
         servDao.setConnTrans(cnn);
         bultoDao.setConnTrans(cnn); // Configura la conexión también en el BultoDAO
         servicio.setIdServicio(idser);
@@ -1235,9 +1241,20 @@ public static void borrarServicio(HttpServletRequest req, HttpServletResponse re
             mostrarListaServicio(req, resp, usuarioLogin);
         }
     } catch (SQLException e) {
+        try {
+            if (cnn != null) {
+                cnn.rollback(); 
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
         e.printStackTrace();
         mostrarListaServicio(req, resp, usuarioLogin);
-        log.error("Error al borrar servicio");
+        log.error("Error al borrar servicio: " + e.getMessage(), e);
+    } finally {
+        if (cnn != null) {
+            Conex.close(cnn);
+        }
     }
 }
 

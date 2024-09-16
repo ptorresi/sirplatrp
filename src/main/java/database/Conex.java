@@ -164,7 +164,7 @@ public class Conex {
 		
 		
 		//Si en algun momento las bases de datos se separan esto hay que sacarlo
-    	Conex.setHost("168.181.184.162");
+    	Conex.setHost("127.0.0.1");
     	Conex.setPuerto("3306");
     	Conex.setDataBase("transportedesarrollo");
     	Conex.setUserName(JDBC_USER);

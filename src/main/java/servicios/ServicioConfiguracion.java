@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.io.Serializable;
+import java.sql.Connection;
 import java.sql.Date;
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -19,6 +20,7 @@ import org.apache.log4j.Logger;
 import com.google.gson.Gson;
 
 import colecciones.Colecciones;
+import database.Conex;
 import database.ConfiguracionDAO;
 import database.UbicacionDAO;
 import database.UsuarioDAO;
@@ -76,6 +78,31 @@ public class ServicioConfiguracion implements Serializable {
 		return config;
 	}
 	
+	private static Configuracion retornarConfiguracionActivaConCnn(String nombreConfig, Usuario u) {
+	    Configuracion config = new Configuracion();
+	    ConfiguracionDAO cD = new ConfiguracionDAO();
+	    Connection cnn = null;
+
+	    try {
+	        // Se obtiene la conexión
+	        cnn = Conex.getConnection(true);
+	        config.setNombreConfiguracion(nombreConfig);
+	        
+	        // Se pasa la conexión a CargarClaseByNombreEmpUbiConCNN
+	        config = (Configuracion) cD.CargarClaseByNombreEmpUbiConCNN(config, u, cnn);
+	        
+	    } catch (SQLException e) {
+	        log.error("No se pudo cargar la clase de configuración: " + e.getMessage() + " - " + e.getCause());
+	    } finally {
+	        // Se asegura el cierre de la conexión
+	        Conex.close(cnn);
+	    }
+
+	    return config;
+	}
+
+
+	
 	
 	private static Configuracion retornarConfiguracionActiva(String nombreConfig, Empresa empresa, String codUbicacion) {
 		Configuracion config = new Configuracion();
@@ -122,7 +149,8 @@ public class ServicioConfiguracion implements Serializable {
 		Configuracion config = new Configuracion();
 		String nuevoNumero="";
 		String valorAComponer="";
-		config = retornarConfiguracionActiva(Colecciones.NUEVO_DESPACHO, u);
+		//probar nueva funcion con conexion
+		config = retornarConfiguracionActivaConCnn(Colecciones.NUEVO_DESPACHO, u);
 		
 		String[] valoresConfig = config.getValorConfigurable().split("-");
 		

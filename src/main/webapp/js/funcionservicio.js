@@ -1138,47 +1138,62 @@ txtAncho.addEventListener('blur', calcularVolumen);
 txtLargo.addEventListener('blur', calcularVolumen);
 
 
-function blanquearDatosDetalle(){
-	
-	let txtCantidad = document.getElementById("txtCantidad").value = ""
-	let txtCantidadBultos = document.getElementById("txtCantidadBultos").value = "1"
-	let txtDescripcionEnvio = document.getElementById("txtDescripcionEnvio").value = ""
-	let txtVolumen = document.getElementById("txtVolumen").value = ""
-	let txtAlto = document.getElementById("txtAlto").value = 0
-	let txtAncho = document.getElementById("txtAncho").value = 0
-	let txtLargo = document.getElementById("txtLargo").value =0
-	let txtVDeclarado = document.getElementById("txtVDeclarado").value = "0"
-	document.getElementById("txtCobrarPeso").value = "0"
-	let txtPeso = document.getElementById("txtPeso").value = 0
-	document.getElementById("txtCobrarVol").value = "0"
-	let txtDescuento = document.getElementById("txtDescuento").value = 0
-	let txtMontoDescuento = document.getElementById("txtMontoDescuento").value = 0
-	let txtSeguro = document.getElementById("txtSeguro").value = 0
-	let txtMontoSeguro = document.getElementById("txtMontoSeguro").value = 0
-	document.getElementById("txtCobrarValor").value = "0"
-	let txtTotal = document.getElementById("txtTotal").value = 0
-	let txtIva = document.getElementById("txtIva").value=0
-	let txtMontoIva = document.getElementById("txtMontoIva").value=0
-	document.getElementById("nrorecibo").value=""
-	document.getElementById('txtCobrarMan').value=0
-	document.getElementById("txtCobrarFormula").value=0
-	document.getElementById("txtDesdeFormula").checked=false
-	document.getElementById("txtFormulasTraidasFetch").value=""
-		document.getElementById("checkFormula").checked=false
-	document.getElementById("checkManual").checked=false
-	document.getElementById("checkValor").checked=false
-	document.getElementById("checkVolumen").checked=false
-		document.getElementById("checkPeso").checked=false
-		document.getElementById("txtPrecioCadete").value=0
-		document.getElementById("descripcionListaPeso").value=""
-				document.getElementById("listaPrecioVol").value=""
-		document.getElementById("listaPrecioValor").value=""
-		document.getElementById("txtClienteOrigenSelected").value=""
-		document.getElementById("idClienteOrigen").value=""
-		document.getElementById("txtEmbalaje").value=0
+function blanquearDatosDetalle() {
+    // Limpiar valores
+    document.getElementById("txtCantidad").value = "";
+    document.getElementById("txtCantidadBultos").value = "1";
+    document.getElementById("txtDescripcionEnvio").value = "";
+    document.getElementById("txtVolumen").value = "";
+    document.getElementById("txtAlto").value = 0;
+    document.getElementById("txtAncho").value = 0;
+    document.getElementById("txtLargo").value = 0;
+    document.getElementById("txtVDeclarado").value = "0";
+    document.getElementById("txtCobrarPeso").value = "0";
+    document.getElementById("txtPeso").value = 0;
+    document.getElementById("txtCobrarVol").value = "0";
+    document.getElementById("txtDescuento").value = 0;
+    document.getElementById("txtMontoDescuento").value = 0;
+    document.getElementById("txtSeguro").value = 0;
+    document.getElementById("txtMontoSeguro").value = 0;
+    document.getElementById("txtCobrarValor").value = "0";
+    document.getElementById("txtTotal").value = 0;
+    document.getElementById("txtIva").value = 0;
+    document.getElementById("txtMontoIva").value = 0;
+    document.getElementById("nrorecibo").value = "";
+    document.getElementById("txtCobrarMan").value = 0;
+    document.getElementById("txtCobrarFormula").value = 0;
+    document.getElementById("txtDesdeFormula").checked = false;
+    document.getElementById("txtFormulasTraidasFetch").value = "";
+    document.getElementById("checkFormula").checked = false;
+    document.getElementById("checkManual").checked = false;
+    document.getElementById("checkValor").checked = false;
+    document.getElementById("checkVolumen").checked = false;
+    document.getElementById("checkPeso").checked = false;
+    document.getElementById("txtPrecioCadete").value = 0;
+    document.getElementById("descripcionListaPeso").value = "";
+    document.getElementById("listaPrecioVol").value = "";
+    document.getElementById("listaPrecioValor").value = "";
+    document.getElementById("txtClienteOrigenSelected").value = "";
+    document.getElementById("idClienteOrigen").value = "";
+    document.getElementById("txtEmbalaje").value = 0;
 
-	
+    // Habilitar campos
+    document.getElementById("txtCantidad").disabled = false;
+    document.getElementById("txtCantidadBultos").disabled = false;
+    document.getElementById("txtDescripcionEnvio").disabled = false;
+    document.getElementById("nrorecibo").disabled = false;
+    document.getElementById("txtEsFragil").disabled = false;
+    document.getElementById("txtAlto").disabled = false;
+    document.getElementById("txtAncho").disabled = false;
+    document.getElementById("txtLargo").disabled = false;
+    document.getElementById("txtVDeclarado").disabled = false;
+    document.getElementById("txtPeso").disabled = false;
+    document.getElementById("txtClienteOrigenSelected").disabled = false;
+    document.getElementById("tipoCadete").disabled = false;
+    document.getElementById("clienteorigen").disabled = false;
+    document.getElementById("limpiarClienteOrigen").disabled = false;
 }
+
 let limpiarClienteOrigen = document.getElementById("limpiarClienteOrigen")
 limpiarClienteOrigen.addEventListener("click", ()=>{
 
@@ -1480,11 +1495,9 @@ function armarListaDetallePedido(memo) {
 			
 			if (tipoABM == 'D' && item.idServDet.length > 10 ) {
 			    botonDelete.classList.add('d-none');
-			if (botonEdit) {
-			    botonEdit.classList.add('d-none');
-			}
-			}
 			
+			}
+					
 			if(item.encamino >= 1 || item.realizados >= 1){
 				botonDelete.classList.add('d-none');
 					if (botonEdit) {
@@ -1496,7 +1509,10 @@ function armarListaDetallePedido(memo) {
             botones.appendChild(botonEdit);
 		
         }
-		
+		if (hayPrincipalEnGrupo && tipoABM == 'D' && item.idServDet.length > 10 ) {
+					    botonDelete.classList.add('d-none');
+					}
+						
         nuevaFila.appendChild(botones);
         tbody.appendChild(nuevaFila);
         tabla.appendChild(tbody);
@@ -2399,7 +2415,25 @@ memorias[i].txtClienteOrigenSelected=""
 	  txtTotal.value = memorias[i].total;
   	txtPrecioCadete.value=memorias[i].montoCadete
   	
-  	
+  	if(tipoABM == 'D'){
+		 txtCantidad.disabled = true;
+		  	 txtCantidadBultos.disabled = true;
+		  	 txtDescripcionEnvio.disabled = true;
+		  	 nrorecibo.disabled = true;
+		  	 txtEsFragil.disabled = true;
+		  	 txtVolumen.disabled = true;
+		  	 txtAlto.disabled = true;
+		  	 txtAncho.disabled = true;
+		  	 txtLargo.disabled = true;
+		  	 txtVDeclarado.disabled = true;
+		  	 txtPeso.disabled = true;
+	
+		  	 txtClienteOrigenSelected.disabled = true;
+		 	 tipoCadete.disabled = true;
+		 	 document.getElementById("clienteorigen").disabled=true
+			 document.getElementById("limpiarClienteOrigen").disabled=true
+
+	}
   	
 }
 
