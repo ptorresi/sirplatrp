@@ -218,7 +218,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 		//Abrir transaccion
 		
 		Connection cnn = Conex.getConnection(true);
-			
+		log.debug("Abro coneccion transaccional " + cnn.toString());	
 			try {
 			//Actualizar la cabecera
 			codOrdenCarga=cabeceraDespacho.get(Colecciones.OrdenCarga.CODIGO_ORDENCARGA).getAsString();
@@ -316,6 +316,11 @@ public class ServicioOrdenesDespacho implements Serializable {
 		} catch (Exception e) {
 			cnn.rollback();
 			log.error("No se pudo completar la transaccion al modificar un envio en transito. " + e.getMessage() + " " + e.getCause() );
+			
+		} finally {
+			
+			log.debug("cierro la conexion transaccional - " + cnn.toString());
+			Conex.close(cnn);
 			
 		}
 		
@@ -686,7 +691,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 	
 
 
-	public static void despacharOrdenesEnvio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+	public static void despacharOrdenesEnvio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws Exception {
 		String idOrdenDespacho = req.getParameter("ide");
 		Connection cnn = null;
 		OrdenCargaDetDAO odetD = new OrdenCargaDetDAO();
@@ -696,7 +701,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 			cnn = Conex.getConnection(true);
 			odetD.setConnTrans(cnn);
 			if(odetD.SeDespacho(idOrdenDespacho, usuarioLogin, Colecciones.TIPO_ENTREGA_TOTAL)) {
-				if(cambiarEstado(idOrdenDespacho, Colecciones.ESTADO_DESPACHO_CAMINO, cnn)) {
+				if(cambiarEstado(idOrdenDespacho, Colecciones.ESTADO_DESPACHO_CAMINO, cnn, usuarioLogin)) {
 					retorno=true;
 					cnn.commit();
 					Tools.JsonGenerator(resp, retorno);
@@ -715,25 +720,55 @@ public class ServicioOrdenesDespacho implements Serializable {
 			}
 		} catch (IOException e) {
 			log.error("Error al generar la devolucion del json del despacho " + e.getMessage() + " " + e.getCause());
+		} finally {
+			Conex.close(cnn);
 		}
 		
 		
 	}
 
 
-	private static boolean cambiarEstado(String idOrdenDespacho, String estadoDespacho, Connection cnn) {
+	@SuppressWarnings("unchecked")
+	private static boolean cambiarEstado(String idOrdenDespacho, String estadoDespacho, Connection cnn, Usuario usuarioLogin) throws Exception {
 		OrdenCargaDAO oD = new OrdenCargaDAO(cnn);
 		OrdenCarga oCarga = new OrdenCarga();
 		boolean retorno = false;
+		List<Bulto>bultos = new ArrayList<Bulto>();
+		BultoDAO bD = new BultoDAO(cnn);
+		
 		
 		oCarga.setIdordencarga(idOrdenDespacho);
 		try {
 			oCarga=(OrdenCarga) oD.CargarClase(oCarga, null);
 			oCarga.setEstado(estadoDespacho);
-			retorno=oD.ModificarDatos(oCarga, null);
+			
+			
+			if(oD.ModificarDatos(oCarga, null)){
+				bultos =  (List<Bulto>) bD.Listar(idOrdenDespacho, usuarioLogin);
+			
+				if(estadoDespacho.equals(Colecciones.ESTADO_DESPACHO_CAMINO)) {
+				
+					for (Bulto bulto : bultos) {
+						bD.ModificarDatos(bulto.getIdbultos(), Colecciones.ESTADO_SERVICIO.EnCamino);
+					}
+					
+				}else if (estadoDespacho.equals(Colecciones.ESTADO_DESPACHO_RECIBIDO)) {
+					for (Bulto bulto : bultos) {
+						bD.ModificarDatos(bulto.getIdbultos(), Colecciones.ESTADO_SERVICIO.Realizado);
+					}
+				}
+				
+				
+				
+				
+			}
+			
+		
+			
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			log.error("Error al cambiar el estado a En camino del despacho " + e.getMessage() + " " + e.getCause());
+			throw new Exception("Error al cambiar el estado a En camino del despacho"); 
+			
 		}
 		return retorno;
 	}
@@ -928,6 +963,8 @@ public class ServicioOrdenesDespacho implements Serializable {
 				
 			}
 			e.printStackTrace();
+		}finally{
+			Conex.close(cnnTr);
 		}
 		
 		
@@ -1127,7 +1164,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 		return detalles;
 	}
 
-	public static boolean recibirDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+	public static boolean recibirDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws Exception {
 		String[] bultosEntregados;
 		String nroDespachoDet, idDespachoCabecera="";
 		String idServicio, idServicioAnterior="";
@@ -1198,7 +1235,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 			if(ocdD.contarSinRecepcionPorEnvio(idDespachoCabecera)==0) {
 				//Se recepciono todo el pedido
 				//Cambio estado orden de despacho cabecera
-				cambiarEstado(idDespachoCabecera, Colecciones.ESTADO_DESPACHO_RECIBIDO, cnn);
+				cambiarEstado(idDespachoCabecera, Colecciones.ESTADO_DESPACHO_RECIBIDO, cnn, usuarioLogin);
 			}
 			cnn.commit();
 			

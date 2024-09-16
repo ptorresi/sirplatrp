@@ -85,7 +85,12 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 						ServicioOrdenesDespacho.agregarBultosPorServicio(req, resp, usuarioLogin);
 						break;
 					case "DESPACHAR": //Access Point que despacha los envios pendientes
-						ServicioOrdenesDespacho.despacharOrdenesEnvio(req,resp,usuarioLogin);
+						try {
+							ServicioOrdenesDespacho.despacharOrdenesEnvio(req,resp,usuarioLogin);
+						} catch (Exception e) {
+							// TODO Auto-generated catch block
+							e.printStackTrace();
+						}
 						break;
 					case "RECEPCIONAR": //Hace la llamada a los servicios despachados para hacer la recepcion
 						ServicioOrdenesDespacho.recepcionarDespacho(req,resp,usuarioLogin);
@@ -207,7 +212,12 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 					break;
 					
 				case "RECIBIRDESPACHO":
-					ServicioOrdenesDespacho.recibirDespacho(req,resp,usuarioLogin);
+					try {
+						ServicioOrdenesDespacho.recibirDespacho(req,resp,usuarioLogin);
+					} catch (Exception e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
 					break;
 				
 				

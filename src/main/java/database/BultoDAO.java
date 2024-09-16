@@ -72,6 +72,10 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 		     + Colecciones.bultos.ID_ORDEN_CARGA_DET + " = ? "
 		     + " WHERE " + Colecciones.bultos.ID + " = ?";
 	
+	private static final String SQL_CAMBIAR_ESTADO = "UPDATE " + Colecciones.bultos.NOMBRE_TABLA + " SET "
+			+ Colecciones.bultos.ESTADO + " = ? "
+			+ " WHERE " + Colecciones.bultos.ID + " = ?";
+	
 	private static final String SQL_UPDATE = "UPDATE " + Colecciones.bultos.NOMBRE_TABLA + " SET "
 	        + Colecciones.bultos.ID_EMPRESA + " = ?, "
 	        + Colecciones.bultos.ID_ORDEN_CARGA + " = ?, "
@@ -424,6 +428,39 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			ps.setString(1, idDespacho);
 			ps.setString(2, idDespachoDet);
 			ps.setString(3, IdBulto);
+			
+			registrosAfectados = ps.executeUpdate();
+			
+			if(registrosAfectados>0) {
+				retorno=true;
+			}
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} finally{
+			Conex.close(ps);
+			if(connTrans==null) {
+				Conex.close(cnn);
+			}
+			
+		}
+		
+		return retorno;
+	}
+	
+	
+	public boolean ModificarDatos(String idBulto, Colecciones.ESTADO_SERVICIO estado) {
+		boolean retorno = false;
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		Integer registrosAfectados = 0;
+		
+		try {
+			cnn	=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+			ps=cnn.prepareStatement(SQL_CAMBIAR_ESTADO);
+			
+			ps.setString(1, estado.getLetra());
+			ps.setString(2, idBulto);
 			
 			registrosAfectados = ps.executeUpdate();
 			

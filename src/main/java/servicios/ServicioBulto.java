@@ -11,6 +11,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import org.apache.log4j.Logger;
 
+import colecciones.Colecciones;
 import database.BultoDAO;
 import entities.Bulto;
 import entities.Usuario;
@@ -41,6 +42,13 @@ public class ServicioBulto implements Serializable {
 		BultoDAO bD = new BultoDAO();
 		bD.setConnTrans(cnn);
 		if(bD.ModificarDatos(idBulto, idDespacho, idDespachoDet)) {
+			
+			if(idDespacho.isBlank() || idDespacho.isEmpty()) {
+				cambiarEstadoBultoEnServicio(idBulto,Colecciones.ESTADO_SERVICIO.Pendiente , cnn);
+			} else {
+				cambiarEstadoBultoEnServicio(idBulto,Colecciones.ESTADO_SERVICIO.Despachandose , cnn);
+			}
+			
 			retorno=true;
 			log.debug("Se actualizaron los id de despacho y despachodet en bultos");
 		}
@@ -58,6 +66,17 @@ public class ServicioBulto implements Serializable {
 		
 		
 	}
+	
+	public static boolean cambiarEstadoBultoEnServicio(String idBulto, Colecciones.ESTADO_SERVICIO estado, Connection cnn) {
+		boolean retorno = false;
+		BultoDAO bD = new BultoDAO(cnn);
+		
+		retorno = bD.ModificarDatos(idBulto, estado);
+		
+		
+		return retorno;
+	}
+	
 	
 	@SuppressWarnings("unchecked")
 	public static List<Bulto> bultosDeDespacho(String idDespacho, Usuario usuarioLogin) throws SQLException {
