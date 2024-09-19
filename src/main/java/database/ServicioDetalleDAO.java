@@ -691,7 +691,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 
 	        while (rs.next()) {
 	        	 servicioDet = new BeanDetalleServicioConEstado();
-	            CargarDatos(servicioDet, rs, usuario, cnn);
+	        	 cargarDatosDetalleConEstado(servicioDet, rs, usuario, cnn);
 	            listaServicioDet.add(servicioDet);
 	        }
 	        

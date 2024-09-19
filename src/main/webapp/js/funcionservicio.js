@@ -1493,25 +1493,30 @@ function armarListaDetallePedido(memo) {
                 botonEdit.classList.add('d-none');
             }
 			
-			if (tipoABM == 'D' && item.idServDet.length > 10 ) {
-			    botonDelete.classList.add('d-none');
-			
-			}
+		
 					
-			if(item.encamino >= 1 || item.realizados >= 1){
+			if(item.encamino >= 1 || item.realizados >= 1 || item.despachandose >= 1){
 				botonDelete.classList.add('d-none');
-					if (botonEdit) {
-			    botonEdit.classList.add('d-none');
-			}
+					
 			
 			}						
 
             botones.appendChild(botonEdit);
 		
         }
-		if (hayPrincipalEnGrupo && tipoABM == 'D' && item.idServDet.length > 10 ) {
-					    botonDelete.classList.add('d-none');
-					}
+		if (hayPrincipalEnGrupo && item.idServDet.length > 10) {
+		    // Verificar si algún ítem en el grupo tiene 'encamino' o 'realizados' mayor a 1
+		    let tieneEncaminoORealizado = memo.some(grupoItem => 
+		        grupoItem.idGrupo === item.idGrupo && 
+		        (grupoItem.encamino >= 1 || grupoItem.realizados >= 1 || grupoItem.despachandose >= 1)
+		    );
+		    
+		    if (tieneEncaminoORealizado) {
+		        // Si el principal en el grupo tiene otros ítems que están encamino o realizados, ocultar botón de borrar
+		        botonDelete.classList.add('d-none');
+		    }
+		}
+
 						
         nuevaFila.appendChild(botones);
         tbody.appendChild(nuevaFila);
@@ -2415,7 +2420,7 @@ memorias[i].txtClienteOrigenSelected=""
 	  txtTotal.value = memorias[i].total;
   	txtPrecioCadete.value=memorias[i].montoCadete
   	
-  	if(tipoABM == 'D'){
+  	if(memorias[i].despachandose >= 1){
 		 txtCantidad.disabled = true;
 		  	 txtCantidadBultos.disabled = true;
 		  	 txtDescripcionEnvio.disabled = true;
@@ -2436,6 +2441,10 @@ memorias[i].txtClienteOrigenSelected=""
 	}
   	
 }
+
+// Selecciona el input por su id
+
+
 
 
 const calcularTotales = () => {
@@ -2504,6 +2513,18 @@ function validarQueAllaOrigenDestinoMod(){
 	
 }
 
+function obtenerEstadoDespacho() {
+    // Selecciona el input por su id
+    const inputValue = document.getElementById('listaCabeceraSer').value;
+    
+    // Usa una expresión regular para encontrar el valor de estadoDespacho
+    const estadoDespachoMatch = inputValue.match(/estadoDespacho=([A-Z])/);
+    
+    // Verifica si encontró el valor y lo retorna
+    if (estadoDespachoMatch && estadoDespachoMatch[1]) {
+        return estadoDespachoMatch[1]; // Retorna el valor de estadoDespacho
+   }
+}
 
 async function altaNuevoServicio(){
 	if (tipoABM != "M") {
@@ -2671,6 +2692,7 @@ async function altaNuevoServicio(){
 			let provmodDes = document.getElementById("provmodDes").value
 			let paismodDes = document.getElementById("paismodDes").value
 			let barrioDes = document.getElementById("barrioDes").value;
+			let estd = obtenerEstadoDespacho()
 			NuevoServ.idservicio = idServ,
 				NuevoServ.nroservicio = numeroServicio,
 				NuevoServ.idclienteremite ="a",
@@ -2703,6 +2725,7 @@ async function altaNuevoServicio(){
 				NuevoServ.cantbultos = document.getElementById('txtTotalBultos').value,
 				NuevoServ.montototal = document.getElementById('txtTotalCobrar').value;
 				NuevoServ.codigoRecorrido = document.getElementById("codigoRecorrido").textContent
+				//NuevoServ.estadodespacho = estd
 			NuevoServ.fecha = fecha
 
 			memorias.forEach((element) => {
@@ -2827,20 +2850,20 @@ async function alCargar() {
 
   let datosDesdeServidor;
 
-  if (tipoABM == "M" || tipoABM=="D") {
-    if (seFracciona.checked) {
+//  if (tipoABM == "M" || tipoABM=="D") {
+//    if (seFracciona.checked) {
       let idServicio = document.getElementById("idServicio").value;
       let strCadena = `/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARBULTOSPORESTADO&id=${idServicio}`;
       let respuesta = await fetch(strCadena);
       datosDesdeServidor = await respuesta.json();
-    } else {
-		let listaDetServ = document.getElementById('listaServDet').value;
-
-      let listaDetServReemplazada = listaDetServ.replace(/'/g, "\"");
-
-      // Parsear el JSON reemplazado en un array de objetos JavaScript
-      datosDesdeServidor = JSON.parse(listaDetServReemplazada);
-    }
+//    } else {
+//		let listaDetServ = document.getElementById('listaServDet').value;
+//
+//      let listaDetServReemplazada = listaDetServ.replace(/'/g, "\"");
+//
+//      // Parsear el JSON reemplazado en un array de objetos JavaScript
+//      datosDesdeServidor = JSON.parse(listaDetServReemplazada);
+//    }
 
     // Modificar las claves en los objetos obtenidos desde el servidor
     datosDesdeServidor = datosDesdeServidor.map(obj => {
@@ -2935,4 +2958,4 @@ async function alCargar() {
     // Llama a la función para armar la lista
     armarListaDetallePedido(memorias);
   }
-}
+//}

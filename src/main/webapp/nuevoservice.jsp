@@ -83,8 +83,9 @@ table td, table th {
 
 
 		<input hidden="true" name="listaClientes" id="listaClientes">
-		<input hidden="true" name="listaServDet" id="listaServDet"
-			value="${requestScope.listaServDet}" /> <input hidden="true"
+<!-- 		<input hidden="true" name="listaServDet" id="listaServDet" -->
+<%-- 			value="${requestScope.listaServDet}" />  --%>
+			<input hidden="true"
 			name="listaCabeceraSer" id="listaCabeceraSer"
 			value="${requestScope.servicioCabecera}" />
 

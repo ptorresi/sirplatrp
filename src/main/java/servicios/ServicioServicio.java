@@ -457,6 +457,7 @@ public class ServicioServicio implements Serializable {
 	        	            ;
 	        	        	String numeroBulto = servicio.getNroservicio() + "-"+ detalle.getLineaDetalle() +"-" + i;
 	        	        	bulto.setIdbultos(numeroBulto);
+	        	        	bulto.setEstadodespacho(Colecciones.bultos.ESTADO);
 	        	            
 	        	        	bD.AgregarDatos(bulto, usuarioLogin);
 	        	        	
