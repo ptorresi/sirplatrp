@@ -179,7 +179,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 		
 		private static final String SQL_CANTESTADOS_DE_BULTOS =
 				"SELECT * FROM ( "
-				+ "SELECT s.* , bultos_despacho.D , bultos_transito.F " 
+				+ "SELECT s.* , bultos_despacho.D , bultos_transito.F , bultos_pendientes.P , bultos_entregados.R " 
 				+ "FROM " + Colecciones.servicio.NOMBRE_TABLA + " as s " 
 				+ " LEFT JOIN ( "
 				+ "SELECT " + Colecciones.bultos.ID_SERVICIO + " , " + "COUNT( " + Colecciones.bultos.ID_SERVICIO + " ) AS D "
@@ -190,9 +190,18 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				+ " LEFT JOIN ("
 				+ " SELECT " + Colecciones.bultos.ID_SERVICIO + " , " + "COUNT( " + Colecciones.bultos.ID_SERVICIO + " ) AS F "
 				+ "FROM " + Colecciones.bultos.NOMBRE_TABLA 
-				+ " WHERE " + Colecciones.bultos.ESTADO + " = 'C' "
-				+ "GROUP BY " + Colecciones.bultos.ID_SERVICIO
+				+ " WHERE " + Colecciones.bultos.ESTADO + " = 'C' "+ "GROUP BY " + Colecciones.bultos.ID_SERVICIO
 				+ " ) AS bultos_transito ON s." + Colecciones.bultos.ID_SERVICIO + " = bultos_transito." + Colecciones.bultos.ID_SERVICIO
+				+ " LEFT JOIN ("
+				+ " SELECT " + Colecciones.bultos.ID_SERVICIO + " , " + "COUNT( " + Colecciones.bultos.ID_SERVICIO + " ) AS P "
+				+ "FROM " + Colecciones.bultos.NOMBRE_TABLA 
+				+ " WHERE " + Colecciones.bultos.ESTADO + " = 'P' "+ "GROUP BY " + Colecciones.bultos.ID_SERVICIO
+				+ " ) AS bultos_pendientes ON s." + Colecciones.bultos.ID_SERVICIO + " = bultos_pendientes." + Colecciones.bultos.ID_SERVICIO
+				+ " LEFT JOIN ("
+				+ " SELECT " + Colecciones.bultos.ID_SERVICIO + " , " + "COUNT( " + Colecciones.bultos.ID_SERVICIO + " ) AS R "
+				+ "FROM " + Colecciones.bultos.NOMBRE_TABLA 
+				+ " WHERE " + Colecciones.bultos.ESTADO + " = 'R' "+ "GROUP BY " + Colecciones.bultos.ID_SERVICIO
+				+ " ) AS bultos_entregados ON s." + Colecciones.bultos.ID_SERVICIO + " = bultos_entregados." + Colecciones.bultos.ID_SERVICIO			
 				+ " ) AS EstadoBultos "
 				+ " WHERE ";
 		
@@ -802,6 +811,8 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 public static class BeanBultosConEstado extends BeanServicio {
 	private int cantidadEnDespacho;
 	private int cantidadEnViaje;
+	private int cantidadPendientes;
+	private int cantidadRealizados;
 	
 	public BeanBultosConEstado() {
 		super();
@@ -829,10 +840,29 @@ public static class BeanBultosConEstado extends BeanServicio {
 		this.cantidadEnViaje = cantidadEnViaje;
 	}
 
+	public int getCantidadPendientes() {
+		return cantidadPendientes;
+	}
+
+	public void setCantidadPendientes(int cantidadPendientes) {
+		this.cantidadPendientes = cantidadPendientes;
+	}
+
+	public int getCantidadRealizados() {
+		return cantidadRealizados;
+	}
+
+	public void setCantidadRealizados(int cantidadRealizados) {
+		this.cantidadRealizados = cantidadRealizados;
+	}
+
 	@Override
 	public String toString() {
 		return "BeanBultosConEstado [cantidadEnDespacho=" + cantidadEnDespacho + ", cantidadEnViaje=" + cantidadEnViaje
-				+ "]";
+				+ ", cantidadPendientes=" + cantidadPendientes + ", cantidadRealizados=" + cantidadRealizados + "]";
+	}
+
+	
 	}
 	
 	
@@ -840,6 +870,6 @@ public static class BeanBultosConEstado extends BeanServicio {
 	
 }
 
-}
+
 
 

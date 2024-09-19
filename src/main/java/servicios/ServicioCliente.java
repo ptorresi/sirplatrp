@@ -38,10 +38,25 @@ public class ServicioCliente implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private static final Logger log = Logger.getLogger(ServicioCliente.class);
 
+	private Usuario usuarioLogin = null;
+	
+	
 	public ServicioCliente() {
 		
 	}
 	
+	public ServicioCliente(Usuario usuarioLogin) {
+		this.usuarioLogin = usuarioLogin;
+	}
+	
+	public Usuario getUsuarioLogin() {
+		return usuarioLogin;
+	}
+
+	public void setUsuarioLogin(Usuario usuarioLogin) {
+		this.usuarioLogin = usuarioLogin;
+	}
+
 	public static void mostrarListaCliente (HttpServletRequest req, HttpServletResponse res, Usuario usuario){
 		HttpSession session = req.getSession();
 		session.setAttribute("usuariologin", usuario);
@@ -63,9 +78,11 @@ public class ServicioCliente implements Serializable {
 		
 		Empresa empresa = new Empresa();
 		EmpresaDAO eD = new EmpresaDAO();
+		
+		empresa = usuario.getEmpresa();
 				
-		empresa.setIdEmpresa(usuario.getEmpresa().getIdEmpresa());
-		empresa=eD.cargarClase(empresa.getIdEmpresa(), Colecciones.Empresas.ID);
+//		empresa.setIdEmpresa(usuario.getEmpresa().getIdEmpresa());
+//		empresa=eD.cargarClase(empresa.getIdEmpresa(), Colecciones.Empresas.ID);
 		
 		BeanConfiguracion bConfig = new BeanConfiguracion();
 		ConfiguracionDAO cDAO = new ConfiguracionDAO();

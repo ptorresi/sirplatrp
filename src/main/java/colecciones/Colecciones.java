@@ -343,10 +343,10 @@ public class Colecciones implements Serializable {
 	public static final String ESTADO_DESPACHO_RECIBIDO = "R";
 	
 	public enum ESTADO_SERVICIO{
-		Pendiente("P",""),
+		Pendiente("P","P"),
 		Despachandose("D","D"),
 		EnCamino("C","F"),
-		Realizado("R","");
+		Realizado("R","R");
 
 		private final String letra;
 	    private final String nombreCampo;

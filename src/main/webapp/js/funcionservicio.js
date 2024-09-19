@@ -1143,7 +1143,7 @@ function blanquearDatosDetalle() {
     document.getElementById("txtCantidad").value = "";
     document.getElementById("txtCantidadBultos").value = "1";
     document.getElementById("txtDescripcionEnvio").value = "";
-    document.getElementById("txtVolumen").value = "";
+    document.getElementById("txtVolumen").value =0;
     document.getElementById("txtAlto").value = 0;
     document.getElementById("txtAncho").value = 0;
     document.getElementById("txtLargo").value = 0;
@@ -1243,7 +1243,7 @@ const accederAcamposParaGuardar = () => {
 		"ancho": txtAncho,
 		"alto": txtAlto,
 		"volumen": txtVolumen,
-		"idListaPrecio": idListaSeleccionada,
+		"idListaPrecio": idListaSeleccionada ?? '',
 		"precioEnvio": montoParaCalculo,
 		"porcentajeSeguro": txtSeguro,
 		"montoSeguro": txtMontoSeguro,
@@ -2028,7 +2028,7 @@ const accederAcamposParaGuardarCheck = () => {
 		"ancho": 0,
 		"alto": 0,
 		"volumen": txtVolumen,
-		"idListaPrecio": idListaSeleccionada,
+		"idListaPrecio":  idListaSeleccionada ?? '',
 		"precioEnvio": montoParaCalculoCheck,
 		"porcentajeSeguro": txtSeguro,
 		"montoSeguro": txtMontoSeguro,

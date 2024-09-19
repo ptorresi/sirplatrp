@@ -236,7 +236,7 @@ public class UbicacionDAO extends FuncionesConex implements Serializable {
 		rs=ps.executeQuery();
 		
 		while(rs.next()) {
-			CargarDatos(ubicacion, rs);
+			CargarDatos(ubicacion, rs, cnn);
 		}
 		
 		Conex.close(rs);
@@ -262,7 +262,7 @@ public class UbicacionDAO extends FuncionesConex implements Serializable {
 		rs=ps.executeQuery();
 		while(rs.next()){
 			ubicacion = new Ubicacion();
-			CargarDatos(ubicacion,rs);
+			CargarDatos(ubicacion,rs, cnn);
 			
 		}
 		
@@ -290,7 +290,7 @@ public class UbicacionDAO extends FuncionesConex implements Serializable {
 		rs=ps.executeQuery();
 		while(rs.next()){
 			ubicacion = new Ubicacion();
-			CargarDatos(ubicacion,rs);
+			CargarDatos(ubicacion,rs, cnn);
 			
 		}
 		
@@ -321,7 +321,7 @@ public class UbicacionDAO extends FuncionesConex implements Serializable {
 			rs=ps.executeQuery();
 			while(rs.next()){
 				ubicacion = new Ubicacion();
-				CargarDatos(ubicacion,rs);
+				CargarDatos(ubicacion,rs,cnn);
 				listaUbicaciones.add(ubicacion);
 			}
 			
@@ -345,10 +345,10 @@ public class UbicacionDAO extends FuncionesConex implements Serializable {
 
 
 
-	private void CargarDatos(Ubicacion ubicacion, ResultSet rs) throws SQLException  {
+	private void CargarDatos(Ubicacion ubicacion, ResultSet rs, Connection cnn) throws SQLException  {
 		
 		Empresa empresa = new Empresa();
-		EmpresaDAO eD = new EmpresaDAO();
+		EmpresaDAO eD = new EmpresaDAO(cnn);
 		
 		empresa.setIdEmpresa(rs.getString(Colecciones.Ubicaciones.EMPRESA));
 	

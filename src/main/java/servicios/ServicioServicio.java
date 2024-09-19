@@ -263,7 +263,6 @@ public class ServicioServicio implements Serializable {
 				cnn.rollback();
 			} catch (SQLException e1) {
 				log.error("Error al hacer rollback de una transaccion" );
-				cnn=null;
 			}
 	        
 	    } catch (IOException e) {
@@ -272,7 +271,7 @@ public class ServicioServicio implements Serializable {
 				cnn.rollback();
 			} catch (SQLException e1) {
 				log.error("Error al hacer rollback de una transaccion" );
-				cnn=null;
+				
 			}
 	        
 	    } catch(Exception e) {
@@ -281,7 +280,7 @@ public class ServicioServicio implements Serializable {
 				cnn.rollback();
 			} catch (SQLException e1) {
 				log.error("Error al hacer rollback de una transaccion" );
-				cnn=null;
+				
 			}
 	    }finally {
 	    	Conex.close(cnn);
@@ -476,7 +475,7 @@ public class ServicioServicio implements Serializable {
 						cnn.rollback();
 					} catch (SQLException e1) {
 						log.error("Error al hacer rollback de una transaccion" );
-						cnn=null;
+						
 					}
 			        
 			    } catch (IOException e) {
@@ -485,7 +484,7 @@ public class ServicioServicio implements Serializable {
 						cnn.rollback();
 					} catch (SQLException e1) {
 						log.error("Error al hacer rollback de una transaccion" );
-						cnn=null;
+						
 					}
 			    }finally {
 			    	Conex.close(cnn);
@@ -1285,7 +1284,7 @@ try {
 		
 	}
 	
-public static void cargarListaServiciosCamino(HttpServletRequest req, HttpServletResponse resp,
+public static void CargarListaServiciosCamino(HttpServletRequest req, HttpServletResponse resp,
 		String userId) throws SQLException {
 		
 		Usuario user = new Usuario();
@@ -1342,6 +1341,65 @@ public static void CargarListaServiciosEnDespacho(HttpServletRequest req, HttpSe
 	
 	
 }
+
+@SuppressWarnings("static-access")
+public static void CargarListaServiciosPendientes(HttpServletRequest req, HttpServletResponse resp, String userId) throws SQLException {
+	Usuario user = new Usuario();
+	UsuarioDAO  uD = new UsuarioDAO();
+	user.setIdUsuario(userId);
+	
+	user = uD.CargarClase(user);
+	
+	ServicioDAO sD = new ServicioDAO();
+	List<ServicioDAO.BeanBultosConEstado> servicios = new ArrayList<ServicioDAO.BeanBultosConEstado>();
+	
+	servicios = (List<ServicioDAO.BeanBultosConEstado>) sD.ListarDespachandoseEnCamino(user, ESTADO_SERVICIO.Pendiente.getNombreCampo());
+	
+	try {
+		Tools.JsonGenerator(resp, servicios);
+	} catch (IOException e) {
+		try {
+			resp.sendError(resp.SC_FORBIDDEN, "No pudo armarse el Json de Servicios Pendientes.");
+			log.error("Error al intentar armar el Json de Servicios Pendientes " + e.getMessage() + " - " + e.getCause());
+		} catch (IOException e1) {
+			log.error("Error al enviar mensaje de error de generacion de Json de Servicios Pendientes " + e1.getMessage() + " - " + e1.getCause());
+		}
+	}
+	
+	
+}
+
+@SuppressWarnings("static-access")
+public static void CargarListaServiciosRealizados(HttpServletRequest req, HttpServletResponse resp, String userId) throws SQLException {
+	Usuario user = new Usuario();
+	UsuarioDAO  uD = new UsuarioDAO();
+	user.setIdUsuario(userId);
+	
+	user = uD.CargarClase(user);
+	
+	ServicioDAO sD = new ServicioDAO();
+	List<ServicioDAO.BeanBultosConEstado> servicios = new ArrayList<ServicioDAO.BeanBultosConEstado>();
+	
+	servicios = (List<ServicioDAO.BeanBultosConEstado>) sD.ListarDespachandoseEnCamino(user, ESTADO_SERVICIO.Realizado.getNombreCampo());
+	
+	try {
+		Tools.JsonGenerator(resp, servicios);
+	} catch (IOException e) {
+		try {
+			resp.sendError(resp.SC_FORBIDDEN, "No pudo armarse el Json de Servicios Realizados.");
+			log.error("Error al intentar armar el Json de Servicios Realizados " + e.getMessage() + " - " + e.getCause());
+		} catch (IOException e1) {
+			log.error("Error al enviar mensaje de error de generacion de Json de Servicios Realizados " + e1.getMessage() + " - " + e1.getCause());
+		}
+	}
+	
+	
+}
+
+
+
+
+
 
 	@SuppressWarnings("static-access")
 	public static void cargarListaServiciosRealizados(HttpServletRequest req, HttpServletResponse resp,

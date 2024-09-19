@@ -62,7 +62,7 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 		
 		
 		if(accion!=null) {
-			if(accion.equals("LISTARSERVICIOS")) {
+			if(accion.equals("LISTARSERVICIOS")) {   //Esta rama llama a la pantalla de listas..
 				ServicioServicio.mostrarListaServicio(req,resp,usuarioLogin);
 				
 			} 
@@ -110,10 +110,7 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 				
 				
 				try {
-					ServicioServicio.cargarListaServiciosPendientes( req, resp, userId);
-				} catch (IOException e) {
-					// TODO llamar a pantalla de error
-					e.printStackTrace();
+					ServicioServicio.CargarListaServiciosPendientes( req, resp, userId);
 				} catch (SQLException e) {
 					// TODO llamar a pantalla de error
 					e.printStackTrace();
@@ -122,7 +119,7 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 			if(accion.equals("MOSTRARLISTASERVCAMINO")) {
 				String userId = req.getParameter("uId");
 				try {
-					ServicioServicio.cargarListaServiciosCamino(req,resp,userId);
+					ServicioServicio.CargarListaServiciosCamino(req,resp,userId);
 				} catch (SQLException e) {
 					// TODO llamar a pantalla de error
 					e.printStackTrace();
@@ -133,7 +130,7 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 			if(accion.equals("MOSTRARLISTASERVREALIZADO")) {
 				String userId = req.getParameter("uId");
 				try {
-					ServicioServicio.cargarListaServiciosRealizados(req,resp,userId);
+					ServicioServicio.CargarListaServiciosRealizados(req,resp,userId);
 				} catch (SQLException e) {
 					// TODO llamar a pantalla de error
 					e.printStackTrace();

@@ -677,9 +677,9 @@ public static int borrarListaPrecio(HttpServletRequest req, HttpServletResponse 
 	
 	ListaPrecioDAO listaPrecioDao = new ListaPrecioDAO();
 	ListaPrecioDetalleDAO ldpD = new ListaPrecioDetalleDAO();
-	
+	Connection cnn = null;
 	try {
-		Connection cnn = Conex.getConnection(true);
+		cnn = Conex.getConnection(true);
 		listaPrecioDao.setConnTrans(cnn);
 		ldpD.setConnTrans(cnn);
 		listaprecio.setIdListaPrecio(idListaPrecio);
@@ -715,6 +715,8 @@ public static int borrarListaPrecio(HttpServletRequest req, HttpServletResponse 
 		e.printStackTrace();
 		
 		log.error("Error al borrar toda la lista de precio" + e.getCause());
+	} finally {
+		Conex.close(cnn);
 	}
 	
 	return sePuedeBorrar;
