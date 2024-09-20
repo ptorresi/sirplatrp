@@ -1517,7 +1517,7 @@ function armarListaDetallePedido(memo) {
 		    }
 		}
 
-						
+		sumarMontoSeguro(memorias)
         nuevaFila.appendChild(botones);
         tbody.appendChild(nuevaFila);
         tabla.appendChild(tbody);
@@ -1526,7 +1526,16 @@ function armarListaDetallePedido(memo) {
     });
 
 }
+let totalMontoDeSeguroParaCabecera = 0
+function sumarMontoSeguro(memo) {
+    let totalMontoSeguro = memo.reduce((total, item) => {
+        return total + Number(item.montoSeguro || 0); // Asegurarse de que sea un número y manejar posibles valores nulos o no definidos
+    }, 0);
 
+    totalMontoDeSeguroParaCabecera= totalMontoSeguro;
+	console.log("Total Monto Seguro: ", totalMontoDeSeguroParaCabecera);
+
+}
 function sumarMagnitudes() {
     let checkboxes = document.querySelectorAll('input[type="checkbox"]:checked:not([disabled])'); // Selecciona solo los checkboxes que están marcados y no están deshabilitados
     let pesos = [];
@@ -1617,7 +1626,7 @@ function mostrarValoresSumados() {
 		document.getElementById('txtCantidadBultosCheck').value = resultados.sumaBultos;
 		document.getElementById('txtEsFragilCheck').checked = resultados.esFragil;
 		document.getElementById('txtPesoCheck').value = resultados.sumaPeso;
-		document.getElementById('txtVolumenCheck').value = resultados.sumaVolumen;
+		document.getElementById('txtVolumenCheck').value = resultados.sumaVolumen.toFixed(2);
 		document.getElementById('txtEmbalajeCheck').value = resultados.embalajeList;
 		document.getElementById('txtVDeclaradoCheck').value = resultados.sumaValorDeclarado;
 
@@ -2467,7 +2476,7 @@ const calcularTotales = () => {
         }
     });
 
-    document.getElementById("txtTotalServicio").value = totalServicio;
+    document.getElementById("txtTotalServicio").value = totalServicio.toFixed(2);
     document.getElementById("txtTotalBultos").value = totalBultos;
 };
 
@@ -2564,7 +2573,7 @@ async function altaNuevoServicio(){
 				NuevoServ.alicdescuento = document.getElementById('txtDescuentoPantalla').value,
 				NuevoServ.montodescuento = document.getElementById('txtMontoDescuentoPantalla').value,
 				NuevoServ.alicseguro = document.getElementById('txtSeguroPantalla').value,
-				NuevoServ.montoseguro = document.getElementById('txtMontoSeguroPantalla').value,
+				NuevoServ.montoseguro = totalMontoDeSeguroParaCabecera,
 				NuevoServ.aliciva = document.getElementById('txtIvaPantalla').value,
 				NuevoServ.montoiva = document.getElementById('txtMontoIvaPantalla').value,
 				NuevoServ.montoservicio = document.getElementById('txtTotalServicio').value,
@@ -2718,7 +2727,7 @@ async function altaNuevoServicio(){
 				NuevoServ.alicdescuento = document.getElementById('txtDescuentoPantalla').value,
 				NuevoServ.montodescuento = document.getElementById('txtMontoDescuentoPantalla').value,
 				NuevoServ.alicseguro = document.getElementById('txtSeguroPantalla').value,
-				NuevoServ.montoseguro = document.getElementById('txtMontoSeguroPantalla').value,
+				NuevoServ.montoseguro = totalMontoDeSeguroParaCabecera,
 				NuevoServ.aliciva = document.getElementById('txtIvaPantalla').value,
 				NuevoServ.montoiva = document.getElementById('txtMontoIvaPantalla').value,
 				NuevoServ.montoservicio = document.getElementById('txtTotalServicio').value,
