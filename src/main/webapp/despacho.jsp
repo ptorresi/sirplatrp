@@ -188,12 +188,15 @@
 		        	{  data: null,
 	        		  render: function(data, type, row) {
 	        		    var idServicio = row.idordencarga; // Obtener el valor del ID del servicio de la fila
+	        		    var codOrdenCarga = row.codigoordencarga; //obtengo el numero de la orden
  	        		    var exportarHref = "${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=EXPORTAR&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio; 
 	        		    var recibirHref = "${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=RECEPCIONAR&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
 	        		    var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=EDITAR&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
+	        		    var imprimirHref = "${pageContext.request.contextPath}/sirplaTransporteServletReports?R=0001&ie=<%= usuariologin.getEmpresa().getIdEmpresa()%>&iot=" + codOrdenCarga ;
 	        		    return "<a type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Recepcionar' id='btnRecepcionarDespacho' name='btnRecepcionarDespacho' href=" + recibirHref + " ><i class='fa-solid fa-people-carry-box'></i></a>" 
  	        		    + "<a type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Exportar a Excel' id='btnExportarAExcel' name='btnExportarAExcel' href=" + exportarHref + "><i class='fa-solid fa-table'></i></a>"	
-	        		    + "<a type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Agregar Bultos' id='btnEditarDespacho' name='btnEditarDespacho' href=" + editarHref + "><i class='fa-solid fa-boxes-packing'></i></a>";
+	        		    + "<a type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Agregar Bultos' id='btnEditarDespacho' name='btnEditarDespacho' href=" + editarHref + "><i class='fa-solid fa-boxes-packing'></i></a>"
+	        		    + "<a type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Imprimir Carta de Porte' id='btnImprimirCartaPorte' name='btnImprimirCartaPorte' href=" + imprimirHref + "><i class='fa-solid fa-print'></i></a>"
 		        	
 	        		  }
 		        	

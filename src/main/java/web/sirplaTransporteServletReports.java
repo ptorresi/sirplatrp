@@ -5,6 +5,7 @@ import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.HashMap;
+import java.util.Map;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -13,6 +14,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import database.Conex;
+import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -37,18 +39,69 @@ public class sirplaTransporteServletReports extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
+		String tipoReporte = request.getParameter("R");
 		
-		try {
+		if (tipoReporte!=null) {
+			
+			if(tipoReporte.equals("0001")) {
+				String idEmpresa = request.getParameter("ie");
+				String idOrdenTransporte = request.getParameter("iot");
+				
+				try {
+					imprimirCartaPorte(idEmpresa, idOrdenTransporte, response);
+				} catch (SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				} catch (JRException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				} catch (IOException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+			
+			}
+		
+		
+		}
+		
+		
+		
+		
+		
+		
+	}
+	
+	
+	private void imprimirCartaPorte(String idEmpresa, String idOrdenTranporte, HttpServletResponse response) throws SQLException, JRException, IOException {
+
 			
 			
 			//Aqui defino el nombre del reporte
-			InputStream reportStream = getServletContext().getResourceAsStream("/WEB-INF/reports/<nombreReporte>.jasper");
+			InputStream reportStream = getServletContext().getResourceAsStream("/WEB-INF/reports/CartaPorte.jasper");
 			
 			//Aqui abro la conexion para el reporte
 			Connection cnn=Conex.getConnection(false);
 			
+			Map<String, Object> parametros = new HashMap<>();
+			parametros.put("codigoOC", idOrdenTranporte);
+			parametros.put("paramIdEmpresa", idEmpresa);
+			
+			String pathLogo = "";
+			
+			switch(idEmpresa) {
+				case "0001":
+					pathLogo = ".\\images\\logoPadrino.png";
+					break;
+				case "0002":
+					pathLogo = ".\\images\\logoConectar.png";
+					break;
+				default:
+			}
+			parametros.put("logo", pathLogo);
+			
 			//lleno el reporte con datos
-			JasperPrint jasperPrint = JasperFillManager.fillReport(reportStream, new HashMap<>(), cnn);
+			JasperPrint jasperPrint = JasperFillManager.fillReport(reportStream, parametros, cnn);
 		
 			//Exportar el reporte a pdf
 			byte[] pdf = JasperExportManager.exportReportToPdf(jasperPrint);
@@ -57,11 +110,6 @@ public class sirplaTransporteServletReports extends HttpServlet {
 			response.setContentType("application/pdf");
 			response.setContentLength(pdf.length);
 			response.getOutputStream().write(pdf);
-		
-		} catch (Exception e) {
-			throw new ServletException(e);
-		}
-		
 		
 	}
 
