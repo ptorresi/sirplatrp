@@ -18,6 +18,7 @@ import org.jfree.util.Log;
 
 import database.ServicioDetalleDAO;
 import database.UsuarioDAO;
+import entities.Bulto;
 import entities.Usuario;
 import servicios.ServicioCamion;
 import servicios.ServicioLogin;
@@ -103,6 +104,20 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 							
 						}
 					
+			}
+			if(accion.equals("TRAERBULTOS")) {
+		        String idServicio = req.getParameter("id");
+
+				 List<Bulto> bultos = null;
+				try {
+					bultos = ServicioServicio.TraerBultos(idServicio,usuarioLogin);
+				} catch (SQLException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+	                
+	                // Convertimos la lista de bultos a JSON y la enviamos como respuesta
+	              Tools.JsonGenerator(resp, bultos);
 			}
 			
 			if(accion.equals("MOSTRARLISTASERVPENDIENTE")) {

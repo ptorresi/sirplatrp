@@ -1443,6 +1443,11 @@ public static BeanServicio cargarClase(String idServicio, Usuario usuarioLogin) 
 	return retorno;
 }
 
+public static List<Bulto> TraerBultos(String idServicio, Usuario usuarioLogin) throws SQLException {
+    BultoDAO bultoDAO = new BultoDAO();
+    return ((BultoDAO) bultoDAO).CargarBultosPorIdServicio(idServicio, usuarioLogin);
+}
+
 
 
 

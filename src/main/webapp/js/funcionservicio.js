@@ -6,6 +6,7 @@ var contFila = 1
 var contFilaDet = 1
 var contFilaServ=1
 var memorias = [];
+var bultos = []
 var montoParaCalculo = 0;
 var montoParaCalculoCheck = 0
 var idListaSelectPeso;
@@ -1176,7 +1177,23 @@ function blanquearDatosDetalle() {
     document.getElementById("txtClienteOrigenSelected").value = "";
     document.getElementById("idClienteOrigen").value = "";
     document.getElementById("txtEmbalaje").value = 0;
+	document.getElementById('txtCobrarValor').value = 0;
+	document.getElementById("descripcionListaPeso").textContent=""
+	document.getElementById("listaPrecioVol").textContent=""
+	document.getElementById("listaPrecioValor").textContent=""
 
+	// Eliminar todas las opciones del select
+	document.getElementById('txtCobrarValor').options.length = 0;
+	
+	document.getElementById('txtCobrarVol').value = 0;
+
+	// Eliminar todas las opciones del select
+	document.getElementById('txtCobrarVol').options.length = 0;
+	
+	document.getElementById('txtCobrarPeso').value = 0;
+
+	// Eliminar todas las opciones del select
+	document.getElementById('txtCobrarPeso').options.length = 0;
     // Habilitar campos
     document.getElementById("txtCantidad").disabled = false;
     document.getElementById("txtCantidadBultos").disabled = false;
@@ -1230,7 +1247,8 @@ const accederAcamposParaGuardar = () => {
 	let txtEmbalaje = document.getElementById("txtEmbalaje").value
 	let tipoCadete = document.getElementById("tipoCadete").options[document.getElementById("tipoCadete").selectedIndex].text
 		const newIdPosicion = generateShortId();
-
+		
+		
 	let memoria = {
 		"idServDet": '',
 		"idServicio": '',
@@ -1262,9 +1280,9 @@ const accederAcamposParaGuardar = () => {
 		"idlistavalor": idListaSelectValor ?? '',
 		"idlistavol": idListaSelectVolumen ?? '',
 		"idlistaformula": idListaSelectFormula ?? "formula",
-		"preciopeso": txtCobrarPeso.options[txtCobrarPeso.selectedIndex].text,
-		"preciovol": txtCobrarVol.options[txtCobrarVol.selectedIndex].text,
-		"preciovalor": txtCobrarValor.options[txtCobrarValor.selectedIndex].text,
+		"preciopeso": (txtCobrarPeso.options[txtCobrarPeso.selectedIndex]?.text) ?? (txtCobrarPeso.value = 0),
+		"preciovol": (txtCobrarVol.options[txtCobrarVol.selectedIndex]?.text) ?? 0,
+		"preciovalor": (txtCobrarValor.options[txtCobrarValor.selectedIndex]?.text) ?? 0,
 		"preciomanual": txtPrecioManual,
 		"esFragil": chkesFragil,
 		"esFormula": txtDesdeFormula,
@@ -1282,9 +1300,64 @@ const accederAcamposParaGuardar = () => {
 
 	memorias.push(memoria);
 	console.log(memoria)
+	
 	armarListaDetallePedido(memorias);
+	
 }
 
+function verificarBultosPorIdServDet(memorias) {
+  for (let i = 0; i < memorias.length; i++) {
+    let servicioDetalle = memorias[i];
+
+    let bultosExistentes = bultos.filter(bulto => bulto.idservdet === servicioDetalle.idServDet);
+
+    let cantidadActualBultos = bultosExistentes.length;
+    let cantidadEsperadaBultos = servicioDetalle.bultos; 
+
+    if (cantidadActualBultos < cantidadEsperadaBultos) {
+      let diferencia = cantidadEsperadaBultos - cantidadActualBultos;
+
+      let ultimoBulto = bultosExistentes[bultosExistentes.length - 1];
+      let numeroServicio = document.getElementById("numeroServicio").textContent.trim();  
+
+      let partes = ultimoBulto.idbultos.split("-");
+      let numeroBulto = parseInt(partes[4]);
+
+      for (let j = 1; j <= diferencia; j++) {
+        let nuevoBulto = {
+          idbultos: `${numeroServicio}-${partes[3]}-${numeroBulto + j}`,  
+          idservicio: servicioDetalle.idServicio,
+          idservdet: servicioDetalle.idServDet,
+          idempresa: document.getElementById("mnuidEmpresa").value,
+          idubicacion: document.getElementById("idUbicacion").value,
+          estadodespacho: "P"
+        };
+        bultos.push(nuevoBulto);  
+      }
+      console.log(`Se crearon ${diferencia} nuevos bultos para el servicio detalle ${servicioDetalle.idServDet}.`);
+    }
+	else if (cantidadActualBultos > cantidadEsperadaBultos) {
+	      let diferencia = cantidadActualBultos - cantidadEsperadaBultos;
+
+	      bultosExistentes.sort((a, b) => {
+	        let numBultoA = parseInt(a.idbultos.split("-")[4]);
+	        let numBultoB = parseInt(b.idbultos.split("-")[4]);
+	        return numBultoB - numBultoA;
+	      });
+
+	      for (let j = 0; j < diferencia; j++) {
+	        let bultoAEliminar = bultosExistentes[j];
+	        let indiceEliminar = bultos.indexOf(bultoAEliminar);
+	        if (indiceEliminar !== -1) {
+	          bultos.splice(indiceEliminar, 1); 
+	        }
+	      }
+	      console.log(`Se eliminaron ${diferencia} bultos sobrantes para el servicio detalle ${servicioDetalle.idServDet}.`);
+	    }
+	  }
+
+	  return false;
+	}
 
 
 function ordenarArrayPorGrupoYPrincipal(array) {
@@ -1883,6 +1956,8 @@ const guardarEnMemoriaService = () => {
 			const modal = document.getElementById("modalServicioDetalle");
     const bootstrapModal = bootstrap.Modal.getInstance(modal);
     bootstrapModal.hide();
+	verificarBultosPorIdServDet(memorias)
+
     
     calcularTotales()
   		calcularTotalPantalla()
@@ -2865,6 +2940,13 @@ async function alCargar() {
       let strCadena = `/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARBULTOSPORESTADO&id=${idServicio}`;
       let respuesta = await fetch(strCadena);
       datosDesdeServidor = await respuesta.json();
+	  
+	  let strCadenaB = `/sirpla-transporte/sirplaTransporteServletServicio?accion=TRAERBULTOS&id=${idServicio}`;
+	      let respuestaB = await fetch(strCadenaB);
+		  let respuestaBultos = respuestaB.json()
+		  respuestaBultos		  .then((resultado) => {
+		   bultos = resultado
+		  });
 //    } else {
 //		let listaDetServ = document.getElementById('listaServDet').value;
 //
