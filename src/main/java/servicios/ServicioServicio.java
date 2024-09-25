@@ -382,7 +382,7 @@ public class ServicioServicio implements Serializable {
 	        
 	        // Borro los bultos asociados al servicio
 	        bD = new BultoDAO(cnn);
-	        bD.BorrarBultosPorIdServicio(servicio.getIdServicio(), usuarioLogin);
+	       //bD.BorrarBultosPorIdServicio(servicio.getIdServicio(), usuarioLogin);
 	        
 	        
 	        // Aqui genero el detalle del servicio de nuevo
@@ -395,6 +395,7 @@ public class ServicioServicio implements Serializable {
 
 	        	// Asignar valores al objeto Detalle
 	        	detalle.setIdServicio(servicio.getIdServicio());
+	        	detalle.setIdServDet(detalleObj.get(Colecciones.servicioDet.ID).getAsString());
 	        	detalle.setLineaDetalle((String.valueOf(auxLinea)));
 	        	detalle.setCantidad(detalleObj.get(Colecciones.servicioDet.CANTIDAD).getAsDouble());
     	        detalle.setReferencia(detalleObj.get(Colecciones.servicioDet.REFERENCIA).getAsString());
