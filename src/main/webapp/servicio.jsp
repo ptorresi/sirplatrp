@@ -136,7 +136,9 @@
 		        		  }
 		        		}
 
-		        ]
+		        ],
+		        order: [[3, 'asc']]
+
 		    } )
 		});
 		
@@ -181,7 +183,9 @@
                              + "<button type='button' class='btn btn-light' data-bs-toggle='modal' data-bs-target='#detalleModalDes' data-id='" + idServicio + "' title='Detalle'><i class='fa-solid fa-list-ol'></i></button>";
                     }
                 }
-            ]
+            ],
+            order: [[3, 'asc']]
+
         });
 
         $('#detalleModalDes').on('show.bs.modal', function(event) {
@@ -233,7 +237,9 @@
 		        		  }
 		        		}
 
-		        ]
+		        ],
+		        order: [[3, 'asc']]
+
 		    } )
 		    
 		    $('#detalleModal').on('show.bs.modal', function(event) {
@@ -295,7 +301,9 @@
 		        		  }
 		        		}
 
-		        ]
+		        ],
+		        order: [[3, 'asc']]
+
 		    } )
 		    
 		    $('#detalleModalR').on('show.bs.modal', function(event) {
