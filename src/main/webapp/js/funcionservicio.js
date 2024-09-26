@@ -1247,10 +1247,10 @@ const accederAcamposParaGuardar = () => {
 	let txtEmbalaje = document.getElementById("txtEmbalaje").value
 	let tipoCadete = document.getElementById("tipoCadete").options[document.getElementById("tipoCadete").selectedIndex].text
 		const newIdPosicion = generateShortId();
-		
+		const idServDetParaBultos = generateShortId() 
 		
 	let memoria = {
-		"idServDet": '',
+		"idServDet": (tipoABM.value == 'D' || tipoABM.value == 'M') ? idServDetParaBultos : '',
 		"idServicio": '',
 		"lineaDetalle": 0,
 		"cantidad": txtCantidad,
@@ -1313,8 +1313,44 @@ function verificarBultosPorIdServDet(memorias) {
 
     let cantidadActualBultos = bultosExistentes.length;
     let cantidadEsperadaBultos = servicioDetalle.bultos; 
-
-    if (cantidadActualBultos < cantidadEsperadaBultos) {
+	
+	let numeroBultoMaximo = 0;
+	  if (bultos.length > 0) {
+	    bultos.forEach(bulto => {
+	      let partesBulto = bulto.idbultos.split("-");
+	      let numeroBulto = parseInt(partesBulto[3], 10);
+	      if (!isNaN(numeroBulto) && numeroBulto > numeroBultoMaximo) {
+	        numeroBultoMaximo = numeroBulto;
+	      }
+	    });
+	  }
+	  let numeroBultoMin = 0;
+	  	  if (bultos.length > 0) {
+	  	    bultos.forEach(bulto => {
+	  	      let partesBulto = bulto.idbultos.split("-");
+	  	      let numeroBulto = parseInt(partesBulto[4], 10);
+	  	      if (!isNaN(numeroBulto) && numeroBulto > numeroBultoMin) {
+	  	        numeroBultoMin = numeroBulto;
+	  	      }
+	  	    });
+	  	  }
+	if (cantidadActualBultos == 0 && cantidadEsperadaBultos > 0) {
+	     let numeroServicio = document.getElementById("numeroServicio").textContent.trim();  
+	     
+	     for (let j = 1; j <= cantidadEsperadaBultos; j++) {
+	       let nuevoBulto = {
+			idbultos: `${numeroServicio}-${numeroBultoMaximo + j}-${numeroBultoMin}`,  
+	         idservicio: document.getElementById("idServicio").value,
+	         idservdet: servicioDetalle.idServDet,
+	         idempresa: document.getElementById("mnuidEmpresa").value,
+	         idubicacion: document.getElementById("idUbicacion").value,
+	         estadodespacho: "P"
+	       };
+	       bultos.push(nuevoBulto);  
+	     }
+	     console.log(`Se crearon ${cantidadEsperadaBultos} nuevos bultos para el servicio detalle ${servicioDetalle.idServDet}.`);
+	   } 
+    else if (cantidadActualBultos < cantidadEsperadaBultos) {
       let diferencia = cantidadEsperadaBultos - cantidadActualBultos;
 
       let ultimoBulto = bultosExistentes[bultosExistentes.length - 1];
@@ -1595,6 +1631,7 @@ function armarListaDetallePedido(memo) {
         tbody.appendChild(nuevaFila);
         tabla.appendChild(tbody);
                     iX++;
+		
 
     });
 
@@ -1944,12 +1981,16 @@ const guardarEnMemoriaService = () => {
 			const modal = document.getElementById("modalServicioDetalle");
     const bootstrapModal = bootstrap.Modal.getInstance(modal);
     bootstrapModal.hide();
+	if(tipoABM=="M"|| tipoABM=="D"){
+			verificarBultosPorIdServDet(memorias)
+			}
     		
 		};
  	 	calcularTotales()
   		calcularTotalPantalla()
-  		
+		
 	
+		
 	}else{
 		if(validarQueHayaDatosModal()){
 			reemplazarEnMemoriaService()	

@@ -566,7 +566,7 @@ public class BultoDAO extends FuncionesConex implements Serializable {
             // Obtenemos la conexión
             cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
 
-            ps = cnn.prepareStatement(SQL_BASE + " WHERE " + Colecciones.bultos.ID_SERVICIO + " = ?");
+            ps = cnn.prepareStatement(SQL_BASE + " WHERE " + Colecciones.bultos.ID_SERVICIO + " = ? AND " + Colecciones.bultos.ESTADO + " = 'P'");
             ps.setString(1, idServicio);
 
             rs = ps.executeQuery();
