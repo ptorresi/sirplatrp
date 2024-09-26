@@ -1250,7 +1250,7 @@ const accederAcamposParaGuardar = () => {
 		const idServDetParaBultos = generateShortId() 
 		
 	let memoria = {
-		"idServDet": (tipoABM == 'D' || tipoABM == 'M') ? idServDetParaBultos : '',
+		"idServDet": (tipoABM.value == 'D' || tipoABM.value == 'M') ? idServDetParaBultos : '',
 		"idServicio": '',
 		"lineaDetalle": 0,
 		"cantidad": txtCantidad,
@@ -1305,34 +1305,18 @@ const accederAcamposParaGuardar = () => {
 	
 }
 
-
-//Funcion que se llama al guardar todo el servicio
 function verificarBultosPorIdServDet(memorias) {
   for (let i = 0; i < memorias.length; i++) {
     let servicioDetalle = memorias[i];
 
-	console.log("registro de memorias:  ");
-	console.log(memorias[i]);
-	
-	console.log("Id servdet del detalle: ");
-	console.log(servicioDetalle.idServDet);
-
-
-	console.log("Array de Bultos:");
-	console.log(bultos);	
-	
-	
-    let bultosExistentes = bultos.filter(bulto => bulto.idservdet.includes(servicioDetalle.idServDet));
-	console.log("Array de Bultos Filtrados por Id Servicio Detalle:");
-	console.log(bultosExistentes);
+    let bultosExistentes = bultos.filter(bulto => bulto.idservdet === servicioDetalle.idServDet);
 
     let cantidadActualBultos = bultosExistentes.length;
     let cantidadEsperadaBultos = servicioDetalle.bultos; 
 	
 	let numeroBultoMaximo = 0;
-	  if (bultosExistentes.length > 0) {  
-	    bultosExistentes.forEach(bulto => {
-			console.log(bulto.idbultos);	
+	  if (bultos.length > 0) {
+	    bultos.forEach(bulto => {
 	      let partesBulto = bulto.idbultos.split("-");
 	      let numeroBulto = parseInt(partesBulto[3], 10);
 	      if (!isNaN(numeroBulto) && numeroBulto > numeroBultoMaximo) {
@@ -1355,7 +1339,7 @@ function verificarBultosPorIdServDet(memorias) {
 	     
 	     for (let j = 1; j <= cantidadEsperadaBultos; j++) {
 	       let nuevoBulto = {
-			idbultos: `${numeroServicio}-${numeroBultoMaximo}-${numeroBultoMin + j}`,  
+			idbultos: `${numeroServicio}-${numeroBultoMaximo + j}-${numeroBultoMin}`,  
 	         idservicio: document.getElementById("idServicio").value,
 	         idservdet: servicioDetalle.idServDet,
 	         idempresa: document.getElementById("mnuidEmpresa").value,
