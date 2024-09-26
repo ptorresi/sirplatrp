@@ -1250,7 +1250,7 @@ const accederAcamposParaGuardar = () => {
 		const idServDetParaBultos = generateShortId() 
 		
 	let memoria = {
-		"idServDet": (tipoABM.value == 'D' || tipoABM.value == 'M') ? idServDetParaBultos : '',
+		"idServDet": (tipoABM == 'D' || tipoABM == 'M') ? idServDetParaBultos : '',
 		"idServicio": '',
 		"lineaDetalle": 0,
 		"cantidad": txtCantidad,
@@ -1308,7 +1308,10 @@ const accederAcamposParaGuardar = () => {
 function verificarBultosPorIdServDet(memorias) {
   for (let i = 0; i < memorias.length; i++) {
     let servicioDetalle = memorias[i];
-
+	if (servicioDetalle.principalGrupo) {
+	     console.log(`El servicio detalle ${servicioDetalle.idServDet} es principal, no se generarán bultos.`);
+	     continue;
+	   }
     let bultosExistentes = bultos.filter(bulto => bulto.idservdet === servicioDetalle.idServDet);
 
     let cantidadActualBultos = bultosExistentes.length;
@@ -1328,7 +1331,7 @@ function verificarBultosPorIdServDet(memorias) {
 	  	  if (bultos.length > 0) {
 	  	    bultos.forEach(bulto => {
 	  	      let partesBulto = bulto.idbultos.split("-");
-	  	      let numeroBulto = parseInt(partesBulto[4], 10);
+	  	      let numeroBulto = parseInt(partesBulto[3], 10);
 	  	      if (!isNaN(numeroBulto) && numeroBulto > numeroBultoMin) {
 	  	        numeroBultoMin = numeroBulto;
 	  	      }
@@ -1339,7 +1342,7 @@ function verificarBultosPorIdServDet(memorias) {
 	     
 	     for (let j = 1; j <= cantidadEsperadaBultos; j++) {
 	       let nuevoBulto = {
-			idbultos: `${numeroServicio}-${numeroBultoMaximo + j}-${numeroBultoMin}`,  
+			idbultos: `${numeroServicio}-${numeroBultoMaximo + 1}-${j}`,  
 	         idservicio: document.getElementById("idServicio").value,
 	         idservdet: servicioDetalle.idServDet,
 	         idempresa: document.getElementById("mnuidEmpresa").value,
@@ -1362,7 +1365,7 @@ function verificarBultosPorIdServDet(memorias) {
       for (let j = 1; j <= diferencia; j++) {
         let nuevoBulto = {
           idbultos: `${numeroServicio}-${partes[3]}-${numeroBulto + j}`,  
-          idservicio: servicioDetalle.idServicio,
+          idservicio:  document.getElementById("idServicio").value,
           idservdet: servicioDetalle.idServDet,
           idempresa: document.getElementById("mnuidEmpresa").value,
           idubicacion: document.getElementById("idUbicacion").value,
@@ -1391,7 +1394,15 @@ function verificarBultosPorIdServDet(memorias) {
 	      console.log(`Se eliminaron ${diferencia} bultos sobrantes para el servicio detalle ${servicioDetalle.idServDet}.`);
 	    }
 	  }
-
+	  let idsMemorias = memorias.map(memoria => memoria.idServDet);
+	   
+	   bultos = bultos.filter(bulto => {
+	     if (!idsMemorias.includes(bulto.idservdet)) {
+	       console.log(`Se eliminó el bulto con idServDet: ${bulto.idservdet}`);
+	       return false; // Eliminar este bulto
+	     }
+	     return true; // Mantener este bulto
+	   });
 	  return false;
 	}
 
@@ -1559,7 +1570,7 @@ function armarListaDetallePedido(memo) {
 
         botonDelete.addEventListener('click', function() {
             borrarServiceMem(this);
-
+			verificarBultosPorIdServDet(memorias)
             let grupoId = this.getAttribute('data-id-grupo');
             if (checkboxesPorGrupo[grupoId]) {
                 checkboxesPorGrupo[grupoId].forEach(cb => {
