@@ -1313,13 +1313,33 @@ function verificarBultosPorIdServDet(memorias) {
 
     let cantidadActualBultos = bultosExistentes.length;
     let cantidadEsperadaBultos = servicioDetalle.bultos; 
-
+	
+	let numeroBultoMaximo = 0;
+	  if (bultos.length > 0) {
+	    bultos.forEach(bulto => {
+	      let partesBulto = bulto.idbultos.split("-");
+	      let numeroBulto = parseInt(partesBulto[3], 10);
+	      if (!isNaN(numeroBulto) && numeroBulto > numeroBultoMaximo) {
+	        numeroBultoMaximo = numeroBulto;
+	      }
+	    });
+	  }
+	  let numeroBultoMin = 0;
+	  	  if (bultos.length > 0) {
+	  	    bultos.forEach(bulto => {
+	  	      let partesBulto = bulto.idbultos.split("-");
+	  	      let numeroBulto = parseInt(partesBulto[4], 10);
+	  	      if (!isNaN(numeroBulto) && numeroBulto > numeroBultoMin) {
+	  	        numeroBultoMin = numeroBulto;
+	  	      }
+	  	    });
+	  	  }
 	if (cantidadActualBultos == 0 && cantidadEsperadaBultos > 0) {
 	     let numeroServicio = document.getElementById("numeroServicio").textContent.trim();  
 	     
 	     for (let j = 1; j <= cantidadEsperadaBultos; j++) {
 	       let nuevoBulto = {
-	         idbultos: `${numeroServicio}-${servicioDetalle.idServDet}-${j}`,  
+			idbultos: `${numeroServicio}-${numeroBultoMaximo + j}-${numeroBultoMin}`,  
 	         idservicio: document.getElementById("idServicio").value,
 	         idservdet: servicioDetalle.idServDet,
 	         idempresa: document.getElementById("mnuidEmpresa").value,
