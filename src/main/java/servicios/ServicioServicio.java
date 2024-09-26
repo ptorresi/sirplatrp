@@ -321,7 +321,9 @@ public class ServicioServicio implements Serializable {
 	        jServicio = Tools.JsonReciber(req, resp);
 	        JsonObject cabeceraServicio = jServicio.getAsJsonObject("servicio");
 	        JsonArray detalleServicio = jServicio.getAsJsonArray("servicioDet");
-	      
+	        JsonArray bultos = jServicio.getAsJsonArray("bultos");
+	        
+	        
 	        log.debug(cabeceraServicio.toString());
 	        log.debug(detalleServicio.toString());
 	        
@@ -446,6 +448,8 @@ public class ServicioServicio implements Serializable {
     	        //Una vez agregado el detalle, se agregan nuevamente los bultos
     	        
     	        //solamente para los registros que no son cabecera de grupo.
+    	        
+    	        /**
     	        if(!detalle.getPrincipalengrupo()) {
 	        	        for (int i = 1; i <= detalle.getCantbultos(); i++) {
 	        	        	
@@ -467,7 +471,13 @@ public class ServicioServicio implements Serializable {
 	        	            
 	        	        }
 	        	    }
+	        	    **/
+	        
+    	        
+    	        
 	        	}	
+	        	   
+    	        
 	        	      // Cerrar transacción
 	        	    cnn.commit();
 	        	    log.debug("Transacción de modificacion del servicio completada con éxito");	
@@ -1448,6 +1458,13 @@ public static List<Bulto> TraerBultos(String idServicio, Usuario usuarioLogin) t
     BultoDAO bultoDAO = new BultoDAO();
     return ((BultoDAO) bultoDAO).CargarBultosPorIdServicio(idServicio, usuarioLogin);
 }
+
+
+
+
+
+
+
 
 
 
