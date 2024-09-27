@@ -2920,7 +2920,8 @@ async function altaNuevoServicio(){
 
 			let jsonData = {
 				servicio: NuevoServ,
-				servicioDet: NuevoDet
+				servicioDet: NuevoDet,
+				bultos: bultos
 			};
 
 

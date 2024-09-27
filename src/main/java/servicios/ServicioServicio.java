@@ -321,7 +321,8 @@ public class ServicioServicio implements Serializable {
 	        jServicio = Tools.JsonReciber(req, resp);
 	        JsonObject cabeceraServicio = jServicio.getAsJsonObject("servicio");
 	        JsonArray detalleServicio = jServicio.getAsJsonArray("servicioDet");
-	      
+	        JsonArray bultos = jServicio.getAsJsonArray("bultos");
+	        log.debug(bultos.toString());       
 	        log.debug(cabeceraServicio.toString());
 	        log.debug(detalleServicio.toString());
 	        
@@ -382,6 +383,7 @@ public class ServicioServicio implements Serializable {
 	        
 	        // Borro los bultos asociados al servicio
 	        bD = new BultoDAO(cnn);
+	        //agregar en p
 	        bD.BorrarBultosPorIdServicio(servicio.getIdServicio(), usuarioLogin);
 	        
 	        
@@ -442,30 +444,23 @@ public class ServicioServicio implements Serializable {
     	        detalle = (ServicioDet) sDetDAO.AgregarDatos(detalle, usuarioLogin);
     	        log.debug("se modifico un detalle del envio: " + detalle.toString());
     	        
-    	        //Una vez agregado el detalle, se agregan nuevamente los bultos
-    	        
-    	        //solamente para los registros que no son cabecera de grupo.
-    	        if(!detalle.getPrincipalengrupo()) {
-	        	        for (int i = 1; i <= detalle.getCantbultos(); i++) {
-	        	        	
-	        	            bulto=new Bulto();
-	        	            bD=new BultoDAO(cnn);
-	        	            bulto.setIdempresa(usuarioLogin.getEmpresa().getIdEmpresa());
-	        	            bulto.setIdservdet(detalle.getIdServDet());
-	        	            bulto.setIdservicio(servicio.getIdServicio());
-	        	            bulto.setIdubicacion(usuarioLogin.getUbicacion().getIdUbicacion());
-	        	            ;
-	        	        	String numeroBulto = servicio.getNroservicio() + "-"+ detalle.getLineaDetalle() +"-" + i;
-	        	        	bulto.setIdbultos(numeroBulto);
-	        	        	bulto.setEstadodespacho(Colecciones.bultos.ESTADO);
-	        	            
-	        	        	bD.AgregarDatos(bulto, usuarioLogin);
-	        	        	
-	        	        	log.debug("En Modificacion se volvio a agregar el bulto: " + bulto.toString() );
-	        	        	
-	        	            
-	        	        }
-	        	    }
+    	       
+    	        for (JsonElement detalleElementBultos : bultos) {
+    	        	JsonObject detalleBultos = detalleElementBultos.getAsJsonObject();
+    	            Bulto bultoAGuardar = new Bulto();
+    	            bD=new BultoDAO(cnn);
+    	            bultoAGuardar.setIdempresa(usuarioLogin.getEmpresa().getIdEmpresa());
+    	            bultoAGuardar.setIdservdet(detalle.getIdServDet());
+    	            bultoAGuardar.setIdservicio(servicio.getIdServicio());
+    	            bultoAGuardar.setIdubicacion(usuarioLogin.getUbicacion().getIdUbicacion());
+    	         	bultoAGuardar.setIdbultos(detalleBultos.get(Colecciones.bultos.ID).getAsString());
+    	        	bultoAGuardar.setEstadodespacho("P");
+    	            bultoAGuardar.setIdordencarga("");
+    	            bultoAGuardar.setIdordencargadet("");
+    	            bultoAGuardar.setNrocomprobante("");
+    	        	bD.AgregarDatos(bultoAGuardar, usuarioLogin);
+
+	        }
 	        	}	
 	        	      // Cerrar transacción
 	        	    cnn.commit();
