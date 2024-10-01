@@ -9,6 +9,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
 import org.apache.log4j.Logger;
 
 import colecciones.Colecciones;
@@ -18,6 +21,8 @@ import entities.Servicio;
 import entities.ServicioDet;
 import entities.Usuario;
 import entities.beans.BeanServicio;
+import servicios.ServicioServicio;
+import servicios.ServicioServicio.auxIdServDet;
 import tools.Tools;
 
 public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
@@ -146,7 +151,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		    Colecciones.servicioDet.MONTO_CADETERIA + " = ?, " +
 			Colecciones.servicioDet.TIPO_CADETERIA + " = ?, " +
 		    Colecciones.servicioDet.PRECIO_POR_FORMULA + " = ?," +
-			Colecciones.servicioDet.ID_LISTA_POR_FORMULA + " = ? " +
+			Colecciones.servicioDet.ID_LISTA_POR_FORMULA + " = ?, " +
 			Colecciones.servicioDet.ID_ORIGEN + " = ? , " +
 			Colecciones.servicioDet.ORIGEN + " = ? , " + 
 			Colecciones.servicioDet.ID_GRUPO + " = ? , " +
@@ -670,7 +675,81 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 	    
 	    return listaServicioDet;
 	}
+	
+	public List<ServicioServicio.auxIdServDet> ListarUnicamenteIdServDet(HttpServletRequest req, HttpServletResponse resp,
+			Usuario usuarioLogin, String idServicio) throws SQLException {
+		 Connection cnn = null;
+		 PreparedStatement ps = null;
+		 ResultSet rs = null;
+		 List<ServicioServicio.auxIdServDet> detAux = new ArrayList<ServicioServicio.auxIdServDet>();
+		 auxIdServDet auxIdServDet = new ServicioServicio.auxIdServDet();
+		 
+		 try {
+		        cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
+		        ps = cnn.prepareStatement("SELECT " + Colecciones.servicioDet.ID + " FROM " + Colecciones.servicioDet.NOMBRE_TABLA + " WHERE " + BY_IDSERVICIO);
+		        ps.setString(1, idServicio);
+		        rs = ps.executeQuery();
+		        log.info("Datos del ResultSet:");
 
+		        while (rs.next()) {
+		        	auxIdServDet.setIdServDet(rs.getString(1));
+		        	auxIdServDet.setExisteEnBase(false);
+		        	
+		            detAux.add(auxIdServDet);
+		        }
+		        
+		    } catch (Exception e) {
+		    	log.error("Error al generar el array auxiliar de idServDet - " + e.getMessage() + e.getCause());
+		    	detAux = null;
+		    	throw new SQLException("Error al generar el array auxiliar de comparacion de Servicio Detalle");
+		        
+		        
+		    } finally {
+		        Conex.close(rs);
+		        Conex.close(ps);
+		        if (connTrans == null) {
+		            Conex.close(cnn);
+		        }
+		    }
+		return detAux;
+	}
+	
+
+	public boolean EsEditableElDetalleDelServicio (HttpServletRequest req, HttpServletResponse resp, String idServdet, Usuario usuarioLogin) throws SQLException {
+		boolean retorno = false;
+		 Connection cnn = null;
+		 PreparedStatement ps = null;
+		 ResultSet rs = null;
+		 try {
+			 cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
+			 ps = cnn.prepareStatement("SELECT * FROM ( " + SQL_SERVDET_ESTADOS + " ) AS A WHERE A.idservdet LIKE ? ");
+			 ps.setString(1, idServdet);
+		     rs = ps.executeQuery();
+		     
+		     while(rs.next()) {
+		    	 if(rs.getInt("R") > 0) {
+		    		 
+		    	 }else if(rs.getInt("C") > 0) {
+		    		 
+		    	 }else if(rs.getInt("D")>0) {
+		    		 
+		    	 }else if(rs.getInt("P")>0) {
+		    		 retorno = true;
+		    	 }
+		     }
+		 
+		 
+		 } catch(SQLException e) {
+			 
+		 }finally {
+	        Conex.close(rs);
+	        Conex.close(ps);
+	        if (connTrans == null) {
+	            Conex.close(cnn);
+	        }
+		 }
+		return retorno;
+	}
 	
 	public List<BeanDetalleServicioConEstado> ListarPorBultosEnDespacho(BeanServicio servicio, Usuario usuario) {
 	    List<BeanDetalleServicioConEstado> listaServicioDet = new ArrayList<>();
@@ -902,6 +981,9 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		
 		
 	}
+
+
+
 	
 	
 	

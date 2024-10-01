@@ -24,7 +24,6 @@ import org.apache.log4j.Logger;
 
 
 import com.google.gson.*;
-import com.google.protobuf.TextFormat.ParseException;
 
 import colecciones.Colecciones;
 import colecciones.Colecciones.ESTADO_SERVICIO;
@@ -295,15 +294,17 @@ public class ServicioServicio implements Serializable {
 	 * @param req request del servlet
 	 * @param resp response del servlet
 	 * @param usuarioLogin usuario que esta conectado a la base de datos
-	 * @throws java.text.ParseException
 	 * @throws ParseException
+	 * @throws IOException 
 	 */
 	@SuppressWarnings("null")
-	public static void edicionServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws java.text.ParseException, ParseException {
+	public static void edicionServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws java.text.ParseException, IOException {
 	    BeanServicio bServicio = new BeanServicio();
 	    JsonObject jServicio = new JsonObject();
 	    Servicio servicio = new Servicio();
 	    Servicio servicioAnterior = new Servicio();
+	    ServicioDet detalleAnterior = null;
+	    ServicioDet detalle = null;
 	    Configuracion config = new Configuracion();
 	    Cliente origen = new Cliente();
 	    Cliente destino = new Cliente();
@@ -316,8 +317,10 @@ public class ServicioServicio implements Serializable {
 	    ServicioDetalleDAO sDetDAO = null;
 	    Connection cnn = null;
 	    
+	    // traducir todos los json recibidos
+	    
 	    try {
-	      
+	    	
 	        jServicio = Tools.JsonReciber(req, resp);
 	        JsonObject cabeceraServicio = jServicio.getAsJsonObject("servicio");
 	        JsonArray detalleServicio = jServicio.getAsJsonArray("servicioDet");
@@ -326,28 +329,23 @@ public class ServicioServicio implements Serializable {
 	        log.debug(cabeceraServicio.toString());
 	        log.debug(detalleServicio.toString());
 	        
-	        //Abro Transaccion
+	        // Abrir la conexion transaccionalmente.
 	        cnn =  Conex.getConnection(true);
+		    
+		    // Comparar las cabeceras del servicio, si se modifico grabo la nueva.
 	        
 	        sDAO = new ServicioDAO(cnn);
 	        
-	       //Cargo el id de Servicio 
-	       servicio.setIdServicio(cabeceraServicio.get(Colecciones.servicio.ID).getAsString());
-	       servicioAnterior.setIdServicio(servicio.getIdServicio());
-	       //Carga el objeto servicio que esta grabado en el database
-	       servicioAnterior=(Servicio) sDAO.CargarClase(servicioAnterior, usuarioLogin); 
-	        
-	       //Asigno los valores supuestamente nuevos de la cabecera de servicio
-	      
-	       //Cargo Origen y Destino
-//	        origen.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString());
-//	  		origen=(Cliente) cliD.CargarClase(origen, usuarioLogin);
-//			servicio.setOrigen(origen);
-	        
+	        //Cargo el id de Servicio 
+	        servicio.setIdServicio(cabeceraServicio.get(Colecciones.servicio.ID).getAsString());
+	        servicioAnterior.setIdServicio(servicio.getIdServicio());
+	        //Carga el objeto servicio que esta grabado en el database
+	        servicioAnterior=(Servicio) sDAO.CargarClase(servicioAnterior, usuarioLogin); 
+		    
 			destino.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEDESTINO).getAsString());
 	        destino=(Cliente) cliD.CargarClase(destino, usuarioLogin);
 			servicio.setDestino(destino);
-		    
+			
 			//Cargo el resto de los datos de la cabecera
 			servicio.setNroservicio(cabeceraServicio.get(Colecciones.servicio.NROSERVICIO).getAsString());
 			servicio.setSeFracciona(cabeceraServicio.get(Colecciones.servicio.SEFRACCIONA).getAsBoolean());
@@ -367,35 +365,49 @@ public class ServicioServicio implements Serializable {
 	        servicio.setMontoTotal(cabeceraServicio.get(Colecciones.servicio.MONTO_TOTAL).getAsDouble());
 	        servicio.setCodigoRecorrido(cabeceraServicio.get(Colecciones.servicio.CODIGO_RECORRIDO).getAsString());
 	        servicio.setIdServicio(cabeceraServicio.get(Colecciones.servicio.ID).getAsString());
-	        
-		  //      Tools.DarFormatoFecha(servicio.setFechasolicitud(cabeceraServicio.get(Colecciones.servicio.FECHA_SERVICIO).getAsString()));
-	       
+			
 	        //Si hubo cambio en la cabecera del servicio, guardo la nueva cabecera
 	        if(!servicio.equals(servicioAnterior)) {
 	        	sDAO.ModificarDatos(servicio, usuarioLogin);
 	        }
-	       
-	      // Aqui comienza la modificacion del detalle del servicio.
-	      
-	        // Borro el detalle de servicio
+		        
+	        // Cargar un array auxiliar con los idServDet de la base de datos. (hacerlo)
+	        List<auxIdServDet> detAux = new ArrayList<auxIdServDet>();
+	        
 	        sDetDAO = new ServicioDetalleDAO(cnn);
-	        sDetDAO.BorrarDatos(servicio, usuarioLogin);
-	        
-	        // Borro los bultos asociados al servicio
-	        bD = new BultoDAO(cnn);
-	        //agregar en p
-	        bD.BorrarBultosPorIdServicio(servicio.getIdServicio(), usuarioLogin);
+	        detAux= sDetDAO.ListarUnicamenteIdServDet(req,resp,usuarioLogin,servicio.getIdServicio());
 	        
 	        
-	        // Aqui genero el detalle del servicio de nuevo
-	        Integer auxLinea=0;
+	        Integer auxLinea = 0;
+		    // Comienzo a recorrer el array recibido del detalle del servicio uno a uno
 	        for (JsonElement detalleElement : detalleServicio) {
 	        	JsonObject detalleObj = detalleElement.getAsJsonObject();
-	            auxLinea++;
-	            ServicioDet detalle = new ServicioDet();
-		        	    //String idServDet = detalle.getIdServDet();
-
-	        	// Asignar valores al objeto Detalle
+	        
+	        
+		    // valido idservdet del array recibido contra array auxiliar, si existe marcamos en el arrayAuxiliar (hacerlo)
+	        	String idServDeJson = detalleObj.get("idServDet").getAsString();
+	        	
+	        	for (auxIdServDet aux : detAux) {
+					if(aux.getIdServDet().equals(idServDeJson)) {
+						aux.setExisteEnBase(true);
+						 // validamos que el detalle sea modificable, si no es modificable pasamos al proximo (hacerlo)
+			        	
+						
+						detalleAnterior = new ServicioDet();
+			        	if(sDetDAO.EsEditableElDetalleDelServicio(req, resp, idServDeJson, usuarioLogin)) {
+			        		 // Cargamos clase del detalle de base de datos. (hacerlo)
+			        		detalleAnterior.setIdServDet(idServDeJson);
+			        		detalleAnterior = (ServicioDet) sDetDAO.CargarClase(detalleAnterior, usuarioLogin);
+			        	}
+			        	break;
+					}
+				}
+	        	
+		   
+		    // Cargamos clase con detalle de pantalla (hacerlo)
+	        	
+	        	 auxLinea++;
+		        detalle = new ServicioDet();
 	        	detalle.setIdServicio(servicio.getIdServicio());
 	        	detalle.setLineaDetalle((String.valueOf(auxLinea)));
 	        	detalle.setCantidad(detalleObj.get(Colecciones.servicioDet.CANTIDAD).getAsDouble());
@@ -439,56 +451,218 @@ public class ServicioServicio implements Serializable {
     	        detalle.setPrincipalengrupo(detalleObj.get(Colecciones.servicioDet.ES_PRINCIPAL).getAsBoolean());
     	        detalle.setMontoembalaje(detalleObj.get(Colecciones.servicioDet.MONTOEMBALAJE).getAsDouble());
     	        detalle.setNroComprobante(detalleObj.get(Colecciones.servicioDet.NRO_COMPROBANTE).getAsString());
-    	        
-    	         
-    	        detalle = (ServicioDet) sDetDAO.AgregarDatos(detalle, usuarioLogin);
-    	        log.debug("se modifico un detalle del envio: " + detalle.toString());
-    	        
-    	       
-    	        for (JsonElement detalleElementBultos : bultos) {
-    	        	JsonObject detalleBultos = detalleElementBultos.getAsJsonObject();
-    	            Bulto bultoAGuardar = new Bulto();
-    	            bD=new BultoDAO(cnn);
-    	            bultoAGuardar.setIdempresa(usuarioLogin.getEmpresa().getIdEmpresa());
-    	            bultoAGuardar.setIdservdet(detalle.getIdServDet());
-    	            bultoAGuardar.setIdservicio(servicio.getIdServicio());
-    	            bultoAGuardar.setIdubicacion(usuarioLogin.getUbicacion().getIdUbicacion());
-    	         	bultoAGuardar.setIdbultos(detalleBultos.get(Colecciones.bultos.ID).getAsString());
-    	        	bultoAGuardar.setEstadodespacho("P");
-    	            bultoAGuardar.setIdordencarga("");
-    	            bultoAGuardar.setIdordencargadet("");
-    	            bultoAGuardar.setNrocomprobante("");
-    	        	bD.AgregarDatos(bultoAGuardar, usuarioLogin);
+	        	
+	        	
+		    // Comparamos objetos y si son distintos modificamos con clase de pantalla. (hacerlo)
+    	        if(!detalleAnterior.equals(detalle)) {
+    	        	if(detalleAnterior.equals(null)) {
+    	        		sDetDAO.AgregarDatos(detalle, usuarioLogin);
+    	        	}else {
+    	        		detalle.setIdServDet(idServDeJson);
+    	        		sDetDAO.ModificarDatos(detalle, usuarioLogin);
+    	        		// eliminamos bultos del servdet (revisar y hacerlo)
+    	        		// Borro los bultos asociados al servicio
+    	    	        bD = new BultoDAO(cnn);
+    	    	        //agregar en p
+    	    	        bD.BorrarBultosPorIdServDet(idServDeJson, usuarioLogin);
+    	    	       
+//    	    	        
+    	        	}
+    	        	
+    	        }
+		    
+		    
+		    
+		    // cuando finalizo de recorrer todo el array de servdet
+	        }
+		    // elimino los servdet del array auxiliar que no estan marcados, ya que serian los servdet borrados. (hacerlo)
+		    
+	        for (auxIdServDet aux : detAux) {
+	        	ServicioDet aBorrar = new ServicioDet();
+	        	if(!aux.isExisteEnBase()) {
+	        		aBorrar.setIdServDet(aux.getIdServDet());
+	        		sDetDAO.BorrarDatos(aBorrar, usuarioLogin);
+	        	}
+	        }
+	        
+		    // doy de alta el array de bultos. 
+	        for (JsonElement detalleElementBultos : bultos) {
+	        	JsonObject detalleBultos = detalleElementBultos.getAsJsonObject();
+	            Bulto bultoAGuardar = new Bulto();
+	            bD=new BultoDAO(cnn);
+	            bultoAGuardar.setIdempresa(usuarioLogin.getEmpresa().getIdEmpresa());
+	            bultoAGuardar.setIdservdet(detalle.getIdServDet());
+	            bultoAGuardar.setIdservicio(servicio.getIdServicio());
+	            bultoAGuardar.setIdubicacion(usuarioLogin.getUbicacion().getIdUbicacion());
+	         	bultoAGuardar.setIdbultos(detalleBultos.get(Colecciones.bultos.ID).getAsString());
+	        	bultoAGuardar.setEstadodespacho("P");
+	            bultoAGuardar.setIdordencarga("");
+	            bultoAGuardar.setIdordencargadet("");
+	            bultoAGuardar.setNrocomprobante("");
+	        	bD.AgregarDatos(bultoAGuardar, usuarioLogin);
 
 	        }
-	        	}	
-	        	      // Cerrar transacción
-	        	    cnn.commit();
-	        	    log.debug("Transacción de modificacion del servicio completada con éxito");	
-			    } catch(SQLException e) { 
-			    	log.error("Error al modificar el servicio " + e.getMessage() + " " + e.getCause());
-				    try {
-						cnn.rollback();
-					} catch (SQLException e1) {
-						log.error("Error al hacer rollback de una transaccion" );
-						
-					}
-			        
-			    } catch (IOException e) {
-			        log.error("Error al intentar generar la modificacion del servicio: " + e.getMessage() + " " + e.getCause());
-			        try {
-						cnn.rollback();
-					} catch (SQLException e1) {
-						log.error("Error al hacer rollback de una transaccion" );
-						
-					}
-			    }finally {
-			    	Conex.close(cnn);
-			    }
-	        	 
-	        	  			
+	        
+	        cnn.commit();
+	    
+	 } catch(SQLException e) { 
+	    	log.error("Error al modificar el servicio " + e.getMessage() + " " + e.getCause());
+		    try {
+				cnn.rollback();
+			} catch (SQLException e1) {
+				log.error("Error al hacer rollback de una transaccion" );
 				
-		
+			}
+	        
+	    } catch (IOException e) {
+	        log.error("Error al intentar generar la modificacion del servicio: " + e.getMessage() + " " + e.getCause());
+	        try {
+				cnn.rollback();
+			} catch (SQLException e1) {
+				log.error("Error al hacer rollback de una transaccion" );
+				
+			}
+	    }finally {
+	    	Conex.close(cnn);
+	    }
+	    
+	    
+	    
+	    
+	    
+	    
+	    
+	    
+//	   
+//	      
+
+//	        
+//	        //Abro Transaccion
+//	       
+//	        
+//	        
+//	        
+//	      
+//	       //Asigno los valores supuestamente nuevos de la cabecera de servicio
+//	      
+//	       
+//		    
+//			
+//	        
+//		  //      Tools.DarFormatoFecha(servicio.setFechasolicitud(cabeceraServicio.get(Colecciones.servicio.FECHA_SERVICIO).getAsString()));
+//	       
+//	       
+//	       
+//	      // Aqui comienza la modificacion del detalle del servicio.
+//	      
+//	        // Borro el detalle de servicio
+//	        sDetDAO = new ServicioDetalleDAO(cnn);
+//	        sDetDAO.BorrarDatos(servicio, usuarioLogin);
+//	        
+//	        
+//	        
+//	        // Aqui genero el detalle del servicio de nuevo
+//	        Integer auxLinea=0;
+//	        for (JsonElement detalleElement : detalleServicio) {
+//	        	JsonObject detalleObj = detalleElement.getAsJsonObject();
+//	            auxLinea++;
+//	            ServicioDet detalle = new ServicioDet();
+//		        	    //String idServDet = detalle.getIdServDet();
+//
+//	        	// Asignar valores al objeto Detalle
+//	        	detalle.setIdServicio(servicio.getIdServicio());
+//	        	detalle.setLineaDetalle((String.valueOf(auxLinea)));
+//	        	detalle.setCantidad(detalleObj.get(Colecciones.servicioDet.CANTIDAD).getAsDouble());
+//    	        detalle.setReferencia(detalleObj.get(Colecciones.servicioDet.REFERENCIA).getAsString());
+//    	        detalle.setDescripcionenvio(detalleObj.get(Colecciones.servicioDet.DESCRIPCIONENVIO).getAsString());
+//    	        detalle.setValorDeclarado(detalleObj.get(Colecciones.servicioDet.VALORDECLARADO).getAsDouble());
+//    	        detalle.setPeso(detalleObj.get(Colecciones.servicioDet.PESO).getAsDouble());
+//    	        detalle.setLargo(detalleObj.get(Colecciones.servicioDet.LARGO).getAsDouble());
+//    	        detalle.setAncho(detalleObj.get(Colecciones.servicioDet.ANCHO).getAsDouble());
+//    	        detalle.setAlto(detalleObj.get(Colecciones.servicioDet.ALTO).getAsDouble());
+//    	        detalle.setVolumen(detalleObj.get(Colecciones.servicioDet.VOLUMEN).getAsDouble());
+//    	        detalle.setIdListaPrecio(detalleObj.get(Colecciones.servicioDet.IDLISTAPRECIO).getAsString());
+//    	        detalle.setPrecioEnvio(detalleObj.get(Colecciones.servicioDet.PRECIOENVIO).getAsDouble());
+//    	        detalle.setPorcentajeSeguro(detalleObj.get(Colecciones.servicioDet.PORCENTAJESEGURO).getAsDouble());
+//    	        detalle.setMontoSeguro(detalleObj.get(Colecciones.servicioDet.MONTOSEGURO).getAsDouble());
+//    	        detalle.setPorcentajeDto(detalleObj.get(Colecciones.servicioDet.PORCENTAJEDTO).getAsDouble());
+//    	        detalle.setMontoDescuento(detalleObj.get(Colecciones.servicioDet.MONTODESCUENTO).getAsDouble());
+//    	        detalle.setMontoTotal(detalleObj.get(Colecciones.servicioDet.MONTOTOTAL).getAsDouble());
+//    	        detalle.setSeDespacho(detalleObj.get(Colecciones.servicioDet.SEDESPACHO).getAsBoolean());
+//    	        detalle.setSeCobro(detalleObj.get(Colecciones.servicioDet.SECOBRO).getAsBoolean());
+//    	        detalle.setEmpresa(servicio.getEmpresa());
+//    	        detalle.setIdListaPeso(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_PESO).getAsString());
+//    	        detalle.setIdListaVol(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_VOLUMEN).getAsString());
+//    	        detalle.setIdListaValor(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_VALOR).getAsString());
+//    	        detalle.setPrecioPeso(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_PESO).getAsDouble());
+//    	        detalle.setPrecioVol(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_VOLUMEN).getAsDouble());
+//    	        detalle.setPrecioValor(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_VALOR).getAsDouble());
+//    	        detalle.setCantbultos(detalleObj.get(Colecciones.servicioDet.CANTIDAD_BULTOS).getAsInt());
+//    	        detalle.setMontoiva(detalleObj.get(Colecciones.servicioDet.MONTOIVA).getAsDouble());
+//    	        detalle.setPorcentajeiva(detalleObj.get(Colecciones.servicioDet.PORCENTAJEIVA).getAsDouble());
+//    	        detalle.setPreciomanual(detalleObj.get(Colecciones.servicioDet.MONTOMANUAL).getAsDouble());
+//    	        detalle.setEsFragil(detalleObj.get(Colecciones.servicioDet.ES_FRAGIL).getAsInt());
+//    	        detalle.setMontoCadete((detalleObj.get(Colecciones.servicioDet.MONTO_CADETERIA).getAsDouble()));
+//    	        detalle.setTipocadete((detalleObj.get(Colecciones.servicioDet.TIPO_CADETERIA).getAsString()));
+//    	        detalle.setPrecioFormula(detalleObj.get(Colecciones.servicioDet.PRECIO_POR_FORMULA).getAsDouble());
+//    	        detalle.setIdListaFormula(detalleObj.get(Colecciones.servicioDet.ID_LISTA_POR_FORMULA).getAsString());
+//    	      
+//    	        detalle.setIdClienteRemite(detalleObj.get(Colecciones.servicioDet.ID_ORIGEN).getAsString());
+//    	        detalle.setNombreClienteRemite(detalleObj.get(Colecciones.servicioDet.ORIGEN).getAsString());
+//    	        detalle.setIdGrupo(detalleObj.get(Colecciones.servicioDet.ID_GRUPO).getAsString());
+//    	        detalle.setPrincipalengrupo(detalleObj.get(Colecciones.servicioDet.ES_PRINCIPAL).getAsBoolean());
+//    	        detalle.setMontoembalaje(detalleObj.get(Colecciones.servicioDet.MONTOEMBALAJE).getAsDouble());
+//    	        detalle.setNroComprobante(detalleObj.get(Colecciones.servicioDet.NRO_COMPROBANTE).getAsString());
+//    	        
+//    	         
+//    	        detalle = (ServicioDet) sDetDAO.AgregarDatos(detalle, usuarioLogin);
+//    	        log.debug("se modifico un detalle del envio: " + detalle.toString());
+//    	        
+//    	       
+//    	        for (JsonElement detalleElementBultos : bultos) {
+//    	        	JsonObject detalleBultos = detalleElementBultos.getAsJsonObject();
+//    	            Bulto bultoAGuardar = new Bulto();
+//    	            bD=new BultoDAO(cnn);
+//    	            bultoAGuardar.setIdempresa(usuarioLogin.getEmpresa().getIdEmpresa());
+//    	            bultoAGuardar.setIdservdet(detalle.getIdServDet());
+//    	            bultoAGuardar.setIdservicio(servicio.getIdServicio());
+//    	            bultoAGuardar.setIdubicacion(usuarioLogin.getUbicacion().getIdUbicacion());
+//    	         	bultoAGuardar.setIdbultos(detalleBultos.get(Colecciones.bultos.ID).getAsString());
+//    	        	bultoAGuardar.setEstadodespacho("P");
+//    	            bultoAGuardar.setIdordencarga("");
+//    	            bultoAGuardar.setIdordencargadet("");
+//    	            bultoAGuardar.setNrocomprobante("");
+//    	        	bD.AgregarDatos(bultoAGuardar, usuarioLogin);
+//
+//	        }
+//	        	}	
+//	        	      // Cerrar transacción
+//	        	    cnn.commit();
+//	        	    log.debug("Transacción de modificacion del servicio completada con éxito");	
+//			    } catch(SQLException e) { 
+//			    	log.error("Error al modificar el servicio " + e.getMessage() + " " + e.getCause());
+//				    try {
+//						cnn.rollback();
+//					} catch (SQLException e1) {
+//						log.error("Error al hacer rollback de una transaccion" );
+//						
+//					}
+//			        
+//			    } catch (IOException e) {
+//			        log.error("Error al intentar generar la modificacion del servicio: " + e.getMessage() + " " + e.getCause());
+//			        try {
+//						cnn.rollback();
+//					} catch (SQLException e1) {
+//						log.error("Error al hacer rollback de una transaccion" );
+//						
+//					}
+//			    }finally {
+//			    	Conex.close(cnn);
+//			    }
+//	        	 
+//	        	  			
+//				
+//		
 	        
 	        
 	//ERROR ServicioServicio:409 - Error al generar el servicio You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(  SET idservicio = '35ca200f-bd83-4d2e-a42a-8a346776b942' , lineadetalle = '1' ' at line 1 null
@@ -1444,8 +1618,39 @@ public static List<Bulto> TraerBultos(String idServicio, Usuario usuarioLogin) t
 }
 
 
+public static class auxIdServDet {
+    private String idServDet;
+    private boolean existeEnBase;
+    
+    public auxIdServDet() {}
+    
+    public auxIdServDet(String idServDet, boolean existeEnBase) {
+        this.idServDet = idServDet;
+        this.existeEnBase = existeEnBase;
+    }
 
+	public String getIdServDet() {
+		return idServDet;
+	}
+
+	public void setIdServDet(String idServDet) {
+		this.idServDet = idServDet;
+	}
+
+	public boolean isExisteEnBase() {
+		return existeEnBase;
+	}
+
+	public void setExisteEnBase(boolean existeEnBase) {
+		this.existeEnBase = existeEnBase;
+	}
+
+    
+   
+}
 
 
 }
+
+
 	
