@@ -455,7 +455,7 @@ public class ServicioServicio implements Serializable {
 	        	
 		    // Comparamos objetos y si son distintos modificamos con clase de pantalla. (hacerlo)
     	        if(!detalleAnterior.equals(detalle)) {
-    	        	if(detalleAnterior.equals(null)) {
+    	        	if(detalleAnterior.getIdServDet()==null) {
     	        		sDetDAO.AgregarDatos(detalle, usuarioLogin);
     	        	}else {
     	        		detalle.setIdServDet(idServDeJson);

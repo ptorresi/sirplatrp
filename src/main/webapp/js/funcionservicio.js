@@ -255,7 +255,6 @@ function BuscarClienteServicio(btn) {
 //FUNCION QUE ASIGNA LOS DATOS DE CLIENTE AL CAMBIAR EL ORIGIEN
 //Y EL DESTINO.
 function cargarDataClientes(obj,data){
-	if (tipoABM != "M") {
 		obj.idCliente = data['idCliente'];
 		obj.nombre = data['nombre'];
 		obj.telefono = data['telefono'];
@@ -277,13 +276,12 @@ function cargarDataClientes(obj,data){
 		obj.barrio = data['barrio'];
 		obj.codUbicacion = data["codUbicacion"]
 
-}
+
 }
 //Funcion que recibe la llamada del datatable. El paramaetro data es todo 
 //el registro del datatable
 function seleccionCliente(data) {
 	
-	console.log(data)
 	let tipoBusqueda = document.getElementById('tipoBusqueda').value;
 
 
