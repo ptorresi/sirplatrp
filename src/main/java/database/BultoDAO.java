@@ -637,7 +637,7 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 
 	        registrosAfectados = ps.executeUpdate();
 
-	        retorno = registrosAfectados > 0;
+	        retorno = (registrosAfectados > 0? true : false);
 
 	    } catch (SQLException e) {
 	        log.error("Error al borrar bultos por ID de servicio: " + e.getMessage());

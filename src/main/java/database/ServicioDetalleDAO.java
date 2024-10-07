@@ -682,7 +682,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		 PreparedStatement ps = null;
 		 ResultSet rs = null;
 		 List<ServicioServicio.auxIdServDet> detAux = new ArrayList<ServicioServicio.auxIdServDet>();
-		 auxIdServDet auxIdServDet = new ServicioServicio.auxIdServDet();
+		 ServicioServicio.auxIdServDet auxIdServDet = null;
 		 
 		 try {
 		        cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
@@ -692,6 +692,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		        log.info("Datos del ResultSet:");
 
 		        while (rs.next()) {
+		        	auxIdServDet = new ServicioServicio.auxIdServDet();
 		        	auxIdServDet.setIdServDet(rs.getString(1));
 		        	auxIdServDet.setExisteEnBase(false);
 		        	

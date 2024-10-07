@@ -629,7 +629,7 @@ public class ServicioDet implements Serializable {
 				&& Objects.equals(idListaPeso, other.idListaPeso) && Objects.equals(idListaPrecio, other.idListaPrecio)
 				&& Objects.equals(idListaValor, other.idListaValor) && Objects.equals(idListaVol, other.idListaVol)
 				&& Objects.equals(idServDet, other.idServDet) && Objects.equals(idServicio, other.idServicio)
-				&& Objects.equals(largo, other.largo) && Objects.equals(lineaDetalle, other.lineaDetalle)
+				&& Objects.equals(largo, other.largo) 
 				&& Objects.equals(montoCadete, other.montoCadete)
 				&& Objects.equals(montoDescuento, other.montoDescuento)
 				&& Objects.equals(montoSeguro, other.montoSeguro) && Objects.equals(montoTotal, other.montoTotal)

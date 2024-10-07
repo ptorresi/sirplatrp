@@ -1345,7 +1345,9 @@ function verificarBultosPorIdServDet(memorias) {
 	         idservdet: servicioDetalle.idServDet,
 	         idempresa: document.getElementById("mnuidEmpresa").value,
 	         idubicacion: document.getElementById("idUbicacion").value,
-	         estadodespacho: "P"
+	         estadodespacho: "P",
+	         idordencarga: "",
+	         idordencargadet:""
 	       };
 	       bultos.push(nuevoBulto);  
 	     }
@@ -1367,7 +1369,9 @@ function verificarBultosPorIdServDet(memorias) {
           idservdet: servicioDetalle.idServDet,
           idempresa: document.getElementById("mnuidEmpresa").value,
           idubicacion: document.getElementById("idUbicacion").value,
-          estadodespacho: "P"
+          estadodespacho: "P",
+	      idordencarga: "",
+	      idordencargadet:""
         };
         bultos.push(nuevoBulto);  
       }
