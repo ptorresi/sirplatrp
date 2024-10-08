@@ -180,7 +180,7 @@
                         var idServicio = row.idServicio; // Obtener el valor del ID del servicio de la fila
                         var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=EDITARSERVICIODESPACHANDOSE&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
                         return "<button type='button' class='btn btn-light' data-bs-placement='top' title='Editar' onclick=\"location.href='" + editarHref + "'\"><i class='fa-solid fa-pen-to-square'></i></button>"
-                             + "<button type='button' class='btn btn-light' data-bs-toggle='modal' data-bs-target='#detalleModalDes' data-id='" + idServicio + "' title='Detalle'><i class='fa-solid fa-list-ol'></i></button>";
+                             + "<button type='button' class='btn btn-light' data-bs-toggle='modal' data-bs-target='#detalleModal' data-id='" + idServicio + "' title='Detalle'><i class='fa-solid fa-list-ol'></i></button>";
                     }
                 }
             ],
@@ -188,13 +188,13 @@
 
         });
 
-        $('#detalleModalDes').on('show.bs.modal', function(event) {
+        $('#detalleModal').on('show.bs.modal', function(event) {
             var button = $(event.relatedTarget);
             var idServicio = button.data('id'); 
             var modal = $(this); 
 
             $.ajax({
-                url: "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=VERSERVICIOR&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio,
+                url: "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=VERSERVICIOD&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio,
                 success: function(response) {
                     modal.find('#detalleContenido').html(response); 
                 },
@@ -297,7 +297,7 @@
 		        		    var idServicio = row.idServicio; // Obtener el valor del ID del servicio de la fila
 		        		    var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=EDITARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
 		        		    var borrarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=BORRARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
-		        	        return "<button type='button' class='btn btn-light' data-bs-toggle='modal' data-bs-target='#detalleModalR' data-id='" + idServicio + "' title='Detalle'><i class='fa-solid fa-list-ol'></i></button>";
+		        	        return "<button type='button' class='btn btn-light' data-bs-toggle='modal' data-bs-target='#detalleModal' data-id='" + idServicio + "' title='Detalle'><i class='fa-solid fa-list-ol'></i></button>";
 		        		  }
 		        		}
 
@@ -306,7 +306,7 @@
 
 		    } )
 		    
-		    $('#detalleModalR').on('show.bs.modal', function(event) {
+		    $('#detalleModal').on('show.bs.modal', function(event) {
 			    var button = $(event.relatedTarget); // Botón que activó el modal
 			    var idServicio = button.data('id'); // ID del servicio del botón
 			    var modal = $(this); // El propio modal
@@ -345,7 +345,21 @@
     </div>
 </div>
 
-
+<div class="modal fade" id="detalleModalD" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Detalles del Servicio</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="detalleContenido">
+                    <!-- Aquí se cargarán los detalles del servicio mediante AJAX -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <div class="modal fade" id="detalleModalR" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">

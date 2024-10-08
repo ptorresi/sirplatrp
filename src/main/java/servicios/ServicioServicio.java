@@ -892,58 +892,57 @@ public static boolean cambiarEstadoRecepcion(String idServicioDet,Connection cnn
 	return retorno;
 	
 }
+public static void editarServicioC(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String parametro) throws IOException {
+    String idServicio = req.getParameter("id");  // Obtenemos el id del servicio desde la solicitud
+    BeanServicio ser = new BeanServicio();
+    List<Bulto> bulto = new ArrayList<>();
+    BultoDAO bD = null;
+    Cliente origen = new Cliente();
+    Cliente destino = new Cliente();
+    ClienteDAO cD = null;
+    ServicioDetalleDAO sdD = null;
+    ServicioDAO lD = null;
+    Connection cnn_Servicios = null;
 
-public static void editarServicioC(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws IOException {
-	String idServicio = req.getParameter("id");
-	BeanServicio ser = new BeanServicio();
-	//Servicio ser = new Servicio();
-	List<ServicioDet>servicioDetalles = new ArrayList<ServicioDet>();
-	Cliente origen = new Cliente();
-	Cliente destino = new Cliente();
-	ClienteDAO cD = null;
-	ServicioDetalleDAO sdD = null;
-	ServicioDAO lD = null;
-	Connection cnn_Servicios = null;
-	
-	try {
-		cnn_Servicios = Conex.getConnection(false);
-		sdD = new ServicioDetalleDAO(cnn_Servicios);
-		lD = new ServicioDAO(cnn_Servicios);
-		cD = new ClienteDAO(cnn_Servicios);
-	} catch (SQLException e) {
-		log.error("Error al abrir conexion de la clase de servicios." + e.getMessage() + " - " + e.getCause());
-		sdD = new ServicioDetalleDAO();
-		lD = new ServicioDAO();
-		cD = new ClienteDAO();
-	}
+    try {
+        // Inicializamos la conexión y los DAO
+        cnn_Servicios = Conex.getConnection(false);
+        sdD = new ServicioDetalleDAO(cnn_Servicios);
+        lD = new ServicioDAO(cnn_Servicios);
+        cD = new ClienteDAO(cnn_Servicios);
+        bD = new BultoDAO(cnn_Servicios);
+    } catch (SQLException e) {
+        log.error("Error al abrir conexion de la clase de servicios: " + e.getMessage() + " - " + e.getCause());
+        sdD = new ServicioDetalleDAO();
+        lD = new ServicioDAO();
+        cD = new ClienteDAO();
+        bD = new BultoDAO();
+    }
 
-	
-	try {
-//	
-		ser.setIdServicio(idServicio);
-	
-		ser = (BeanServicio) lD.cargarClase(idServicio, usuarioLogin);
-		
-		origen.setIdCliente(ser.getIdclienteremite());
-		
-		destino.setIdCliente(ser.getIdclientedestino());
-		
-		origen=(Cliente) cD.CargarClase(origen, usuarioLogin);
-		destino=(Cliente) cD.CargarClase(destino, usuarioLogin);
-		
-		servicioDetalles = sdD.ListarPorServicio(ser, usuarioLogin);
-		
-		mostrarServicioEnEditC(req, resp, usuarioLogin, ser, servicioDetalles,origen,destino);	
-		
-	} catch (SQLException e) {
-		log.error("Error al intentar mostrar el servicio en edicion: " + e.getMessage() + " " + e.getCause());
-		
-	} finally{
-		Conex.close(cnn_Servicios);
-	}
-			
+    try {
+        // Cargamos el servicio
+        ser = (BeanServicio) lD.cargarClase(idServicio, usuarioLogin);
+
+        // Cargamos los datos del cliente remitente y destinatario
+        origen.setIdCliente(ser.getIdclienteremite());
+        destino.setIdCliente(ser.getIdclientedestino());
+
+        origen = (Cliente) cD.CargarClase(origen, usuarioLogin);  // Cargamos el cliente remitente
+        destino = (Cliente) cD.CargarClase(destino, usuarioLogin);  // Cargamos el cliente destinatario
+
+        // Cargamos los bultos relacionados al servicio con estado "C"
+        bulto = bD.CargarBultosPorIdServicioCabecera(ser.getIdServicio(), usuarioLogin, parametro);
+
+        mostrarServicioConBultos(req, resp, usuarioLogin, ser, bulto,origen,destino);	
+        
+        log.debug(bulto);
+        } catch (SQLException e) {
+        log.error("Error al intentar mostrar el servicio en edición: " + e.getMessage() + " " + e.getCause());
+    } finally {
+        // Cerramos la conexión
+        Conex.close(cnn_Servicios);
+    }
 }
-
 
 private static void mostrarServicioEnEditR(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
 		BeanServicio ser, List<ServicioDet> servicioDetalles, Cliente origen, Cliente destino) {
@@ -966,7 +965,7 @@ private static void mostrarServicioEnEditR(HttpServletRequest req, HttpServletRe
 	req.setAttribute("idUbicacionDestino", destino.getUsuario().getUbicacion().getIdUbicacion());
 	
 	try {
-		req.getRequestDispatcher("verserviceR.jsp").forward(req, resp);
+		req.getRequestDispatcher("verservice.jsp").forward(req, resp);
 	} catch (ServletException | IOException e) {
 		log.error("Error al intentar mostrar la lista de servicio " 
 				+ e.getMessage() + " " + e.getCause());
@@ -975,6 +974,30 @@ private static void mostrarServicioEnEditR(HttpServletRequest req, HttpServletRe
 	
 	
 }
+
+
+private static void mostrarServicioConBultos(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin,
+		BeanServicio ser, List<Bulto> bultos, Cliente origen, Cliente destino) {
+	
+	req.setAttribute("servicioCabecera", ser);
+	
+	String jsonListaDetalle = Tools.JsonCadena(bultos);
+	
+	jsonListaDetalle = jsonListaDetalle.replace("\"", "'");
+	
+	req.setAttribute("listaServDet", bultos);
+	req.setAttribute("attribDestino", destino);
+	
+	try {
+		req.getRequestDispatcher("verserviceR.jsp").forward(req, resp);
+	} catch (ServletException | IOException e) {
+		log.error("Error al intentar mostrar la lista de servicio " 
+				+ e.getMessage() + " " + e.getCause());
+	}
+	
+}
+
+
 
 
 

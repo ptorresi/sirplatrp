@@ -23,7 +23,6 @@
 
 <jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>
 <jsp:useBean id="servicioCabecera" class="entities.beans.BeanServicio" scope="request"></jsp:useBean>
-<jsp:useBean id="attribOrigen" class="entities.Cliente" scope="request"></jsp:useBean>
 <jsp:useBean id="attribDestino" class="entities.Cliente" scope="request"></jsp:useBean>
 
 
@@ -53,10 +52,7 @@
 
 </head>
 
-<body>
-
-		<input hidden="true" id="tipoAbm" value="${requestScope.tipoABM}" />
-		
+<body>		
 		<div class="container">
 			<input hidden="true" name="idUser" id="idUser"
 				value=<jsp:getProperty name="usuariologin" property="idUsuario"></jsp:getProperty>>
@@ -71,15 +67,11 @@
 			<input hidden="true" name="listaCabeceraSer" id="listaCabeceraSer" value ="${requestScope.servicioCabecera}"/>
 			
 			
-			<p>Realizado!</p>			
 			<div>
 				<div>
-				
+
 					<div>
-					
-					
-					
-					<br> <label class="form-check-label" for="chkSeFracciona">Se
+					 <label class="form-check-label" for="chkSeFracciona">Se
 						Fracciona?</label> <input class="form-check-input"
 						type="checkbox" id="chkSeFracciona" name="chkSeFracciona"
 						value="true" disabled
@@ -87,12 +79,12 @@
 					
 				</div>
 				</div>
-				<div class="d-grid" style="justify-content: center;">
+				<br>
+				<div  style="justify-content: center;">
 					<div class="">
 						<div>
 							<strong> Destino: </strong>
 							<p id="nsDestino" class="destinoParrafo">
-								
 		<input hidden="true" id="idmodDes" value=<jsp:getProperty name="attribDestino" property="idCliente"></jsp:getProperty>>								
 		<input hidden="true" id="nombremodDes" value=<jsp:getProperty name="attribDestino" property="nombre"></jsp:getProperty>>
 		<input hidden="true" id="apellidomodDes" value=<jsp:getProperty name="attribDestino" property="apellido"></jsp:getProperty>>
@@ -106,9 +98,6 @@
 		<input hidden="true" id="docmodDes" value=<jsp:getProperty name="attribDestino" property="documento"></jsp:getProperty>>
 	    <input hidden="true" id="paismodDes" value=<jsp:getProperty name="attribDestino" property="pais"></jsp:getProperty>>
 		<input hidden="true" id="emailmodDes" value=<jsp:getProperty name="attribDestino" property="email"></jsp:getProperty>>							
-		<input hidden="true" id="idUbicacionDestino" name="idUbicacionDestino" value="${requestScope.idUbicacionDestino}"/>
-		
-								
 								<jsp:getProperty name="attribDestino" property="nombre"></jsp:getProperty>
 								<jsp:getProperty name="attribDestino" property="apellido"></jsp:getProperty>
 								<jsp:getProperty name="attribDestino" property="calle"></jsp:getProperty>
@@ -119,8 +108,6 @@
 								<jsp:getProperty name="attribDestino" property="localidad"></jsp:getProperty>
 								-
 								<jsp:getProperty name="attribDestino" property="provincia"></jsp:getProperty>
-
-
 								Telefono:
 								<jsp:getProperty name="attribDestino" property="telefono"></jsp:getProperty>
 								DNI
@@ -128,67 +115,17 @@
 								
 							</p>
 						</div>
-						<div>
-							<strong> Origen: </strong>
-							<p id="nsOrigen" class="origenParrafo">
-								
-		<input hidden="true" id="idmodOr" value=<jsp:getProperty name="attribOrigen" property="idCliente"></jsp:getProperty>>								
-		<input hidden="true" id="nombremodOr" value=<jsp:getProperty name="attribOrigen" property="nombre"></jsp:getProperty>>
-		<input hidden="true" id="apellidomodOr" value=<jsp:getProperty name="attribOrigen" property="apellido"></jsp:getProperty>>
-		<input hidden="true" id="callemodOr" value=<jsp:getProperty name="attribOrigen" property="calle"></jsp:getProperty>>
-		<input hidden="true" id="numeromodOr" value=<jsp:getProperty name="attribOrigen" property="numero"></jsp:getProperty>>
-		<input hidden="true" id="pisomodOr" value=<jsp:getProperty name="attribOrigen" property="piso"></jsp:getProperty>>
-		<input hidden="true" id="dtomodOr" value=<jsp:getProperty name="attribOrigen" property="dto"></jsp:getProperty>>
-		<input hidden="true" id="locmodOr" value=<jsp:getProperty name="attribOrigen" property="localidad"></jsp:getProperty>>
-		<input hidden="true" id="provmodOr" value=<jsp:getProperty name="attribOrigen" property="provincia"></jsp:getProperty>>
-		<input hidden="true" id="paismodOr" value=<jsp:getProperty name="attribOrigen" property="pais"></jsp:getProperty>>
-		<input hidden="true" id="emailmodOr" value=<jsp:getProperty name="attribOrigen" property="email"></jsp:getProperty>>
-		<input hidden="true" id="telefmodOr" value=<jsp:getProperty name="attribOrigen" property="telefono"></jsp:getProperty>>
-		<input hidden="true" id="docmodOr" value=<jsp:getProperty name="attribOrigen" property="documento"></jsp:getProperty>>
-		<input hidden="true" id="idUbicacionOrigen" name="idUbicacionOrigen" value="${requestScope.idUbicacionOrigen}"/>
-								
-								<jsp:getProperty name="attribOrigen" property="nombre"></jsp:getProperty>
-								<jsp:getProperty name="attribOrigen" property="apellido"></jsp:getProperty>
-								<jsp:getProperty name="attribOrigen" property="calle"></jsp:getProperty>
-								<jsp:getProperty name="attribOrigen" property="numero"></jsp:getProperty>
-								<jsp:getProperty name="attribOrigen" property="piso"></jsp:getProperty>
-								<jsp:getProperty name="attribOrigen" property="dto"></jsp:getProperty>
-								-
-								<jsp:getProperty name="attribOrigen" property="localidad"></jsp:getProperty>
-								-
-								<jsp:getProperty name="attribOrigen" property="provincia"></jsp:getProperty>
-
-
-								Telefono:
-								<jsp:getProperty name="attribOrigen" property="telefono"></jsp:getProperty>
-								DNI
-								<jsp:getProperty name="attribOrigen" property="documento"></jsp:getProperty>
-								
-							</p>
-						</div>
 					</div>
 				</div>
-
-
-				
 				<br>
 			</div>
-			<!-- 					otro datatable que contenga la opcion de agregar detalle del servicio -->
-
-			<!-- 					dsp me faltaria boton de detalle servicio q es como en la maqueta -->
-
-
 			<div class="row">
-
 				<table id="DetalleService">
 					<thead>
 						<tr>
 							<th data-priority="1">#</th>
 							<th hidden=true>idServicio</th>
-							<th data-priority="1">Cantidad</th>
-							<th data-priority="1">Bultos</th>
-							<th data-priority="1">Descripcion</th>
-					
+							<th data-priority="1">Nro Bulto</th>
 						</tr>
 					</thead>
 					<tbody id="tbodyDetalle">
@@ -197,58 +134,13 @@
 						     <c:forEach var="servDet" items="${listaServDet}" varStatus="orderServDet">
 							        <tr>
 							          <td data-priority="1">${orderServDet.count}</td>
-							          <td hidden="true" id="idServicioDet_${orderServDet.count}">${servDet.idServDet}</td>
-							          <td>${servDet.cantidad}</td>
-							          <td>${servDet.cantbultos}</td>
-							          <td>${servDet.descripcionenvio}</td>
-							          
+							          <td>${servDet.idbultos}</td>
 							        </tr>
 							      </c:forEach>
-
 					</tbody>
 				</table>
-
-
-
 			</div>
-	
-
-
-
-
 	</div>	
-	
-					
-							
-						
-	
-		
-		
-
-		<!-- Vinculo de jquery DAtatables -->
-		<!-- Vinculo de responsive Datatables -->
-		
-		
-<!-- // 		function mandarJsonDesdeMiJsp() { -->
-<%-- //             var jsonData = ${new Gson().toJson(listaServDet)}; --%>
-<!-- //             console.log(jsonData); -->
-<!-- //             // Puedes acceder a los datos en 'jsonData' desde JavaScript -->
-<!-- //             // Por ejemplo: -->
-<!-- //             for (var i = 0; i < jsonData.length; i++) { -->
-<!-- //                 var cantidad = jsonData[i].cantidad; -->
-<!-- //                 var cantbultos = jsonData[i].cantbultos; -->
-<!-- //                 // Y así sucesivamente... -->
-<!-- //             } -->
-<!-- //         } -->
-
-       
-
-	
-		
-	
-
 </body>
-
-		
 
 </html>

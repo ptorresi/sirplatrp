@@ -587,7 +587,40 @@ public class BultoDAO extends FuncionesConex implements Serializable {
         return listaBultos;
     }
 
-	
+
+	public List<Bulto> CargarBultosPorIdServicioCabecera(String idServicio, Usuario usuario, String parametro) throws SQLException {
+        List<Bulto> listaBultos = new ArrayList<>();
+        Connection cnn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+
+        try {
+            // Obtenemos la conexión
+            cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
+
+            ps = cnn.prepareStatement(SQL_BASE + " WHERE " + Colecciones.bultos.ID_SERVICIO + " = ? " +
+                    "AND " + Colecciones.bultos.ESTADO + " = ?");
+            ps.setString(1, idServicio);
+            ps.setString(2, parametro);
+            
+            rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Bulto bulto = new Bulto();
+                CargarDatos(bulto, rs, usuario);
+                listaBultos.add(bulto);
+            }
+
+        } finally {
+            // Cerramos los recursos
+            if (rs != null) Conex.close(rs);
+            if (ps != null) Conex.close(ps);
+            if (cnn != null && connTrans == null) Conex.close(cnn); 
+        }
+
+        return listaBultos;
+    }
+
 	public boolean BorrarBultosPorIdServDet(String idServDet, Usuario usuario) throws SQLException {
         Connection cnn = null;
         PreparedStatement ps = null;
