@@ -39,6 +39,7 @@ import database.ServicioDetalleDAO;
 import database.UbicacionDAO;
 import database.UsuarioDAO;
 import entities.*;
+import entities.beans.BeanBultosServicio;
 import entities.beans.BeanServicio;
 import entities.beans.BeanServicioListaPendiente;
 import tools.Tools;
@@ -895,7 +896,7 @@ public static boolean cambiarEstadoRecepcion(String idServicioDet,Connection cnn
 public static void editarServicioC(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String parametro) throws IOException {
     String idServicio = req.getParameter("id");  // Obtenemos el id del servicio desde la solicitud
     BeanServicio ser = new BeanServicio();
-    List<Bulto> bulto = new ArrayList<>();
+    List<BeanBultosServicio> bulto = new ArrayList<BeanBultosServicio>();
     BultoDAO bD = null;
     Cliente origen = new Cliente();
     Cliente destino = new Cliente();
@@ -932,8 +933,9 @@ public static void editarServicioC(HttpServletRequest req, HttpServletResponse r
 
         // Cargamos los bultos relacionados al servicio con estado "C"
         bulto = bD.CargarBultosPorIdServicioCabecera(ser.getIdServicio(), usuarioLogin, parametro);
-
-        mostrarServicioConBultos(req, resp, usuarioLogin, ser, bulto,origen,destino);	
+        
+        log.debug(bulto);
+    //    mostrarServicioConBultos(req, resp, usuarioLogin, ser, bulto,origen,destino);	
         
         log.debug(bulto);
         } catch (SQLException e) {

@@ -19,6 +19,7 @@ import entities.Usuario;
 import entities.beans.BeanBultosDespacho;
 import entities.beans.BeanBultosEstado;
 import entities.beans.BeanBultosRecepcion;
+import entities.beans.BeanBultosServicio;
 import entities.beans.BeanConsultaBultos;
 import tools.Tools;
 
@@ -53,6 +54,14 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 		
 	
 	private static final String SQL_BASE = "SELECT * FROM " + Colecciones.bultos.NOMBRE_TABLA;
+	private static final String SQL_BASE_CONJOIN = "SELECT b.*, s.descripcionenvio, svc.nombreclienteremite, svc.apellidoclienteremite, svc.sefracciona " +
+		    "FROM " + Colecciones.bultos.NOMBRE_TABLA + " b " +
+		    "JOIN " + Colecciones.servicioDet.NOMBRE_TABLA + " s ON b." + Colecciones.bultos.ID_SERVDET + " = s." + Colecciones.servicioDet.ID + " " +
+		    "JOIN " + Colecciones.servicio.NOMBRE_TABLA + " svc ON b." + Colecciones.bultos.ID_SERVICIO + " = svc." + Colecciones.servicio.ID + " " +
+		    "WHERE b." + Colecciones.bultos.ID_SERVICIO + " = ? " +
+		    "AND b." + Colecciones.bultos.ESTADO + " = ?";
+
+
 	private static final String SQL_COUNT = "SELECT COUNT(" + Colecciones.bultos.ID + ") as cantidad FROM " + Colecciones.bultos.NOMBRE_TABLA;
 	
 	private static final String SQL_INSERT = "INSERT INTO " + Colecciones.bultos.NOMBRE_TABLA + " ( " 
@@ -587,39 +596,44 @@ public class BultoDAO extends FuncionesConex implements Serializable {
         return listaBultos;
     }
 
+	public List<BeanBultosServicio> CargarBultosPorIdServicioCabecera(String idServicio, Usuario usuario, String parametro) throws SQLException {
+	    List<BeanBultosServicio> listaBultos = new ArrayList<BeanBultosServicio>();
+	    Connection cnn = null;
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
 
-	public List<Bulto> CargarBultosPorIdServicioCabecera(String idServicio, Usuario usuario, String parametro) throws SQLException {
-        List<Bulto> listaBultos = new ArrayList<>();
-        Connection cnn = null;
-        PreparedStatement ps = null;
-        ResultSet rs = null;
+	    try {
+	        // Obtenemos la conexión
+	        cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
 
-        try {
-            // Obtenemos la conexión
-            cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
+	        // Consulta SQL
+	        ps = cnn.prepareStatement(SQL_BASE_CONJOIN);
+	        ps.setString(1, idServicio);
+	        ps.setString(2, parametro);
+	        
+	        rs = ps.executeQuery();
 
-            ps = cnn.prepareStatement(SQL_BASE + " WHERE " + Colecciones.bultos.ID_SERVICIO + " = ? " +
-                    "AND " + Colecciones.bultos.ESTADO + " = ?");
-            ps.setString(1, idServicio);
-            ps.setString(2, parametro);
-            
-            rs = ps.executeQuery();
+	        while (rs.next()) {
+	            // Inicializa el objeto BeanBultosServicio en cada iteración
+	            BeanBultosServicio bulto = new BeanBultosServicio();
+	            
+	            // Llena el objeto bulto con los datos del ResultSet
+	            CargarBultosServicio(bulto, rs, usuario);
+	            
+	            // Agrega el objeto bulto a la lista
+	            listaBultos.add(bulto);
+	        }
 
-            while (rs.next()) {
-                Bulto bulto = new Bulto();
-                CargarDatos(bulto, rs, usuario);
-                listaBultos.add(bulto);
-            }
+	    } finally {
+	        // Cerramos los recursos
+	        if (rs != null) Conex.close(rs);
+	        if (ps != null) Conex.close(ps);
+	        if (cnn != null && connTrans == null) Conex.close(cnn); 
+	    }
 
-        } finally {
-            // Cerramos los recursos
-            if (rs != null) Conex.close(rs);
-            if (ps != null) Conex.close(ps);
-            if (cnn != null && connTrans == null) Conex.close(cnn); 
-        }
+	    return listaBultos;
+	}
 
-        return listaBultos;
-    }
 
 	public boolean BorrarBultosPorIdServDet(String idServDet, Usuario usuario) throws SQLException {
         Connection cnn = null;
@@ -1233,6 +1247,18 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 		b.setIdubicacion(rs.getString(Colecciones.bultos.ID_UBICACION));
 		b.setNrocomprobante(rs.getString(Colecciones.bultos.NRO_COMPROBANTE));
 		b.setEstadodespacho(rs.getString(Colecciones.bultos.ESTADO));
+		
+	}
+	
+	private void CargarBultosServicio(BeanBultosServicio b, ResultSet rs, Usuario usuario) throws SQLException {
+		b.setIdBulto(rs.getString(Colecciones.bultos.ID)); 
+		b.setIdServicio(rs.getString(Colecciones.bultos.ID_SERVICIO)); 
+		b.setIdServicioDet(rs.getString(Colecciones.bultos.ID_SERVDET)); 
+		b.setDescripcion(rs.getString(Colecciones.servicioDet.DESCRIPCIONENVIO));
+		b.setNombreClienteDestino(rs.getString(Colecciones.servicio.NOMBRECLIENTEDESTINO));
+		b.setApellidoClienteDestino(rs.getString(Colecciones.servicio.APELLIDOCLIENTEDESTINO));
+		b.setDomicilioClienteDestino(rs.getString(Colecciones.servicio.DOMICILIOCLIENTEDESTINO));
+		b.setSeFracciona(rs.getInt(Colecciones.servicio.SEFRACCIONA));
 		
 	}
 
