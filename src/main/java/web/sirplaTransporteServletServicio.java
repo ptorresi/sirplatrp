@@ -79,14 +79,14 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 				ServicioServicio.editarServicio(req, resp, usuarioLogin, "D");
 			}
 			if(accion.equals("VERSERVICIOC")) {
-				ServicioServicio.editarServicioC(req, resp, usuarioLogin, "C");
+				ServicioServicio.verBultosC(req, resp, usuarioLogin);
 			}
 			if(accion.equals("VERSERVICIOR")) {
-				ServicioServicio.editarServicioC(req, resp, usuarioLogin, "R");
+				ServicioServicio.verBultosR(req, resp, usuarioLogin);
 			}
 			
 			if(accion.equals("VERSERVICIOD")) {
-				ServicioServicio.editarServicioC(req, resp, usuarioLogin, "D");
+				ServicioServicio.verBultosD(req, resp, usuarioLogin);
 			}
 			
 			if(accion.equals("NUEVOSERVICIO")) {

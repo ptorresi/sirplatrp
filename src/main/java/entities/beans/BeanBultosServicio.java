@@ -17,9 +17,9 @@ public class BeanBultosServicio implements Serializable {
 	private String idBulto;
 	private String descripcion;
 	private Integer seFracciona;
-	private String nombreClienteDestino;
-	private String apellidoClienteDestino;
-	private String domicilioClienteDestino;
+	private String nombreclientedestino;
+	private String apellidoclientedestino;
+	private String domicilioclientedestino;
 	private String idServicio;
 	private String idServicioDet;
 
@@ -49,28 +49,28 @@ public class BeanBultosServicio implements Serializable {
 		this.seFracciona = seFracciona;
 	}
 
-	public String getNombreClienteDestino() {
-		return nombreClienteDestino;
+	public String getNombreclienteDestino() {
+		return nombreclientedestino;
 	}
 
-	public void setNombreClienteDestino(String nombreClienteDestino) {
-		this.nombreClienteDestino = nombreClienteDestino;
+	public void setNombreClienteDestino(String nombreclienteDestino) {
+		this.nombreclientedestino = nombreclienteDestino;
 	}
 
-	public String getApellidoClienteDestino() {
-		return apellidoClienteDestino;
+	public String geapellidoclientedestino() {
+		return apellidoclientedestino;
 	}
 
-	public void setApellidoClienteDestino(String apellidoClienteDestino) {
-		this.apellidoClienteDestino = apellidoClienteDestino;
+	public void setapellidoclientedestino(String apellidoclientedestino) {
+		this.apellidoclientedestino = apellidoclientedestino;
 	}
 
-	public String getDomicilioClienteDestino() {
-		return domicilioClienteDestino;
+	public String getdomicilioclientedestino() {
+		return domicilioclientedestino;
 	}
 
-	public void setDomicilioClienteDestino(String domicilioClienteDestino) {
-		this.domicilioClienteDestino = domicilioClienteDestino;
+	public void setDomicilioClienteDestino(String domicilioclientedestino) {
+		this.domicilioclientedestino = domicilioclientedestino;
 	}
 
 
@@ -91,6 +91,19 @@ public class BeanBultosServicio implements Serializable {
 	}
 
 
+	@Override
+	public String toString() {
+	    return "BeanBultosServicio{" +
+	            "idBulto='" + idBulto + '\'' +
+	            ", idServicio='" + idServicio + '\'' +
+	            ", idServicioDet='" + idServicioDet + '\'' +
+	            ", descripcion='" + descripcion + '\'' +
+	            ", seFracciona=" + seFracciona +
+	            ", nombreClienteDestino='" + nombreclientedestino + '\'' +
+	            ", apellidoClienteDestino='" + apellidoclientedestino + '\'' +
+	            ", domicilioClienteDestino='" + domicilioclientedestino + '\'' +
+	            '}';
+	}
 
 	
 	

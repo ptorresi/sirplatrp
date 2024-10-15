@@ -1,6 +1,5 @@
 
 
-
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
 
 	pageEncoding="ISO-8859-1"%>
@@ -85,33 +84,7 @@
 						<div>
 							<strong> Destino: </strong>
 							<p id="nsDestino" class="destinoParrafo">
-		<input hidden="true" id="idmodDes" value=<jsp:getProperty name="attribDestino" property="idCliente"></jsp:getProperty>>								
-		<input hidden="true" id="nombremodDes" value=<jsp:getProperty name="attribDestino" property="nombre"></jsp:getProperty>>
-		<input hidden="true" id="apellidomodDes" value=<jsp:getProperty name="attribDestino" property="apellido"></jsp:getProperty>>
-		<input hidden="true" id="callemodDes" value=<jsp:getProperty name="attribDestino" property="calle"></jsp:getProperty>>
-		<input hidden="true" id="numeromodDes" value=<jsp:getProperty name="attribDestino" property="numero"></jsp:getProperty>>
-		<input hidden="true" id="pisomodDes" value=<jsp:getProperty name="attribDestino" property="piso"></jsp:getProperty>>
-		<input hidden="true" id="dtomodDes" value=<jsp:getProperty name="attribDestino" property="dto"></jsp:getProperty>>
-		<input hidden="true" id="locmodDes" value=<jsp:getProperty name="attribDestino" property="localidad"></jsp:getProperty>>
-		<input hidden="true" id="provmodDes" value=<jsp:getProperty name="attribDestino" property="provincia"></jsp:getProperty>>
-		<input hidden="true" id="telefmodDes" value=<jsp:getProperty name="attribDestino" property="telefono"></jsp:getProperty>>
-		<input hidden="true" id="docmodDes" value=<jsp:getProperty name="attribDestino" property="documento"></jsp:getProperty>>
-	    <input hidden="true" id="paismodDes" value=<jsp:getProperty name="attribDestino" property="pais"></jsp:getProperty>>
-		<input hidden="true" id="emailmodDes" value=<jsp:getProperty name="attribDestino" property="email"></jsp:getProperty>>							
-								<jsp:getProperty name="attribDestino" property="nombre"></jsp:getProperty>
-								<jsp:getProperty name="attribDestino" property="apellido"></jsp:getProperty>
-								<jsp:getProperty name="attribDestino" property="calle"></jsp:getProperty>
-								<jsp:getProperty name="attribDestino" property="numero"></jsp:getProperty>
-								<jsp:getProperty name="attribDestino" property="piso"></jsp:getProperty>
-								<jsp:getProperty name="attribDestino" property="dto"></jsp:getProperty>
-								-
-								<jsp:getProperty name="attribDestino" property="localidad"></jsp:getProperty>
-								-
-								<jsp:getProperty name="attribDestino" property="provincia"></jsp:getProperty>
-								Telefono:
-								<jsp:getProperty name="attribDestino" property="telefono"></jsp:getProperty>
-								DNI
-								<jsp:getProperty name="attribDestino" property="documento"></jsp:getProperty>
+
 								
 							</p>
 						</div>
@@ -131,16 +104,50 @@
 					<tbody id="tbodyDetalle">
 						<tr>
 						</tr>
-						     <c:forEach var="servDet" items="${listaServDet}" varStatus="orderServDet">
-							        <tr>
-							          <td data-priority="1">${orderServDet.count}</td>
-							          <td>${servDet.idbultos}</td>
-							        </tr>
-							      </c:forEach>
+						   
 					</tbody>
 				</table>
 			</div>
 	</div>	
 </body>
+    <script>
+    // Obtenemos el JSON desde el atributo de la request
+    var jsonData = '${jsonData}';
+    
+    // Parseamos el JSON
+    var jsonObj = JSON.parse(jsonData);
 
+    console.log(jsonObj); // Puedes ver el JSON en la consola
+
+    // Seleccionamos el tbody donde agregaremos las filas
+    var tbody = document.getElementById("tbodyDetalle");
+    tbody.innerHTML = '';
+
+    // Extraemos los valores de destino y seFracciona del primer objeto (puedes ajustarlo según sea necesario)
+  
+
+    // Recorremos el objeto JSON y creamos filas dinámicas para la tabla
+    jsonObj.forEach(function(item, index) {
+        // Creamos una fila
+        var row = document.createElement("tr");
+
+        // Columna # (contador)
+        var cellIndex = document.createElement("td");
+        cellIndex.textContent = index + 1;
+        row.appendChild(cellIndex);
+
+        // Columna Nro Bulto
+        var cellBulto = document.createElement("td");
+        cellBulto.textContent = item.idBulto;
+        row.appendChild(cellBulto);
+
+        // Columna Descripción
+        var cellDescripcion = document.createElement("td");
+        cellDescripcion.textContent = item.descripcion;
+        row.appendChild(cellDescripcion);
+
+        // Agregamos la fila al tbody
+        tbody.appendChild(row);
+    });
+</script>
 </html>
