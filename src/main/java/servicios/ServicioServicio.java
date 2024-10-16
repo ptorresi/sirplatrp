@@ -927,8 +927,8 @@ public static void verBultosD(HttpServletRequest req, HttpServletResponse resp, 
         resp.setCharacterEncoding("UTF-8");
         resp.getWriter().write(jsonListaDetall);
         
-        req.setAttribute("jsonData", jsonListaDetall);
-        req.getRequestDispatcher("verserviceR.jsp").forward(req, resp);
+        req.setAttribute("jsonDataD", jsonListaDetall);
+        req.getRequestDispatcher("verserviceD.jsp").forward(req, resp);
 
     //    mostrarServicioConBultos(req, resp, usuarioLogin, ser, bulto,origen,destino);	
         
@@ -976,7 +976,7 @@ public static void verBultosR(HttpServletRequest req, HttpServletResponse resp, 
         resp.setCharacterEncoding("UTF-8");
         resp.getWriter().write(jsonListaDetallee);
         
-        req.setAttribute("jsonData", jsonListaDetallee);
+        req.setAttribute("jsonDat", jsonListaDetallee);
         req.getRequestDispatcher("verserviceR.jsp").forward(req, resp);
 
     //    mostrarServicioConBultos(req, resp, usuarioLogin, ser, bulto,origen,destino);	

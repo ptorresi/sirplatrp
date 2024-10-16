@@ -100,6 +100,7 @@
 							<th data-priority="1">#</th>
 							<th hidden=true>idServicio</th>
 							<th data-priority="1">Nro Bulto</th>
+			     			<th data-priority="1">Descripcion</th>
 						</tr>
 					</thead>
 					<tbody id="tbodyDetalle">

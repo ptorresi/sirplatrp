@@ -93,7 +93,7 @@
 				<br>
 			</div>
 			<div class="row">
-				<table id="DetalleService">
+				<table id="DetalleServiceR">
 					<thead>
 						<tr>
 							<th data-priority="1">#</th>
@@ -101,7 +101,7 @@
 							<th data-priority="1">Nro Bulto</th>
 						</tr>
 					</thead>
-					<tbody id="tbodyDetalle">
+					<tbody id="tbodyDetalleR">
 						<tr>
 						</tr>
 						   
@@ -112,7 +112,7 @@
 </body>
     <script>
     // Obtenemos el JSON desde el atributo de la request
-    var jsonData = '${jsonData}';
+    var jsonData = '${jsonDat}';
     
     // Parseamos el JSON
     var jsonObj = JSON.parse(jsonData);
@@ -120,7 +120,7 @@
     console.log(jsonObj); // Puedes ver el JSON en la consola
 
     // Seleccionamos el tbody donde agregaremos las filas
-    var tbody = document.getElementById("tbodyDetalle");
+    var tbody = document.getElementById("tbodyDetalleR");
     tbody.innerHTML = '';
 
     // Extraemos los valores de destino y seFracciona del primer objeto (puedes ajustarlo según sea necesario)
