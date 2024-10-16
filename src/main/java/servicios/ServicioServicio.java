@@ -928,6 +928,11 @@ public static void verBultosD(HttpServletRequest req, HttpServletResponse resp, 
         resp.getWriter().write(jsonListaDetall);
         
         req.setAttribute("jsonDataD", jsonListaDetall);
+        req.setAttribute("seFracciona",ser.getSeFracciona());
+        req.setAttribute("nombreclientedestino", ser.getNombreclientedestino());
+        req.setAttribute("apellidoclientedestino", ser.getApellidoclientedestino());
+        req.setAttribute("domicilioclientedestino", ser.getDomicilioclientedestino());
+
         req.getRequestDispatcher("verserviceD.jsp").forward(req, resp);
 
     //    mostrarServicioConBultos(req, resp, usuarioLogin, ser, bulto,origen,destino);	
@@ -977,6 +982,11 @@ public static void verBultosR(HttpServletRequest req, HttpServletResponse resp, 
         resp.getWriter().write(jsonListaDetallee);
         
         req.setAttribute("jsonDat", jsonListaDetallee);
+        req.setAttribute("seFraccionaR",ser.getSeFracciona());
+        req.setAttribute("nombreclientedestinoR", ser.getNombreclientedestino());
+        req.setAttribute("apellidoclientedestinoR", ser.getApellidoclientedestino());
+        req.setAttribute("domicilioclientedestinoR", ser.getDomicilioclientedestino());
+
         req.getRequestDispatcher("verserviceR.jsp").forward(req, resp);
 
     //    mostrarServicioConBultos(req, resp, usuarioLogin, ser, bulto,origen,destino);	
@@ -1023,7 +1033,10 @@ public static void verBultosC(HttpServletRequest req, HttpServletResponse resp, 
         resp.setContentType("application/json");
         resp.setCharacterEncoding("UTF-8");
         resp.getWriter().write(jsonListaDetalle);
-        
+        req.setAttribute("seFraccionaD",ser.getSeFracciona());
+        req.setAttribute("nombreclientedestinoD", ser.getNombreclientedestino());
+        req.setAttribute("apellidoclientedestinoD", ser.getApellidoclientedestino());
+        req.setAttribute("domicilioclientedestinoD", ser.getDomicilioclientedestino());
         req.setAttribute("jsonData", jsonListaDetalle);
         req.getRequestDispatcher("verservice.jsp").forward(req, resp);
 

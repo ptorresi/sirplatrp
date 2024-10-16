@@ -70,11 +70,12 @@
 				<div>
 
 					<div>
-					 <label class="form-check-label" for="chkSeFracciona">Se
-						Fracciona?</label> <input class="form-check-input"
-						type="checkbox" id="chkSeFracciona" name="chkSeFracciona"
-						value="true" disabled
-						${requestScope.servicioCabecera != null && requestScope.servicioCabecera.seFracciona ? 'checked' : ''}>
+					 <label class="form-check-label" for="chkSeFracciona">Se Fracciona?</label>
+<input class="form-check-input"
+       type="checkbox" id="chkSeFracciona" name="chkSeFracciona"
+       value="true" disabled
+       ${seFraccionaR ? 'checked' : ''}>
+
 					
 				</div>
 				</div>
@@ -83,7 +84,7 @@
 					<div class="">
 						<div>
 							<strong> Destino: </strong>
-							<p id="nsDestino" class="destinoParrafo">
+							<p> ${nombreclientedestinoR} ${apellidoclientedestinoR} ${domicilioclientedestinoR}</p>
 
 								
 							</p>
@@ -99,6 +100,8 @@
 							<th data-priority="1">#</th>
 							<th hidden=true>idServicio</th>
 							<th data-priority="1">Nro Bulto</th>
+														<th data-priority="1">Descripcion</th>
+							
 						</tr>
 					</thead>
 					<tbody id="tbodyDetalleR">
