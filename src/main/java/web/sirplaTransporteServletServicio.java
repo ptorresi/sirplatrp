@@ -71,6 +71,12 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 				String idser = req.getParameter("id");
 				ServicioServicio.borrarServicio(req, resp, usuarioLogin, idser);	
 				}
+			
+			if(accion.equals("VERIFICARBULTOSANTESBORRAR")) {
+				String idser = req.getParameter("id");
+				ServicioServicio.verificarBultosAntesBorrarSer(req, resp, usuarioLogin, idser);	
+				}
+			
 			if(accion.equals("EDITARSERVICIO")) {
 				ServicioServicio.editarServicio(req, resp, usuarioLogin, "M");
 			}

@@ -205,23 +205,52 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				+ " ) AS EstadoBultos "
 				+ " WHERE ";
 		
-//	SELECT s.*, 
-//	  bultos_despacho.D, 
-//	  bultos_transito.F
-//	FROM servicio AS s
-//	LEFT JOIN (
-//	    SELECT idservicio, COUNT(idservicio) AS D
-//	    FROM bultos
-//	    WHERE estadodespacho = 'D'
-//	    GROUP BY idservicio
-//	) AS bultos_despacho ON s.idservicio = bultos_despacho.idservicio
-//	LEFT JOIN (
-//	    SELECT idservicio, COUNT(idservicio) AS F
-//	    FROM bultos
-//	    WHERE estadodespacho = 'C'
-//	    GROUP BY idservicio
-//	) AS bultos_transito ON s.idservicio = bultos_transito.idservicio;
+		private static final String SQL_VERIFICAR_BULTOS_ANTES_BORRAR = 
+			    "SELECT b.* " +
+			    "FROM " + Colecciones.bultos.NOMBRE_TABLA + " b " +
+			    "INNER JOIN " + Colecciones.servicio.NOMBRE_TABLA + " s ON b." + Colecciones.bultos.ID_SERVICIO + " = s." + Colecciones.servicio.ID + " " +
+			    "WHERE b." + Colecciones.bultos.ID_SERVICIO + " = ? ";
+	
 		
+
+		public List<?> ListarBultosAntesBorrar(Usuario usuario, String id) throws SQLException {
+			List<Bulto> listaServicio = new ArrayList<Bulto>();
+			Connection cnn = null;
+			PreparedStatement ps = null;
+			ResultSet rs = null;
+			Bulto bulto = null;
+//			
+			try {
+//				
+				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+//				
+				ps=cnn.prepareStatement(SQL_VERIFICAR_BULTOS_ANTES_BORRAR);
+				ps.setString(1, id);
+				rs=ps.executeQuery();
+				while(rs.next()) {
+					bulto=new Bulto();
+					CargarDatosBultosAntesBorrarServicio(bulto,rs,usuario);
+					listaServicio.add(bulto);
+				}
+			} catch(Exception e) {
+				log.error("Error al generar la lista de servicio - " + e.getMessage() 
+				+ e.getCause());
+				listaServicio = null ;
+//				
+			}finally{
+				Conex.close(rs);
+				Conex.close(ps);
+				if(connTrans == null) {
+					Conex.close(cnn);
+				}
+			}
+		
+//			
+//			log.debug("Se genero la lista de choferes " + listaChoferes);
+			
+			return listaServicio;
+			
+		}
 		
 		@Override
 		public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
@@ -711,6 +740,18 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			srv.setMontoSeguro(rs.getDouble(Colecciones.servicio.MONTO_SEGURO));
 			srv.setMontoTotal(rs.getDouble(Colecciones.servicio.MONTO_TOTAL));
 			srv.setFechaServicio(rs.getDate(Colecciones.servicio.FECHA_SERVICIO));
+		}
+		
+		private void CargarDatosBultosAntesBorrarServicio(Bulto b, ResultSet rs, Usuario usuario) throws SQLException {
+			b.setIdbultos(rs.getString(Colecciones.bultos.ID)); 
+			b.setIdservicio(rs.getString(Colecciones.bultos.ID_SERVICIO)); 
+			b.setIdservdet(rs.getString(Colecciones.bultos.ID_SERVDET)); 
+			b.setIdordencarga(rs.getString(Colecciones.bultos.ID_ORDEN_CARGA));
+			b.setIdordencargadet(rs.getString(Colecciones.bultos.ID_ORDEN_CARGA_DET));
+			b.setIdempresa(rs.getString(Colecciones.bultos.ID_EMPRESA));
+			b.setIdubicacion(rs.getString(Colecciones.bultos.ID_UBICACION));
+			b.setNrocomprobante(rs.getString(Colecciones.bultos.NRO_COMPROBANTE));
+			b.setEstadodespacho(rs.getString(Colecciones.bultos.ESTADO));		
 		}
 
 		private void CargarDatosBeanServicio(BeanServicio serv, ResultSet rs, Usuario usuario) throws SQLException {

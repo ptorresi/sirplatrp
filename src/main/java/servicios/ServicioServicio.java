@@ -1421,20 +1421,21 @@ public static void nuevoServicio(HttpServletRequest req, HttpServletResponse res
 public static void borrarServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin, String idser) {
     Servicio servicio = new Servicio();
     ServicioDAO servDao = new ServicioDAO();
-    BultoDAO bultoDao = new BultoDAO(); // Importa tu BultoDAO y crea una instancia
-    
+    BultoDAO bultoDao = new BultoDAO(); 
+    ServicioDetalleDAO ServicioDetalleDao = new ServicioDetalleDAO();
     Connection cnn = null;
     
     try {
-        // Obtén la conexión fuera del bloque try para usarla en finally
+       
         cnn = Conex.getConnection(true);
         servDao.setConnTrans(cnn);
-        bultoDao.setConnTrans(cnn); // Configura la conexión también en el BultoDAO
+        bultoDao.setConnTrans(cnn); 
+        ServicioDetalleDao.setConnTrans(cnn);
+        
         servicio.setIdServicio(idser);
         
-        // Borra los bultos relacionados con el servicio
         bultoDao.BorrarBultosPorIdServicio(idser, usuarioLogin);
-        
+        ServicioDetalleDao.BorrarDatos(servicio, usuarioLogin);
         if (servDao.BorrarDatos(servicio, usuarioLogin)) {
             cnn.commit();
             mostrarListaServicio(req, resp, usuarioLogin);
@@ -1461,6 +1462,23 @@ public static void borrarServicio(HttpServletRequest req, HttpServletResponse re
 }
 
 
+//esta
+public static void verificarBultosAntesBorrarSer(HttpServletRequest req, HttpServletResponse resp, Usuario usuario, String idServicio) throws ServletException, IOException {
+    List<Bulto> listaBultos = null;
+	ServicioDAO servDao = new ServicioDAO();
+
+	try {
+		listaBultos = (List<Bulto>) servDao.ListarBultosAntesBorrar(usuario, idServicio);
+	    log.debug(listaBultos);
+
+	} catch (Exception e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	}
+
+	Tools.JsonGenerator(resp, listaBultos);
+	
+}
 public static void cargarListaServiciosPendientes(HttpServletRequest req, HttpServletResponse resp,
 	String userId) throws IOException, SQLException {
 	

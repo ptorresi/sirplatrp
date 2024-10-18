@@ -100,51 +100,74 @@
 		src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
 
 	<!-- Inicializacion DataTable -->
-	<!--  	<script src="./js/funcionchofer.js"></script> -->
+	<!--  	<script src="./js/funcionchofer.js"></script> --><script>
+    $(document).ready(function() {
+        var table = $('#examplePendiente').DataTable({
+            responsive: true,
+            ajax: {
+                url:'/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARLISTASERVPENDIENTE&uId=' + <%= usuariologin.getIdUsuario()%>,
+                dataSrc: ''
+            },
+            columns: [
+                {
+                    data: null,
+                    "render": function() { return contFilaServ++ }
+                },
+                { data: 'idServicio', visible: false },
+                { data: 'nroservicio' },
+                { data: 'fecha' },
+                { data: 'idclientedestino', visible: false },
+                { data: 'destino' },
+                { data: 'montoServicio' },
+                { data: 'montoSeguro' },
+                { data: 'montoTotal' },
+                {
+                    data: null,
+                    render: function(data, type, row) {
+                        var idServicio = row.idServicio; // Obtener el valor del ID del servicio de la fila
+                        var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=EDITARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
+                        var borrarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=VERIFICARBULTOSANTESBORRAR&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
+                        return "<button type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Editar' id='btnEditarServicio' name='btnEditarServicio' onclick=\"location.href='" + editarHref + "'\"><i class='fa-solid fa-pen-to-square'></i></button>" +
+                               "<button type='button' class='btn btn-light' data-bs-placement='top' title='Borrar' id='btnBorrarServ' name='btnBorrarServ' onclick=\"confirmarBorrarr('" + borrarHref + "', '" + idServicio + "')\"><i class='fa-solid fa-trash-can'></i></button>";
+                    }
+                }
+            ],
+            order: [[3, 'asc']]
+        });
+    });
 
-	<script>
-	
-		$(document).ready(function() {
-		    var table = $('#examplePendiente').DataTable( {
-		        responsive: true,
-		         
-		        ajax: {
-		        	url:'/sirpla-transporte/sirplaTransporteServletServicio?accion=MOSTRARLISTASERVPENDIENTE&uId=' + <%= usuariologin.getIdUsuario()%> ,
-		        	dataSrc:''		
-		        },
-		        columns:[
-		        	{
-		        		data:null,
-		        		"render": function(){return contFilaServ++}
-		        	},
-		        	{ data: 'idServicio', visible:false},
-		        	{ data: 'nroservicio'},
-		        	{ data: 'fecha'},
-		        	{ data: 'idclientedestino', visible:false},
-		        	{ data: 'destino'},
-		        	{ data: 'montoServicio'},
-		        	{ data: 'montoSeguro'},
-		        	{ data: 'montoTotal'},
-		        	{
-		        		  data: null,
-		        		  render: function(data, type, row) {
-		        		    var idServicio = row.idServicio; // Obtener el valor del ID del servicio de la fila
-		        		    var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=EDITARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
-		        		    var borrarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=BORRARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
-		        		    return "<button type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Editar' id='btnEditarServicio' name='btnEditarServicio' onclick=\"location.href='" + editarHref + "'\"><i class='fa-solid fa-pen-to-square'></i></button>" 
-		        		         + "<button type='button' class='btn btn-light' data-bs-placement='top' title='Borrar' id='btnBorrarServ' name='btnBorrarServ' onclick=\"confirmarBorrar('" + borrarHref + "')\"><i class='fa-solid fa-trash-can'></i></button>";
-		        		  }
-		        		}
+    // Función para confirmar el borrado y validar el estadodespacho
+    function confirmarBorrarr(borrarHref, idServicio) {
+        // Hacer la llamada AJAX para obtener los bultos del servicio
+        $.ajax({
+            url: borrarHref,
+            method: 'GET',
+            success: function(listaBultos) {
+                console.log(listaBultos); // Imprimir los datos en la consola para verificar
 
-		        ],
-		        order: [[3, 'asc']]
+                // Verificar si todos los bultos tienen estadodespacho en 'p'
+                var todosConEstadoP = listaBultos.every(function(bulto) {
+                    return bulto.estadodespacho == 'P';
+                });
 
-		    } )
-		});
-		
-		
-		
-	</script>
+                // Mostrar la alerta según el resultado de la validación
+                if (todosConEstadoP) {
+                    var eliminarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=BORRARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
+                    location.href = eliminarHref;
+
+                
+                } else {
+                    alert("No se puede borrar, no todos los bultos del servicio estan pendientes");
+                }
+            },
+            error: function(err) {
+                console.error("Error al obtener los bultos:", err);
+            }
+        });
+    }
+</script>
+
+
 	<script>
   function confirmarBorrar(url) {
       location.href = url;
