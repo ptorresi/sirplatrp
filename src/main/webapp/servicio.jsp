@@ -90,6 +90,7 @@
 	<script src="https://code.jquery.com/jquery-3.5.1.js">
 		
 	</script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 	<!-- Vinculo de jquery DAtatables -->
 	<script
@@ -157,8 +158,12 @@
 
                 
                 } else {
-                    alert("No se puede borrar, no todos los bultos del servicio estan pendientes");
-                }
+                	  Swal.fire({
+                          title: 'No se puede borrar',
+                          text: 'Todos los bultos del servicio no estan pendientes.',
+                          icon: 'error',
+                          confirmButtonText: 'Cerrar'
+                      });                }
             },
             error: function(err) {
                 console.error("Error al obtener los bultos:", err);

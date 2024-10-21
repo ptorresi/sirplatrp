@@ -431,9 +431,9 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 //		//si existe una conexxion transaccional 
 		cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);	
 //		
-		ps = cnn.prepareStatement(SQL_DELETE_BASE + " WHERE " + BY_IDSERVICIO + " AND " + BY_IDEMPRESA );
+		ps = cnn.prepareStatement(SQL_DELETE_BASE + " WHERE " + BY_IDSERVICIO);
 		ps.setString(1, servicio.getIdServicio());
-		ps.setString(2,servicio.getUser().getEmpresa().getIdEmpresa());
+		//ps.setString(2,servicio.getUser().getEmpresa().getIdEmpresa());
 ////		revisarlineacodigoarriba
 		registrosAfectados = ps.executeUpdate();
 //		
