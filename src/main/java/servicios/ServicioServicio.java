@@ -416,7 +416,7 @@ public class ServicioServicio implements Serializable {
 	        	
 	        	 auxLinea++;
 		        detalle = new ServicioDet();
-		        
+		        //preguntar si es principal y dar de alta segun corresponda.
 		        cargarClaseConDatosPantalla(detalle, detalleObj, servicio);
 		        
 		        detalle.setLineaDetalle((String.valueOf(auxLinea)));
@@ -458,7 +458,9 @@ public class ServicioServicio implements Serializable {
 	        	ServicioDet aBorrar = new ServicioDet();
 	        	if(!aux.isExisteEnBase()) {
 	        		aBorrar.setIdServDet(aux.getIdServDet());
-	        		sDetDAO.BorrarDatos(aBorrar, usuarioLogin);
+	        		if(sDetDAO.BorrarDatos(aBorrar, usuarioLogin)) {
+	        			bD.BorrarBultosPorIdServDet(aux.getIdServDet(), usuarioLogin);
+	        		}
 	        	}
 	        }
 	        
