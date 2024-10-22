@@ -430,7 +430,12 @@ public class ServicioServicio implements Serializable {
     	        	if(detalleAnterior.getIdServDet()==null) {
     	        		
     	        		detalle=(ServicioDet) sDetDAO.AgregarDatos(detalle, usuarioLogin);
-    	        		AgregarBulto(cnn,detalle.getIdServDet(), usuarioLogin, bultos) ;
+    	        		
+    	        		if (!detalleObj.get("principalengrupo").getAsBoolean()) {
+    	        	        AgregarBulto(cnn, detalle.getIdServDet(), usuarioLogin, bultos);
+    	        	    } else {
+    	        	        log.debug("El detalle es principal en grupo, no se agregan bultos para idServDet: " + detalle.getIdServDet());
+    	        	    }
     	        		 
     	        	}else {
     	        		
@@ -441,8 +446,11 @@ public class ServicioServicio implements Serializable {
     	    	        bD = new BultoDAO(cnn);
     	    	        //agregar en p
     	    	        bD.BorrarBultosPorIdServDet(idServDeJson, usuarioLogin);
-    	    	        AgregarBulto(cnn,detalle.getIdServDet(),usuarioLogin, bultos);
-    	    	        
+    	    	        if (!detalleObj.get("principalengrupo").getAsBoolean()) {
+    	    	            AgregarBulto(cnn, detalle.getIdServDet(), usuarioLogin, bultos);
+    	    	        } else {
+    	    	            log.debug("El detalle es principal en grupo, no se agregan bultos para idServDet: " + detalle.getIdServDet());
+    	    	        }    	    	        
 //    	    	        
     	        	}
     	        	
