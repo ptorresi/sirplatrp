@@ -402,7 +402,7 @@ public class ServicioServicio implements Serializable {
 			        		detalleAnterior = (ServicioDet) sDetDAO.CargarClase(detalleAnterior, usuarioLogin);
 
 			        		if(detalleAnterior.getIdClienteRemite().equals("undefined")){
-			        			detalleAnterior.setIdClienteRemite("-");
+			        			detalleAnterior.setIdClienteRemite("");
 			        		}
 			        			
 
