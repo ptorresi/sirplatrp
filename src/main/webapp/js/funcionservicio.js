@@ -78,6 +78,8 @@ var descripcionListaPrecioVolCheck = document.getElementById("listaPrecioVolChec
 
 var valorSeFracciona=false;
 let seFracciona = document.getElementById("chkSeFracciona");
+valorSeFracciona = (seFracciona.checked? true:false) ;
+
 
 var txtTotal = document.getElementById("txtTotal");
 var tm = "";

@@ -299,7 +299,7 @@ public class ServicioServicio implements Serializable {
 	 * @throws IOException 
 	 */
 	@SuppressWarnings("null")
-	public static void edicionServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws java.text.ParseException, IOException {
+	public static void edicionServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws Exception {
 	    BeanServicio bServicio = new BeanServicio();
 	    JsonObject jServicio = new JsonObject();
 	    Servicio servicio = new Servicio();
@@ -317,6 +317,10 @@ public class ServicioServicio implements Serializable {
 	    ServicioDAO sDAO = null;
 	    ServicioDetalleDAO sDetDAO = null;
 	    Connection cnn = null;
+	    String idServDetAux = "";
+	    Boolean auxExisteEnBase = false, auxEsEditable = false;
+	    
+	    
 	    
 	    // traducir todos los json recibidos
 	    
@@ -336,6 +340,8 @@ public class ServicioServicio implements Serializable {
 		    // Comparar las cabeceras del servicio, si se modifico grabo la nueva.
 	        
 	        sDAO = new ServicioDAO(cnn);
+
+	        bD = new BultoDAO(cnn);
 	        
 	        //Cargo el id de Servicio 
 	        servicio.setIdServicio(cabeceraServicio.get(Colecciones.servicio.ID).getAsString());
@@ -392,23 +398,24 @@ public class ServicioServicio implements Serializable {
 	        		detalleAnterior = new ServicioDet();
 					if(aux.getIdServDet().equals(idServDeJson)) {
 						aux.setExisteEnBase(true);
+						auxExisteEnBase = true;
 						 // validamos que el detalle sea modificable, si no es modificable pasamos al proximo (hacerlo)
 			        	
-						
-						
-			        	if(sDetDAO.EsEditableElDetalleDelServicio(req, resp, idServDeJson, usuarioLogin)) {
-			        		 // Cargamos clase del detalle de base de datos. (hacerlo)
-			        		detalleAnterior.setIdServDet(idServDeJson);
+						auxEsEditable = sDetDAO.EsEditableElDetalleDelServicio(req, resp, idServDeJson, usuarioLogin);
+						if(!detalleObj.get(Colecciones.servicioDet.ES_PRINCIPAL).getAsBoolean()) {
+							if(auxEsEditable) {
+				        		 // Cargamos clase del detalle de base de datos. (hacerlo)
+				        		detalleAnterior.setIdServDet(idServDeJson);
+				        		detalleAnterior = (ServicioDet) sDetDAO.CargarClase(detalleAnterior, usuarioLogin);
+				        	}
+				        	break;
+
+						} else {
+							detalleAnterior.setIdServDet(idServDeJson);
 			        		detalleAnterior = (ServicioDet) sDetDAO.CargarClase(detalleAnterior, usuarioLogin);
-
-			        		if(detalleAnterior.getIdClienteRemite().equals("undefined")){
-			        			detalleAnterior.setIdClienteRemite("");
-			        		}
-			        			
-
-			        	}
-			        	break;
-					}
+			        		break;
+						}
+			        }
 				}
 	        	
 		   
@@ -416,6 +423,7 @@ public class ServicioServicio implements Serializable {
 	        	
 	        	 auxLinea++;
 		        detalle = new ServicioDet();
+		        
 		        //preguntar si es principal y dar de alta segun corresponda.
 		        cargarClaseConDatosPantalla(detalle, detalleObj, servicio);
 		        
@@ -432,7 +440,7 @@ public class ServicioServicio implements Serializable {
     	        		detalle=(ServicioDet) sDetDAO.AgregarDatos(detalle, usuarioLogin);
     	        		
     	        		if (!detalleObj.get("principalengrupo").getAsBoolean()) {
-    	        	        AgregarBulto(cnn, detalle.getIdServDet(), usuarioLogin, bultos);
+    	        	        AgregarBulto(cnn, usuarioLogin, bultos,detalle.getIdServDet(), idServDeJson);
     	        	    } else {
     	        	        log.debug("El detalle es principal en grupo, no se agregan bultos para idServDet: " + detalle.getIdServDet());
     	        	    }
@@ -443,11 +451,11 @@ public class ServicioServicio implements Serializable {
     	        		sDetDAO.ModificarDatos(detalle, usuarioLogin);
     	        		// eliminamos bultos del servdet (revisar y hacerlo)
     	        		// Borro los bultos asociados al servicio
-    	    	        bD = new BultoDAO(cnn);
+    	    	        
     	    	        //agregar en p
     	    	        bD.BorrarBultosPorIdServDet(idServDeJson, usuarioLogin);
     	    	        if (!detalleObj.get("principalengrupo").getAsBoolean()) {
-    	    	            AgregarBulto(cnn, detalle.getIdServDet(), usuarioLogin, bultos);
+    	    	            AgregarBulto(cnn, usuarioLogin, bultos,detalle.getIdServDet());
     	    	        } else {
     	    	            log.debug("El detalle es principal en grupo, no se agregan bultos para idServDet: " + detalle.getIdServDet());
     	    	        }    	    	        
@@ -477,7 +485,7 @@ public class ServicioServicio implements Serializable {
 	        
 	        cnn.commit();
 	    
-	 } catch(SQLException e) { 
+	 } catch(Exception e) { 
 	    	log.error("Error al modificar el servicio " + e.getMessage() + " " + e.getCause());
 		    try {
 				cnn.rollback();
@@ -485,15 +493,7 @@ public class ServicioServicio implements Serializable {
 				log.error("Error al hacer rollback de una transaccion" );
 				
 			}
-	        
-	    } catch (IOException e) {
-	        log.error("Error al intentar generar la modificacion del servicio: " + e.getMessage() + " " + e.getCause());
-	        try {
-				cnn.rollback();
-			} catch (SQLException e1) {
-				log.error("Error al hacer rollback de una transaccion" );
-				
-			}
+	    
 	    }finally {
 	    	Conex.close(cnn);
 	    }
@@ -547,8 +547,24 @@ public class ServicioServicio implements Serializable {
 		
 	}
 
-	private static void AgregarBulto (Connection cnn, String idServDet, Usuario usuarioLogin, JsonArray Bultos) throws SQLException {
+	private static void AgregarBulto (Connection cnn, Usuario usuarioLogin, JsonArray Bultos, String...param) throws SQLException {
 		BultoDAO bD = new BultoDAO(cnn);
+		
+		String idServDet = "";
+		String idServDetAux = "";
+		
+		for (int i = 0; i < param.length; i++) {
+			switch(i) {
+			case 0:
+				idServDet = param[i];
+				break;
+			case 1:
+				idServDetAux=param[i];
+				break;
+			}
+		}
+		
+		
 		
 		
 		for (JsonElement detalleElementBultos : Bultos) {
@@ -569,7 +585,7 @@ public class ServicioServicio implements Serializable {
  	             bultoAGuardar.setNrocomprobante("");
  	        	 bD.AgregarDatos(bultoAGuardar, usuarioLogin);
 			 } else {
-				 if(detalleBultos.get(Colecciones.bultos.ID_SERVDET).getAsString().length()<30) {
+				 if(detalleBultos.get(Colecciones.bultos.ID_SERVDET).getAsString().equals(idServDetAux)) {
 					 Bulto bultoAGuardar = new Bulto();
 					 
 					 bultoAGuardar.setIdbultos(detalleBultos.get(Colecciones.bultos.ID).getAsString());

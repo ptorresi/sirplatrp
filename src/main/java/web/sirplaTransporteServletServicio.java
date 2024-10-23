@@ -209,6 +209,9 @@ protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws S
 				} catch (ParseException e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
+				} catch (Exception e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
 				}
 			} 
 		
