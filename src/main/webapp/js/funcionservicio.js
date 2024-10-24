@@ -2312,7 +2312,21 @@ const borrarServiceMem = (btn) => {
     let nameBtn = btn.id;
     let pos = nameBtn.split('_');
     let indice = pos[1] - 1;
-    
+
+    // Verifica si el elemento a eliminar es el principal en el grupo
+    let itemEliminado = memorias[indice];
+    let idGrupoEliminado = itemEliminado.idGrupo;
+	
+    if (itemEliminado.principalGrupo) {
+        // Si es principal en el grupo, busca todos los ítems con el mismo idGrupo y setea su idGrupo a "0"
+        memorias.forEach(item => {
+            if (item.idGrupo === idGrupoEliminado) {
+                item.idGrupo = 0;
+				item.idPosicion = generateShortId()
+            }
+        });
+    }
+
     // Elimina el elemento del array
     memorias.splice(indice, 1);
 
@@ -2320,10 +2334,11 @@ const borrarServiceMem = (btn) => {
     armarListaDetallePedido(memorias);
     calcularTotales();
     calcularTotalPantalla();
+    
+    // Actualiza los checkboxes o cualquier otro estado relacionado con el grupo
+    verificarBultosPorIdServDet(memorias);
+};
 
-    // Actualiza el estado de los checkboxes después de eliminar un ítem
-    //actualizarCheckboxesEstado();
-}
 
 const actualizarCheckboxesEstado = () => {
     let contadorGrupos = {};
