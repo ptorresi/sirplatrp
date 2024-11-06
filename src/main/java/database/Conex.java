@@ -16,15 +16,15 @@ public class Conex {
 	private static final Logger log = Logger.getLogger(Conex.class);
 	//CONEXION DESARROLLO
    
-//	private static final String JDBC_URL = "jdbc:mysql://127.0.0.1:3306/transportedesarrollo?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
-//    private static final String JDBC_USER = "frontend";
-//    private static final String JDBC_PASSWORD = "front123";
+	private static final String JDBC_URL = "jdbc:mysql://127.0.0.1:3306/transportedesarrollo?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
+    private static final String JDBC_USER = "frontend";
+    private static final String JDBC_PASSWORD = "front123";
     
 	
     
-	private static final String JDBC_URL = "jdbc:mysql://168.181.184.162:3306/transportedesarrollo?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
-	private static final String JDBC_USER = "frontend";
-    private static final String JDBC_PASSWORD = "front123";
+//	private static final String JDBC_URL = "jdbc:mysql://168.181.184.162:3306/transportedesarrollo?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
+//	private static final String JDBC_USER = "frontend";
+//    private static final String JDBC_PASSWORD = "front123";
     
     
     

@@ -652,7 +652,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			
 			try {
 				cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
-				ps = cnn.prepareStatement(SQL_CANTESTADOS_DE_BULTOS + campoAValidar + " > 0 ");
+				ps = cnn.prepareStatement(SQL_CANTESTADOS_DE_BULTOS + campoAValidar + " > 0 " + " ORDER BY EstadoBultos." + Colecciones.servicio.FECHA_SERVICIO + " DESC, EstadoBultos." + Colecciones.servicio.NROSERVICIO + " DESC" );
 				rs=ps.executeQuery();
 				while(rs.next()) {
 					bBultosConEstado = new BeanBultosConEstado();

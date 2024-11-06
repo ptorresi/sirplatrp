@@ -733,7 +733,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		    	 }else if(rs.getInt("C") > 0) {
 		    		 
 		    	 }else if(rs.getInt("D")>0) {
-		    		 
+		    		 retorno = true;
 		    	 }else if(rs.getInt("P")>0) {
 		    		 retorno = true;
 		    	 }

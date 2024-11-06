@@ -1294,7 +1294,11 @@ const accederAcamposParaGuardar = () => {
 		"tipocadete": tipoCadete,
 		"principalGrupo": false,
 		"idGrupo": 0,
-		"idPosicion": newIdPosicion // Asignar nuevo ID de posición
+		"idPosicion": newIdPosicion, // Asignar nuevo ID de posición
+		"campoP":0,
+		"campoD":0,
+		"campoC":0,
+		"campoR":0
 	}
 	
 
@@ -1434,6 +1438,12 @@ function ordenarArrayPorGrupoYPrincipal(array) {
         return 0;
     });
 }
+
+
+/**
+ *  FUNCION QUE ARMA LA LISTA DE DETALLE DEL SERVICIO 
+ */
+
 
 function armarListaDetallePedido(memo) {
     let arrayOrdenado = ordenarArrayPorGrupoYPrincipal(memo);
@@ -1619,7 +1629,7 @@ function armarListaDetallePedido(memo) {
 			
 		
 					
-			if(item.encamino >= 1 || item.realizados >= 1 || item.despachandose >= 1){
+			if(item.campoC >= 1 || item.campoR >= 1 || item.campoD >= 1){
 				botonDelete.classList.add('d-none');
 					
 			
@@ -1632,7 +1642,7 @@ function armarListaDetallePedido(memo) {
 		    // Verificar si algún ítem en el grupo tiene 'encamino' o 'realizados' mayor a 1
 		    let tieneEncaminoORealizado = memo.some(grupoItem => 
 		        grupoItem.idGrupo === item.idGrupo && 
-		        (grupoItem.encamino >= 1 || grupoItem.realizados >= 1 || grupoItem.despachandose >= 1)
+		        (grupoItem.campoC >= 1 || grupoItem.campoR >= 1 || grupoItem.campoD >= 1)
 		    );
 		    
 		    if (tieneEncaminoORealizado) {
@@ -2413,8 +2423,8 @@ function asignarValoresDeMemoria(i){
   	let txtDescripcionEnvio = document.getElementById("txtDescripcionEnvio");
   	let nrorecibo = document.getElementById("nrorecibo")
   	let txtEsFragil = document.getElementById("txtEsFragil");
-  	  	let txtEsFormula = document.getElementById("txtDesdeFormula");
-  	  	let txtEmbalaje = document.getElementById("txtEmbalaje")
+  	let txtEsFormula = document.getElementById("txtDesdeFormula");
+  	let txtEmbalaje = document.getElementById("txtEmbalaje")
   	let txtVolumen = document.getElementById("txtVolumen");
   	let txtAlto = document.getElementById("txtAlto");
   	let txtAncho = document.getElementById("txtAncho");
@@ -2447,6 +2457,9 @@ function asignarValoresDeMemoria(i){
  	let tipoCadete = document.getElementById("tipoCadete")
  	let idClienteOrigen = document.getElementById("idClienteOrigen")
    	
+
+   	
+   	
    	//Aqui deberia cargar los valores actuales que tiene.
    	let optionElementPeso = document.createElement('option');
    	optionElementPeso.value=memorias[i].preciopeso;
@@ -2465,15 +2478,15 @@ function asignarValoresDeMemoria(i){
 	   	escribirHelperListaPreciosById(helperListaValor, memorias[i].idlistavalor );
 //   	
 
-  let optionExists = Array.from(txtFormulasTraidasFetch.options).some(option => option.value === memorias[i].precioformula);
+  	let optionExists = Array.from(txtFormulasTraidasFetch.options).some(option => option.value === memorias[i].precioformula);
   
-  limpiarClienteOrigen.addEventListener("click", ()=>{
+  	limpiarClienteOrigen.addEventListener("click", ()=>{
 
-document.getElementById("txtClienteOrigenSelected").value=""
-document.getElementById("idClienteOrigen").value=""
-memorias[i].idClienteOrigen=""
-memorias[i].txtClienteOrigenSelected=""
-})
+		document.getElementById("txtClienteOrigenSelected").value=""
+		document.getElementById("idClienteOrigen").value=""
+		memorias[i].idClienteOrigen=""
+		memorias[i].txtClienteOrigenSelected=""
+	})
 
     if (optionExists) {
         let optionElementForm = document.createElement('option');
@@ -2503,17 +2516,17 @@ memorias[i].txtClienteOrigenSelected=""
 	if(memorias[i].despachandose >= 1){
 		txtCantidad.value = memorias[i].cantidad;
 		txtCantidad.disabled = true;
-		  	txtCantidadBultos.value=memorias[i].bultos;
-			txtCantidadBultos.disabled = true;
+		txtCantidadBultos.value=memorias[i].bultos;
+		txtCantidadBultos.disabled = true;
 
 	}
 	else{
 		txtCantidad.value = memorias[i].cantidad;
-		  	txtCantidadBultos.value=memorias[i].bultos;
+		txtCantidadBultos.value=memorias[i].bultos;
 	}
   	
   	txtEsFragil.checked = memorias[i].esFragil==1?true:false;
-  	  	txtEsFormula.checked = memorias[i].esFormula==1?true:false;
+  	txtEsFormula.checked = memorias[i].esFormula==1?true:false;
   	txtEmbalaje.value = memorias[i].montoEmbalaje
   	txtPeso.value = memorias[i].peso;
   	txtLargo.value = memorias[i].largo;
@@ -2532,11 +2545,11 @@ memorias[i].txtClienteOrigenSelected=""
   	
   	if(idListaSeleccionada=="MANUAL"){
 		  if (memorias[i].preciomanual > 0){
-		   let chkManual = document.getElementById('checkManual');
-				  if(chkManual){
+		   	let chkManual = document.getElementById('checkManual');
+				if(chkManual){
 					chkManual.checked = true;
 				}
-			 }
+			}
 	  } else {
   	
 	  	if(idListaSeleccionada==memorias[i].idlistapeso){
@@ -2573,25 +2586,25 @@ memorias[i].txtClienteOrigenSelected=""
 	  txtIva.value = memorias[i].porcentajeIva;
 	  txtMontoIva.value=memorias[i].montoIva;
 	  txtTotal.value = memorias[i].total;
-  	txtPrecioCadete.value=memorias[i].montoCadete
+  	  txtPrecioCadete.value=memorias[i].montoCadete
   	
-  	if(memorias[i].despachandose >= 1){
+  	if(memorias[i].campoD >= 1){
 		 txtCantidad.disabled = true;
-		  	 txtCantidadBultos.disabled = true;
-		  	 txtDescripcionEnvio.disabled = true;
-		  	 nrorecibo.disabled = true;
-		  	 txtEsFragil.disabled = true;
-		  	 txtVolumen.disabled = true;
-		  	 txtAlto.disabled = true;
-		  	 txtAncho.disabled = true;
-		  	 txtLargo.disabled = true;
-		  	 txtVDeclarado.disabled = true;
-		  	 txtPeso.disabled = true;
-	
-		  	 txtClienteOrigenSelected.disabled = true;
-		 	 tipoCadete.disabled = true;
-		 	 document.getElementById("clienteorigen").disabled=true
-			 document.getElementById("limpiarClienteOrigen").disabled=true
+	 	 txtCantidadBultos.disabled = true;
+	  	 txtDescripcionEnvio.disabled = true;
+	  	 nrorecibo.disabled = true;
+	  	 txtEsFragil.disabled = true;
+	  	 txtVolumen.disabled = true;
+	  	 txtAlto.disabled = true;
+	  	 txtAncho.disabled = true;
+	  	 txtLargo.disabled = true;
+	  	 txtVDeclarado.disabled = true;
+	  	 txtPeso.disabled = true;
+
+	  	 txtClienteOrigenSelected.disabled = true;
+	 	 tipoCadete.disabled = true;
+	 	 document.getElementById("clienteorigen").disabled=true
+		 document.getElementById("limpiarClienteOrigen").disabled=true
 
 	}
   	
@@ -2635,7 +2648,7 @@ seFracciona.addEventListener('click', function(){
 	
 
 function validarQueAllaOrigenDestino() {
-  let nsDestino = document.getElementById("nsDestino");
+ let nsDestino = document.getElementById("nsDestino");
  let selectUbicacionClienteOrigen = document.getElementById("selectUbicacionClienteOrigen")
  let selectUbicacionClienteDestino = document.getElementById("selectUbicacionClienteDestino")
   
@@ -2658,10 +2671,10 @@ function validarQueAllaOrigenDestinoMod(){
   
   if (nsDestino.innerText == "") {
      Swal.fire({
-  icon: 'error',
-  title: 'Falta destino',
-  text: 'Estos datos son obligatorios'
-})	
+	  icon: 'error',
+	  title: 'Falta destino',
+	  text: 'Estos datos son obligatorios'
+	})	
   } else {
     altaNuevoServicio();
   }
@@ -2681,8 +2694,13 @@ function obtenerEstadoDespacho() {
    }
 }
 
+
+/**
+ * FUNCION QUE DA DE DALTA LOS SERVICIOS
+ */
 async function altaNuevoServicio(){
-	if (tipoABM != "M") {
+	alert(tipoABM);
+	if (tipoABM == 'A') {
 		try {
 			let NuevoServ = new Object();
 			let NuevoDet = [];
@@ -2931,6 +2949,10 @@ async function altaNuevoServicio(){
 				   det.tipocadete = element.tipocadete;
 				   det.principalengrupo = element.principalGrupo;
 				   det.idgrupo = element.idGrupo;
+				   det.campoP = element.campoP;
+				   det.campoR = element.campoR;
+				   det.campoD = element.campoD;
+				   det.campoC = element.campoC;
 
 				
 
@@ -3030,9 +3052,29 @@ async function alCargar() {
 
     // Modificar las claves en los objetos obtenidos desde el servidor
     datosDesdeServidor = datosDesdeServidor.map(obj => {
+				obj["idPosicion"] = generateShortId();
+
       if ("cantbultos" in obj) {
         obj["bultos"] = obj["cantbultos"];
         delete obj["cantbultos"];
+      }
+      
+      if ("encamino" in obj) {
+        obj["campoC"] = obj["encamino"];
+        delete obj["encamino"];
+      }
+      
+      if ("realizados" in obj) {
+        obj["campoR"] = obj["realizados"];
+        delete obj["realizados"];
+      }
+      if ("pendientes" in obj) {
+        obj["campoP"] = obj["pendientes"];
+        delete obj["pendientes"];
+      }
+      if ("despachandose" in obj) {
+        obj["campoD"] = obj["despachandose"];
+        delete obj["despachandose"];
       }
       if ("descripcionenvio" in obj) {
         obj["descripcion"] = obj["descripcionenvio"];

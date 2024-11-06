@@ -402,17 +402,20 @@ public class ServicioServicio implements Serializable {
 						 // validamos que el detalle sea modificable, si no es modificable pasamos al proximo (hacerlo)
 			        	
 						auxEsEditable = sDetDAO.EsEditableElDetalleDelServicio(req, resp, idServDeJson, usuarioLogin);
+						//Este paso se ignora si el registro es una cabecera de grupo
 						if(!detalleObj.get(Colecciones.servicioDet.ES_PRINCIPAL).getAsBoolean()) {
 							if(auxEsEditable) {
 				        		 // Cargamos clase del detalle de base de datos. (hacerlo)
 				        		detalleAnterior.setIdServDet(idServDeJson);
 				        		detalleAnterior = (ServicioDet) sDetDAO.CargarClase(detalleAnterior, usuarioLogin);
-				        	}
+				        		auxLinea = Integer.parseInt(detalleAnterior.getLineaDetalle());
+							}
 				        	break;
 
 						} else {
 							detalleAnterior.setIdServDet(idServDeJson);
 			        		detalleAnterior = (ServicioDet) sDetDAO.CargarClase(detalleAnterior, usuarioLogin);
+			        		auxLinea = Integer.parseInt(detalleAnterior.getLineaDetalle());
 			        		break;
 						}
 			        }
@@ -421,7 +424,7 @@ public class ServicioServicio implements Serializable {
 		   
 		    // Cargamos clase con detalle de pantalla (hacerlo)
 	        	
-	        	 auxLinea++;
+	        	 
 		        detalle = new ServicioDet();
 		        
 		        //preguntar si es principal y dar de alta segun corresponda.
@@ -434,11 +437,16 @@ public class ServicioServicio implements Serializable {
     	        
 	        	
 		    // Comparamos objetos y si son distintos modificamos con clase de pantalla. (hacerlo)
+    	        log.debug("detalleAnterior: " + detalleAnterior.toString());
+    	        log.debug("----detalle----: " + detalle.toString());
+    	        
     	        if(!detalleAnterior.equals(detalle)) {
+    	        	//Si el idServDet del detalle anterior esta nulo quiere decir que no existe detalle anterior
+    	        	//por lo tanto es un detalle nuevo de servicio
     	        	if(detalleAnterior.getIdServDet()==null) {
-    	        		
+    	        		//Se agrega el detalle
     	        		detalle=(ServicioDet) sDetDAO.AgregarDatos(detalle, usuarioLogin);
-    	        		
+    	        		//Si el detalle no es una cabecera de grupo se agregan los bultos correspondientes.
     	        		if (!detalleObj.get("principalengrupo").getAsBoolean()) {
     	        	        AgregarBulto(cnn, usuarioLogin, bultos,detalle.getIdServDet(), idServDeJson);
     	        	    } else {
@@ -448,23 +456,34 @@ public class ServicioServicio implements Serializable {
     	        	}else {
     	        		
     	        		  	        		
-    	        		sDetDAO.ModificarDatos(detalle, usuarioLogin);
-    	        		// eliminamos bultos del servdet (revisar y hacerlo)
-    	        		// Borro los bultos asociados al servicio
+    	        		
+    	        		//Cuando es una modificacion y todos los bultos del detalle del servicio estan en estado Pendiente
+    	        		//puedo preguntar si se modifico la cantidad de bultos y eliminar y generarlos de nuevo.
+    	        		//Pero si los bultos estan en estado Despachandose, ya no se puede tocar la cantidad de bultos, solamente se puede
+    	        		//Tocar los precios, por tal motivo deberia actualizar solamente el servdet.
+    	        		//Ahora si yo tengo bultos de ese detalle en estado En Camino o Realizado ya no puedo modificar nada.
     	    	        
-    	    	        //agregar en p
-    	    	        bD.BorrarBultosPorIdServDet(idServDeJson, usuarioLogin);
-    	    	        if (!detalleObj.get("principalengrupo").getAsBoolean()) {
-    	    	            AgregarBulto(cnn, usuarioLogin, bultos,detalle.getIdServDet());
+    	    	        if(detalleObj.get("campoD").getAsInt()==0 && detalleObj.get("campoC").getAsInt()==0 && detalleObj.get("campoR").getAsInt()==0 ) {
+    	    	        	sDetDAO.ModificarDatos(detalle, usuarioLogin);
+    	    	        	if(detalleAnterior.getCantbultos() != detalle.getCantbultos()) {
+    	    	        		
+    	    	        		bD.BorrarBultosPorIdServDet(idServDeJson, usuarioLogin);
+    	     	    	        if (!detalleObj.get("principalengrupo").getAsBoolean()) {
+    	     	    	            AgregarBulto(cnn, usuarioLogin, bultos,detalle.getIdServDet());
+    	     	    	        } else {
+    	     	    	            log.debug("El detalle es principal en grupo, no se agregan bultos para idServDet: " + detalle.getIdServDet());
+    	     	    	        } 
+    	    	        	}
+    	    	       
     	    	        } else {
-    	    	            log.debug("El detalle es principal en grupo, no se agregan bultos para idServDet: " + detalle.getIdServDet());
-    	    	        }    	    	        
-//    	    	        
+    	    	        	if(detalleObj.get("campoD").getAsInt()> 0 && detalleObj.get("campoC").getAsInt()==0 && detalleObj.get("campoR").getAsInt()==0 ) {
+    	    	        		sDetDAO.ModificarDatos(detalle, usuarioLogin);
+    	    	        	}
+    	    	        }
+    	    	        
     	        	}
     	        	
     	        }
-		    
-		    
 		    
 		    // cuando finalizo de recorrer todo el array de servdet
 	        }
@@ -1420,8 +1439,9 @@ public static void nuevoServicio(HttpServletRequest req, HttpServletResponse res
 	session.setAttribute("usuario", usuarioLogin);
 	session.setAttribute("clientes", Clientes);
 	
-	req.setAttribute("idUbicacionUsuario", usuarioLogin.getUbicacion().getIdUbicacion());
 	
+	req.setAttribute("idUbicacionUsuario", usuarioLogin.getUbicacion().getIdUbicacion());
+	req.setAttribute("tipoABM", "A");
 	session.setAttribute("ocultarDto", ServicioConfiguracion.dondeSeMuestra(Colecciones.DESCUENTO,usuarioLogin)=="TO"?"NO":"SI");
 	session.setAttribute("ocultarSeguro", ServicioConfiguracion.dondeSeMuestra(Colecciones.SEGURO, usuarioLogin)=="TO"?"NO":"SI");
 	session.setAttribute("ocultarIva",  ServicioConfiguracion.dondeSeMuestra(Colecciones.IVA, usuarioLogin)=="TO"?"NO":"SI");

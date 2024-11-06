@@ -76,7 +76,9 @@ table td, table th {
 
 		<input hidden="true" name="idUbicacionUsuario" id="idUbicacionUsuario"
 			value = "${requestScope.idUbicacionUsuario}">
-		
+			
+		<input hidden="true" name="estadoServicio" id="estadoServicio"
+			value=<jsp:getProperty name="servicioCabecera" property="estadoDespacho"></jsp:getProperty>>
 
 		<input hidden="true" name="userName" id="userName"
 			value=<jsp:getProperty name="usuariologin" property="userName"></jsp:getProperty>>
@@ -88,24 +90,24 @@ table td, table th {
 			<input hidden="true"
 			name="listaCabeceraSer" id="listaCabeceraSer"
 			value="${requestScope.servicioCabecera}" />
+			
+		
 
-<% if ("M".equals(request.getAttribute("tipoABM")) || "D".equals(request.getAttribute("tipoABM"))) { %>
-		<input type="hidden" name="notaAlevantar" id="notaAlevantar"
+		<% if ("M".equals(request.getAttribute("tipoABM")) || "D".equals(request.getAttribute("tipoABM"))) { %>
+			<input type="hidden" name="notaAlevantar" id="notaAlevantar"
 			value="<jsp:getProperty name='servicioCabecera' property='nota'/>">
-		<input type="hidden" name="idServicio" id="idServicio"
+			<input type="hidden" name="idServicio" id="idServicio"
 			value="<jsp:getProperty name='servicioCabecera' property='idServicio'/>">
 		<%}	%>
 
 
-<% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
+		<% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
 
-		<h5 class="modal-title" id="modalFichaChoferesTitle">Nuevo
-			Servicio</h5>
+			<h5 class="modal-title" id="modalFichaChoferesTitle">Nuevo Servicio</h5>
 
 		<% } else { %>
 
-		<h5 class="modal-title" id="modalFichaChoferesTitle">Modificacion
-			Servicio</h5>
+			<h5 class="modal-title" id="modalFichaChoferesTitle">Modificacion Servicio</h5>
 
 		<%}	%>
 
@@ -159,26 +161,48 @@ table td, table th {
 						onclick="BuscarClienteServicio(this)">Destino</button>
 <!-- 					<button class=" btn btn-primary" id="clienteorigen" disabled -->
 <!-- 						onclick="BuscarClienteServicio(this)">Origen</button> -->
-				<div> 
+					 <div>
 
-						<%} %>
+				<%} %>
+				
+						
+						
+<%-- 						 <c:set var="isAlta" value = "${requestScope.tipoAbm == 'A'}" /> --%>
+<%-- 						 <c:set var="isChecked" value = "${requestScope.servicioCabecera != null && requestScope.servicioCabecera.seFracciona}" /> --%>
+<%-- 						 <c:set var="isDisabled" value = "${estadoServicio != 'P'}" /> --%>
+						 
+<!-- 						 <br> <label class="form-check-label" for="chkSeFracciona">Se Fracciona? </label>   -->
+<!--  						 	  <input class="form-check-input" type="checkbox" id="chkSeFracciona" name="chkSeFracciona" -->
+<%--  						 	  value= ${isAlta ? '':'true'} --%>
+<%--  						 	  ${isChecked ? 'checked':'' } --%>
+<%--  						 	  ${isDisabled ? 'disabled':'' } --%>
+<!-- 						 > -->
+						 
+						
 						<% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
-
-					    <br> <label class="form-check-label" for="chkSeFracciona">
+						
+						 <br> <label class="form-check-label" for="chkSeFracciona">
 							Se Fracciona? </label> <input class="form-check-input" type="checkbox"
 							value="" id="chkSeFracciona" name="chkSeFracciona">
 						<%
 					} else {
 					%>
-						<br> <label class="form-check-label" for="chkSeFracciona">Se
-							Fracciona?</label> <input class="form-check-input" type="checkbox"
-							id="chkSeFracciona" name="chkSeFracciona" value="true"
-							${requestScope.servicioCabecera != null && requestScope.servicioCabecera.seFracciona ? 'checked' : ''}>
-						<%
-					}
-					%>
+						
+							<br> <label class="form-check-label" for="chkSeFracciona">Se Fracciona? </label> 
+						 	<input class="form-check-input" type="checkbox" id="chkSeFracciona" name="chkSeFracciona"
+							value="true"  
+							
+					   		
+							${requestScope.servicioCabecera != null && requestScope.servicioCabecera.seFracciona ? 'checked' : ''}
+							<c:if test="${estadoServicio != 'P'}">
+    							disabled
+							</c:if>
+							
+							
+							>
+						<%}%> 
 										
-<% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
+					<% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
 						<div class="row">
 					<% } else { %>
 						<div class="d-none">
@@ -198,7 +222,7 @@ table td, table th {
 					        
 					    </div>
 					    <div class="d-flex">
-<% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
+							<% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
 						        
 						        <p id="codUbicacionOr"></p>
 						        <p id="codUbicacionDest"></p>
@@ -334,8 +358,8 @@ table td, table th {
 						</tr>
 					</thead>
 					<tbody id="tbodyDetalle">
-						<tr>
-						</tr>
+						<%-- <tr>--%>
+						
 						<%-- 						    <% if(request.getAttribute("tipoABM")=="M"){ %> --%>
 						<%-- 							      <c:forEach var="servDet" items="${listaServDet}" varStatus="orderServDet"> --%>
 						<!-- 							        <tr> -->
@@ -365,216 +389,212 @@ table td, table th {
 			<div class="modal-footer">
 
 
-<% if ("M".equals(request.getAttribute("tipoABM")) || "D".equals(request.getAttribute("tipoABM"))) { %>
-
-				<div class="row">
-					<c:if test="${sessionScope.ocultarDto == 'SI'}">
-					
-
-						<div class="col-md-2">
-							<input id="txtDescuentoPantalla" name="txtDescuentoPantalla"
-								type="number" onblur='forzarDosDecimales(this)'
-								class="form-control d-none" disabled step="0.01" value="0" />
-						</div>
-
-						<div class="col-md-2">
-							<input id="txtMontoDescuentoPantalla"
-								name="txtMontoDescuentoPantalla" type="number"
-								class="form-control d-none" disabled step="0.01" value="0" />
-						</div>
-					
-					</c:if>
-
-					<c:if test="${sessionScope.ocultarDto == 'NO'}">
-						<div class="col-md-2">
-							<label for="txtDescuentoPantalla" class="form-label">Descuento</label>
-							<input id="txtDescuentoPantalla" name="txtDescuentoPantalla"
-								type="number" onblur='forzarDosDecimales(this)'
-								class="form-control" step="0.01" value="0" />
-						</div>
-
-						<div class="col-md-2">
-							<label for="txtMontoDescuentoPantalla" class="form-label">M
-								Descuento</label> <input id="txtMontoDescuentoPantalla"
-								name="txtMontoDescuentoPantalla" type="number"
-								class="form-control" disabled step="0.01" value="0" />
-						</div>
-
-					</c:if>
-
-					<c:if test="${sessionScope.ocultarSeguro == 'SI'}">
-
-						<div class="col-md-2">
-							<input id="txtSeguroPantalla" name="txtSeguroPantalla"
-								type="number" onblur='forzarDosDecimales(this)'
-								class="form-control d-none" step="0.01"
-								value=<jsp:getProperty name="servicioCabecera" property="alicSeguro"></jsp:getProperty>>
-						</div>
-
-
-						<div class="col-md-2">
-							<input id="txtMontoSeguroPantalla" name="txtMontoSeguroPantalla"
-								type="number" class="form-control d-none" step="0.01" disabled
-								value=<jsp:getProperty name="servicioCabecera" property="montoSeguro"></jsp:getProperty>>
-						</div>
-
-					</c:if>
-					<c:if test="${sessionScope.ocultarSeguro == 'NO'}">
-						<div class="col-md-2">
-							<label for="txtSeguroPantalla" class="form-label">Seguro</label>
-							<input id="txtSeguroPantalla" name="txtSeguroPantalla"
-								type="number" onblur='forzarDosDecimales(this)'
-								class="form-control" step="0.01"
-								value=<jsp:getProperty name="servicioCabecera" property="alicSeguro"></jsp:getProperty>>
-						</div>
-
-
-						<div class="col-md-2">
-							<label for="txtMontoSeguroPantalla" class="form-label">M
-								Seguro</label> <input id="txtMontoSeguroPantalla"
-								name="txtMontoSeguroPantalla" type="number" class="form-control"
-								step="0.01" disabled
-								value=<jsp:getProperty name="servicioCabecera" property="montoSeguro"></jsp:getProperty>>
-						</div>
-
-					</c:if>
-
-					<c:if test="${sessionScope.ocultarIva == 'SI'}">
-						<input id="txtIvaPantalla" name="txtIvaPantalla" type="number"
-							onblur='forzarDosDecimales(this)' class="form-control d-none"
-							step="0.01" value="0" />
-
-						<input id="txtMontoIvaPantalla" name="txtMontoIvaPantalla"
-							type="number" class="form-control d-none" disabled value="0"
-							step="0.01" />
-					</c:if>
-
-					<c:if test="${sessionScope.ocultarIva == 'NO'}">
-
-						<div class="col-md-2">
-							<label for="txtIvaPantalla" class="form-label">Iva</label> <input
-								id="txtIvaPantalla" name="txtIvaPantalla" type="number"
-								onblur='forzarDosDecimales(this)' class="form-control"
+				<% if ("M".equals(request.getAttribute("tipoABM")) || "D".equals(request.getAttribute("tipoABM"))) { %>
+	
+					<div class="row">
+						<c:if test="${sessionScope.ocultarDto == 'SI'}">
+						
+	
+							<div class="col-md-2">
+								<input id="txtDescuentoPantalla" name="txtDescuentoPantalla"
+									type="number" onblur='forzarDosDecimales(this)'
+									class="form-control d-none" disabled step="0.01" value="0" />
+							</div>
+	
+							<div class="col-md-2">
+								<input id="txtMontoDescuentoPantalla"
+									name="txtMontoDescuentoPantalla" type="number"
+									class="form-control d-none" disabled step="0.01" value="0" />
+							</div>
+						
+						</c:if>
+	
+						<c:if test="${sessionScope.ocultarDto == 'NO'}">
+							<div class="col-md-2">
+								<label for="txtDescuentoPantalla" class="form-label">Descuento</label>
+								<input id="txtDescuentoPantalla" name="txtDescuentoPantalla"
+									type="number" onblur='forzarDosDecimales(this)'
+									class="form-control" step="0.01" value="0" />
+							</div>
+	
+							<div class="col-md-2">
+								<label for="txtMontoDescuentoPantalla" class="form-label">M
+									Descuento</label> <input id="txtMontoDescuentoPantalla"
+									name="txtMontoDescuentoPantalla" type="number"
+									class="form-control" disabled step="0.01" value="0" />
+							</div>
+	
+						</c:if>
+	
+						<c:if test="${sessionScope.ocultarSeguro == 'SI'}">
+	
+							<div class="col-md-2">
+								<input id="txtSeguroPantalla" name="txtSeguroPantalla"
+									type="number" onblur='forzarDosDecimales(this)'
+									class="form-control d-none" step="0.01"
+									value=<jsp:getProperty name="servicioCabecera" property="alicSeguro"></jsp:getProperty>>
+							</div>
+	
+	
+							<div class="col-md-2">
+								<input id="txtMontoSeguroPantalla" name="txtMontoSeguroPantalla"
+									type="number" class="form-control d-none" step="0.01" disabled
+									value=<jsp:getProperty name="servicioCabecera" property="montoSeguro"></jsp:getProperty>>
+							</div>
+	
+						</c:if>
+						<c:if test="${sessionScope.ocultarSeguro == 'NO'}">
+							<div class="col-md-2">
+								<label for="txtSeguroPantalla" class="form-label">Seguro</label>
+								<input id="txtSeguroPantalla" name="txtSeguroPantalla"
+									type="number" onblur='forzarDosDecimales(this)'
+									class="form-control" step="0.01"
+									value=<jsp:getProperty name="servicioCabecera" property="alicSeguro"></jsp:getProperty>>
+							</div>
+	
+	
+							<div class="col-md-2">
+								<label for="txtMontoSeguroPantalla" class="form-label">M
+									Seguro</label> <input id="txtMontoSeguroPantalla"
+									name="txtMontoSeguroPantalla" type="number" class="form-control"
+									step="0.01" disabled
+									value=<jsp:getProperty name="servicioCabecera" property="montoSeguro"></jsp:getProperty>>
+							</div>
+	
+						</c:if>
+	
+						<c:if test="${sessionScope.ocultarIva == 'SI'}">
+							<input id="txtIvaPantalla" name="txtIvaPantalla" type="number"
+								onblur='forzarDosDecimales(this)' class="form-control d-none"
 								step="0.01" value="0" />
-						</div>
-
-
-						<div class="col-md-2">
-							<label for="txtMontoIvaPantalla" class="form-label">M Iva</label>
+	
 							<input id="txtMontoIvaPantalla" name="txtMontoIvaPantalla"
-								type="number" class="form-control" disabled value="0"
+								type="number" class="form-control d-none" disabled value="0"
 								step="0.01" />
-						</div>
-					</c:if>
-				</div>
-
-
+						</c:if>
+	
+						<c:if test="${sessionScope.ocultarIva == 'NO'}">
+	
+							<div class="col-md-2">
+								<label for="txtIvaPantalla" class="form-label">Iva</label> <input
+									id="txtIvaPantalla" name="txtIvaPantalla" type="number"
+									onblur='forzarDosDecimales(this)' class="form-control"
+									step="0.01" value="0" />
+							</div>
+	
+	
+							<div class="col-md-2">
+								<label for="txtMontoIvaPantalla" class="form-label">M Iva</label>
+								<input id="txtMontoIvaPantalla" name="txtMontoIvaPantalla"
+									type="number" class="form-control" disabled value="0"
+									step="0.01" />
+							</div>
+						</c:if>
+					</div>
+	
+	
 				<%}	 else { %>
-
-
-				<div class="row">
-
-					<c:if test="${sessionScope.ocultarDto == 'SI'}">
-
-						<div class="col-md-2">
-							<input id="txtDescuentoPantalla" name="txtDescuentoPantalla"
-								type="number" onblur='forzarDosDecimales(this)'
-								class="form-control d-none" disabled step="0.01" value="0" />
-						</div>
-
-						<div class="col-md-2">
-							<input id="txtMontoDescuentoPantalla"
-								name="txtMontoDescuentoPantalla" type="number"
-								class="form-control d-none" disabled step="0.01" value="0" />
-						</div>
-
-					</c:if>
-
-					<c:if test="${sessionScope.ocultarDto == 'NO'}">
-						<div class="col-md-2">
-							<label for="txtDescuentoPantalla" class="form-label">Descuento</label>
-							<input id="txtDescuentoPantalla" name="txtDescuentoPantalla"
-								type="number" onblur='forzarDosDecimales(this)'
-								class="form-control" step="0.01" value="0" />
-						</div>
-
-						<div class="col-md-2">
-							<label for="txtMontoDescuentoPantalla" class="form-label">M
-								Descuento</label> <input id="txtMontoDescuentoPantalla"
-								name="txtMontoDescuentoPantalla" type="number"
-								class="form-control" disabled step="0.01" value="0" />
-						</div>
-
-					</c:if>
-
-
-
-					<c:if test="${sessionScope.ocultarSeguro == 'SI'}">
-
-						<div class="col-md-2">
-							<input id="txtSeguroPantalla" name="txtSeguroPantalla"
-								type="number" onblur='forzarDosDecimales(this)'
-								class="form-control d-none" step="0.01" value="0" />
-						</div>
-
-
-						<div class="col-md-2">
-							<input id="txtMontoSeguroPantalla" name="txtMontoSeguroPantalla"
-								type="number" class="form-control d-none" step="0.01" disabled
-								value="0" />
-						</div>
-
-					</c:if>
-					<c:if test="${sessionScope.ocultarSeguro == 'NO'}">
-						<div class="col-md-2">
-							<label for="txtSeguroPantalla" class="form-label">Seguro</label>
-							<input id="txtSeguroPantalla" name="txtSeguroPantalla"
-								type="number" onblur='forzarDosDecimales(this)'
-								class="form-control" step="0.01" value="0" />
-						</div>
-
-
-						<div class="col-md-2">
-							<label for="txtMontoSeguroPantalla" class="form-label">M
-								Seguro</label> <input id="txtMontoSeguroPantalla"
-								name="txtMontoSeguroPantalla" type="number" class="form-control"
-								step="0.01" disabled value="0" />
-						</div>
-
-					</c:if>
-					<c:if test="${sessionScope.ocultarIva == 'SI'}">
-						<input id="txtIvaPantalla" name="txtIvaPantalla" type="number"
-							onblur='forzarDosDecimales(this)' class="form-control d-none"
-							step="0.01" value="0" />
-
-						<input id="txtMontoIvaPantalla" name="txtMontoIvaPantalla"
-							type="number" class="form-control d-none" disabled value="0"
-							step="0.01" />
-					</c:if>
-
-					<c:if test="${sessionScope.ocultarIva == 'NO'}">
-
-						<div class="col-md-2">
-							<label for="txtIvaPantalla" class="form-label">Iva</label> <input
-								id="txtIvaPantalla" name="txtIvaPantalla" type="number"
-								onblur='forzarDosDecimales(this)' class="form-control"
+	
+	
+					<div class="row">
+	
+						<c:if test="${sessionScope.ocultarDto == 'SI'}">
+	
+							<div class="col-md-2">
+								<input id="txtDescuentoPantalla" name="txtDescuentoPantalla"
+									type="number" onblur='forzarDosDecimales(this)'
+									class="form-control d-none" disabled step="0.01" value="0" />
+							</div>
+	
+							<div class="col-md-2">
+								<input id="txtMontoDescuentoPantalla"
+									name="txtMontoDescuentoPantalla" type="number"
+									class="form-control d-none" disabled step="0.01" value="0" />
+							</div>
+	
+						</c:if>
+	
+						<c:if test="${sessionScope.ocultarDto == 'NO'}">
+							<div class="col-md-2">
+								<label for="txtDescuentoPantalla" class="form-label">Descuento</label>
+								<input id="txtDescuentoPantalla" name="txtDescuentoPantalla"
+									type="number" onblur='forzarDosDecimales(this)'
+									class="form-control" step="0.01" value="0" />
+							</div>
+	
+							<div class="col-md-2">
+								<label for="txtMontoDescuentoPantalla" class="form-label">M
+									Descuento</label> <input id="txtMontoDescuentoPantalla"
+									name="txtMontoDescuentoPantalla" type="number"
+									class="form-control" disabled step="0.01" value="0" />
+							</div>
+	
+						</c:if>
+	
+	
+	
+						<c:if test="${sessionScope.ocultarSeguro == 'SI'}">
+	
+							<div class="col-md-2">
+								<input id="txtSeguroPantalla" name="txtSeguroPantalla"
+									type="number" onblur='forzarDosDecimales(this)'
+									class="form-control d-none" step="0.01" value="0" />
+							</div>
+	
+	
+							<div class="col-md-2">
+								<input id="txtMontoSeguroPantalla" name="txtMontoSeguroPantalla"
+									type="number" class="form-control d-none" step="0.01" disabled
+									value="0" />
+							</div>
+	
+						</c:if>
+						<c:if test="${sessionScope.ocultarSeguro == 'NO'}">
+							<div class="col-md-2">
+								<label for="txtSeguroPantalla" class="form-label">Seguro</label>
+								<input id="txtSeguroPantalla" name="txtSeguroPantalla"
+									type="number" onblur='forzarDosDecimales(this)'
+									class="form-control" step="0.01" value="0" />
+							</div>
+	
+	
+							<div class="col-md-2">
+								<label for="txtMontoSeguroPantalla" class="form-label">M
+									Seguro</label> <input id="txtMontoSeguroPantalla"
+									name="txtMontoSeguroPantalla" type="number" class="form-control"
+									step="0.01" disabled value="0" />
+							</div>
+	
+						</c:if>
+						<c:if test="${sessionScope.ocultarIva == 'SI'}">
+							<input id="txtIvaPantalla" name="txtIvaPantalla" type="number"
+								onblur='forzarDosDecimales(this)' class="form-control d-none"
 								step="0.01" value="0" />
-						</div>
-
-
-						<div class="col-md-2">
-							<label for="txtMontoIvaPantalla" class="form-label">M Iva</label>
+	
 							<input id="txtMontoIvaPantalla" name="txtMontoIvaPantalla"
-								type="number" class="form-control" disabled value="0"
+								type="number" class="form-control d-none" disabled value="0"
 								step="0.01" />
-						</div>
-					</c:if>
-				</div>
+						</c:if>
+	
+						<c:if test="${sessionScope.ocultarIva == 'NO'}">
+	
+							<div class="col-md-2">
+								<label for="txtIvaPantalla" class="form-label">Iva</label> <input
+									id="txtIvaPantalla" name="txtIvaPantalla" type="number"
+									onblur='forzarDosDecimales(this)' class="form-control"
+									step="0.01" value="0" />
+							</div>
+	
+	
+							<div class="col-md-2">
+								<label for="txtMontoIvaPantalla" class="form-label">M Iva</label>
+								<input id="txtMontoIvaPantalla" name="txtMontoIvaPantalla"
+									type="number" class="form-control" disabled value="0"
+									step="0.01" />
+							</div>
+						</c:if>
+					</div>
 				<%} %>
-
-
-
-
 
 				<div class="centradoResponsive">
 					<br>
@@ -639,55 +659,55 @@ table td, table th {
 
 
 	</div>
-
+</div>
 				
 
 
 
           
-<div class="modal fade" id="modalSelectCliente" tabindex="-1" aria-labelledby="modalSelectClienteTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="modalSelectClienteTitle">Seleccionar cliente</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <input hidden="true" name="tipoBusqueda" id="tipoBusqueda">
-                <table id="clientesDatatable" class="display" style="width: 100%">
-                    <thead>
-                        <tr>
-                            <th data-priority="1">#</th>
-                            <th hidden=true data-priority="6">idCliente</th>
-                            <th data-priority="1">Nombre</th>
-                            <th data-priority="4" class="respon">Telefono</th>
-                            <th data-priority="4" class="respon">Email</th>
-                            <th data-priority="1">Domicilio</th>
-                            <th data-priority="4" class="respon">Tipo Doc.</th>
-                            <th data-priority="4" class="respon">Nro. Doc.</th>
-                            <th hidden=true>TipoCliente</th>
-                            <th hidden=true>Apellido</th>
-                            <th hidden=true>Calle</th>
-                            <th hidden=true>Numero</th>
-                            <th hidden=true>Piso</th>
-                            <th hidden=true>Dto</th>
-                            <th hidden=true>CodPost</th>
-                            <th hidden=true>Localidad</th>
-                            <th hidden=true>Provincia</th>
-                            <th hidden=true>Pais</th>
-                            <th hidden=true>Ubicacion</th>
-                            <th hidden=true>Usuario</th>
-                            <th hidden=true>Barrio</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Datos de clientes aquí -->
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</div>
+	<div class="modal fade" id="modalSelectCliente" tabindex="-1" aria-labelledby="modalSelectClienteTitle" aria-hidden="true">
+	    <div class="modal-dialog modal-dialog-centered modal-lg">
+	        <div class="modal-content">
+	            <div class="modal-header">
+	                <h5 class="modal-title" id="modalSelectClienteTitle">Seleccionar cliente</h5>
+	                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+	            </div>
+	            <div class="modal-body">
+	                <input hidden="true" name="tipoBusqueda" id="tipoBusqueda">
+	                <table id="clientesDatatable" class="display" style="width: 100%">
+	                    <thead>
+	                        <tr>
+	                            <th data-priority="1">#</th>
+	                            <th hidden=true data-priority="6">idCliente</th>
+	                            <th data-priority="1">Nombre</th>
+	                            <th data-priority="4" class="respon">Telefono</th>
+	                            <th data-priority="4" class="respon">Email</th>
+	                            <th data-priority="1">Domicilio</th>
+	                            <th data-priority="4" class="respon">Tipo Doc.</th>
+	                            <th data-priority="4" class="respon">Nro. Doc.</th>
+	                            <th hidden=true>TipoCliente</th>
+	                            <th hidden=true>Apellido</th>
+	                            <th hidden=true>Calle</th>
+	                            <th hidden=true>Numero</th>
+	                            <th hidden=true>Piso</th>
+	                            <th hidden=true>Dto</th>
+	                            <th hidden=true>CodPost</th>
+	                            <th hidden=true>Localidad</th>
+	                            <th hidden=true>Provincia</th>
+	                            <th hidden=true>Pais</th>
+	                            <th hidden=true>Ubicacion</th>
+	                            <th hidden=true>Usuario</th>
+	                            <th hidden=true>Barrio</th>
+	                        </tr>
+	                    </thead>
+	                    <tbody>
+	                        <!-- Datos de clientes aquí -->
+	                    </tbody>
+	                </table>
+	            </div>
+	        </div>
+	    </div>
+	</div>
           
 		<script type="application/javascript" src="./js/funcionservicio.js"></script>
 

@@ -11,10 +11,13 @@
 			<div class="modal-body">
 				<form id="frmFichaListaPrecioDet" method="post">
 
-					<input type="hidden" name="tipoAbmModalDetalleServ"
-						id="tipoAbmModalDetalleServ" /> <input type="hidden"
-						name="posArray" id="posArray" /> <input type="hidden"
-						name="idClienteOrigen" id=idClienteOrigen />
+					<input type="hidden" name="tipoAbmModalDetalleServ"	id="tipoAbmModalDetalleServ" /> 
+					<input type="hidden" name="posArray" id="posArray" /> 
+					<input type="hidden" name="idClienteOrigen" id=idClienteOrigen />
+					<input hidden="true" name="campoP" id="campoP"/>
+					<input hidden="true" name="campoD" id="campoD"/>
+					<input hidden="true" name="campoC" id="campoC"/>
+					<input hidden="true" name="campoR" id="campoR"/>	
 
 					<div class="row">
 
