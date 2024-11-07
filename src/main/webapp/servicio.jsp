@@ -132,7 +132,7 @@
 	                           "<button type='button' class='btn btn-light' data-bs-placement='top' title='Borrar' id='btnBorrarServ' name='btnBorrarServ' onclick=\"confirmarBorrarr('" + borrarHref + "', '" + idServicio + "')\"><i class='fa-solid fa-trash-can'></i></button>";
 	                }
 	            }
-	        ],
+	        ]
 	        
 	    });
 	});
@@ -225,7 +225,7 @@
                              + "<button type='button' class='btn btn-light' data-bs-toggle='modal' data-bs-target='#detalleModalD' data-id='" + idServicio + "' title='Detalle'><i class='fa-solid fa-list-ol'></i></button>";
                     }
                 }
-            ],
+            ]
             
 
         });
@@ -279,7 +279,7 @@
 		        		  }
 		        		}
 
-		        ],
+		        ]
 		        
 
 		    } )
@@ -343,7 +343,7 @@
 		        		  }
 		        		}
 
-		        ],
+		        ]
 		        
 
 		    } )

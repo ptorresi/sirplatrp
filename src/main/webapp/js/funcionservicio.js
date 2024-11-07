@@ -818,7 +818,7 @@ const calcPrecio = async () => {
   		jsonDato.peso= txtPeso,
   		jsonDato.volumen= txtVolumen.value,
   		jsonDato.valor= txtVDeclarado,
-  		jsonDato.codigoRecorrido =  codUbicDest + codUbicOr
+  		jsonDato.codigoRecorrido = codUbicOr + codUbicDest 
   		
   		if (!jsonDato.codigoRecorrido) {
             jsonDato.codigoRecorrido = document.getElementById("codigoRecorrido").textContent; // Asignar valor desde otro elemento HTML
@@ -827,25 +827,25 @@ const calcPrecio = async () => {
 		let cadena = "/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=FORMULAPRECIO&usuario=" + mnuIdUser
 		
 		fetch(cadena, {
-    method: 'POST',
-    headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(jsonDato)
-})
-.then((response) => response.json())
-.then((dato) => {
-    txtCobrarFormula.value = dato;
-})
-.catch(() => {
-    // Muestra un SweetAlert en caso de error
-    Swal.fire({
-        icon: 'error',
-        title: 'Datos incorrectos',
-        text: 'Con estos codigos de ubicacion no se puede hacer la formula',
-    });
-});
+    		method: 'POST',
+		    headers: {
+		        'Accept': 'application/json',
+		        'Content-Type': 'application/json'
+		    },
+    		body: JSON.stringify(jsonDato)
+		})
+		.then((response) => response.json())
+		.then((dato) => {
+		    txtCobrarFormula.value = dato;
+		})
+		.catch(() => {
+		    // Muestra un SweetAlert en caso de error
+		    Swal.fire({
+		        icon: 'error',
+		        title: 'Datos incorrectos',
+		        text: 'Con estos codigos de ubicacion no se puede hacer la formula',
+		    });
+		});
 
 	}
 		let esFragill = document.getElementById("txtEsFragil").checked ? 1 : 0;

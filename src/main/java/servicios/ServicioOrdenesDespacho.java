@@ -749,7 +749,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 				if(estadoDespacho.equals(Colecciones.ESTADO_DESPACHO_CAMINO)) {
 				
 					for (Bulto bulto : bultos) {
-						bD.ModificarDatos(bulto.getIdbultos(), Colecciones.ESTADO_SERVICIO.EnCamino);
+						retorno=bD.ModificarDatos(bulto.getIdbultos(), Colecciones.ESTADO_SERVICIO.EnCamino);
 					}
 					
 				}else if (estadoDespacho.equals(Colecciones.ESTADO_DESPACHO_RECIBIDO)) {
