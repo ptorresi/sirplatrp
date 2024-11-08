@@ -806,7 +806,7 @@ const calcPrecio = async () => {
 	let codUbicDest = document.getElementById("codUbicacionDest").textContent; 
 	let codUbicOr =  document.getElementById("codUbicacionOr").textContent;
 	
-	txtVolumen.value = txtAlto * txtAncho * txtLargo
+	txtVolumen = txtAlto * txtAncho * txtLargo
 	
 	if(usaFormula.checked){ 
 		//FORMULAPRECIO - 
@@ -816,7 +816,7 @@ const calcPrecio = async () => {
 	
   		jsonDato.idListaPrecio=idFormula,
   		jsonDato.peso= txtPeso,
-  		jsonDato.volumen= txtVolumen.value,
+  		jsonDato.volumen= txtVolumen,
   		jsonDato.valor= txtVDeclarado,
   		jsonDato.codigoRecorrido = codUbicOr + codUbicDest 
   		
@@ -891,7 +891,7 @@ const calcPrecioCheck = async () => {
 		let codUbicDest = document.getElementById("codUbicacionDest").textContent; 
 		let codUbicOr =  document.getElementById("codUbicacionOr").textContent;
 		
-		txtVolumen.value = txtAlto * txtAncho * txtLargo
+		//txtVolumen.value = txtAlto * txtAncho * txtLargo
 	if(usaFormula.checked){ 
 		//FORMULAPRECIO - 
  		let idFormula = document.getElementById("txtFormulasTraidasFetchCheck").value;
@@ -900,9 +900,9 @@ const calcPrecioCheck = async () => {
 	
   		jsonDato.idListaPrecio=idFormula,
   		jsonDato.peso= txtPeso,
-  		jsonDato.volumen= txtVolumen.value,
+  		jsonDato.volumen= txtVolumen,
   		jsonDato.valor= txtVDeclarado,
-  		jsonDato.codigoRecorrido =  codUbicDest + codUbicOr
+  		jsonDato.codigoRecorrido =    codUbicOr + codUbicDest
   		
   		if (!jsonDato.codigoRecorrido) {
             jsonDato.codigoRecorrido = document.getElementById("codigoRecorrido").textContent; // Asignar valor desde otro elemento HTML
@@ -1631,8 +1631,10 @@ function armarListaDetallePedido(memo) {
 					
 			if(item.campoC >= 1 || item.campoR >= 1 || item.campoD >= 1){
 				botonDelete.classList.add('d-none');
-					
+			}
 			
+			if(item.campoR>=1 || item.campoC >=1){
+				botonEdit.classList.add('d-none');
 			}						
 
             botones.appendChild(botonEdit);
@@ -2646,7 +2648,9 @@ seFracciona.addEventListener('click', function(){
 	}
 })
 	
-
+/**
+ * FUNCION QUE SE UTILIZA PARA DAR DE ALTA UN NUEVO SERVICIO
+ */
 function validarQueAllaOrigenDestino() {
  let nsDestino = document.getElementById("nsDestino");
  let selectUbicacionClienteOrigen = document.getElementById("selectUbicacionClienteOrigen")
@@ -2699,7 +2703,7 @@ function obtenerEstadoDespacho() {
  * FUNCION QUE DA DE DALTA LOS SERVICIOS
  */
 async function altaNuevoServicio(){
-	alert(tipoABM);
+	
 	if (tipoABM == 'A') {
 		try {
 			let NuevoServ = new Object();

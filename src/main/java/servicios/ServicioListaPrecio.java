@@ -1031,6 +1031,7 @@ public static Double CalcularPrecioPorFormula(HttpServletRequest req, HttpServle
 	
 	JsonObject datoPrecio = Tools.JsonReciber(req, resp);
 	
+	log.debug("datoPrecio = " + datoPrecio.toString());
 	
 	Double retorno = 0d;
 	String idListaPrecioOriginal = datoPrecio.get("idListaPrecio").getAsString();
