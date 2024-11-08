@@ -16,10 +16,10 @@ public class Conex {
 	private static final Logger log = Logger.getLogger(Conex.class);
 	//CONEXION DESARROLLO
    
-	private static final String JDBC_URL = "jdbc:mysql://127.0.0.1:3306/transportedesarrollo?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
-    private static final String JDBC_USER = "frontend";
-    private static final String JDBC_PASSWORD = "front123";
-    
+//	private static final String JDBC_URL = "jdbc:mysql://127.0.0.1:3306/transportedesarrollo?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
+//    private static final String JDBC_USER = "frontend";
+//    private static final String JDBC_PASSWORD = "front123";
+//    
 	
     
 //	private static final String JDBC_URL = "jdbc:mysql://168.181.184.162:3306/transportedesarrollo?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
@@ -32,9 +32,9 @@ public class Conex {
     
 	//CONEXION SERVIDOR
 //	
-	//private static final String JDBC_URL = "jdbc:mysql://168.181.184.162:3306/sirplatransporte?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
-  //  private static final String JDBC_USER = "frontend";
-//    private static final String JDBC_PASSWORD = "front123";
+	private static final String JDBC_URL = "jdbc:mysql://168.181.184.162:3306/sirplatransporte?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
+    private static final String JDBC_USER = "frontend";
+    private static final String JDBC_PASSWORD = "front123";
     
     private static String host;
     private static String puerto;
@@ -167,7 +167,7 @@ public class Conex {
     	//Conex.setHost("127.0.0.1");
     	Conex.setHost("168.181.184.162");
     	Conex.setPuerto("3306");
-    	Conex.setDataBase("transportedesarrollo");
+    	Conex.setDataBase("sirplatransporte");
     	Conex.setUserName(JDBC_USER);
     	Conex.setPws(JDBC_PASSWORD);
     	//
