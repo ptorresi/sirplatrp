@@ -1,5 +1,6 @@
 package web;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.Connection;
@@ -76,29 +77,30 @@ public class sirplaTransporteServletReports extends HttpServlet {
 	private void imprimirCartaPorte(String idEmpresa, String idOrdenTranporte, HttpServletResponse response) throws SQLException, JRException, IOException {
 
 			
+		
 			
 			//Aqui defino el nombre del reporte
-			InputStream reportStream = getServletContext().getResourceAsStream("/WEB-INF/reports/CartaPorte.jasper");
+		
+			String reportPath = "/WEB-INF/reports/CartaPorte.jasper";
+			String reportDir = new File(reportPath).getParent();
+			String imagePath = "https://sirpla.com/wp/wp-content/uploads/2019/06/" + idEmpresa + ".png";
+			
+			InputStream reportStream = getServletContext().getResourceAsStream(reportPath);
+			
+			
 			
 			//Aqui abro la conexion para el reporte
 			Connection cnn=Conex.getConnection(false);
 			
+			
+			
+			
 			Map<String, Object> parametros = new HashMap<>();
 			parametros.put("codigoOC", idOrdenTranporte);
 			parametros.put("paramIdEmpresa", idEmpresa);
+			parametros.put("imagePath", imagePath);
 			
-			String pathLogo = "";
 			
-			switch(idEmpresa) {
-				case "0001":
-					pathLogo = ".\\images\\logoPadrino.png";
-					break;
-				case "0002":
-					pathLogo = ".\\images\\logoConectar.png";
-					break;
-				default:
-			}
-			parametros.put("logo", pathLogo);
 			
 			//lleno el reporte con datos
 			JasperPrint jasperPrint = JasperFillManager.fillReport(reportStream, parametros, cnn);

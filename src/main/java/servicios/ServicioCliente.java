@@ -450,7 +450,7 @@ public class ServicioCliente implements Serializable {
 				resp.setCharacterEncoding("UTF-8");
 				printWriter.write(clientesJson);
 				
-				log.debug(clientesJson.toString());
+				log.info("Se genera Json de Clientes");
 				
 				printWriter.close();
 			}
