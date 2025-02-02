@@ -109,6 +109,7 @@ public class sirplaTransporteServletReports extends HttpServlet {
 			byte[] pdf = JasperExportManager.exportReportToPdf(jasperPrint);
 			
 			//Configurar la respuesta HTTP
+			response.setHeader("Content-Disposition", "inline; filename=CartaPorte.pdf");
 			response.setContentType("application/pdf");
 			response.setContentLength(pdf.length);
 			response.getOutputStream().write(pdf);
