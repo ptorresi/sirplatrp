@@ -178,29 +178,39 @@ table td, table th {
 <%--  						 	  ${isDisabled ? 'disabled':'' } --%>
 <!-- 						 > -->
 						 
+						<div class ="row">
+							<div class="col-md-4">
+							
+							<% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
+							
+								 <br> <label class="form-check-label" for="chkSeFracciona">
+								Se Fracciona? </label> <input class="form-check-input" type="checkbox"
+								value="" id="chkSeFracciona" name="chkSeFracciona">
+							<%
+								} else {
+							%>
 						
-						<% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
-						
-						 <br> <label class="form-check-label" for="chkSeFracciona">
-							Se Fracciona? </label> <input class="form-check-input" type="checkbox"
-							value="" id="chkSeFracciona" name="chkSeFracciona">
-						<%
-					} else {
-					%>
-						
-							<br> <label class="form-check-label" for="chkSeFracciona">Se Fracciona? </label> 
-						 	<input class="form-check-input" type="checkbox" id="chkSeFracciona" name="chkSeFracciona"
-							value="true"  
+								<br> <label class="form-check-label" for="chkSeFracciona">Se Fracciona? </label> 
+							 	<input class="form-check-input" type="checkbox" id="chkSeFracciona" name="chkSeFracciona"
+								value="true"  
 							
 					   		
-							${requestScope.servicioCabecera != null && requestScope.servicioCabecera.seFracciona ? 'checked' : ''}
-							<c:if test="${estadoServicio != 'P'}">
-    							disabled
-							</c:if>
+								${requestScope.servicioCabecera != null && requestScope.servicioCabecera.seFracciona ? 'checked' : ''}
+								<c:if test="${estadoServicio != 'P'}">
+	    							disabled
+								</c:if>
 							
 							
-							>
-						<%}%> 
+								>
+							<%}%> 
+							</div>
+							<div class="col-md-4">
+								<br>
+								<label class="form-check-label" for="chkEsMudanza">Es Mudanza? </label> 
+							 	<input class="form-check-input" type="checkbox" id="chkEsMudanza" name="chkEsMudanza"
+								value="" >
+							</div>
+						</div>
 										
 					<% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
 						<div class="row">

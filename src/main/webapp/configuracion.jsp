@@ -52,16 +52,18 @@
 		</div>
 		<div class="m-4">
 			<ul class="nav nav-tabs" id="tabServicios">
-				<li class="nav-item"><a href="#documentos" class="nav-link active"
-				data-bs-toggle="tab">Documentos</a></li>
+				<li class="nav-item"><a href="#numeracion" class="nav-link active"
+				data-bs-toggle="tab">Numeracion</a></li>
 				<li class="nav-item"><a href="#opciones" class="nav-link"
 				data-bs-toggle="tab">Opciones</a></li>
+				<li class="nav-item"><a href="#documentos" class="nav-link"
+				data-bs-toggle="tab">Documentos</a></li>
 			
 			</ul>
 		
 		</div>
 		<div class="tab-content">
-			<div class="tab-pane fade show active" id="documentos">
+			<div class="tab-pane fade show active" id="numeracion">
 				<button id="btnNuevaConfiguracion" data-bs-toggle="modal" data-bs-target="#modalConfig">Nueva Configuracion</button>
 				<table id="lstConfiguraciones" class="display" style="width:100%">
 					<thead>
@@ -91,6 +93,31 @@
 				<jsp:include page="/opcsistema.jsp"></jsp:include>	
 			
 			</div>
+			<div class="tab-pane fade" id="documentos">
+				<button id="btnNuevoDocumento" data-bs-toggle="modal" data-bs-target="#modalConfigDocumentos">Nuevo Documento</button>
+				<table id="lstDocumentos" class="display" style="width:100%">
+					<thead>
+						<tr>
+							<th data-priority="1">#</th>
+							<th hidden=true>idConfiguracion</th>
+							<th data-priority="1">Ubicacion</th>
+							<th data-priority="1">Documento</th>
+							<th data-priority="1">Valor</th>
+							<th data-priority="2">Descripcion</th>
+							<th data-priority="2">Codigo</th>
+							<th hidden=true>idEmpresa</th>
+							<th hidden=true>idUbicacion</th>
+							<th data-priority="1">Opciones</th>
+							
+						</tr>
+					</thead>
+					<tbody>
+						
+					
+					</tbody>
+				
+				</table>
+			</div>
 		</div>
 		
 			
@@ -103,6 +130,7 @@
 	
 	<jsp:include page="/WEB-INF/modales/modalConfirmacionBorrar.jsp"></jsp:include>
 	
+	<jsp:include page="/WEB-INF/modales/modalConfigDocumentos.jsp"></jsp:include>
 	<!-- BootsTrap -->
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
 

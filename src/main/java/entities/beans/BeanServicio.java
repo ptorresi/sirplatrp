@@ -51,6 +51,7 @@ public class BeanServicio implements Serializable {
 	private Date fecha;
 	private String codigoRecorrido;
 	private String destino;
+	private Boolean esMudanza;
 	private List<ServicioDet> detalles;
 	
 	public BeanServicio() {
@@ -64,7 +65,8 @@ public class BeanServicio implements Serializable {
              Boolean seFracciona, String estadoDespacho, String estadoCobro, String nota, String nroservicio,
              String iduser, String idempresa, Double alicDescuento, Double montoDescuento, Double alicSeguro,
              Double montoSeguro, Double alicIva, Double montoIva, Double montoServicio, Integer cantidadBultos,
-             Double montoTotal, Date fecha, List<ServicioDet> detalles, String codigoRecorrido, String destino) {
+             Double montoTotal, Date fecha, List<ServicioDet> detalles, String codigoRecorrido, String destino, 
+             Boolean esMudanza) {
 		this.idServicio = idServicio;
 		this.idclienteremite = idclienteremite;
 		this.nombreclienteremite = nombreclienteremite;
@@ -100,6 +102,7 @@ public class BeanServicio implements Serializable {
 		this.detalles = detalles;
 		this.codigoRecorrido = codigoRecorrido;  // Inicialización del nuevo campo
 		this.destino = destino ;
+		this.esMudanza = esMudanza;
 	}
 
 	/**
@@ -582,6 +585,16 @@ public class BeanServicio implements Serializable {
     public void setCodigoRecorrido(String codigoRecorrido) {
         this.codigoRecorrido = codigoRecorrido;
     }
+    
+    
+
+	public Boolean getEsMudanza() {
+		return esMudanza;
+	}
+
+	public void setEsMudanza(Boolean esMudanza) {
+		this.esMudanza = esMudanza;
+	}
 
 	@Override
 	public String toString() {
@@ -599,9 +612,11 @@ public class BeanServicio implements Serializable {
 				+ montoDescuento + ", alicSeguro=" + alicSeguro + ", montoSeguro=" + montoSeguro + ", alicIva="
 				+ alicIva + ", montoIva=" + montoIva + ", montoServicio=" + montoServicio + ", cantidadBultos="
 				+ cantidadBultos + ", montoTotal=" + montoTotal + ", fecha=" + fecha + ", codigoRecorrido="
-				+ codigoRecorrido + ", destino=" + destino + ", detalles=" + detalles + "]";
+				+ codigoRecorrido + ", destino=" + destino + ", esMudanza=" + esMudanza + ", detalles=" + detalles
+				+ "]";
 	}
 
+	
 	
     
     
