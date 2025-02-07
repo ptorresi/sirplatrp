@@ -240,6 +240,16 @@ public class Colecciones implements Serializable {
 	    public static final String ID_EMPRESA = "idempresa";
 	    public static final String ID_UBICACION="idubicacion";
 	    public static final String CODIGO_UBICACION = "cod_ubicacion";
+	
+	    public static final String INICIO_TALONARIO = "iniciotalonario";
+	    public static final String FINAL_TALONARIO = "fintalonario";
+	    public static final String CANTIDAD_COPIAS = "cantcopiasimpre";
+	    public static final String FECHA_VTO_TALONARIO = "fechavtotalonario";
+	    public static final String ESTA_HABILITADO = "habilitado";
+	    
+	    public static final String TIPO_CONFIGURACION = "tipoconfiguracion"; //Agregar a la base de datos
+	    public static final String LETRA_TALONARIO = "letratalonario"; //Agregar a la base de datos
+	    
 	}
 	
 	

@@ -1,6 +1,7 @@
 package entities;
 
 import java.io.Serializable;
+import java.sql.Date;
 import java.util.Objects;
 
 public class Configuracion implements Serializable {
@@ -16,6 +17,13 @@ public class Configuracion implements Serializable {
     private String idEmpresa;
     private String idUbicacion;
     private String codUbicacion;
+    private Double inicioTalonario;
+    private Double finTalonario;
+    private Integer cantCopiasImpre;
+    private Date fechaVtoTalonario;
+    private Integer habilitado;
+    
+    
     
 
     public Configuracion() {
@@ -23,7 +31,8 @@ public class Configuracion implements Serializable {
 
 
 	public Configuracion(String idConfiguracion, String nombreConfiguracion, String valorConfigurable,
-			String descripcion, Integer codigoConfiguracion, String idEmpresa, String idUbicacion, String codUbicacion) {
+			String descripcion, Integer codigoConfiguracion, String idEmpresa, String idUbicacion, String codUbicacion,
+			Double inicioTalonario, Double finTalonario, Integer cantCopiasImpre, Date fechaVtoTalonario, Integer habilitado) {
 		this.idConfiguracion = idConfiguracion;
 		this.nombreConfiguracion = nombreConfiguracion;
 		this.valorConfigurable = valorConfigurable;
@@ -32,11 +41,17 @@ public class Configuracion implements Serializable {
 		this.idEmpresa = idEmpresa;
 		this.idUbicacion = idUbicacion;
 		this.codUbicacion = codUbicacion;
+		this.inicioTalonario = inicioTalonario;
+		this.finTalonario = finTalonario;
+		this.cantCopiasImpre = cantCopiasImpre;
+		this.fechaVtoTalonario = fechaVtoTalonario;
+		this.habilitado = habilitado;
 	}
 
 
 	public Configuracion(String nombreConfiguracion, String valorConfigurable, String descripcion,
-			Integer codigoConfiguracion, String idEmpresa, String idUbicacion, String codUbicacion) {
+			Integer codigoConfiguracion, String idEmpresa, String idUbicacion, String codUbicacion,
+			Double inicioTalonario, Double finTalonario, Integer cantCopiasImpre, Date fechaVtoTalonario, Integer habilitado) {
 		this.nombreConfiguracion = nombreConfiguracion;
 		this.valorConfigurable = valorConfigurable;
 		this.descripcion = descripcion;
@@ -44,6 +59,11 @@ public class Configuracion implements Serializable {
 		this.idEmpresa = idEmpresa;
 		this.idUbicacion = idUbicacion;
 		this.codUbicacion = codUbicacion;
+		this.inicioTalonario = inicioTalonario;
+		this.finTalonario = finTalonario;
+		this.cantCopiasImpre = cantCopiasImpre;
+		this.fechaVtoTalonario = fechaVtoTalonario;
+		this.habilitado = habilitado;
 	}
 
 
@@ -130,12 +150,63 @@ public class Configuracion implements Serializable {
 	public void setCodUbicacion(String codUbicacion) {
 		this.codUbicacion = codUbicacion;
 	}
+	
+	
+	public Double getInicioTalonario() {
+		return inicioTalonario;
+	}
+
+
+	public void setInicioTalonario(Double inicioTalonario) {
+		this.inicioTalonario = inicioTalonario;
+	}
+
+
+	public Double getFinTalonario() {
+		return finTalonario;
+	}
+
+
+	public void setFinTalonario(Double finTalonario) {
+		this.finTalonario = finTalonario;
+	}
+
+
+	public Integer getCantCopiasImpre() {
+		return cantCopiasImpre;
+	}
+
+
+	public void setCantCopiasImpre(Integer cantCopiasImpre) {
+		this.cantCopiasImpre = cantCopiasImpre;
+	}
+
+
+	public Date getFechaVtoTalonario() {
+		return fechaVtoTalonario;
+	}
+
+
+	public void setFechaVtoTalonario(Date fechaVtoTalonario) {
+		this.fechaVtoTalonario = fechaVtoTalonario;
+	}
+
+
+	public Integer getHabilitado() {
+		return habilitado;
+	}
+
+
+	public void setHabilitado(Integer habilitado) {
+		this.habilitado = habilitado;
+	}
 
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(codUbicacion, codigoConfiguracion, descripcion, idConfiguracion, idEmpresa, idUbicacion,
-				nombreConfiguracion, valorConfigurable);
+		return Objects.hash(cantCopiasImpre, codUbicacion, codigoConfiguracion, descripcion, fechaVtoTalonario,
+				finTalonario, habilitado, idConfiguracion, idEmpresa, idUbicacion, inicioTalonario, nombreConfiguracion,
+				valorConfigurable);
 	}
 
 
@@ -148,11 +219,15 @@ public class Configuracion implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		Configuracion other = (Configuracion) obj;
-		return Objects.equals(codUbicacion, other.codUbicacion)
+		return Objects.equals(cantCopiasImpre, other.cantCopiasImpre)
+				&& Objects.equals(codUbicacion, other.codUbicacion)
 				&& Objects.equals(codigoConfiguracion, other.codigoConfiguracion)
 				&& Objects.equals(descripcion, other.descripcion)
+				&& Objects.equals(fechaVtoTalonario, other.fechaVtoTalonario)
+				&& Objects.equals(finTalonario, other.finTalonario) && Objects.equals(habilitado, other.habilitado)
 				&& Objects.equals(idConfiguracion, other.idConfiguracion) && Objects.equals(idEmpresa, other.idEmpresa)
 				&& Objects.equals(idUbicacion, other.idUbicacion)
+				&& Objects.equals(inicioTalonario, other.inicioTalonario)
 				&& Objects.equals(nombreConfiguracion, other.nombreConfiguracion)
 				&& Objects.equals(valorConfigurable, other.valorConfigurable);
 	}
@@ -163,9 +238,13 @@ public class Configuracion implements Serializable {
 		return "Configuracion [idConfiguracion=" + idConfiguracion + ", nombreConfiguracion=" + nombreConfiguracion
 				+ ", valorConfigurable=" + valorConfigurable + ", descripcion=" + descripcion + ", codigoConfiguracion="
 				+ codigoConfiguracion + ", idEmpresa=" + idEmpresa + ", idUbicacion=" + idUbicacion + ", codUbicacion="
-				+ codUbicacion + "]";
+				+ codUbicacion + ", inicioTalonario=" + inicioTalonario + ", finTalonario=" + finTalonario
+				+ ", cantCopiasImpre=" + cantCopiasImpre + ", fechaVtoTalonario=" + fechaVtoTalonario + ", habilitado="
+				+ habilitado + "]";
 	}
 
+
+	
 	
 
    

@@ -95,7 +95,7 @@
 			</div>
 			<div class="tab-pane fade" id="documentos">
 				<button id="btnNuevoDocumento" data-bs-toggle="modal" data-bs-target="#modalConfigDocumentos">Nuevo Documento</button>
-				<table id="lstDocumentos" class="display" style="width:100%">
+				<table id="lstTalonarios" class="display" style="width:100%">
 					<thead>
 						<tr>
 							<th data-priority="1">#</th>
@@ -197,6 +197,20 @@
 		        
 		    });
 		});
+		
+		$(document).ready(function(){
+			var table2 = $('#lstTalonarios').DataTable( {
+		        responsive: true,
+		        language: { url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
+		        	},
+		        ajax: { 
+		        	url:'/sirpla-transporte/sirplaTransporteServletConfiguracion?accion=ARMARLISTA' ,
+		        	dataSrc:''
+		        },
+		
+		
+		})
+		
 		</script>
 		<script src="./js/funcionesconfiguracion.js"></script>
 	

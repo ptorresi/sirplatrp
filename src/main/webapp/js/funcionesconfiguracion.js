@@ -5,25 +5,56 @@ var mnuIdUser = document.getElementById('idUser').value;
 
 let entroFuncion = 0;
 
+//Definicion de campos combos del modal de configuracion de mascaras de numeracion
+
 var contFilaConf = 1;
-let cmbModConfUbicacion = document.getElementById('cmbModConfUbicacion');
+let cmbModConfDocumUbicacion = document.getElementById('cmbModConfDocumUbicacion');
 let cmbModConfComprobante = document.getElementById('cmbModConfComprobante');
 
+//Definicion de campos combos del modal de configuracion de Talonarios
+let cmbModConfUbicacion = document.getElementById('cmbModConfUbicacion');
+let cmbModConfDocumComprobante = document.getElementById('cmbModConfDocumComprobante');
+
+//Definicion de los helper de modal de configuracion de mascara de las operaciones
 let helperCmbUbicacion = document.getElementById('helperModConfUbicacion');
 let helperCmbComprobante = document.getElementById('helperModConfComprobante');
 let helperComponente1 = document.getElementById('helperTxtModalConfiguracionComponente1');
 let helperComponente2 = document.getElementById('helperTxtModalConfiguracionComponente2');
 let helperComponente3 = document.getElementById('helperTxtModalConfiguracionComponente3');
 let helperSemilla=document.getElementById('helpertxtModalConfiguracionSemilla');
-	
+
+//Definicion de los Helper del modal de configuracion de los talonarios.
+let helperModConfDocumUbicacion=document.getElementById('helperModConfDocumUbicacion');
+let helperModConfDocumComprobante=document.getElementById('helperModConfDocumComprobante');
+let helpertxtModalDescripcionDocumento = document.getElementById('helpertxtModalDescripcionDocumento');
+let helpertxtModalLetraDocum = document.getElementById('helpertxtModalLetraDocum');
+let helpertxtNumUbic = document.getElementById('helpertxtNumUbic');
+let helpertxtNumInicio = document.getElementById('helpertxtNumInicio');
+let helpertxtNumFin = document.getElementById('helpertxtNumFin');
+let helpertxtNumActual = document.getElementById('helpertxtNumActual');
+let helpertxtCantCopias = document.getElementById('helpertxtCantCopias');
+let helpertxtFechaVtoDoc = document.getElementById('helpertxtFechaVtoDoc');
+
+//Definicion de campos input del modal de configuracion de numeracion
 let txtComponente1 = document.getElementById('txtModalConfiguracionComponente1');
 let txtComponente2 = document.getElementById('txtModalConfiguracionComponente2');
 let txtComponente3 = document.getElementById('txtModalConfiguracionComponente3');
 let txtSemilla = document.getElementById('txtModalConfiguracionSemilla');
-
 let txtPruebaMascara = document.getElementById('txtPruebaMascara');
 let txtPruebaNumero = document.getElementById('txtPruebaMascaraValor');
 let modConfValorConfigurable = document.getElementById('modConfValorConfigurable');
+
+//Definicion de campos input del modal de configuracion de talonarios
+let txtModalDescripcionDocumento = document.getElementById('txtModalDescripcionDocumento');
+let txtModalLetraDocum = document.getElementById('txtModalLetraDocum');
+let txtNumUbic = document.getElementById('txtNumUbic');
+let txtNumInicio = document.getElementById('txtNumInicio');
+let txtNumFin = document.getElementById('txtNumFin');
+let txtNumActual = document.getElementById('txtNumActual');
+let txtCantCopias = document.getElementById('txtCantCopias');
+let txtFechaVtoDoc = document.getElementById('txtFechaVtoDoc');
+
+
 
 
 let btnNuevaConfiguracion = document.getElementById('btnNuevaConfiguracion');
