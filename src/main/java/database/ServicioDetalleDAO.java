@@ -264,6 +264,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 			
 			servicioDet.setIdServDet(auxId);
 			retorno = servicioDet;
+
 		}
 		
 		Conex.close(ps);

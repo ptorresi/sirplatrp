@@ -198,18 +198,7 @@
 		    });
 		});
 		
-		$(document).ready(function(){
-			var table2 = $('#lstTalonarios').DataTable( {
-		        responsive: true,
-		        language: { url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
-		        	},
-		        ajax: { 
-		        	url:'/sirpla-transporte/sirplaTransporteServletConfiguracion?accion=ARMARLISTA' ,
-		        	dataSrc:''
-		        },
 		
-		
-		})
 		
 		</script>
 		<script src="./js/funcionesconfiguracion.js"></script>

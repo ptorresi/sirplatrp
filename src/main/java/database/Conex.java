@@ -167,7 +167,7 @@ public class Conex {
     	//Conex.setHost("127.0.0.1");
     	Conex.setHost("168.181.184.162");
     	Conex.setPuerto("3306");
-    	Conex.setDataBase("sirplatransporte");
+    	Conex.setDataBase("transportedesarrollo");
     	Conex.setUserName(JDBC_USER);
     	Conex.setPws(JDBC_PASSWORD);
     	//

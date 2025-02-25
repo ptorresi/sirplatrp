@@ -71,7 +71,7 @@
                   
                   
                   <div class="input-group mb-3">
-                    <span class="input-group-text " id="basic-addon1">
+                    <span class="input-group-text " id="basic-addon2">
                     	Usuario
                     </span>                
                     <input
@@ -89,7 +89,7 @@
                   </div>
                   
                   <div class="input-group mb-3">
-                    <span class="input-group-text .mb-0" id="basic-addon2"
+                    <span class="input-group-text .mb-0" id="basic-addon3"
                       >Acceso</span>
                     <input
                       type="password"

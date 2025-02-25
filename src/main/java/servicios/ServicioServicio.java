@@ -96,9 +96,9 @@ public class ServicioServicio implements Serializable {
 	        JsonArray detalleServicio = jServicio.getAsJsonArray("servicioDet");
 	        
 	        
-	        
-	        log.debug(cabeceraServicio.toString());
-	        log.debug(detalleServicio.toString());
+	        log.info("=====JSON DE ALTA DE SERVICIO=====");
+	        log.info(cabeceraServicio.toString());
+	       
 	        
 	       
 	        //String fecha =
@@ -122,6 +122,7 @@ public class ServicioServicio implements Serializable {
 				servicio.setDestino(destino);
 		        //..
 				servicio.setSeFracciona(cabeceraServicio.get(Colecciones.servicio.SEFRACCIONA).getAsBoolean());
+				servicio.setEsMudanza(cabeceraServicio.get(Colecciones.servicio.ES_MUDANZA).getAsBoolean());
 		        servicio.setEstadoDespacho(cabeceraServicio.get(Colecciones.servicio.ESTADODESPACHO).getAsString());
 				servicio.setEstadoCobro(cabeceraServicio.get(Colecciones.servicio.ESTADOCOBRO).getAsString());
 		        servicio.setNota(cabeceraServicio.get(Colecciones.servicio.NOTA).getAsString());
@@ -146,8 +147,9 @@ public class ServicioServicio implements Serializable {
 		        
 		        //Pedir numero de servicio
 		        
-		        servicio.setNroservicio(ServicioConfiguracion.nuevoNumeroServicio(usuarioLogin.getEmpresa(), auxCod[0] ));
-		        
+		        String nuevoNroServicio = ServicioConfiguracion.nuevoNumeroServicio(usuarioLogin.getEmpresa(), auxCod[0] );
+		        servicio.setNroservicio(nuevoNroServicio);
+		        log.info("nuevo numero de Servicio: " + nuevoNroServicio );
 		        
 		        //abrir transaccion
 	       
@@ -164,7 +166,7 @@ public class ServicioServicio implements Serializable {
 	        	    Integer AuxLinea = 0;
 	        	    for (JsonElement detalleElement : detalleServicio) {
 	        	        JsonObject detalleObj = detalleElement.getAsJsonObject();
-	        	        log.debug(detalleObj.toString());
+	        	        log.info(detalleObj.toString());
 	        	        AuxLinea++;
 	        	        ServicioDet detalle = new ServicioDet();
 		        	    //String idServDet = detalle.getIdServDet();
@@ -242,7 +244,7 @@ public class ServicioServicio implements Serializable {
 		        	            
 		        	        	bD.AgregarDatos(bulto, usuarioLogin);
 		        	        	
-		        	        	log.debug(i + " bulto ");
+		        	        	log.info(i + " bulto ");
 		        	            
 		        	        }
 		        	        
@@ -251,7 +253,7 @@ public class ServicioServicio implements Serializable {
 
 	        	    // Cerrar transacción
 	        	    cnn.commit();
-	        	    log.debug("Transacción completada con éxito");				
+	        	    log.info("Transaccion de ALTA DE SERVICIO realizada con éxito");				
 				
 		
 	        
@@ -295,8 +297,8 @@ public class ServicioServicio implements Serializable {
 	 * @param req request del servlet
 	 * @param resp response del servlet
 	 * @param usuarioLogin usuario que esta conectado a la base de datos
-	 * @throws ParseException
-	 * @throws IOException 
+	 * @throws Exception
+	 * @throws SQLException
 	 */
 	@SuppressWarnings("null")
 	public static void edicionServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws Exception {
@@ -356,6 +358,7 @@ public class ServicioServicio implements Serializable {
 			//Cargo el resto de los datos de la cabecera
 			servicio.setNroservicio(cabeceraServicio.get(Colecciones.servicio.NROSERVICIO).getAsString());
 			servicio.setSeFracciona(cabeceraServicio.get(Colecciones.servicio.SEFRACCIONA).getAsBoolean());
+			servicio.setEsMudanza(cabeceraServicio.get(Colecciones.servicio.ES_MUDANZA).getAsBoolean());
 	        servicio.setEstadoDespacho(cabeceraServicio.get(Colecciones.servicio.ESTADODESPACHO).getAsString());
 			servicio.setEstadoCobro(cabeceraServicio.get(Colecciones.servicio.ESTADOCOBRO).getAsString());
 	        servicio.setNota(cabeceraServicio.get(Colecciones.servicio.NOTA).getAsString());
@@ -1006,6 +1009,7 @@ public static void verBultosD(HttpServletRequest req, HttpServletResponse resp, 
         
         req.setAttribute("jsonDataD", jsonListaDetall);
         req.setAttribute("seFracciona",ser.getSeFracciona());
+        req.setAttribute("esmudanza", ser.getEsMudanza());
         req.setAttribute("nombreclientedestino", ser.getNombreclientedestino());
         req.setAttribute("apellidoclientedestino", ser.getApellidoclientedestino());
         req.setAttribute("domicilioclientedestino", ser.getDomicilioclientedestino());
@@ -1060,6 +1064,7 @@ public static void verBultosR(HttpServletRequest req, HttpServletResponse resp, 
         
         req.setAttribute("jsonDat", jsonListaDetallee);
         req.setAttribute("seFraccionaR",ser.getSeFracciona());
+        req.setAttribute("esmudanza", ser.getEsMudanza());
         req.setAttribute("nombreclientedestinoR", ser.getNombreclientedestino());
         req.setAttribute("apellidoclientedestinoR", ser.getApellidoclientedestino());
         req.setAttribute("domicilioclientedestinoR", ser.getDomicilioclientedestino());
@@ -1111,6 +1116,7 @@ public static void verBultosC(HttpServletRequest req, HttpServletResponse resp, 
         resp.setCharacterEncoding("UTF-8");
         resp.getWriter().write(jsonListaDetalle);
         req.setAttribute("seFraccionaD",ser.getSeFracciona());
+        req.setAttribute("esmudanza", ser.getEsMudanza());
         req.setAttribute("nombreclientedestinoD", ser.getNombreclientedestino());
         req.setAttribute("apellidoclientedestinoD", ser.getApellidoclientedestino());
         req.setAttribute("domicilioclientedestinoD", ser.getDomicilioclientedestino());

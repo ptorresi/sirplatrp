@@ -32,11 +32,30 @@
 <link rel="stylesheet"
 	href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css">
 
-<jsp:useBean id="usuariologin" class="entities.Usuario" scope="session"></jsp:useBean>
-<jsp:useBean id="servicioCabecera" class="entities.beans.BeanServicio"
-	scope="request"></jsp:useBean>
-<jsp:useBean id="attribOrigen" class="entities.Cliente" scope="request"></jsp:useBean>
-<jsp:useBean id="attribDestino" class="entities.Cliente" scope="request"></jsp:useBean>
+<jsp:useBean
+		id="usuariologin"
+		class="entities.Usuario"
+		scope="session">
+
+</jsp:useBean>
+<jsp:useBean
+		id="servicioCabecera"
+		class="entities.beans.BeanServicio"
+		scope="request">
+
+</jsp:useBean>
+<jsp:useBean
+		id="attribOrigen"
+		class="entities.Cliente"
+		scope="request">
+
+</jsp:useBean>
+<jsp:useBean
+		id="attribDestino"
+		class="entities.Cliente"
+		scope="request">
+
+</jsp:useBean>
 
 
 
@@ -68,26 +87,26 @@ table td, table th {
 <body onload="alCargar()">
 	<jsp:include page="/WEB-INF/comunes/menu.jsp"></jsp:include>
 
-	<input hidden="true" id="tipoAbm" value="${requestScope.tipoABM}" />
+	<input type="hidden" id="tipoAbm" value="${requestScope.tipoABM}" />
 
 	<div class="container">
-		<input hidden="true" name="idUser" id="idUser"
+		<input type="hidden" name="idUser" id="idUser"
 			value=<jsp:getProperty name="usuariologin" property="idUsuario"></jsp:getProperty>>
 
-		<input hidden="true" name="idUbicacionUsuario" id="idUbicacionUsuario"
+		<input type="hidden" name="idUbicacionUsuario" id="idUbicacionUsuario"
 			value = "${requestScope.idUbicacionUsuario}">
 			
-		<input hidden="true" name="estadoServicio" id="estadoServicio"
+		<input type="hidden" name="estadoServicio" id="estadoServicio"
 			value=<jsp:getProperty name="servicioCabecera" property="estadoDespacho"></jsp:getProperty>>
 
-		<input hidden="true" name="userName" id="userName"
+		<input type="hidden" name="userName" id="userName"
 			value=<jsp:getProperty name="usuariologin" property="userName"></jsp:getProperty>>
 
 
-		<input hidden="true" name="listaClientes" id="listaClientes">
-<!-- 		<input hidden="true" name="listaServDet" id="listaServDet" -->
+		<input type="hidden" name="listaClientes" id="listaClientes">
+<!-- 		<input type="hidden" name="listaServDet" id="listaServDet" -->
 <%-- 			value="${requestScope.listaServDet}" />  --%>
-			<input hidden="true"
+			<input type="hidden"
 			name="listaCabeceraSer" id="listaCabeceraSer"
 			value="${requestScope.servicioCabecera}" />
 			
@@ -121,7 +140,7 @@ table td, table th {
 					<!-- Si no es de tipo modificación, ocultar el elemento strong -->
 					<span hidden="true"></span> <% } else { %> <jsp:getProperty
 						name="servicioCabecera" property="nroservicio"></jsp:getProperty>
-					<input hidden="true" name="notaAlevantar" id="notaAlevantar"
+					<input type="hidden" name="notaAlevantar" id="notaAlevantar"
 					value=<jsp:getProperty name="servicioCabecera" property="nota"></jsp:getProperty>>
 					<%}	%>
 				</strong>
@@ -208,7 +227,12 @@ table td, table th {
 								<br>
 								<label class="form-check-label" for="chkEsMudanza">Es Mudanza? </label> 
 							 	<input class="form-check-input" type="checkbox" id="chkEsMudanza" name="chkEsMudanza"
-								value="" >
+
+								<c:if test="${servicioCabecera.esMudanza == true}">
+									value="true" checked
+								</c:if>
+								>
+
 							</div>
 						</div>
 										
@@ -253,35 +277,35 @@ table td, table th {
 							<p id="nsDestino" class="destinoParrafo">
 								<% if ("M".equals(request.getAttribute("tipoABM")) || "D".equals(request.getAttribute("tipoABM"))) { %>
 
-								<input hidden="true" id="idmodDes"
+								<input type="hidden" id="idmodDes"
 									value=<jsp:getProperty name="attribDestino" property="idCliente"></jsp:getProperty>>
-								<input hidden="true" id="nombremodDes"
+								<input type="hidden" id="nombremodDes"
 									value=<jsp:getProperty name="attribDestino" property="nombre"></jsp:getProperty>>
-								<input hidden="true" id="apellidomodDes"
+								<input type="hidden" id="apellidomodDes"
 									value=<jsp:getProperty name="attribDestino" property="apellido"></jsp:getProperty>>
-								<input hidden="true" id="callemodDes"
+								<input type="hidden" id="callemodDes"
 									value=<jsp:getProperty name="attribDestino" property="calle"></jsp:getProperty>>
-								<input hidden="true" id="numeromodDes"
+								<input type="hidden" id="numeromodDes"
 									value=<jsp:getProperty name="attribDestino" property="numero"></jsp:getProperty>>
-								<input hidden="true" id="pisomodDes"
+								<input type="hidden" id="pisomodDes"
 									value=<jsp:getProperty name="attribDestino" property="piso"></jsp:getProperty>>
-								<input hidden="true" id="dtomodDes"
+								<input type="hidden" id="dtomodDes"
 									value=<jsp:getProperty name="attribDestino" property="dto"></jsp:getProperty>>
-								<input hidden="true" id="locmodDes"
+								<input type="hidden" id="locmodDes"
 									value=<jsp:getProperty name="attribDestino" property="localidad"></jsp:getProperty>>
-								<input hidden="true" id="barrioDes"
+								<input type="hidden" id="barrioDes"
 									value=<jsp:getProperty name="attribDestino" property="barrio"></jsp:getProperty>>
-								<input hidden="true" id="provmodDes"
+								<input type="hidden" id="provmodDes"
 									value=<jsp:getProperty name="attribDestino" property="provincia"></jsp:getProperty>>
-								<input hidden="true" id="telefmodDes"
+								<input type="hidden" id="telefmodDes"
 									value=<jsp:getProperty name="attribDestino" property="telefono"></jsp:getProperty>>
-								<input hidden="true" id="docmodDes"
+								<input type="hidden" id="docmodDes"
 									value=<jsp:getProperty name="attribDestino" property="documento"></jsp:getProperty>>
-								<input hidden="true" id="paismodDes"
+								<input type="hidden" id="paismodDes"
 									value=<jsp:getProperty name="attribDestino" property="pais"></jsp:getProperty>>
-								<input hidden="true" id="emailmodDes"
+								<input type="hidden" id="emailmodDes"
 									value=<jsp:getProperty name="attribDestino" property="email"></jsp:getProperty>>
-								<input hidden="true" id="idUbicacionDestino"
+								<input type="hidden" id="idUbicacionDestino"
 									name="idUbicacionDestino"
 									value="${requestScope.idUbicacionDestino}" />
 
@@ -683,7 +707,7 @@ table td, table th {
 	                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 	            </div>
 	            <div class="modal-body">
-	                <input hidden="true" name="tipoBusqueda" id="tipoBusqueda">
+	                <input type="hidden" name="tipoBusqueda" id="tipoBusqueda">
 	                <table id="clientesDatatable" class="display" style="width: 100%">
 	                    <thead>
 	                        <tr>

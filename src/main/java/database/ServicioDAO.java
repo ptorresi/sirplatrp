@@ -129,10 +129,11 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.servicio.CANTIDAD_BULTOS + " , "
 				+ Colecciones.servicio.MONTO_TOTAL + " , "
 				+ Colecciones.servicio.FECHA_SERVICIO + " , "
-				+ Colecciones.servicio.CODIGO_RECORRIDO 
+				+ Colecciones.servicio.CODIGO_RECORRIDO + " , "
+				+ Colecciones.servicio.ES_MUDANZA 
 				+ " ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?,"
 				+ " ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,"
-				+ " ?, ?, ?, ?, ?, ? )";
+				+ " ?, ?, ?, ?, ?, ?, ? )";
 		
 //EL UPDATE Y DELETE TODAVIA NO LO TOQUE, ME ESTOY CENTRANDO AHORA EN EL ALTA.
 		private static final String SQL_UPDATE = 
@@ -167,7 +168,8 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 				+ Colecciones.servicio.MONTO_SERVICIO + " = ? , "
 				+ Colecciones.servicio.CANTIDAD_BULTOS + " = ? , "
 				+ Colecciones.servicio.MONTO_TOTAL + " = ? , "
-			    + Colecciones.servicio.CODIGO_RECORRIDO + " = ? "
+			    + Colecciones.servicio.CODIGO_RECORRIDO + " = ? , "
+			    + Colecciones.servicio.ES_MUDANZA + " = ? "
 			    + " WHERE " + Colecciones.servicio.ID + " = ?";
 		
 		private static final String SQL_DELETE = 
@@ -300,6 +302,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			ps.setDouble(24, servicio.getMontoTotal());
 			ps.setDate(25,(Date) Tools.FechaHoy());
 			ps.setString(26, servicio.getCodigoRecorrido());
+			ps.setBoolean(27, servicio.getEsMudanza());
 
 //			
 //			+ Colecciones.servicio.FECHA_SERVICIO + " = CURSAT() "
@@ -374,7 +377,8 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			ps.setInt(22, servicio.getCantidadBultos());
 			ps.setDouble(23, servicio.getMontoTotal());
 			ps.setString(24, servicio.getCodigoRecorrido());
-			ps.setString(25, servicio.getIdServicio());
+			ps.setBoolean(25, servicio.getEsMudanza());
+			ps.setString(26, servicio.getIdServicio());
 
 
 
@@ -776,6 +780,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			serv.setEstadoCobro(rs.getString(Colecciones.servicio.ESTADOCOBRO));
 			serv.setNota(rs.getString(Colecciones.servicio.NOTA));
 			serv.setSeFracciona(rs.getBoolean(Colecciones.servicio.SEFRACCIONA));
+			serv.setEsMudanza(rs.getBoolean(Colecciones.servicio.ES_MUDANZA));
 			serv.setAlicDescuento(rs.getDouble(Colecciones.servicio.PORCENTAJE_DESCUENTO));
 			serv.setMontoDescuento(rs.getDouble(Colecciones.servicio.MONTO_DESCUENTO));
 			serv.setAlicIva(rs.getDouble(Colecciones.servicio.PORCENTAJE_IVA));
@@ -821,6 +826,7 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			servicio.setEstadoCobro(rs.getString(Colecciones.servicio.ESTADOCOBRO));
 			servicio.setNota(rs.getString(Colecciones.servicio.NOTA));
 			servicio.setSeFracciona(rs.getBoolean(Colecciones.servicio.SEFRACCIONA));
+			servicio.setEsMudanza(rs.getBoolean(Colecciones.servicio.ES_MUDANZA));
 			servicio.setAlicDescuento(rs.getDouble(Colecciones.servicio.PORCENTAJE_DESCUENTO));
 			servicio.setMontoDescuento(rs.getDouble(Colecciones.servicio.MONTO_DESCUENTO));
 			servicio.setAlicIva(rs.getDouble(Colecciones.servicio.PORCENTAJE_IVA));

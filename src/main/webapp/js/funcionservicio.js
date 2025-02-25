@@ -80,6 +80,9 @@ var valorSeFracciona=false;
 let seFracciona = document.getElementById("chkSeFracciona");
 valorSeFracciona = (seFracciona.checked? true:false) ;
 
+var valorEsMudanza=false;
+let esMudanza = document.getElementById("chkEsMudanza");
+valorEsMudanza = (esMudanza.checked? true:false);
 
 var txtTotal = document.getElementById("txtTotal");
 var tm = "";
@@ -2647,6 +2650,14 @@ seFracciona.addEventListener('click', function(){
 		valorSeFracciona=true;
 	}
 })
+
+esMudanza.addEventListener('click', function(){
+	if(esMudanza.checked){
+		valorEsMudanza=true;
+	}else{
+		valorEsMudanza=false;
+	}
+})
 	
 /**
  * FUNCION QUE SE UTILIZA PARA DAR DE ALTA UN NUEVO SERVICIO
@@ -2733,6 +2744,7 @@ async function altaNuevoServicio(){
 				NuevoServ.telefonoclientedestino = objDestino.telefono,
 				NuevoServ.idubicaciondestino = objDestino.ubicacion,
 				NuevoServ.sefracciona = valorSeFracciona,
+				NuevoServ.esmudanza = valorEsMudanza,
 				NuevoServ.estadodespacho = "P",
 				NuevoServ.estadocobro = "0",
 				NuevoServ.nota = document.getElementById("nota").value,
@@ -2887,6 +2899,7 @@ async function altaNuevoServicio(){
 				NuevoServ.telefonoclientedestino = document.getElementById("telefmodDes").value,
 				NuevoServ.idubicaciondestino = document.getElementById("idUbicacionDestino").value,
 				NuevoServ.sefracciona = valorSeFracciona,
+				NuevoServ.esmudanza = valorEsMudanza,
 				NuevoServ.estadodespacho = "P",
 				NuevoServ.estadocobro = "0",
 				NuevoServ.nota = document.getElementById("nota").value,

@@ -94,13 +94,17 @@ public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
 	        		Colecciones.configuracion.INICIO_TALONARIO + " = ?, " +
 	        		Colecciones.configuracion.FINAL_TALONARIO + " = ?, " +
 	        		Colecciones.configuracion.CANTIDAD_COPIAS + " = ?, " +
-	        		Colecciones.configuracion.FECHA_VTO_TALONARIO + " = ?, " +
+	        		//Colecciones.configuracion.FECHA_VTO_TALONARIO + " = ?, " +
 	        		Colecciones.configuracion.ESTA_HABILITADO + " = ? " +
 	        		"WHERE " + Colecciones.configuracion.ID_CONFIGURACION + " = ?";
 	
 	public static final String SQL_DELETE =
 	        "DELETE FROM " + Colecciones.configuracion.NOMBRE_TABLA + " WHERE " + Colecciones.configuracion.ID_CONFIGURACION + " = ?";
 
+	public static final String SQL_UPDATE_FECHA_VTO = 
+			"UPDATE " + Colecciones.configuracion.NOMBRE_TABLA + " SET " + 
+					Colecciones.configuracion.FECHA_VTO_TALONARIO + " = ? " +
+					"WHERE " + Colecciones.configuracion.ID_CONFIGURACION + " = ?";
 	
 	
 	public String insertarConfiguracion(Configuracion configuracion, Usuario usuario) throws SQLException {
@@ -175,12 +179,11 @@ public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
 	        ps.setString(5, resultado.getIdEmpresa());
 	        ps.setString(6, resultado.getIdUbicacion());
 	        ps.setString(7, resultado.getCodUbicacion());
-	        ps.setDouble(9, resultado.getInicioTalonario());
-	        ps.setDouble(10, resultado.getFinTalonario());
-	        ps.setInt(11, resultado.getCantCopiasImpre());
-	        ps.setDate(12, resultado.getFechaVtoTalonario());
-	        ps.setInt(13,resultado.getHabilitado());
-			ps.setString(14, resultado.getIdConfiguracion());
+	        ps.setDouble(8, resultado.getInicioTalonario());
+	        ps.setDouble(9, resultado.getFinTalonario());
+	        ps.setInt(10, resultado.getCantCopiasImpre());
+	        ps.setInt(11,resultado.getHabilitado());
+			ps.setString(12, resultado.getIdConfiguracion());
 			
 			int filasAfectadas = ps.executeUpdate();
 			
@@ -515,6 +518,11 @@ public class ConfiguracionDAO extends FuncionesConex  implements Serializable {
 		configuracion.setIdEmpresa(rs.getString(Colecciones.configuracion.ID_EMPRESA));
 		configuracion.setIdUbicacion(rs.getString(Colecciones.configuracion.ID_UBICACION));
 		configuracion.setCodUbicacion(rs.getString(Colecciones.configuracion.CODIGO_UBICACION));
+		configuracion.setInicioTalonario(rs.getDouble(Colecciones.configuracion.INICIO_TALONARIO));
+		configuracion.setFinTalonario(rs.getDouble(Colecciones.configuracion.FINAL_TALONARIO));
+		configuracion.setCantCopiasImpre(rs.getInt(Colecciones.configuracion.CANTIDAD_COPIAS));
+		configuracion.setFechaVtoTalonario(rs.getDate(Colecciones.configuracion.FECHA_VTO_TALONARIO));
+		configuracion.setHabilitado(rs.getInt(Colecciones.configuracion.ESTA_HABILITADO));
 		
 	}
 	//**********
