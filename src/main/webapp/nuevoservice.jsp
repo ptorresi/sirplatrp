@@ -57,9 +57,12 @@
 
 </jsp:useBean>
 
+	<c:set var="menuPath" value="/WEB-INF/comunes/menu.jsp"/>
 
 
-<title>Nuevo Servicio</title>
+
+
+	<title>Nuevo Servicio</title>
 <style>
 /* Estilos base de la tabla */
 table {
@@ -85,13 +88,15 @@ table td, table th {
 </head>
 
 <body onload="alCargar()">
-	<jsp:include page="/WEB-INF/comunes/menu.jsp"></jsp:include>
+<jsp:include page="${menuPath}"/>
 
-	<input type="hidden" id="tipoAbm" value="${requestScope.tipoABM}" />
+
+
+<input type="hidden" id="tipoAbm" value="${requestScope.tipoABM}" />
 
 	<div class="container">
 		<input type="hidden" name="idUser" id="idUser"
-			value=<jsp:getProperty name="usuariologin" property="idUsuario"></jsp:getProperty>>
+			value=${usuariologin.idUsuario}>
 
 		<input type="hidden" name="idUbicacionUsuario" id="idUbicacionUsuario"
 			value = "${requestScope.idUbicacionUsuario}">
@@ -138,10 +143,9 @@ table td, table th {
 				<strong id="numeroServicio"> <% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
 
 					<!-- Si no es de tipo modificación, ocultar el elemento strong -->
-					<span hidden="true"></span> <% } else { %> <jsp:getProperty
-						name="servicioCabecera" property="nroservicio"></jsp:getProperty>
-					<input type="hidden" name="notaAlevantar" id="notaAlevantar"
-					value=<jsp:getProperty name="servicioCabecera" property="nota"></jsp:getProperty>>
+					<span hidden></span> <% } else { %>
+						${servicioCabecera.nroservicio}
+						<input type="hidden" name="notaAlevantar" id="notaAlevantar" value=${servicioCabecera.nota}>
 					<%}	%>
 				</strong>
 
@@ -152,7 +156,7 @@ table td, table th {
 				<strong id="fecha" name="fechaServicio"><% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
 
 					<!-- Si no es de tipo modificación, ocultar el elemento strong -->
-					<span hidden="true"></span> <% } else { %> <jsp:getProperty
+					<span hidden></span> <% } else { %> <jsp:getProperty
 						name="servicioCabecera" property="fecha"></jsp:getProperty> <%}%>
 				</strong>
 
@@ -372,20 +376,20 @@ table td, table th {
 					<thead>
 						<tr>
 							<th data-priority="1">#</th>
-							<th hidden=true>idServicio</th>
+							<th hidden>idServicio</th>
 							<th data-priority="1">Cantidad</th>
 							<th data-priority="1">CantBultos</th>
 							<th data-priority="1">Descripcion</th>
 							<th data-priority="3">Magnitud</th>
-							<th hidden=true>idLista</th>
-							<th hidden=true>Vol</th>
-							<th hidden=true>Peso</th>
-							<th hidden=true>Valor</th>
-							<th hidden=true>Porcentaje Desc</th>
-							<th hidden=true>porc seg</th>
-							<th hidden=true>porc iva</th>
-							<th hidden=true>m seguro</th>
-							<th hidden=true>m desc</th>
+							<th hidden>idLista</th>
+							<th hidden>Vol</th>
+							<th hidden>Peso</th>
+							<th hidden>Valor</th>
+							<th hidden>Porcentaje Desc</th>
+							<th hidden>porc seg</th>
+							<th hidden>porc iva</th>
+							<th hidden>m seguro</th>
+							<th hidden>m desc</th>
 							<th data-priority="2">Precio</th>
 							<th data-priority="5">Acciones</th>
 
@@ -457,25 +461,25 @@ table td, table th {
 									name="txtMontoDescuentoPantalla" type="number"
 									class="form-control" disabled step="0.01" value="0" />
 							</div>
-	
 						</c:if>
+
 	
 						<c:if test="${sessionScope.ocultarSeguro == 'SI'}">
-	
+
 							<div class="col-md-2">
 								<input id="txtSeguroPantalla" name="txtSeguroPantalla"
 									type="number" onblur='forzarDosDecimales(this)'
 									class="form-control d-none" step="0.01"
 									value=<jsp:getProperty name="servicioCabecera" property="alicSeguro"></jsp:getProperty>>
 							</div>
-	
-	
+
+
 							<div class="col-md-2">
 								<input id="txtMontoSeguroPantalla" name="txtMontoSeguroPantalla"
 									type="number" class="form-control d-none" step="0.01" disabled
 									value=<jsp:getProperty name="servicioCabecera" property="montoSeguro"></jsp:getProperty>>
 							</div>
-	
+
 						</c:if>
 						<c:if test="${sessionScope.ocultarSeguro == 'NO'}">
 							<div class="col-md-2">
@@ -485,8 +489,8 @@ table td, table th {
 									class="form-control" step="0.01"
 									value=<jsp:getProperty name="servicioCabecera" property="alicSeguro"></jsp:getProperty>>
 							</div>
-	
-	
+
+
 							<div class="col-md-2">
 								<label for="txtMontoSeguroPantalla" class="form-label">M
 									Seguro</label> <input id="txtMontoSeguroPantalla"
@@ -494,7 +498,7 @@ table td, table th {
 									step="0.01" disabled
 									value=<jsp:getProperty name="servicioCabecera" property="montoSeguro"></jsp:getProperty>>
 							</div>
-	
+
 						</c:if>
 	
 						<c:if test="${sessionScope.ocultarIva == 'SI'}">
@@ -566,22 +570,22 @@ table td, table th {
 						</c:if>
 	
 	
-	
+
 						<c:if test="${sessionScope.ocultarSeguro == 'SI'}">
-	
+
 							<div class="col-md-2">
 								<input id="txtSeguroPantalla" name="txtSeguroPantalla"
 									type="number" onblur='forzarDosDecimales(this)'
 									class="form-control d-none" step="0.01" value="0" />
 							</div>
-	
-	
+
+
 							<div class="col-md-2">
 								<input id="txtMontoSeguroPantalla" name="txtMontoSeguroPantalla"
 									type="number" class="form-control d-none" step="0.01" disabled
 									value="0" />
 							</div>
-	
+
 						</c:if>
 						<c:if test="${sessionScope.ocultarSeguro == 'NO'}">
 							<div class="col-md-2">
@@ -590,15 +594,15 @@ table td, table th {
 									type="number" onblur='forzarDosDecimales(this)'
 									class="form-control" step="0.01" value="0" />
 							</div>
-	
-	
+
+
 							<div class="col-md-2">
 								<label for="txtMontoSeguroPantalla" class="form-label">M
 									Seguro</label> <input id="txtMontoSeguroPantalla"
 									name="txtMontoSeguroPantalla" type="number" class="form-control"
 									step="0.01" disabled value="0" />
 							</div>
-	
+
 						</c:if>
 						<c:if test="${sessionScope.ocultarIva == 'SI'}">
 							<input id="txtIvaPantalla" name="txtIvaPantalla" type="number"
@@ -637,7 +641,7 @@ table td, table th {
 
 
 
-					<label for="txtTotal" class="form-label">Total del Servicio</label>
+					<label for="txtTotalServicio" class="form-label">Total del Servicio</label>
 					<input id="txtTotalServicio" name="txtTotalServicio"
 						class="form-control" disabled
 						value=<jsp:getProperty name="servicioCabecera" property="montoServicio"></jsp:getProperty>>
@@ -647,13 +651,13 @@ table td, table th {
 						value=<jsp:getProperty name="servicioCabecera" property="cantidadBultos"></jsp:getProperty>>
 					<label for="txtTotalCobrar" class="form-label">Total a
 						cobrar</label> <input id="txtTotalCobrar" name="txtTotalCobrar"
-						class="form-control" disabled " step="0.01"
+						class="form-control" disabled step="0.01"
 						value=<jsp:getProperty name="servicioCabecera" property="montoTotal"></jsp:getProperty>>
 
 					<%
 				} else {
 				%>
-					<label for="txtTotal" class="form-label">Total del Servicio</label>
+					<label for="txtTotalServicio" class="form-label">Total del Servicio</label>
 					<input id="txtTotalServicio" name="txtTotalServicio"
 						class="form-control" disabled value="0" /> <label
 						for="txtTotalBultos" class="form-label">Cantidad Bultos</label> <input

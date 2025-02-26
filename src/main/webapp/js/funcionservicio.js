@@ -1829,9 +1829,9 @@ const calcTot = () => {
     // 2000 = 2000 - (2000/1.20) + (2000*1.015)
     
     
-    let cuentaDesc = (montoParaCalculo * txtDescuento / 100);
-    let cuentaSeg = (txtVDeclarado * txtSeguro / 100);
-    let cuentaIva = (montoParaCalculo * txtIva / 100);
+    let cuentaDesc = (montoParaCalculo * txtDescuento) ;
+    let cuentaSeg = (txtVDeclarado * txtSeguro );
+    let cuentaIva = (montoParaCalculo * txtIva );
 
     console.log(cuentaDesc);
     console.log(cuentaSeg);
@@ -1947,13 +1947,13 @@ const calcularTotalPantalla = () => {
     // Cálculos originales
     
     //cuando pongamos la configuracion correctamente, habra que reemplazar totalcompletomemorias por final total y asi.
-    let cuentaDesc = (montoParaCalculoPantalla * txtDescuento / 100);
-    let cuentaSeg = (montoParaCalculoPantalla * txtSeguro / 100);
-    let cuentaIva = (montoParaCalculoPantalla * txtIva / 100);
+     let cuentaDesc = (montoParaCalculoPantalla * txtDescuento );
+     let cuentaSeg = (montoParaCalculoPantalla * txtSeguro );
+     let cuentaIva = (montoParaCalculoPantalla * txtIva );
 
-    txtMontoSeguro.value = cuentaSeg.toFixed(2);
-    txtMontoDescuento.value = cuentaDesc.toFixed(2);
-    txtMontoIva.value = cuentaIva.toFixed(2);
+     txtMontoSeguro.value = cuentaSeg.toFixed(2);
+     txtMontoDescuento.value = cuentaDesc.toFixed(2);
+     txtMontoIva.value = cuentaIva.toFixed(2);
 
     let finalTotal = (montoParaCalculoPantalla - cuentaDesc + cuentaSeg + cuentaIva);
     txtTotalCobrar.value = finalTotal.toFixed(2);
