@@ -51,6 +51,7 @@ public class ServicioDet implements Serializable {
 	private Boolean principalengrupo;
 	private Double montoembalaje;
 	private String nroComprobante;
+	private Integer montoporbulto;
 	
 
 	public ServicioDet() {
@@ -65,7 +66,7 @@ public class ServicioDet implements Serializable {
 			Double precioVol, Double precioValor, Integer cantbultos, Double preciomanual, Double porcentajeiva,
 			Double montoiva, Integer esFragil, Double montoCadete, String tipocadete, Double precioFormula,
 			String idListaFormula, String idClienteRemite, String nombreClienteRemite, String idGrupo,
-			Boolean principalengrupo, Double montoembalaje, String nroComprobante) {
+			Boolean principalengrupo, Double montoembalaje, String nroComprobante, Integer montoPorBulto) {
 		this.idServDet = idServDet;
 		this.idServicio = idServicio;
 		this.lineaDetalle = lineaDetalle;
@@ -109,6 +110,7 @@ public class ServicioDet implements Serializable {
 		this.principalengrupo = principalengrupo;
 		this.montoembalaje = montoembalaje;
 		this.nroComprobante = nroComprobante;
+		this.montoporbulto = montoPorBulto;
 	}
 
 
@@ -125,7 +127,7 @@ public class ServicioDet implements Serializable {
 			Double precioVol, Double precioValor, Integer cantbultos, Double preciomanual, Double porcentajeiva,
 			Double montoiva, Integer esFragil, Double montoCadete, String tipocadete, Double precioFormula,
 			String idListaFormula, String idClienteRemite, String nombreClienteRemite, String idGrupo,
-			Boolean principalengrupo, Double montoembalaje, String nroComprobante) {
+			Boolean principalengrupo, Double montoembalaje, String nroComprobante, Integer montoPorBulto) {
 		this.idServicio = idServicio;
 		this.lineaDetalle = lineaDetalle;
 		this.cantidad = cantidad;
@@ -168,6 +170,7 @@ public class ServicioDet implements Serializable {
 		this.principalengrupo = principalengrupo;
 		this.montoembalaje = montoembalaje;
 		this.nroComprobante = nroComprobante;
+		this.montoporbulto = montoPorBulto;
 	}
 
 
@@ -600,6 +603,13 @@ public class ServicioDet implements Serializable {
 		this.nroComprobante = nroComprobante;
 	}
 
+	public Integer getMontoPorBulto() {
+		return montoporbulto;
+	}
+
+	public void setMontoPorBulto(Integer montoPorBulto) {
+		this.montoporbulto = montoPorBulto;
+	}
 
 	@Override
 	public int hashCode() {
@@ -608,7 +618,7 @@ public class ServicioDet implements Serializable {
 				largo, lineaDetalle, montoCadete, montoDescuento, montoSeguro, montoTotal, montoembalaje, montoiva,
 				nombreClienteRemite, nroComprobante, peso, porcentajeDto, porcentajeSeguro, porcentajeiva, precioEnvio,
 				precioFormula, precioPeso, precioValor, precioVol, preciomanual, principalengrupo, referencia, seCobro,
-				seDespacho, tipocadete, valorDeclarado, volumen);
+				seDespacho, tipocadete, valorDeclarado, volumen, montoporbulto);
 	}
 
 
@@ -645,7 +655,8 @@ public class ServicioDet implements Serializable {
 				&& Objects.equals(principalengrupo, other.principalengrupo)
 				&& Objects.equals(referencia, other.referencia) && Objects.equals(seCobro, other.seCobro)
 				&& Objects.equals(seDespacho, other.seDespacho) && Objects.equals(tipocadete, other.tipocadete)
-				&& Objects.equals(valorDeclarado, other.valorDeclarado) && Objects.equals(volumen, other.volumen);
+				&& Objects.equals(valorDeclarado, other.valorDeclarado) && Objects.equals(volumen, other.volumen)
+				&& Objects.equals(montoporbulto, other.montoporbulto);
 	}
 
 
@@ -665,7 +676,7 @@ public class ServicioDet implements Serializable {
 				+ tipocadete + ", precioFormula=" + precioFormula + ", idListaFormula=" + idListaFormula
 				+ ", idClienteRemite=" + idClienteRemite + ", nombreClienteRemite=" + nombreClienteRemite + ", idGrupo="
 				+ idGrupo + ", principalengrupo=" + principalengrupo + ", montoembalaje=" + montoembalaje
-				+ ", nroComprobante=" + nroComprobante + "]";
+				+ ", nroComprobante=" + nroComprobante + ", montoPorBulto=" + montoporbulto + "]";
 	}
 
 

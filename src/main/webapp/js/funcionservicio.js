@@ -477,7 +477,7 @@ async function SaleccionarListaPrecioVolumen(idEmpresa, txtVolumen, esFragill){
 	let i = 0;
 	
 	const optionElementNull = document.createElement('option');
-	await fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=PRECIOACTIVO&iEm=" + idEmpresa + "&val=" + txtVolumen.value + "&mgn=1&frg=" + esFragill)
+	await fetch("/sirpla-transporte/sirplaTransporteServletListaPrecio?accion=PRECIOACTIVO&iEm=" + idEmpresa + "&val=" + txtVolumen + "&mgn=1&frg=" + esFragill)
 		.then(response => response.json())
 		.then(data => {
 			txtCobrarVol.length = 0;
@@ -559,6 +559,34 @@ async function SaleccionarListaPrecioVolumenCheck(idEmpresa, txtVolumen, esFragi
 })
 }
 
+/**
+ * CADA VEZ QUE CAMBIA EL COMBO DEL PRECIO POR VOLUMEN
+ */
+txtCobrarVol.addEventListener('change', (e)=>{
+
+	idListaSelectVolumen=datoIdListaVol[txtCobrarVol.selectedIndex]
+	escribirHelperListaPrecios(descripcionListaPrecioVol,txtCobrarVol,datoNombreListaVol,datoFechaListaVol);
+
+	if (document.getElementById('checkVolumen').checked) {
+
+		seleccionarPrecioParaCalculo(txtCobrarVol,idListaSelectVolumen,1);
+
+	}
+
+})
+
+txtCobrarVolCheck.addEventListener('change', (e)=>{
+
+	idListaSelectVolumenCheck=datoIdListaVolCheck[txtCobrarVolCheck.selectedIndex]
+	escribirHelperListaPrecios(descripcionListaPrecioVol,txtCobrarVolCheck,datoNombreListaVolCheck,datoFechaListaVolCheck);
+
+	if (document.getElementById('checkVolumenCheck').checked) {
+
+		seleccionarPrecioParaCalculo(txtCobrarVolCheck,idListaSelectVolumenCheck,1);
+
+	}
+
+})
 
 //PRECIO MANUAL
 
@@ -666,34 +694,7 @@ document.getElementById('txtCobrarManCheck').addEventListener('blur', ()=> {
 	}
 })
 
-/**
- * CADA VEZ QUE CAMBIA EL COMBO DEL PRECIO POR VOLUMEN
- */
-txtCobrarVol.addEventListener('change', (e)=>{
-	
-	idListaSelectVolumen=datoIdListaVol[txtCobrarVol.selectedIndex]
-	escribirHelperListaPrecios(descripcionListaPrecioVol,txtCobrarVol,datoNombreListaVol,datoFechaListaVol);
-	
-	if (document.getElementById('checkVolumen').checked) {
-						
-		seleccionarPrecioParaCalculo(txtCobrarVol,idListaSelectVolumen,1);
 
-	}	
-	
-})
-
-txtCobrarVolCheck.addEventListener('change', (e)=>{
-	
-	idListaSelectVolumenCheck=datoIdListaVolCheck[txtCobrarVolCheck.selectedIndex]
-	escribirHelperListaPrecios(descripcionListaPrecioVol,txtCobrarVolCheck,datoNombreListaVolCheck,datoFechaListaVolCheck);
-	
-	if (document.getElementById('checkVolumenCheck').checked) {
-						
-		seleccionarPrecioParaCalculo(txtCobrarVolCheck,idListaSelectVolumenCheck,1);
-
-	}	
-	
-})
 
 /**
  * FUNCION QUE ARMA EL COMBO DE PRECIO POR VALOR
@@ -1109,6 +1110,17 @@ function seleccionarPrecio() {
 
 }
 
+/**
+ * btnNuevoServiceModal es una función asignada para manejar la lógica de inicialización
+ * de un nuevo modal de servicio. Establece el tipo de operación del modal como "A" (indicativo
+ * de agregar un nuevo servicio) y limpia cualquier dato que pudiera haber estado previamente
+ * cargado en los campos de detalle.
+ *
+ * Funcionalidad:
+ * - Establece la variable tipoAbmModalDetalleServ como "A", indicando que se está
+ *   creando una nueva entrada de servicio.
+ * - Invoca la función blanquearDatosDetalle para limpiar/reiniciar los datos de detalle.
+ */
 
 const btnNuevoServiceModal = () => {
 	tipoAbmModalDetalleServ = "A";
@@ -1167,6 +1179,7 @@ function blanquearDatosDetalle() {
     document.getElementById("txtCobrarMan").value = 0;
     document.getElementById("txtCobrarFormula").value = 0;
     document.getElementById("txtDesdeFormula").checked = false;
+
     document.getElementById("txtFormulasTraidasFetch").value = "";
     document.getElementById("checkFormula").checked = false;
     document.getElementById("checkManual").checked = false;
@@ -1212,6 +1225,10 @@ function blanquearDatosDetalle() {
     document.getElementById("tipoCadete").disabled = false;
     document.getElementById("clienteorigen").disabled = false;
     document.getElementById("limpiarClienteOrigen").disabled = false;
+	document.getElementById("chkMontoPorBulto").disabled = false;
+	document.getElementById("chkMontoPorBulto").checked = false;
+
+
 }
 
 let limpiarClienteOrigen = document.getElementById("limpiarClienteOrigen")
@@ -1242,7 +1259,7 @@ const accederAcamposParaGuardar = () => {
 	let txtPrecioManual = document.getElementById("txtCobrarMan").value;
 	let chkesFragil = document.getElementById("txtEsFragil").checked ? 1 : 0;
 	let txtDesdeFormula = document.getElementById("txtDesdeFormula").checked ? 1 : 0;
-	
+	let chkMontoPorBulto = document.getElementById("chkMontoPorBulto").checked ? 1 : 0;
 	let txtPrecioFormula = document.getElementById("txtCobrarFormula").value
 	let txtMontoCadete = document.getElementById("txtPrecioCadete").value;
 	let txtClienteOrigenSelected = document.getElementById("txtClienteOrigenSelected").value
@@ -1289,6 +1306,7 @@ const accederAcamposParaGuardar = () => {
 		"preciomanual": txtPrecioManual,
 		"esFragil": chkesFragil,
 		"esFormula": txtDesdeFormula,
+		"montoporbulto": chkMontoPorBulto,
 		"precioformula": txtPrecioFormula,
 		"montoCadete": txtMontoCadete,
 		"txtClienteOrigenSelected": txtClienteOrigenSelected,
@@ -1312,110 +1330,271 @@ const accederAcamposParaGuardar = () => {
 	
 }
 
+//==========NUEVA FUNCION PARA VERIFICAR BULTOS POR ID SERVDET===================
+// **Mejoras implementadas**:
+// 1. **Mejor estructura y organización**:
+// - Código dividido en funciones más pequeñas y específicas
+// - Mejor legibilidad y mantenibilidad
+//
+// 2. **Manejo de errores**:
+// - Try/catch para capturar errores inesperados
+// - Validaciones iniciales de datos requeridos
+//
+// 3. **Retorno estructurado**:
+// - Objeto de respuesta con estado y mensaje
+// - Permite mejor control de flujo en la función que la llama
+//
+// 4. **Optimizaciones**:
+// - Uso de destructuring para parámetros
+// - Eliminación de código duplicado
+// - Uso de const donde corresponde
+
+
+
 function verificarBultosPorIdServDet(memorias) {
-  for (let i = 0; i < memorias.length; i++) {
-    let servicioDetalle = memorias[i];
-	if (servicioDetalle.principalGrupo) {
-	     console.log(`El servicio detalle ${servicioDetalle.idServDet} es principal, no se generarán bultos.`);
-	     continue;
-	   }
-    let bultosExistentes = bultos.filter(bulto => bulto.idservdet === servicioDetalle.idServDet);
+	try {
+		// Validación inicial
+		if (!Array.isArray(memorias) || memorias.length === 0) {
+			console.warn('No hay memorias para procesar');
+			return { exitoso: false, mensaje: 'No hay memorias para procesar' };
+		}
 
-    let cantidadActualBultos = bultosExistentes.length;
-    let cantidadEsperadaBultos = servicioDetalle.bultos; 
-	
-	let numeroBultoMaximo = 0;
-	  if (bultos.length > 0) {
-	    bultos.forEach(bulto => {
-	      let partesBulto = bulto.idbultos.split("-");
-	      let numeroBulto = parseInt(partesBulto[3], 10);
-	      if (!isNaN(numeroBulto) && numeroBulto > numeroBultoMaximo) {
-	        numeroBultoMaximo = numeroBulto;
-	      }
-	    });
-	  }
-	  let numeroBultoMin = 0;
-	  	  if (bultos.length > 0) {
-	  	    bultos.forEach(bulto => {
-	  	      let partesBulto = bulto.idbultos.split("-");
-	  	      let numeroBulto = parseInt(partesBulto[3], 10);
-	  	      if (!isNaN(numeroBulto) && numeroBulto > numeroBultoMin) {
-	  	        numeroBultoMin = numeroBulto;
-	  	      }
-	  	    });
-	  	  }
-	if (cantidadActualBultos == 0 && cantidadEsperadaBultos > 0) {
-	     let numeroServicio = document.getElementById("numeroServicio").textContent.trim();  
-	     
-	     for (let j = 1; j <= cantidadEsperadaBultos; j++) {
-	       let nuevoBulto = {
-			idbultos: `${numeroServicio}-${numeroBultoMaximo + 1}-${j}`,  
-	         idservicio: document.getElementById("idServicio").value,
-	         idservdet: servicioDetalle.idServDet,
-	         idempresa: document.getElementById("mnuidEmpresa").value,
-	         idubicacion: document.getElementById("idUbicacion").value,
-	         estadodespacho: "P",
-	         idordencarga: "",
-	         idordencargadet:""
-	       };
-	       bultos.push(nuevoBulto);  
-	     }
-	     console.log(`Se crearon ${cantidadEsperadaBultos} nuevos bultos para el servicio detalle ${servicioDetalle.idServDet}.`);
-	   } 
-    else if (cantidadActualBultos < cantidadEsperadaBultos) {
-      let diferencia = cantidadEsperadaBultos - cantidadActualBultos;
+		const numeroServicio = document.getElementById("numeroServicio")?.textContent?.trim();
+		const idServicio = document.getElementById("idServicio")?.value;
+		const idEmpresa = document.getElementById("mnuidEmpresa")?.value;
+		const idUbicacion = document.getElementById("idUbicacion")?.value;
 
-      let ultimoBulto = bultosExistentes[bultosExistentes.length - 1];
-      let numeroServicio = document.getElementById("numeroServicio").textContent.trim();  
+		// Validar datos requeridos
+		if (!numeroServicio || !idServicio || !idEmpresa || !idUbicacion) {
+			console.error('Faltan datos requeridos para procesar bultos');
+			return { exitoso: false, mensaje: 'Faltan datos requeridos' };
+		}
 
-      let partes = ultimoBulto.idbultos.split("-");
-      let numeroBulto = parseInt(partes[4]);
+		// Procesar cada memoria
+		for (const servicioDetalle of memorias) {
+			if (servicioDetalle.principalGrupo) {
+				console.log(`El servicio detalle ${servicioDetalle.idServDet} es principal, no se generarán bultos.`);
+				continue;
+			}
 
-      for (let j = 1; j <= diferencia; j++) {
-        let nuevoBulto = {
-          idbultos: `${numeroServicio}-${partes[3]}-${numeroBulto + j}`,  
-          idservicio:  document.getElementById("idServicio").value,
-          idservdet: servicioDetalle.idServDet,
-          idempresa: document.getElementById("mnuidEmpresa").value,
-          idubicacion: document.getElementById("idUbicacion").value,
-          estadodespacho: "P",
-	      idordencarga: "",
-	      idordencargadet:""
-        };
-        bultos.push(nuevoBulto);  
-      }
-      console.log(`Se crearon ${diferencia} nuevos bultos para el servicio detalle ${servicioDetalle.idServDet}.`);
-    }
-	else if (cantidadActualBultos > cantidadEsperadaBultos) {
-	      let diferencia = cantidadActualBultos - cantidadEsperadaBultos;
+			procesarBultosParaServicio(servicioDetalle, {
+				numeroServicio,
+				idServicio,
+				idEmpresa,
+				idUbicacion
+			});
+		}
 
-	      bultosExistentes.sort((a, b) => {
-	        let numBultoA = parseInt(a.idbultos.split("-")[4]);
-	        let numBultoB = parseInt(b.idbultos.split("-")[4]);
-	        return numBultoB - numBultoA;
-	      });
+		// Limpieza final de bultos no relacionados
+		limpiarBultosNoRelacionados(memorias);
 
-	      for (let j = 0; j < diferencia; j++) {
-	        let bultoAEliminar = bultosExistentes[j];
-	        let indiceEliminar = bultos.indexOf(bultoAEliminar);
-	        if (indiceEliminar !== -1) {
-	          bultos.splice(indiceEliminar, 1); 
-	        }
-	      }
-	      console.log(`Se eliminaron ${diferencia} bultos sobrantes para el servicio detalle ${servicioDetalle.idServDet}.`);
-	    }
-	  }
-	  let idsMemorias = memorias.map(memoria => memoria.idServDet);
-	   
-	   bultos = bultos.filter(bulto => {
-	     if (!idsMemorias.includes(bulto.idservdet)) {
-	       console.log(`Se eliminó el bulto con idServDet: ${bulto.idservdet}`);
-	       return false; // Eliminar este bulto
-	     }
-	     return true; // Mantener este bulto
-	   });
-	  return false;
+		return { exitoso: true, mensaje: 'Proceso completado exitosamente' };
+
+	} catch (error) {
+		console.error('Error al procesar bultos:', error);
+		return { exitoso: false, mensaje: `Error: ${error.message}` };
 	}
+}
+
+function procesarBultosParaServicio(servicioDetalle, datosContexto) {
+	const bultosExistentes = bultos.filter(bulto => bulto.idservdet === servicioDetalle.idServDet);
+	const cantidadActual = bultosExistentes.length;
+	const cantidadEsperada = servicioDetalle.bultos;
+
+	const numeroBultoMaximo = obtenerNumeroBultoMaximo();
+
+	if (cantidadActual === 0 && cantidadEsperada > 0) {
+		crearNuevosBultos(servicioDetalle, cantidadEsperada, numeroBultoMaximo, datosContexto);
+	} else if (cantidadActual < cantidadEsperada) {
+		agregarBultosFaltantes(servicioDetalle, cantidadActual, cantidadEsperada, bultosExistentes, datosContexto);
+	} else if (cantidadActual > cantidadEsperada) {
+		eliminarBultosSobrantes(bultosExistentes, cantidadActual, cantidadEsperada, servicioDetalle);
+	}
+}
+
+function obtenerNumeroBultoMaximo() {
+	if (bultos.length === 0) return 0;
+
+	return Math.max(...bultos.map(bulto => {
+		const numeroBulto = parseInt(bulto.idbultos.split("-")[3], 10);
+		return isNaN(numeroBulto) ? 0 : numeroBulto;
+	}));
+}
+
+function crearNuevosBultos(servicioDetalle, cantidad, numeroBultoMaximo, datosContexto) {
+	for (let j = 1; j <= cantidad; j++) {
+		const nuevoBulto = {
+			idbultos: `${datosContexto.numeroServicio}-${numeroBultoMaximo + 1}-${j}`,
+			idservicio: datosContexto.idServicio,
+			idservdet: servicioDetalle.idServDet,
+			idempresa: datosContexto.idEmpresa,
+			idubicacion: datosContexto.idUbicacion,
+			estadodespacho: "P",
+			idordencarga: "",
+			idordencargadet: ""
+		};
+		bultos.push(nuevoBulto);
+	}
+	console.log(`Se crearon ${cantidad} nuevos bultos para el servicio detalle ${servicioDetalle.idServDet}.`);
+}
+
+function agregarBultosFaltantes(servicioDetalle, cantidadActual, cantidadEsperada, bultosExistentes, datosContexto) {
+	const diferencia = cantidadEsperada - cantidadActual;
+	const ultimoBulto = bultosExistentes[bultosExistentes.length - 1];
+	const partes = ultimoBulto.idbultos.split("-");
+	const numeroBulto = parseInt(partes[4]);
+
+	for (let j = 1; j <= diferencia; j++) {
+		const nuevoBulto = {
+			idbultos: `${datosContexto.numeroServicio}-${partes[3]}-${numeroBulto + j}`,
+			idservicio: datosContexto.idServicio,
+			idservdet: servicioDetalle.idServDet,
+			idempresa: datosContexto.idEmpresa,
+			idubicacion: datosContexto.idUbicacion,
+			estadodespacho: "P",
+			idordencarga: "",
+			idordencargadet: ""
+		};
+		bultos.push(nuevoBulto);
+	}
+	console.log(`Se crearon ${diferencia} nuevos bultos para el servicio detalle ${servicioDetalle.idServDet}.`);
+}
+
+function eliminarBultosSobrantes(bultosExistentes, cantidadActual, cantidadEsperada, servicioDetalle) {
+	const diferencia = cantidadActual - cantidadEsperada;
+	const bultosOrdenados = [...bultosExistentes].sort((a, b) => {
+		const numBultoA = parseInt(a.idbultos.split("-")[4]);
+		const numBultoB = parseInt(b.idbultos.split("-")[4]);
+		return numBultoB - numBultoA;
+	});
+
+	for (let j = 0; j < diferencia; j++) {
+		const bultoAEliminar = bultosOrdenados[j];
+		const indiceEliminar = bultos.indexOf(bultoAEliminar);
+		if (indiceEliminar !== -1) {
+			bultos.splice(indiceEliminar, 1);
+		}
+	}
+	console.log(`Se eliminaron ${diferencia} bultos sobrantes para el servicio detalle ${servicioDetalle.idServDet}.`);
+}
+
+function limpiarBultosNoRelacionados(memorias) {
+	const idsMemorias = memorias.map(memoria => memoria.idServDet);
+	bultos = bultos.filter(bulto => {
+		const mantener = idsMemorias.includes(bulto.idservdet);
+		if (!mantener) {
+			console.log(`Se eliminó el bulto con idServDet: ${bulto.idservdet}`);
+		}
+		return mantener;
+	});
+}
+
+//===============================================================================
+
+// function verificarBultosPorIdServDet(memorias) {
+//   for (let i = 0; i < memorias.length; i++) {
+//     let servicioDetalle = memorias[i];
+// 	if (servicioDetalle.principalGrupo) {
+// 	     console.log(`El servicio detalle ${servicioDetalle.idServDet} es principal, no se generarán bultos.`);
+// 	     continue;
+// 	   }
+//     let bultosExistentes = bultos.filter(bulto => bulto.idservdet === servicioDetalle.idServDet);
+//
+//     let cantidadActualBultos = bultosExistentes.length;
+//     let cantidadEsperadaBultos = servicioDetalle.bultos;
+//
+// 	let numeroBultoMaximo = 0;
+// 	  if (bultos.length > 0) {
+// 	    bultos.forEach(bulto => {
+// 	      let partesBulto = bulto.idbultos.split("-");
+// 	      let numeroBulto = parseInt(partesBulto[3], 10);
+// 	      if (!isNaN(numeroBulto) && numeroBulto > numeroBultoMaximo) {
+// 	        numeroBultoMaximo = numeroBulto;
+// 	      }
+// 	    });
+// 	  }
+// 	  let numeroBultoMin = 0;
+// 	  	  if (bultos.length > 0) {
+// 	  	    bultos.forEach(bulto => {
+// 	  	      let partesBulto = bulto.idbultos.split("-");
+// 	  	      let numeroBulto = parseInt(partesBulto[3], 10);
+// 	  	      if (!isNaN(numeroBulto) && numeroBulto > numeroBultoMin) {
+// 	  	        numeroBultoMin = numeroBulto;
+// 	  	      }
+// 	  	    });
+// 	  	  }
+// 	if (cantidadActualBultos == 0 && cantidadEsperadaBultos > 0) {
+// 	     let numeroServicio = document.getElementById("numeroServicio").textContent.trim();
+//
+// 	     for (let j = 1; j <= cantidadEsperadaBultos; j++) {
+// 	       let nuevoBulto = {
+// 			idbultos: `${numeroServicio}-${numeroBultoMaximo + 1}-${j}`,
+// 	         idservicio: document.getElementById("idServicio").value,
+// 	         idservdet: servicioDetalle.idServDet,
+// 	         idempresa: document.getElementById("mnuidEmpresa").value,
+// 	         idubicacion: document.getElementById("idUbicacion").value,
+// 	         estadodespacho: "P",
+// 	         idordencarga: "",
+// 	         idordencargadet:""
+// 	       };
+// 	       bultos.push(nuevoBulto);
+// 	     }
+// 	     console.log(`Se crearon ${cantidadEsperadaBultos} nuevos bultos para el servicio detalle ${servicioDetalle.idServDet}.`);
+// 	   }
+//     else if (cantidadActualBultos < cantidadEsperadaBultos) {
+//       let diferencia = cantidadEsperadaBultos - cantidadActualBultos;
+//
+//       let ultimoBulto = bultosExistentes[bultosExistentes.length - 1];
+//       let numeroServicio = document.getElementById("numeroServicio").textContent.trim();
+//
+//       let partes = ultimoBulto.idbultos.split("-");
+//       let numeroBulto = parseInt(partes[4]);
+//
+//       for (let j = 1; j <= diferencia; j++) {
+//         let nuevoBulto = {
+//           idbultos: `${numeroServicio}-${partes[3]}-${numeroBulto + j}`,
+//           idservicio:  document.getElementById("idServicio").value,
+//           idservdet: servicioDetalle.idServDet,
+//           idempresa: document.getElementById("mnuidEmpresa").value,
+//           idubicacion: document.getElementById("idUbicacion").value,
+//           estadodespacho: "P",
+// 	      idordencarga: "",
+// 	      idordencargadet:""
+//         };
+//         bultos.push(nuevoBulto);
+//       }
+//       console.log(`Se crearon ${diferencia} nuevos bultos para el servicio detalle ${servicioDetalle.idServDet}.`);
+//     }
+// 	else if (cantidadActualBultos > cantidadEsperadaBultos) {
+// 	      let diferencia = cantidadActualBultos - cantidadEsperadaBultos;
+//
+// 	      bultosExistentes.sort((a, b) => {
+// 	        let numBultoA = parseInt(a.idbultos.split("-")[4]);
+// 	        let numBultoB = parseInt(b.idbultos.split("-")[4]);
+// 	        return numBultoB - numBultoA;
+// 	      });
+//
+// 	      for (let j = 0; j < diferencia; j++) {
+// 	        let bultoAEliminar = bultosExistentes[j];
+// 	        let indiceEliminar = bultos.indexOf(bultoAEliminar);
+// 	        if (indiceEliminar !== -1) {
+// 	          bultos.splice(indiceEliminar, 1);
+// 	        }
+// 	      }
+// 	      console.log(`Se eliminaron ${diferencia} bultos sobrantes para el servicio detalle ${servicioDetalle.idServDet}.`);
+// 	    }
+// 	  }
+// 	  let idsMemorias = memorias.map(memoria => memoria.idServDet);
+//
+// 	   bultos = bultos.filter(bulto => {
+// 	     if (!idsMemorias.includes(bulto.idservdet)) {
+// 	       console.log(`Se eliminó el bulto con idServDet: ${bulto.idservdet}`);
+// 	       return false; // Eliminar este bulto
+// 	     }
+// 	     return true; // Mantener este bulto
+// 	   });
+// 	  return false;
+// 	}
 
 
 function ordenarArrayPorGrupoYPrincipal(array) {
@@ -1679,7 +1858,7 @@ function sumarMontoSeguro(memo) {
 function sumarMagnitudes() {
     let checkboxes = document.querySelectorAll('input[type="checkbox"]:checked:not([disabled])'); // Selecciona solo los checkboxes que están marcados y no están deshabilitados
     let pesos = [];
-    let volúmenes = [];
+    let volumenes = [];
     let valoresDeclarados = [];
     let cantidades = [];
     let bultos = [];
@@ -1715,7 +1894,7 @@ function sumarMagnitudes() {
         }
 
         pesos.push(peso);
-        volúmenes.push(volumen);
+        volumenes.push(volumen);
         valoresDeclarados.push(valorDeclarado);
         cantidades.push(cantidad);
         bultos.push(bulto);
@@ -1728,7 +1907,7 @@ function sumarMagnitudes() {
 
     // Sumar valores de los arrays
     let sumaPeso = pesos.reduce((acc, val) => acc + val, 0);
-    let sumaVolumen = volúmenes.reduce((acc, val) => acc + val, 0);
+    let sumaVolumen = volumenes.reduce((acc, val) => acc + val, 0);
     let sumaValorDeclarado = valoresDeclarados.reduce((acc, val) => acc + val, 0);
     let sumaCantidad = cantidades.reduce((acc, val) => acc + val, 0);
     let sumaBultos = bultos.reduce((acc, val) => acc + val, 0);
@@ -1808,6 +1987,7 @@ function mostrarValoresSumados() {
 		document.getElementById("checkValorCheck").checked = false;
 		document.getElementById("checkManualCheck").checked = false;
 		document.getElementById("checkFormulaCheck").checked = false;
+		document.getElementById("chkMontoPorBulto").checked=false;
 		document.getElementById("txtTotalCheck").value = 0;
 	}
 }
@@ -1864,9 +2044,9 @@ const calcTotCheck = () => {
     // 2000 - 2000 - (2000/(1+(20/100))) + (2000 *(1+(1.5/100)))
     // 2000 = 2000 - (2000/1.20) + (2000*1.015)
 
-    let cuentaDesc = (montoParaCalculoCheck * txtDescuento / 100);
-    let cuentaSeg = (txtVDeclarado * txtSeguro / 100);
-    let cuentaIva = (montoParaCalculoCheck * txtIva / 100);
+    let cuentaDesc = (montoParaCalculoCheck * txtDescuento );
+    let cuentaSeg = (txtVDeclarado * txtSeguro );
+    let cuentaIva = (montoParaCalculoCheck * txtIva);
 
     console.log(cuentaDesc);
     console.log(cuentaSeg);
@@ -1934,6 +2114,11 @@ txtPrecioCadeteCheck.addEventListener("blur", calcTotCheck);
 let txtEmbalajeCheck = document.getElementById("txtEmbalajeCheck")
 txtEmbalajeCheck.addEventListener("blur",calcTotCheck)
 
+
+/**
+ * FUNCION QUE ACTUALIZA LOS TOTALES DE LA PANTALLA PRINCIPAL DE UN SERVICIO
+ *
+ */
 const calcularTotalPantalla = () => {
     let montoParaCalculoPantalla = document.getElementById("txtTotalServicio").value;
     let txtTotalCobrar = document.getElementById("txtTotalCobrar");
@@ -1960,11 +2145,20 @@ const calcularTotalPantalla = () => {
 
     let totalCompletoMemorias = 0;
 
+	//Esta funcion recorre el array del detalle de servicio y multiplica el monto por la cantidad de bultos
 	for (let i = 0; i < memorias.length; i++) {
 		if (memorias[i].principalGrupo) {
 			totalCompletoMemorias += memorias[i].total;
 		} else {
-			totalCompletoMemorias += memorias[i].bultos * memorias[i].total;
+			//AQUI SE MULTIPLICA LA CANTIDAD DE BULTOS POR EL PRECIO TOTAL
+			//SI SE AGREGA UNA OPCION QUE PERMITA MULTIPLICAR O NO, AFECTARIA AQUI
+			if(memorias[i].montoporbulto){
+				totalCompletoMemorias += memorias[i].bultos * memorias[i].total;
+			}else{
+				totalCompletoMemorias += memorias[i].total;
+			}
+
+
 		}
 	}
     console.log("Total Completo Memorias:", totalCompletoMemorias);
@@ -2001,42 +2195,94 @@ const ocultarSubmit = () => {
 }
 
 
+//===== NUEVO CODIGO PARA LA SALIDA DEL MODAL ========
+// 1. Se extrajo la constante `MODAL_ID` para evitar cadenas mágicas
+// 2. Se simplificó la estructura condicional eliminando la duplicación de código
+// 3. Se extrajo la funcionalidad del modal a `cerrarModal()`
+// 4. Se extrajo el cálculo de totales a `actualizarTotales()`
+// 5. Se mejoró el manejo de flujo usando un retorno temprano con la validación
+// 6. Se combinó la lógica de verificación de bultos que estaba duplicada
+// 7. El código es ahora más conciso y fácil de mantener
+//
+// _El código resultante es más modular, más fácil de probar y mantener, y sigue el principio DRY (Don't Repeat Yourself)._
 
+const MODAL_ID = 'modalServicioDetalle';
 
 const guardarEnMemoriaService = () => {
+	if (!validarQueHayaDatosModal()){
+		return;
+	}
 
-	if(tipoAbmModalDetalleServ=='A'){
-		if(validarQueHayaDatosModal()){
-			accederAcamposParaGuardar();
-			const modal = document.getElementById("modalServicioDetalle");
-    const bootstrapModal = bootstrap.Modal.getInstance(modal);
-    bootstrapModal.hide();
-	if(tipoABM=="M"|| tipoABM=="D"){
-			verificarBultosPorIdServDet(memorias)
-			}
-    		
-		};
- 	 	calcularTotales()
-  		calcularTotalPantalla()
-		
-	
-		
+	if(tipoAbmModalDetalleServ==='A'){
+		accederAcamposParaGuardar();
 	}else{
-		if(validarQueHayaDatosModal()){
-			reemplazarEnMemoriaService()	
-			const modal = document.getElementById("modalServicioDetalle");
-    const bootstrapModal = bootstrap.Modal.getInstance(modal);
-    bootstrapModal.hide();
-	verificarBultosPorIdServDet(memorias)
+		reemplazarEnMemoriaService();
+	}
 
-    
-    calcularTotales()
-  		calcularTotalPantalla()
+	//Solo verificamos bultos si NO estamos en alta general del servicio
+
+	if(tipoABM !== 'A'){
+		if(tipoABM === 'M' || tipoABM === 'D'){
+			const resultadoVerificacion = verificarBultosPorIdServDet(memorias);
+			if(!resultadoVerificacion.exitoso){
+				console.error(resultadoVerificacion.mensaje);
+				return;
+			}
 		}
 	}
-  
-  	
+
+	cerrarModal();
+	actualizarTotales();
 };
+
+const cerrarModal=() => {
+	const modal = document.getElementById(MODAL_ID);
+	const bootstrapModal = bootstrap.Modal.getInstance(modal);
+	bootstrapModal.hide();
+};
+
+const actualizarTotales = () => {
+	calcularTotales();
+	calcularTotalPantalla();
+};
+
+//====================================================
+
+
+// const guardarEnMemoriaService = () => {
+//
+// 	if(tipoAbmModalDetalleServ=='A'){
+// 		if(validarQueHayaDatosModal()){
+// 			accederAcamposParaGuardar();
+// 			const modal = document.getElementById("modalServicioDetalle");
+//     		const bootstrapModal = bootstrap.Modal.getInstance(modal);
+// 			bootstrapModal.hide();
+// 			if(tipoABM=="M"|| tipoABM=="D"){
+// 				verificarBultosPorIdServDet(memorias)
+// 			}
+//
+// 		};
+//  	 	calcularTotales()
+//   		calcularTotalPantalla()
+//
+//
+//
+// 	}else{
+// 		if(validarQueHayaDatosModal()){
+// 			reemplazarEnMemoriaService()
+// 			const modal = document.getElementById("modalServicioDetalle");
+//     		const bootstrapModal = bootstrap.Modal.getInstance(modal);
+//     		bootstrapModal.hide();
+// 			verificarBultosPorIdServDet(memorias)
+//
+//
+//     		calcularTotales()
+//   			calcularTotalPantalla()
+// 		}
+// 	}
+//
+//
+// };
 
 const reemplazarEnMemoriaService = () =>{
 	let tipoCadete = document.getElementById("tipoCadete")
@@ -2073,6 +2319,7 @@ const reemplazarEnMemoriaService = () =>{
   	let txtEmbalaje = document.getElementById("txtEmbalaje")
   	
   	let chkesFragil = document.getElementById("txtEsFragil").checked ? 1 : 0;
+	let chkMontoPorBulto = document.getElementById("chkMontoPorBulto").checked ? 1: 0;
   	let idClienteOrigen = document.getElementById("idClienteOrigen")
   	let txtClienteOrigenSelected = document.getElementById("txtClienteOrigenSelected")
   	let i=auxPosArray;
@@ -2119,6 +2366,7 @@ const reemplazarEnMemoriaService = () =>{
 		memorias[i].esFragil= chkesFragil	
 		memorias[i].txtClienteOrigenSelected = txtClienteOrigenSelected.value
 		memorias[i].idClienteOrigen = idClienteOrigen.value
+		memorias[i].montoporbulto = chkMontoPorBulto;
    
    	
    	
@@ -2150,6 +2398,7 @@ const guardarEnMemoriaServiceCheck = () => {
 };
 
 submitDetalleServiceCheck.addEventListener("click", guardarEnMemoriaServiceCheck);
+
 const accederAcamposParaGuardarCheck = () => {
 	let txtCantidad = document.getElementById("txtCantidadCheck").value;
 	let txtCantidadBultos = document.getElementById("txtCantidadBultosCheck").value;
@@ -2221,7 +2470,8 @@ const accederAcamposParaGuardarCheck = () => {
 		"tipocadete": "Otro",
 		"principalGrupo": true,
 		"idGrupo": shortId,
-		"idPosicion": ""
+		"idPosicion": "",
+		"montoporbulto": 0
 	}
 
 	// Actualizar las IDs en el array memorias solo si es el mismo idPosicion
@@ -2461,7 +2711,7 @@ function asignarValoresDeMemoria(i){
  	auxPosArray=i;
  	let tipoCadete = document.getElementById("tipoCadete")
  	let idClienteOrigen = document.getElementById("idClienteOrigen")
-   	
+   	let chkMontoPorBulto = document.getElementById("chkMontoPorBulto");
 
    	
    	
@@ -2532,6 +2782,7 @@ function asignarValoresDeMemoria(i){
   	
   	txtEsFragil.checked = memorias[i].esFragil==1?true:false;
   	txtEsFormula.checked = memorias[i].esFormula==1?true:false;
+	chkMontoPorBulto.checked = memorias[i].montoporbulto==1?true:false;
   	txtEmbalaje.value = memorias[i].montoEmbalaje
   	txtPeso.value = memorias[i].peso;
   	txtLargo.value = memorias[i].largo;
@@ -2605,6 +2856,7 @@ function asignarValoresDeMemoria(i){
 	  	 txtLargo.disabled = true;
 	  	 txtVDeclarado.disabled = true;
 	  	 txtPeso.disabled = true;
+		 chkMontoPorBulto.disabled = true;
 
 	  	 txtClienteOrigenSelected.disabled = true;
 	 	 tipoCadete.disabled = true;
@@ -2821,6 +3073,7 @@ async function altaNuevoServicio(){
 				det.principalengrupo = element.principalGrupo;
 				det.idgrupo = element.idGrupo;
 				det.idposicion = element.idPosicion;
+				det.montoporbulto = element.montoporbulto;
 
 				//			} else {
 				//				det.idServDet = element.idServDet;
@@ -2970,6 +3223,8 @@ async function altaNuevoServicio(){
 				   det.campoR = element.campoR;
 				   det.campoD = element.campoD;
 				   det.campoC = element.campoC;
+				   det.montoporbulto = element.montoporbulto;
+
 
 				
 
@@ -3165,6 +3420,10 @@ async function alCargar() {
         obj["nrorecibo"] = obj["nroComprobante"];
         delete obj["nroComprobante"];
       }
+	  // if("montoporbulto" in obj){
+		//   obj["montoporbulto"] = obj["montoporbulto"];
+		//   delete obj["montoporbulto"];
+	  // }
       
       return obj;
     });

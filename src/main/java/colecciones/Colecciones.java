@@ -146,6 +146,7 @@ public class Colecciones implements Serializable {
 		public static final String ES_PRINCIPAL = "principalengrupo";
 		public static final String MONTOEMBALAJE = "montoembalaje";
 		public static final String NRO_COMPROBANTE = "nrocomprobante";
+		public static final String MONTO_POR_BULTO = "montoporbulto";
 
 	}
 	//TODO Hacer Coleccion para listaPreciosDetalle

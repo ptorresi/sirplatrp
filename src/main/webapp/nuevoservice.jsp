@@ -349,16 +349,24 @@ table td, table th {
 
 						<p class="btn" title="Detalles Servicio" data-bs-toggle="modal"
 							data-bs-placement="top" data-bs-target="#modalServicioDetalle"
-							onclick="btnNuevoServiceModal()" role="button">
-							<i style="color: green;" class='bx bxs-plus-circle '></i>
+                            id = "btnDetalleServicio"
+							onclick="btnNuevoServiceModal()" role="button"
+                            <%=servicioCabecera.getEstadoDespacho().equals("C") || servicioCabecera.getEstadoDespacho().equals("R") ? "style='pointer-events: none; " +
+                                    "opacity: 0.6;'" : ""%>>
+                            <i style="color: green;" class='bx bxs-plus-circle '></i>
 						</p>
 						<p class=" btn" data-bs-toggle="modal" data-bs-placement="top"
-							onclick="notanueva()" data-bs-target="#modalNota">
+							id = "btnNotaNueva"
+                           onclick="notanueva()" data-bs-target="#modalNota">
 							<i style="color: blue;" class="bx bx-notepad"></i>
 						</p>
 						<p class=" btn" data-bs-placement="top"
-							onclick="mostrarValoresSumados()" data-bs-target="#modalCalculoPrecioCheck">
-							<i  style="color: green;"  class='bx bx-money-withdraw'></i>
+                            id = "btnMostrarValoresSumados"
+							onclick="mostrarValoresSumados()" data-bs-target="#modalCalculoPrecioCheck"
+                            <%=servicioCabecera.getEstadoDespacho().equals("C") || servicioCabecera.getEstadoDespacho().equals("R") ? "style='pointer-events: none; " +
+                                    "opacity: 0.6;'" : ""%>>
+
+                            <i  style="color: green;"  class='bx bx-money-withdraw'></i>
 						</p>
 						
 					</div>
@@ -396,24 +404,7 @@ table td, table th {
 						</tr>
 					</thead>
 					<tbody id="tbodyDetalle">
-						<%-- <tr>--%>
-						
-						<%-- 						    <% if(request.getAttribute("tipoABM")=="M"){ %> --%>
-						<%-- 							      <c:forEach var="servDet" items="${listaServDet}" varStatus="orderServDet"> --%>
-						<!-- 							        <tr> -->
-						<%-- 							          <td data-priority="1">${orderServDet.count}</td> --%>
-						<%-- 							          <td hidden="true" id="idServicioDet_${orderServDet.count}">${servDet.idServDet}</td> --%>
-						<%-- 							          <td>${servDet.cantidad}</td> --%>
-						<%-- 							          <td>${servDet.cantbultos}</td> --%>
-						<%-- 							          <td>${servDet.descripcionenvio}</td> --%>
-						<%-- 							          <td>${servDet.referencia}</td> --%>
 
-
-						<%-- 							          <td>${servDet.precioEnvio}</td> --%>
-						<!-- 							          <td><button class="btn fa-solid fa-trash-can cs"></button></td> -->
-						<!-- 							        </tr> -->
-						<%-- 							      </c:forEach> --%>
-						<%-- 							 <%} %> --%>
 
 					</tbody>
 				</table>

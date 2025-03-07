@@ -14,10 +14,10 @@
 					<input type="hidden" name="tipoAbmModalDetalleServ"	id="tipoAbmModalDetalleServ" /> 
 					<input type="hidden" name="posArray" id="posArray" /> 
 					<input type="hidden" name="idClienteOrigen" id=idClienteOrigen />
-					<input hidden="true" name="campoP" id="campoP"/>
-					<input hidden="true" name="campoD" id="campoD"/>
-					<input hidden="true" name="campoC" id="campoC"/>
-					<input hidden="true" name="campoR" id="campoR"/>	
+					<input type="hidden" name="campoP" id="campoP"/>
+					<input type="hidden" name="campoD" id="campoD"/>
+					<input type="hidden" name="campoC" id="campoC"/>
+					<input type="hidden" name="campoR" id="campoR"/>
 
 					<div class="row">
 
@@ -105,8 +105,8 @@
 
 						</div>
 						<div class="col-md-2">
-							<label for="" class="form-label">V Declarado</label> <input
-								id="txtVDeclarado" name="txtVDeclarado" class="form-control" />
+							<label for="txtVDeclarado" class="form-label">V Declarado</label>
+							<input id="txtVDeclarado" name="txtVDeclarado" class="form-control" />
 
 						</div>
 					</div>
@@ -121,7 +121,8 @@
 								style="display: flex; align-items: center; margin-right: 100px;">
 								<input id="txtDesdeFormula" name="txtDesdeFormula"
 									type="checkbox" class="form-check-input"
-									onclick="llamadaLPFormula()" /> <label for="txtDesdeFormula"
+									onclick="llamadaLPFormula()" />
+									<label for="txtDesdeFormula"
 									style="margin-left: 5px;">Desde Formula</label>
 							</div>
 							<div class="col-md-3" style="margin-right: 20px;">
@@ -138,7 +139,7 @@
 
 						<div class="col-md-2">
 							<div class="d-flex">
-								<label for="" class="form-label">Peso</label>
+								<label for="checkPeso" class="form-label">Peso</label>
 								<div class="form-check form-switch"
 									style="margin-left: 10px; margin-top: 1px;">
 									<input class="form-check-input" type="radio" id="checkPeso"
@@ -146,10 +147,10 @@
 								</div>
 							</div>
 							<div class="input-group mb-3">
-<select id="txtCobrarPeso" name="txtCobrarPeso" class="form-select">
-    <option value="0" selected>0</option>
-    <!-- Otras opciones -->
-</select> <br>
+								<select id="txtCobrarPeso" name="txtCobrarPeso" class="form-select">
+									<option value="0" selected>0</option>
+									<!-- Otras opciones -->
+								</select> <br>
 								<p class="text-primary"
 									style="display: block ruby; font-size: 13px;"
 									id="descripcionListaPeso"></p>
@@ -158,7 +159,7 @@
 
 						<div class="col-md-2">
 							<div class="d-flex">
-								<label for="" class="form-label">Volumen</label>
+								<label for="checkVolumen" class="form-label">Volumen</label>
 
 								<div class="form-check form-switch"
 									style="margin-left: 10px; margin-top: 1px;">
@@ -168,10 +169,10 @@
 							</div>
 
 							<div class="input-group mb-3">
-<select id="txtCobrarVol" name="txtCobrarVol" class="form-select">
-    <option value="0" selected>0</option>
-    <!-- Otras opciones -->
-</select> <br>
+								<select id="txtCobrarVol" name="txtCobrarVol" class="form-select">
+									<option value="0" selected>0</option>
+									<!-- Otras opciones -->
+								</select> <br>
 								<p class="text-primary"
 									style="display: block ruby; font-size: 13px;"
 									id="listaPrecioVol"></p>
@@ -183,7 +184,7 @@
 						</div>
 						<div class="col-md-2">
 							<div class="d-flex">
-								<label for="" class="form-label">Valor</label>
+								<label for="checkValor" class="form-label">Valor</label>
 
 								<div class="form-check form-switch"
 									style="margin-left: 10px; margin-top: 1px;">
@@ -195,9 +196,9 @@
 							<div class="input-group mb-3">
 
 								<select id="txtCobrarValor" name="txtCobrarValor" class="form-select">
-    <option value="0" selected>0</option>
-    <!-- Otras opciones -->
-</select> <br>
+									<option value="0" selected>0</option>
+									<!-- Otras opciones -->
+								</select> <br>
 								<p class="text-primary"
 									style="display: block ruby; font-size: 13px;"
 									id="listaPrecioValor"></p>
@@ -209,7 +210,7 @@
 
 						<div class="col-md-2">
 							<div class="d-flex">
-								<label for="" class="form-label">Manual</label>
+								<label for="checkManual" class="form-label">Manual</label>
 
 								<div class="form-check form-switch"
 									style="margin-left: 10px; margin-top: 1px;">
@@ -229,7 +230,7 @@
 
 						<div class="col-md-2">
 							<div class="d-flex">
-								<label for="" class="form-label">Formula</label>
+								<label for="checkFormula" class="form-label">Formula</label>
 								<div class="form-check form-switch"
 									style="margin-left: 10px; margin-top: 1px;">
 									<input class="form-check-input" type="radio" id="checkFormula"
@@ -337,14 +338,26 @@
 						</div>
 					</div>
 
-					<div class="row d-flex flex-row-reverse ">
+					<div class="row d-flex ">
+						<div class="col-md-4">
+						</div>
+						<div class="col-md-4 d-flex align-items-center justify-content-center">
 
+							<div class="form-check">
+								<input id="chkMontoPorBulto" name="chkMontoPorBulto" type="checkbox" class="form-check-input">
+								<label class="form-check-label" for="chkMontoPorBulto">Monto por Bulto</label>
+							</div>
+
+
+
+						</div>
 						<div class="col-md-4 ">
-							<label for="txtTotal" class="form-label">Total</label> <input
-								id="txtTotal" name="txtTotal" class="form-control" value="0"/>
+							<label for="txtTotal" class="form-label">Total</label>
+							<input id="txtTotal" name="txtTotal" class="form-control" value="0"/>
 
 						</div>
 					</div>
+
 					<div class="modal-footer">
 						<button type="button" class="btn btn-secondary"
 							data-bs-dismiss="modal">Cerrar</button>

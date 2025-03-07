@@ -217,6 +217,7 @@ public class ServicioServicio implements Serializable {
 	        	        detalle.setPrincipalengrupo(detalleObj.get(Colecciones.servicioDet.ES_PRINCIPAL).getAsBoolean());
 	        	        detalle.setMontoembalaje(detalleObj.get(Colecciones.servicioDet.MONTOEMBALAJE).getAsDouble());
 	        	        detalle.setNroComprobante(detalleObj.get(Colecciones.servicioDet.NRO_COMPROBANTE).getAsString());
+						detalle.setMontoPorBulto(detalleObj.get(Colecciones.servicioDet.MONTO_POR_BULTO).getAsInt());
 	        	        sDetDAO = new ServicioDetalleDAO(cnn);
 	        	        
 	        	        
@@ -238,7 +239,7 @@ public class ServicioServicio implements Serializable {
 		        	            bulto.setIdservicio(servicio.getIdServicio());
 		        	            bulto.setIdubicacion(usuarioLogin.getUbicacion().getIdUbicacion());
 		        	            bulto.setEstadodespacho(Colecciones.ESTADO_DESPACHO_PENDIENTE);
-		        	            
+
 		        	        	String numeroBulto = servicio.getNroservicio() + "-"+ detalle.getLineaDetalle() +"-" + i;
 		        	        	bulto.setIdbultos(numeroBulto);
 		        	            
@@ -566,7 +567,7 @@ public class ServicioServicio implements Serializable {
         detalle.setPrincipalengrupo(detalleObj.get(Colecciones.servicioDet.ES_PRINCIPAL).getAsBoolean());
         detalle.setMontoembalaje(detalleObj.get(Colecciones.servicioDet.MONTOEMBALAJE).getAsDouble());
         detalle.setNroComprobante(detalleObj.get(Colecciones.servicioDet.NRO_COMPROBANTE).getAsString());
-		
+		detalle.setMontoPorBulto(detalleObj.get(Colecciones.servicioDet.MONTO_POR_BULTO).getAsInt());
 	}
 
 	private static void AgregarBulto (Connection cnn, Usuario usuarioLogin, JsonArray Bultos, String...param) throws SQLException {

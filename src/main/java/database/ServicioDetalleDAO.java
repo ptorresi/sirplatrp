@@ -107,11 +107,12 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 					+ Colecciones.servicioDet.ID_GRUPO + " , "
 					+ Colecciones.servicioDet.ES_PRINCIPAL + " , "
 					+ Colecciones.servicioDet.MONTOEMBALAJE + " , "
-					+ Colecciones.servicioDet.NRO_COMPROBANTE
+					+ Colecciones.servicioDet.NRO_COMPROBANTE + " , "
+					+ Colecciones.servicioDet.MONTO_POR_BULTO
 					+ " ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, "
 					+ "?, ?, ?, ?, ?, ?, ?, ?, ?, ?,"
 					+ " ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, "
-					+ " ?, ?, ?, ?, ?, ?)";
+					+ " ?, ?, ?, ?, ?, ?, ?)";
 
 	private static final String SQL_UPDATE = 
 		    "UPDATE " + Colecciones.servicioDet.NOMBRE_TABLA + 
@@ -157,7 +158,8 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 			Colecciones.servicioDet.ID_GRUPO + " = ? , " +
 			Colecciones.servicioDet.ES_PRINCIPAL + " = ? , " +
 			Colecciones.servicioDet.MONTOEMBALAJE + " = ?, " + 
-			Colecciones.servicioDet.NRO_COMPROBANTE + " = ? " +
+			Colecciones.servicioDet.NRO_COMPROBANTE + " = ?, " +
+			Colecciones.servicioDet.MONTO_POR_BULTO + " = ? "	+
 		    "WHERE " + Colecciones.servicioDet.ID + " = ?";
 
 	private static final String SQL_DELETE = 
@@ -253,9 +255,10 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		ps.setString(38, servicioDet.getIdClienteRemite());
 		ps.setString(39, servicioDet.getNombreClienteRemite());
 		ps.setString(40, servicioDet.getIdGrupo());
-		ps.setInt(41, servicioDet.getPrincipalengrupo()==true?1:0);
+		ps.setInt(41, servicioDet.getPrincipalengrupo() ?1:0);
 		ps.setDouble(42, servicioDet.getMontoembalaje());
 		ps.setString(43, servicioDet.getNroComprobante());
+		ps.setInt(44,servicioDet.getMontoPorBulto());
 		
 		registrosAfectados = ps.executeUpdate();
 		
@@ -370,7 +373,8 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		ps.setInt(40, servicioDet.getPrincipalengrupo()==true?1:0);
 		ps.setDouble(41, servicioDet.getMontoembalaje());
 		ps.setString(42, servicioDet.getNroComprobante());
-		ps.setString(43, servicioDet.getIdServDet());
+		ps.setInt(43,servicioDet.getMontoPorBulto());
+		ps.setString(44, servicioDet.getIdServDet());
 		
 		registrosAfectados = ps.executeUpdate();
 		
@@ -882,6 +886,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		sd.setPrincipalengrupo(rs.getInt(Colecciones.servicioDet.ES_PRINCIPAL)==1?true:false);
 		sd.setMontoembalaje(rs.getDouble(Colecciones.servicioDet.MONTOEMBALAJE));
 		sd.setNroComprobante(rs.getString(Colecciones.servicioDet.NRO_COMPROBANTE));
+		sd.setMontoPorBulto(rs.getInt(Colecciones.servicioDet.MONTO_POR_BULTO));
 	}
 ///pruebo si sube este archivo
 	
