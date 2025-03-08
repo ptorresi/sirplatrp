@@ -101,7 +101,7 @@
 
 						<div class="col-md-2">
 							<label for="txtVolumen" class="form-label">Volumen (m3)</label> <input
-								id="txtVolumen" name="txtVolumen" class="form-control" disabled />
+								id="txtVolumen" name="txtVolumen" class="form-control"  />
 
 						</div>
 						<div class="col-md-2">

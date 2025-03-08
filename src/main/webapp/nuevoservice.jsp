@@ -346,14 +346,19 @@ table td, table th {
 				<div class="d-grid" style="justify-content: center;">
 					<div class="">
 
+						<%  //Codigo para deshabilitar los botones de alta de nuevo detalle de servicio
+							String estadoDespacho = servicioCabecera.getEstadoDespacho();
+							boolean deshabilitarBoton = estadoDespacho != null && (estadoDespacho.equals("C") || estadoDespacho.equals("R"));
+							String estiloDeshabilitado = "style='pointer-events: none; opacity: 0.6;'";
+						%>
+
 
 						<p class="btn" title="Detalles Servicio" data-bs-toggle="modal"
 							data-bs-placement="top" data-bs-target="#modalServicioDetalle"
                             id = "btnDetalleServicio"
 							onclick="btnNuevoServiceModal()" role="button"
-                            <%=servicioCabecera.getEstadoDespacho().equals("C") || servicioCabecera.getEstadoDespacho().equals("R") ? "style='pointer-events: none; " +
-                                    "opacity: 0.6;'" : ""%>>
-                            <i style="color: green;" class='bx bxs-plus-circle '></i>
+							<%= deshabilitarBoton ? estiloDeshabilitado : "" %>>
+							<i style="color: green;" class='bx bxs-plus-circle '></i>
 						</p>
 						<p class=" btn" data-bs-toggle="modal" data-bs-placement="top"
 							id = "btnNotaNueva"
@@ -363,10 +368,8 @@ table td, table th {
 						<p class=" btn" data-bs-placement="top"
                             id = "btnMostrarValoresSumados"
 							onclick="mostrarValoresSumados()" data-bs-target="#modalCalculoPrecioCheck"
-                            <%=servicioCabecera.getEstadoDespacho().equals("C") || servicioCabecera.getEstadoDespacho().equals("R") ? "style='pointer-events: none; " +
-                                    "opacity: 0.6;'" : ""%>>
-
-                            <i  style="color: green;"  class='bx bx-money-withdraw'></i>
+							<%= deshabilitarBoton ? estiloDeshabilitado : "" %>>
+							<i  style="color: green;"  class='bx bx-money-withdraw'></i>
 						</p>
 						
 					</div>
