@@ -48,7 +48,7 @@ function formularioModificar(){
 
 function formularioEliminar(){
 	let formCamion =
-	document.getElementById("frmFichaCamiones");
+	document.getElementById("frmConfirmDelete");
 	formCamion.setAttribute("action","/sirpla-transporte/sirplaTransporteServletCamiones?accion=BORRARCAMION");
 							
 	formCamion.setAttribute("method","POST");
@@ -129,19 +129,19 @@ function mostrarNuevo(){
 	function mostrarFuncionAEliminar(btnEliminar){
 		
 		let indice= btnEliminar.id.split("_");
-		let idUbicacion = document.getElementById('idMovil_'+indice[1]).innerText;
-		let codigoUbic = document.getElementById('marca_'+indice[1]).innerText;
-		let nameUbic = document.getElementById('modelo_'+indice[1]).innerText;
+		let idCamion = document.getElementById('idMovil_'+indice[1]).innerText;
+		let marcaCamion = document.getElementById('marca_'+indice[1]).innerText;
+		let modeloCamion = document.getElementById('modelo_'+indice[1]).innerText;
 		
 		let campo1 = document.getElementById("campo1")
-		campo1.value=codigoUbic;
-		console.log(codigoUbic);
+		campo1.value=marcaCamion;
+		console.log(marcaCamion);
 		console.log(campo1.value)
 		
 		let campo2 = document.getElementById("campo2")
-     	campo2.value=nameUbic;
-     	console.log(nameUbic)
-		console.log(campo2.value)
+     	campo2.value=modeloCamion;
+     	console.log(modeloCamion);
+		console.log(campo2.value);
 		
 		let etiqueta1 = document.getElementById("etiqueta1")
 		etiqueta1.innerText="Marca"
@@ -149,7 +149,7 @@ function mostrarNuevo(){
 		etiqueta2.innerText="Modelo"
 		
 		let idABorrar = document.getElementById('idABorrar');
-		idABorrar.value = idUbicacion;
+		idABorrar.value = idCamion;
 		
 		//		else{
 //		  mostrarFuncionAEliminar(btnEliminar,idUsuario)

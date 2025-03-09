@@ -25,10 +25,15 @@
 
 
 						<div class="col-md-9">
-							<label for="txtDescripcionEnvio" class="form-label">Remitente:
-							</label> <input id="txtClienteOrigenSelected"
-								name="txtClienteOrigenSelected" type="text" class="form-control"
-								required />
+							<label for="txtClienteOrigenSelected" class="form-label">Remitente:</label>
+							<input id="txtClienteOrigenSelected"
+								   name="txtClienteOrigenSelected"
+								   type="text"
+								   class="form-control"
+								   required
+								   aria-required="true"
+								   aria-label="Seleccione el remitente">
+
 						</div>
 
 						<div class="col-md-3" style="margin-top: 30px;">
@@ -260,7 +265,7 @@
 									style="background-color: lightgrey;"> <br>
 								<p class="text-primary"
 									style="display: block ruby; font-size: 13px;"
-									id="descripcionListaFormula"></p>
+									id="descripcionCadeteria"></p>
 							</div>
 						</div>
 
@@ -296,8 +301,8 @@
 
 					</div>
 
-					<!-- valdar con javascript q si tocas uno el otro descheckeee ya que no encontre la forma de hacerlo con boostrap -->
-					<!-- tambien esto de lista de precio, cuando se agregue javascript agregarle cual es la lista llamada -->
+					<!-- validar con javascript que si tocas uno el otro se desmarque, ya que no encontré la forma de hacerlo con boostrap -->
+					<!-- también esto de lista de precio, cuando se agregue javascript agregarle cuál es la lista llamada -->
 					<div class="row">
 						<div class="col-md-2">
 							<label for="txtDescuento" class="form-label">Descuento</label> <input
