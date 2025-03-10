@@ -471,8 +471,14 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 		
 		return retorno;
 	}
-	
-	
+
+	/**
+	 * Modifica el estado de servicio de un paquete específico identificado por su ID.
+	 *
+//	 * @param idbulto: El identificador del paquete cuyo estado de servicio debe actualizarse
+//	 * @param estado: El nuevo estado de servicio se establecerá para el paquete
+	 * @return true Si los datos se actualizaron correctamente, falso de lo contrario
+	 */
 	public boolean ModificarDatos(String idBulto, Colecciones.ESTADO_SERVICIO estado) {
 		boolean retorno = false;
 		Connection cnn = null;

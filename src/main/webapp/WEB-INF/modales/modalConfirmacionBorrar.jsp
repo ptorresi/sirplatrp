@@ -33,7 +33,7 @@
 						</div>
 					</div>
 					<div class="modal-footer bg-red">
-						<button type="button" class="btn btn-outline-light" id="cerrarModalConfirmBorrar">Cerrar</button>
+						<button type="button" class="btn btn-outline-light" id="cerrarModalConfirmBorrar"data-bs-dismiss="modal">Cerrar</button>
 						<button type="submit" class="disabled btn btn-outline-light" id="submitBorrar">Borrar</button>
 					</div>
 				</form>

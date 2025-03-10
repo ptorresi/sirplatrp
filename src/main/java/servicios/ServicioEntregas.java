@@ -136,7 +136,9 @@ public class ServicioEntregas implements Serializable {
 	
 		     // Llamar a la función SeEntrego con los valores obtenidos
 		        oDetDAO.SeEntrego(id, persona, tipoDoc, dni, obs, tipoEntrega);
-		        
+
+			 // llamar a la funcion que actualiza los bultos
+				bd.ModificarDatos(id, Colecciones.ESTADO_SERVICIO.Realizado);
 		        
 	        }catch (SQLException ex){
 	        	log.error("no se pudo cargar la clase del bulto: " + ex.getMessage() + ex.getCause());

@@ -54,6 +54,7 @@ function checkBulto(bultoId) {
 }
 let btnrecibir = document.getElementById("btnrecibir");
 
+
 btnrecibir.addEventListener("click", async function() {
     // Verificar que haya al menos un bulto seleccionado
     if (entregas.length > 0) {
