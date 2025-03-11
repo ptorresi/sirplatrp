@@ -1,14 +1,17 @@
 package database;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Properties;
 
 
 import org.apache.commons.dbcp2.BasicDataSource;
 import org.apache.log4j.Logger;
-
+import org.apache.log4j.PropertyConfigurator;
 
 
 public class Conex {
@@ -21,12 +24,12 @@ public class Conex {
 //    private static final String JDBC_PASSWORD = "front123";
 //    
 	
-    
-	private static final String JDBC_URL = "jdbc:mysql://168.181.184.162:3306/transportedesarrollo?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
-	private static final String JDBC_USER = "frontend";
-    private static final String JDBC_PASSWORD = "front123";
-    
-    
+//
+//	private static final String JDBC_URL = "jdbc:mysql://168.181.184.162:3306/transportedesarrollo?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
+//	private static final String JDBC_USER = "frontend";
+//    private static final String JDBC_PASSWORD = "front123";
+//
+//
     
     
     
@@ -156,66 +159,70 @@ public class Conex {
 	private static final ThreadLocal<Connection> customerConnection = new ThreadLocal<>();
 	
 	//DataSource de la conexion normal	
-	private static final BasicDataSource dataSourceCliente = new BasicDataSource();
+	//private static final BasicDataSource dataSourceCliente = new BasicDataSource();
 	
 
 	public static Connection getConnection(boolean esTransaccional) throws SQLException {
 		Connection cnn = null;
-		
-		
-		//Si en algun momento las bases de datos se separan esto hay que sacarlo
-    	//Conex.setHost("127.0.0.1");
-    	Conex.setHost("168.181.184.162");
-    	Conex.setPuerto("3306");
-    	Conex.setDataBase("transportedesarrollo");
-    	Conex.setUserName(JDBC_USER);
-    	Conex.setPws(JDBC_PASSWORD);
-    	//
-		
-    	
-    	
-    	
-    	
-    	
-    	
-		customerConnection.set(pasarDatosConexion().getConnection());
-		cnn=customerConnection.get();
-		log.debug("Abro conexion " + cnn);
-		if(esTransaccional) {
-			if(cnn.getAutoCommit()== true) {
-				cnn.setAutoCommit(false);
-				log.debug("Abro Transaccion");
+		Properties prop = new Properties();
+
+		try {
+
+			prop = cargarPropiedades();
+
+			Conex.setHost(prop.getProperty("db.host"));
+			Conex.setPuerto(prop.getProperty("db.port"));
+			Conex.setDataBase(prop.getProperty("db.source") );
+			Conex.setUserName(prop.getProperty("db.username"));
+			Conex.setPws(prop.getProperty("db.password") );
+			//
+			log.info("host " + Conex.getHost());
+			log.info("puerto " + Conex.getPuerto());
+			log.info("dataBase " + Conex.getDataBase());
+			log.info("userName " + Conex.getUserName());
+
+
+			customerConnection.set(pasarDatosConexion().getConnection());
+			cnn = customerConnection.get();
+			log.debug("Abro conexion " + cnn);
+			if (esTransaccional) {
+				if (cnn.getAutoCommit()) {
+					cnn.setAutoCommit(false);
+					log.debug("Abro Transaccion");
+				}
 			}
+		} catch (Exception  e)	{
+			log.error("Error al intentar abrir la conexion a la base de datos " + esTransaccional + " " + e.getMessage() +
+						" - " + e.getCause() );
+
 		}
-		
-//		StackTraceElement[] stackTrace = Thread.currentThread().getStackTrace();
 //
-//        // Imprimir información del caller
-//        if (stackTrace.length > 2) {
-//            // stackTrace[0] es Thread.currentThread().getStackTrace()
-//            // stackTrace[1] es este método (conectar)
-//            // stackTrace[2] es el método que llamó a este método
-//            StackTraceElement caller = stackTrace[2];
-//            System.out.println("Método llamado desde: ");
-//            System.out.println("Clase: " + caller.getClassName());
-//            System.out.println("Método: " + caller.getMethodName());
-//            System.out.println("Línea: " + caller.getLineNumber());
-//        } else {
-//            System.out.println("No se pudo determinar el caller.");
-//        }
-		
-		
 		return cnn;
 	}
-	
-	
+
+	private static Properties cargarPropiedades() throws IOException {
+		Properties prop = new Properties();
+		try (InputStream inputStream = Conex.class.getClassLoader()
+				.getResourceAsStream("database.properties")) {
+			if (inputStream == null) {
+				throw new IOException("No se encuentra database.properties");
+			}
+			prop.load(inputStream);
+			return prop;
+		}
+
+
+	}
+
+
 	private static BasicDataSource pasarDatosConexion() throws SQLException {
-    	
+    	BasicDataSource dataSourceCliente = new BasicDataSource();
 //    	log.debug("jdbc:mysql://" + Conex.getHost() + ":" + Conex.getPuerto() + "/" + Conex.getDataBase() + "?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true");
     	
     	dataSourceCliente.setUrl("jdbc:mysql://" + Conex.getHost() + ":" + Conex.getPuerto() + "/" + Conex.getDataBase() + "?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true");
         dataSourceCliente.setUsername(Conex.getUserName());
         dataSourceCliente.setPassword(Conex.getPws());
+
         dataSourceCliente.setMinIdle(5);
         dataSourceCliente.setMaxIdle(50);
         dataSourceCliente.setMaxOpenPreparedStatements(250);
@@ -229,24 +236,7 @@ public class Conex {
 	 * FIN DE AL CONFIGURACION DE LA CONEXION COMUN
 	 */
 	
-	
-	//TODO : CONEXION AUXILIAR PARA JSON DE ENTRADAS
-	
-	
-    
-    //OBTENGO LA CONEXION
-//    public static Connection getConnection(Boolean esTransaccion) throws SQLException {
-//        Connection c = null;
-//        c = dataSource.getConnection();
-//        if (esTransaccion) {
-//            if (c.getAutoCommit() == true) {
-//                c.setAutoCommit(false);
-//
-//            }
-//        }
-//        return c;
-//    }
-    
+
       
     
     //Cierro el resultset
@@ -277,14 +267,9 @@ public class Conex {
 	    	try {
 	    		if(cnn.getAutoCommit()==false) {
 	    			cnn.setAutoCommit(true);
-	    		}
-	    		
-	    		
-	    		
-	    		
-	    		
-	    		
-	    		log.debug("cierro Conexion " + cnn);
+			}
+
+			log.debug("cierro Conexion " + cnn);
 	            cnn.close();
 	            
 	        } catch (SQLException ex) {
@@ -294,46 +279,10 @@ public class Conex {
 	        	customerConnection.remove();
 	        }
         }
-        
-//        StackTraceElement[] stackTrace = Thread.currentThread().getStackTrace();
-//
-//        // Imprimir información del caller
-//        if (stackTrace.length > 2) {
-//            // stackTrace[0] es Thread.currentThread().getStackTrace()
-//            // stackTrace[1] es este método (conectar)
-//            // stackTrace[2] es el método que llamó a este método
-//            StackTraceElement caller = stackTrace[2];
-//            System.out.println("Método llamado desde: ");
-//            System.out.println("Clase: " + caller.getClassName());
-//            System.out.println("Método: " + caller.getMethodName());
-//            System.out.println("Línea: " + caller.getLineNumber());
-//        } else {
-//            System.out.println("No se pudo determinar el caller.");
-//        }
-        
-        
-        
-    }
-	
-	
-		
-//  //DEFINO EL POOL DE CONEXIONES DEL MYSQL
-//    public static void inicializarPool(){
-//    	if (dataSource == null) {
-//	        BasicDataSource ds=new BasicDataSource();
-//	        
-//	        ds.setUrl(JDBC_URL);
-//	        ds.setUsername(JDBC_USER);
-//	        ds.setPassword(JDBC_PASSWORD);
-//	        //ds.setInitialSize(50);
-//	        ds.setMaxTotal(200);
-//	        dataSource= ds;
-//    	}
-//               
-//    }
+
 	
 	
 	
 	
-	
+	}
 }
