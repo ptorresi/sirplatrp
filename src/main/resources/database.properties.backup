@@ -1,7 +1,0 @@
-db.driver=com.mysql.cj.jdbc.Driver
-db.url=jdbc:mysql://168.181.184.162:3306/transportedesarrollo?useSSL=false&useTimeZone=true&serverTimezone=UTC&allowPublicKeyRetrieval=true
-db.host=168.181.184.162
-db.port=3306
-db.source=transportedesarrollo
-db.username=frontend
-db.password=front123
