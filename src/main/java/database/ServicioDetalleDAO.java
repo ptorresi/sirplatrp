@@ -263,7 +263,7 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		registrosAfectados = ps.executeUpdate();
 		
 		if(registrosAfectados>0) {
-			servicioDet.setIdServicio(auxId);
+			//servicioDet.setIdServicio(auxId);
 			
 			servicioDet.setIdServDet(auxId);
 			retorno = servicioDet;

@@ -162,6 +162,18 @@ public class Conex {
 	//private static final BasicDataSource dataSourceCliente = new BasicDataSource();
 	
 
+/**
+	 * Recupera una conexión de base de datos, opcionalmente iniciando una transacción si se especifica.
+	 *
+	 * Este método configura e inicializa una conexión a la base de datos utilizando el
+	 * Propiedades definidas en el archivo de configuración 'Database.Properties'. Si el
+	 * Parámetro 'Estransaccional' se establece en True, la conexión se establecerá en el modo de transacción.
+	 *
+//	 * @param estransaccional Una bandera booleana que indica si la conexión debe ser transaccional
+	 * (verdadero) o no transaccional (falso).
+	 * @return un objeto {@link Connection} que representa la conexión de la base de datos.
+//	 * @throws sqlexception si se produce un error al establecer la conexión.
+	 */
 	public static Connection getConnection(boolean esTransaccional) throws SQLException {
 		Connection cnn = null;
 		Properties prop = new Properties();
@@ -176,10 +188,10 @@ public class Conex {
 			Conex.setUserName(prop.getProperty("db.username"));
 			Conex.setPws(prop.getProperty("db.password") );
 			//
-			log.info("host " + Conex.getHost());
-			log.info("puerto " + Conex.getPuerto());
-			log.info("dataBase " + Conex.getDataBase());
-			log.info("userName " + Conex.getUserName());
+			log.debug("host " + Conex.getHost());
+			log.debug("puerto " + Conex.getPuerto());
+			log.debug("dataBase " + Conex.getDataBase());
+			log.debug("userName " + Conex.getUserName());
 
 
 			customerConnection.set(pasarDatosConexion().getConnection());

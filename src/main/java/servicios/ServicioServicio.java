@@ -108,11 +108,12 @@ public class ServicioServicio implements Serializable {
 	        
 	        //servicio.setNroservicio(numeroServicio);
 	        cnn =  Conex.getConnection(true);
-	      //  origen.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString());
+
+	      		origen.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString());
 	  
-				//origen=(Cliente) cliD.CargarClase(origen, usuarioLogin);
+				origen=(Cliente) cliD.CargarClase(origen, usuarioLogin);
 			
-				//servicio.setOrigen(origen);
+				servicio.setOrigen(origen);
 	        
 	        
 				destino.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEDESTINO).getAsString());
@@ -164,10 +165,14 @@ public class ServicioServicio implements Serializable {
 	        	    // Obtener el ID de la cabecera del servicio
 	        	    String idCabeceraServicio = servicio.getIdServicio();
 	        	    Integer AuxLinea = 0;
+					log.info("Comienza la Iteracion por el Json del detalle del servicio");
 	        	    for (JsonElement detalleElement : detalleServicio) {
 	        	        JsonObject detalleObj = detalleElement.getAsJsonObject();
-	        	        log.info(detalleObj.toString());
-	        	        AuxLinea++;
+
+
+	        	        log.debug(detalleObj.toString());
+
+						AuxLinea++;
 	        	        ServicioDet detalle = new ServicioDet();
 		        	    //String idServDet = detalle.getIdServDet();
 
@@ -793,11 +798,11 @@ public static void editarServicio(HttpServletRequest req, HttpServletResponse re
 	
 		ser = (BeanServicio) lD.cargarClase(idServicio, usuarioLogin);
 		
-		//origen.setIdCliente(ser.getIdclienteremite());
+		origen.setIdCliente(ser.getIdclienteremite());
 		
 		destino.setIdCliente(ser.getIdclientedestino());
 		
-		//origen=(Cliente) cD.CargarClase(origen, usuarioLogin);
+		origen=(Cliente) cD.CargarClase(origen, usuarioLogin);
 		
 		
 		destino=(Cliente) cD.CargarClase(destino, usuarioLogin);

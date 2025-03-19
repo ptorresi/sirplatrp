@@ -84,6 +84,16 @@ var valorEsMudanza=false;
 let esMudanza = document.getElementById("chkEsMudanza");
 valorEsMudanza = (esMudanza.checked? true:false);
 
+var valorOrigenIgualDestino = false;
+let chkOrigenIgualDestino = document.getElementById("chkMismoRemOrig");
+valorOrigenIgualDestino = (chkOrigenIgualDestino.checked? true:false);
+
+var valorValidarVolumen = true;
+let chkValidarVolumen = document.getElementById("chkValidoVolumen");
+chkValidarVolumen.checked = true;
+//valorValidarVolumen = (chkValidarVolumen.checked? true:false);
+manejarCambioCheckBoxVolumen();
+
 var txtTotal = document.getElementById("txtTotal");
 var tm = "";
 
@@ -146,7 +156,13 @@ async function fetchUbicaciones() {
             
         }
 
-        async function updateSelectOrigen(idUbicacion) {
+		/**
+		 * Actualiza el elemento Seleccionar para la ubicación de origen del cliente y establece el código asociado en el documento.
+		 *
+		 * @param {número | String} Idubicacion: el identificador de la ubicación que se seleccionará en el menú desplegable.
+		 * @return {Promise <Void>} Una promesa que se resuelve cuando se ha actualizado el elemento seleccionado y el texto del documento.
+		 */
+		async function updateSelectOrigen(idUbicacion) {
             let ubicaciones = await fetchUbicaciones();
             updateSelect('selectUbicacionClienteOrigen', ubicaciones, idUbicacion);
              let ubicacionSeleccionada = ubicaciones.find(item => item.idUbicacion === idUbicacion);
@@ -155,7 +171,14 @@ async function fetchUbicaciones() {
 		    }
         }
 
-        async function updateSelectDestino(idUbicacion) {
+        /**
+		 * Actualiza el desplegable de selección de destino y elementos de visualización asociados
+		 * Basado en una identificación de ubicación dada.
+		 *
+		 * @param {número | string} Idubicacion: la ID de la ubicación que se seleccionará.
+		 * @return {Promise <Void>} Una promesa que se resuelve cuando se completa la actualización.
+		 */
+		async function updateSelectDestino(idUbicacion) {
             let ubicaciones = await fetchUbicaciones();
             updateSelect('selectUbicacionClienteDestino', ubicaciones, idUbicacion);
             let ubicacionSeleccionada = ubicaciones.find(item => item.idUbicacion === idUbicacion);
@@ -301,13 +324,13 @@ function seleccionCliente(data) {
                     updateSelectDestino(objDestino.codUbicacion);
 			break;
 		case "O":
-			let origen = document.getElementById('txtClienteOrigenSelected');
+			let origen = document.getElementById('nsOrigen');
 			cargarDataClientes(objOrigen, data);
-			origen.value = objOrigen.nombre + ' ' + data['domicilio'] + ' - ' + objOrigen.localidad + ' - '
+
+			origen.innerText = objOrigen.nombre + ' ' + data['domicilio'] + ' - ' + objOrigen.localidad + ' - '
 			 + objOrigen.provincia + ' ' + "Telefono: " + objOrigen.telefono + ' ' + objOrigen.tipoDoc + ' ' + objOrigen.nroDoc;
-			 
-			 let idClienteOrigen = document.getElementById("idClienteOrigen")
-			 idClienteOrigen.value=objOrigen.idCliente			
+
+
 			break;
 
 	}
@@ -783,6 +806,8 @@ async function SeleccionarListaPrecioValorCheck(idEmpresa,txtVDeclarado,esFragil
 
 }
 
+
+
 /**
  * CADA VEZ QUE CAMBIA EL COMBO DE PRECIO DISPONIBLE POR VALOR
  */
@@ -797,10 +822,12 @@ txtCobrarValorCheck.addEventListener('change', (e)=>{
 })
 
 
-/**FUNCION QUE SE UTILIZA PARA CARGAR TODOS LOS PRECIOS EN EL DETALLE DEL SERVICIO */
+/**FUNCION QUE SE UTILIZA PARA CARGAR TODOS LOS PRECIOS EN EL DETALLE DEL SERVICIO
+ * SE LLAMA DESDE EL BOTON MOSTRAR PRECIO
+ * */
 const calcPrecio = async () => {
 	let usaFormula = document.getElementById("txtDesdeFormula");
-	let txtVolumen = document.getElementById("txtVolumen");
+	let txtVolumen = document.getElementById("txtVolumen").value;
 	let txtAlto = document.getElementById("txtAlto").value;
 	let txtAncho = document.getElementById("txtAncho").value;
 	let txtLargo = document.getElementById("txtLargo").value;
@@ -810,7 +837,10 @@ const calcPrecio = async () => {
 	let codUbicDest = document.getElementById("codUbicacionDest").textContent; 
 	let codUbicOr =  document.getElementById("codUbicacionOr").textContent;
 	
-	txtVolumen = txtAlto * txtAncho * txtLargo
+	if (chkValidarVolumen.checked ){
+		txtVolumen = txtAlto * txtAncho * txtLargo
+	}
+
 	
 	if(usaFormula.checked){ 
 		//FORMULAPRECIO - 
@@ -959,8 +989,8 @@ const calcPrecioCheck = async () => {
 		
 		
 		SeleccionarListaPrecioPesoCheck(idEmpresa,txtPeso, esFragill)		
-		
-				SaleccionarListaPrecioVolumenCheck(idEmpresa,txtVolumen, esFragill)
+
+		SaleccionarListaPrecioVolumenCheck(idEmpresa,txtVolumen, esFragill)
 
 	    SeleccionarListaPrecioValorCheck(idEmpresa,txtVDeclarado,esFragill)	
 }
@@ -1223,20 +1253,20 @@ function blanquearDatosDetalle() {
     document.getElementById("txtPeso").disabled = false;
     document.getElementById("txtClienteOrigenSelected").disabled = false;
     document.getElementById("tipoCadete").disabled = false;
-    document.getElementById("clienteorigen").disabled = false;
-    document.getElementById("limpiarClienteOrigen").disabled = false;
+
+
 	document.getElementById("chkMontoPorBulto").disabled = false;
 	document.getElementById("chkMontoPorBulto").checked = false;
 
 
 }
 
-let limpiarClienteOrigen = document.getElementById("limpiarClienteOrigen")
-limpiarClienteOrigen.addEventListener("click", ()=>{
-
-document.getElementById("txtClienteOrigenSelected").value=""
-document.getElementById("idClienteOrigen").value=""
-})
+// let limpiarClienteOrigen = document.getElementById("limpiarClienteOrigen")
+// limpiarClienteOrigen.addEventListener("click", ()=>{
+//
+// document.getElementById("txtClienteOrigenSelected").value=""
+// document.getElementById("idClienteOrigen").value=""
+// })
 
 
 const accederAcamposParaGuardar = () => {
@@ -2180,6 +2210,10 @@ txtIvaPantalla.onchange = calcularTotalPantalla;
 
 
 
+/**
+ * Oculta el elemento "ModificarListapReciodetalle" y muestra el elemento "SubtDetAlService".
+ * Esta función ajusta la visibilidad de estos elementos DOM modificando su propiedad 'style.display`.
+ */
 const ocultarModificacion = () => {
 	let modificarListaPrecioDetalle = document.getElementById("modificarListaPrecioDetalle")
 	modificarListaPrecioDetalle.style.display = "none"
@@ -2187,6 +2221,16 @@ const ocultarModificacion = () => {
 	submitDetalleService.style.display = "block";
 }
 
+/**
+* Alterna la visibilidad de elementos específicos en la página.
+ *
+ * Esta función hace que el elemento "ModificarListapReciodetalle" sea visible por
+ * Configuración de su estilo de pantalla en "Bloquear". Simultáneamente, esconde el
+ * Elemento "SubtDetallService" configurando su estilo de pantalla en "Ninguno".
+ *
+ * Está diseñado para ajustar la visibilidad de los elementos típicamente involucrados en
+ * Una interfaz de usuario para mostrar u ocultar opciones dinámicamente.
+ */
 const ocultarSubmit = () => {
 	let modificarListaPrecioDetalle = document.getElementById("modificarListaPrecioDetalle")
 	modificarListaPrecioDetalle.style.display = "block"
@@ -2490,6 +2534,12 @@ const accederAcamposParaGuardarCheck = () => {
 };
 
 
+/**
+* Valida que todos los campos de entrada requeridos en la forma modal tienen valores.
+ * Si algún campo está vacío, se mostrará un mensaje de error que indica qué campo falta.
+ *
+ * @return {boolean} Devuelve verdadero si todos los campos están llenos; de lo contrario, falso.
+ */
 function validarQueHayaDatosModal() {
 	let retorno =false;
   let txtCantidad = document.getElementById("txtCantidad").value;
@@ -2646,7 +2696,8 @@ const actualizarCheckboxesEstado = () => {
 
 
 /**
- * FUNCION QUE MODIFICA EL DETALLE DEL SERVICIO
+ * FUNCION QUE SE EJECUTA ANTES QUE SE MUESTRE EL MODAL DE MODIFICACION DE ITEMS
+ * DEL SERVICIO
  */
 const editarServiceMem=(btn) => {
 	let nameBtn = btn.id;
@@ -2735,13 +2786,13 @@ function asignarValoresDeMemoria(i){
 
   	let optionExists = Array.from(txtFormulasTraidasFetch.options).some(option => option.value === memorias[i].precioformula);
   
-  	limpiarClienteOrigen.addEventListener("click", ()=>{
-
-		document.getElementById("txtClienteOrigenSelected").value=""
-		document.getElementById("idClienteOrigen").value=""
-		memorias[i].idClienteOrigen=""
-		memorias[i].txtClienteOrigenSelected=""
-	})
+  	// limpiarClienteOrigen.addEventListener("click", ()=>{
+	//
+	// 	document.getElementById("txtClienteOrigenSelected").value=""
+	// 	document.getElementById("idClienteOrigen").value=""
+	// 	memorias[i].idClienteOrigen=""
+	// 	memorias[i].txtClienteOrigenSelected=""
+	// })
 
     if (optionExists) {
         let optionElementForm = document.createElement('option');
@@ -2783,6 +2834,16 @@ function asignarValoresDeMemoria(i){
   	txtEsFragil.checked = memorias[i].esFragil==1?true:false;
   	txtEsFormula.checked = memorias[i].esFormula==1?true:false;
 	chkMontoPorBulto.checked = memorias[i].montoporbulto==1?true:false;
+
+	if(memorias[i].largo==0 && memorias[i].ancho==0 && memorias[i].alto==0 && memorias[i].volumen>0) {
+		chkValidarVolumen.checked = false;
+
+	}else{
+			chkValidarVolumen.checked = true;
+		}
+
+	manejarCambioCheckBoxVolumen();
+
   	txtEmbalaje.value = memorias[i].montoEmbalaje
   	txtPeso.value = memorias[i].peso;
   	txtLargo.value = memorias[i].largo;
@@ -2860,8 +2921,8 @@ function asignarValoresDeMemoria(i){
 
 	  	 txtClienteOrigenSelected.disabled = true;
 	 	 tipoCadete.disabled = true;
-	 	 document.getElementById("clienteorigen").disabled=true
-		 document.getElementById("limpiarClienteOrigen").disabled=true
+	 	 //document.getElementById("clienteorigen").disabled=true
+		 // document.getElementById("limpiarClienteOrigen").disabled=true
 
 	}
   	
@@ -2910,6 +2971,62 @@ esMudanza.addEventListener('click', function(){
 		valorEsMudanza=false;
 	}
 })
+
+/**
+ * Listener que escucha el tilde de igua destino que remietente, que al tildar
+ * copia los datos de remitente a destino y al destildar los borra.
+ */
+chkOrigenIgualDestino.addEventListener('click', function(){
+	let destino = document.getElementById('nsDestino');
+
+	if(chkOrigenIgualDestino.checked){
+		valorOrigenIgualDestino=true;
+
+		if (objOrigen !== null){
+
+			objDestino = objOrigen;
+
+			destino.innerText = objDestino.nombre + ' ' + objDestino.calle + ' ' + objDestino.numero + ' ' + objDestino.piso +
+				objDestino.dto + ' ' + objDestino.codPost + ' - ' + objDestino.localidad + ' - '
+				+ objDestino.provincia + ' ' + "Telefono: " + objDestino.telefono + ' ' + objDestino.tipoDoc + ' ' + objDestino.nroDoc;
+
+			updateSelectDestino(objDestino.codUbicacion);
+		}
+	}else{
+		valorOrigenIgualDestino=false;
+		destino.innerText = '';
+	}
+})
+
+chkValidarVolumen.addEventListener('click', manejarCambioCheckBoxVolumen);
+
+function manejarCambioCheckBoxVolumen(){
+	let txtAlto = document.getElementById("txtAlto");
+	let txtAncho = document.getElementById("txtAncho");
+	let txtLargo = document.getElementById("txtLargo");
+	let txtVolumen = document.getElementById("txtVolumen");
+
+	if(chkValidarVolumen.checked){
+		valorValidarVolumen = true;
+		txtVolumen.value='0';
+		txtVolumen.disabled=true;
+
+		txtAlto.disabled=false;
+		txtLargo.disabled=false;
+		txtAncho.disabled=false;
+
+	}else{
+		valorValidarVolumen=false;
+		txtVolumen.disabled=false;
+		txtAlto.disabled=true;
+		txtLargo.disabled=true;
+		txtAncho.disabled=true;
+
+		txtAlto.value='0';
+		txtLargo.value='0';
+		txtAncho.value='0';
+	}
+}
 	
 /**
  * FUNCION QUE SE UTILIZA PARA DAR DE ALTA UN NUEVO SERVICIO
@@ -2978,15 +3095,14 @@ async function altaNuevoServicio(){
 			//	if(tipoABM=="A"){
 			NuevoServ.idservicio = '',
 				NuevoServ.nroservicio = '',
-				NuevoServ.idclienteremite = "s",
-				NuevoServ.nombreclienteremite = "a",
-				NuevoServ.apellidoclienteremite = "a",
+				NuevoServ.idclienteremite = objOrigen.idCliente,
+				NuevoServ.nombreclienteremite = objOrigen.nombre,
+				NuevoServ.apellidoclienteremite = objOrigen.apellido,
 				//Posicion 2 al hacer split por "-" es el barrio
-				NuevoServ.domicilioclienteremite = "aa",
-				
-				NuevoServ.emailclienteremite = "s",
-				NuevoServ.telefonoclienteremite = "1122",
-				NuevoServ.idubicacionclienteremite = "111",
+				NuevoServ.domicilioclienteremite = objOrigen.calle + ' ' + objOrigen.numero + ' ' + objOrigen.piso +  objOrigen.dto + ' - ' + objOrigen.localidad + ' - ' + objOrigen.barrio + ' - ' + objOrigen.provincia + ' - ' + objOrigen.pais,
+				NuevoServ.emailclienteremite = objOrigen.email,
+				NuevoServ.telefonoclienteremite = objOrigen.telefono,
+				NuevoServ.idubicacionclienteremite = objOrigen.idubicacion,
 				NuevoServ.idclientedestino = objDestino.idCliente,
 				NuevoServ.nombreclientedestino = objDestino.nombre,
 				NuevoServ.apellidoclientedestino = objDestino.apellido,
@@ -3067,7 +3183,7 @@ async function altaNuevoServicio(){
 				det.nrocomprobante = element.nrorecibo;
 				det.totalcompleto = element.totalcompleto;
 				det.nombreclienteremite = element.txtClienteOrigenSelected;
-				det.idclienteremite = element.idClienteOrigen;
+				det.idclienteremite = '-';
 				det.montoembalaje = element.montoEmbalaje;
 				det.tipocadete = element.tipocadete;
 				det.principalengrupo = element.principalGrupo;
@@ -3124,7 +3240,15 @@ async function altaNuevoServicio(){
 			let numeroServicio = document.getElementById("numeroServicio").innerText
 			let fecha = document.getElementById("fecha").innerText
 			let idServ = document.getElementById("idServicio").value
-			
+
+			let callemodOri=document.getElementById("callemodOri").value;
+			let numeroModOri=document.getElementById("numeromodOri").value;
+			let pisomodOri=document.getElementById("pisomodOri").value;
+			let dtoModOri=document.getElementById("dtomodOri").value;
+			let localidadmodOri=document.getElementById("locmodOri").value;
+			let provinciamodOri=document.getElementById("provmodOri").value;
+			let barriomodOri=document.getElementById("barrioOri").value;
+			let paismodOri=document.getElementById("paismodOri").value;
 			
 			let callemodDes = document.getElementById("callemodDes").value
 			let numeromodDes = document.getElementById("numeromodDes").value
@@ -3137,10 +3261,10 @@ async function altaNuevoServicio(){
 			let estd = obtenerEstadoDespacho()
 			NuevoServ.idservicio = idServ,
 				NuevoServ.nroservicio = numeroServicio,
-				NuevoServ.idclienteremite ="a",
-				NuevoServ.nombreclienteremite = "a",
-				NuevoServ.apellidoclienteremite = "a",
-				NuevoServ.domicilioclienteremite ="a",
+				NuevoServ.idclienteremite =document.getElementById("idmodOri").value,
+				NuevoServ.nombreclienteremite = document.getElementById("nombremodOri").value,
+				NuevoServ.apellidoclienteremite = document.getElementById("apellidomodOri").value,
+				NuevoServ.domicilioclienteremite = callemodOri + ' ' + numeromodOri + ' ' + pisomodOri + dtomodOri + ' - ' + locmodOri + ' - ' + barrioOri + ' - ' + provmodOri + ' - ' + paismodOri,
 				NuevoServ.emailclienteremite = "a",
 				NuevoServ.telefonoclienteremite ="a",
 				NuevoServ.idubicacionclienteremite ="a",

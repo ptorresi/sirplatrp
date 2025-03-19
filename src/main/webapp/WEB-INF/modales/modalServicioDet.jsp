@@ -22,10 +22,9 @@
 					<div class="row">
 
 
-
-
-						<div class="col-md-9">
-							<label for="txtClienteOrigenSelected" class="form-label">Remitente:</label>
+<%--					Este es el campo Medio, anteriormente se seleccionaba el Remitente.--%>
+						<div class="col-md-12">
+							<label for="txtClienteOrigenSelected" class="form-label">Medio:</label>
 							<input id="txtClienteOrigenSelected"
 								   name="txtClienteOrigenSelected"
 								   type="text"
@@ -35,20 +34,6 @@
 								   aria-label="Seleccione el remitente">
 
 						</div>
-
-						<div class="col-md-3" style="margin-top: 30px;">
-							<button class=" btn btn-primary" data-bs-toggle="modal"
-								id="clienteorigen" data-bs-placement="top"
-								data-bs-target="#modalSelectCliente"
-								onclick="BuscarClienteServicio(this)">Origen</button>
-							<button style="margin-left: 10px;" id="limpiarClienteOrigen"
-								class="btn btn-primary">
-								<i class='bx bx-trash'></i>
-							</button>
-
-						</div>
-
-
 
 
 					</div>
@@ -63,20 +48,25 @@
 
 					</div>
 					<div class="row">
-						<div class="col-md-5">
+						<div class="col-md-4">
 							<label for="txtCantidad" class="form-label">Cantidad</label> <input
 								id="txtCantidad" name="txtCantidad" type="number"
 								class="form-control" required />
 						</div>
-						<div class="col-md-5">
+						<div class="col-md-4">
 							<label for="txtCantidadBultos" class="form-label">Cantidad
 								Bultos</label> <input id="txtCantidadBultos" name="txtCantidadBultos"
 								type="number" class="form-control" required />
 						</div>
-						<div class="col-md-2">
+						<div class="col-md-2 d-flex align-items-center justify-content-center">
 							<label for="txtEsFragil">Es Fragil </label> <input
 								id="txtEsFragil" name="txtEsFragil" type="checkbox"
 								class="form-check-input" required />
+						</div>
+						<div class="col-md-2 d-flex align-items-center justify-content-center" >
+							<label for="chkValidoVolumen">Validar Volumen</label>
+							<input id="chkValidoVolumen" name="chkValidoVolumen" type="checkbox"
+								   class="form-check-input" />
 						</div>
 					</div>
 					<div class="row">

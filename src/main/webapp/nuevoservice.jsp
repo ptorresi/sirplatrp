@@ -167,23 +167,28 @@ table td, table th {
 			<div>
 				<% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
 
-				<button class="btn btn-primary" data-bs-toggle="modal"
-					id="clientedestino" data-bs-placement="top"
-					data-bs-target="#modalSelectCliente"
-					onclick="BuscarClienteServicio(this)">Destino</button>
-<!-- 				<button class=" btn btn-primary" data-bs-toggle="modal" -->
-<!-- 					id="clienteorigen" data-bs-placement="top" -->
-<!-- 					data-bs-target="#modalSelectCliente" -->
-<!-- 					onclick="BuscarClienteServicio(this)">Origen</button> -->
-				<div>
+						<button class=" btn btn-primary" data-bs-toggle="modal"
+								id="clienteorigen" data-bs-placement="top"
+								data-bs-target="#modalSelectCliente"
+								onclick="BuscarClienteServicio(this)">Origen
+						</button>
+						<button class="btn btn-primary" data-bs-toggle="modal"
+							id="clientedestino" data-bs-placement="top"
+							data-bs-target="#modalSelectCliente"
+							onclick="BuscarClienteServicio(this)">Destino
+						</button>
+
+					<div>
 					<%
-					} else {
+				} else {
 					%>
 
-					<button class="btn btn-primary" disabled id="clientedestino"
-						onclick="BuscarClienteServicio(this)">Destino</button>
-<!-- 					<button class=" btn btn-primary" id="clienteorigen" disabled -->
-<!-- 						onclick="BuscarClienteServicio(this)">Origen</button> -->
+						<button class="btn btn-primary" disabled id="clientedestino"
+							onclick="BuscarClienteServicio(this)">Destino
+						</button>
+						<button class=" btn btn-primary" id="clienteorigen" disabled
+							onclick="BuscarClienteServicio(this)">Origen
+						</button>
 					 <div>
 
 				<%} %>
@@ -238,6 +243,11 @@ table td, table th {
 								>
 
 							</div>
+							<div class="col-md-4">
+								<br>
+								<label class="form-check-label" for="chkMismoRemOrig">= Destino </label>
+							 	<input class="form-check-input" type="checkbox" id="chkMismoRemOrig" name="chkMismoRemOrig">
+							</div>
 						</div>
 										
 					<% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
@@ -277,63 +287,125 @@ table td, table th {
 				<div class="d-grid" style="justify-content: center;">
 					<div class="">
 						<div>
+							<strong> Origen: </strong>
+							<p id="nsOrigen" class="OrigenParrafo">
+								<% if ("M".equals(request.getAttribute("tipoABM")) || "D".equals(request.getAttribute("tipoABM"))) { %>
+
+									<input type="hidden" id="idmodOri"
+										   value=<jsp:getProperty name="attribOrigen" property="idCliente"></jsp:getProperty>>
+									<input type="hidden" id="nombremodOri"
+										   value=<jsp:getProperty name="attribOrigen" property="nombre"></jsp:getProperty>>
+									<input type="hidden" id="apellidomodOri"
+										   value=<jsp:getProperty name="attribOrigen" property="apellido"></jsp:getProperty>>
+									<input type="hidden" id="callemodOri"
+										   value=<jsp:getProperty name="attribOrigen" property="calle"></jsp:getProperty>>
+									<input type="hidden" id="numeromodOri"
+										   value=<jsp:getProperty name="attribOrigen" property="numero"></jsp:getProperty>>
+									<input type="hidden" id="pisomodOri"
+										   value=<jsp:getProperty name="attribOrigen" property="piso"></jsp:getProperty>>
+									<input type="hidden" id="dtomodOri"
+										   value=<jsp:getProperty name="attribOrigen" property="dto"></jsp:getProperty>>
+									<input type="hidden" id="locmodOri"
+										   value=<jsp:getProperty name="attribOrigen" property="localidad"></jsp:getProperty>>
+									<input type="hidden" id="barrioOri"
+										   value=<jsp:getProperty name="attribOrigen" property="barrio"></jsp:getProperty>>
+									<input type="hidden" id="provmodOri"
+										   value=<jsp:getProperty name="attribOrigen" property="provincia"></jsp:getProperty>>
+									<input type="hidden" id="telefmodOri"
+										   value=<jsp:getProperty name="attribOrigen" property="telefono"></jsp:getProperty>>
+									<input type="hidden" id="docmodOri"
+										   value=<jsp:getProperty name="attribOrigen" property="documento"></jsp:getProperty>>
+									<input type="hidden" id="paismodOri"
+										   value=<jsp:getProperty name="attribOrigen" property="pais"></jsp:getProperty>>
+									<input type="hidden" id="emailmodOri"
+										   value=<jsp:getProperty name="attribOrigen" property="email"></jsp:getProperty>>
+									<input type="hidden" id="idUbicacionOrigen"
+										   name="idUbicacionOrigen"
+										   value="${requestScope.idUbicacionOrigen}" />
+
+
+									<jsp:getProperty name="attribOrigen" property="nombre"></jsp:getProperty>
+									<jsp:getProperty name="attribOrigen" property="apellido"></jsp:getProperty>
+									<jsp:getProperty name="attribOrigen" property="calle"></jsp:getProperty>
+									<jsp:getProperty name="attribOrigen" property="numero"></jsp:getProperty>
+									<jsp:getProperty name="attribOrigen" property="piso"></jsp:getProperty>
+									<jsp:getProperty name="attribOrigen" property="dto"></jsp:getProperty>
+									-
+									<jsp:getProperty name="attribOrigen" property="localidad"></jsp:getProperty>
+									-
+									<jsp:getProperty name="attribOrigen" property="provincia"></jsp:getProperty>
+
+
+									Telefono:
+									<jsp:getProperty name="attribOrigen" property="telefono"></jsp:getProperty>
+									DNI
+									<jsp:getProperty name="attribOrigen" property="documento"></jsp:getProperty>
+
+								<%
+									}
+								%>
+							</p>
+
 							<strong> Destino: </strong>
 							<p id="nsDestino" class="destinoParrafo">
 								<% if ("M".equals(request.getAttribute("tipoABM")) || "D".equals(request.getAttribute("tipoABM"))) { %>
 
-								<input type="hidden" id="idmodDes"
-									value=<jsp:getProperty name="attribDestino" property="idCliente"></jsp:getProperty>>
-								<input type="hidden" id="nombremodDes"
-									value=<jsp:getProperty name="attribDestino" property="nombre"></jsp:getProperty>>
-								<input type="hidden" id="apellidomodDes"
-									value=<jsp:getProperty name="attribDestino" property="apellido"></jsp:getProperty>>
-								<input type="hidden" id="callemodDes"
-									value=<jsp:getProperty name="attribDestino" property="calle"></jsp:getProperty>>
-								<input type="hidden" id="numeromodDes"
-									value=<jsp:getProperty name="attribDestino" property="numero"></jsp:getProperty>>
-								<input type="hidden" id="pisomodDes"
-									value=<jsp:getProperty name="attribDestino" property="piso"></jsp:getProperty>>
-								<input type="hidden" id="dtomodDes"
-									value=<jsp:getProperty name="attribDestino" property="dto"></jsp:getProperty>>
-								<input type="hidden" id="locmodDes"
-									value=<jsp:getProperty name="attribDestino" property="localidad"></jsp:getProperty>>
-								<input type="hidden" id="barrioDes"
-									value=<jsp:getProperty name="attribDestino" property="barrio"></jsp:getProperty>>
-								<input type="hidden" id="provmodDes"
-									value=<jsp:getProperty name="attribDestino" property="provincia"></jsp:getProperty>>
-								<input type="hidden" id="telefmodDes"
-									value=<jsp:getProperty name="attribDestino" property="telefono"></jsp:getProperty>>
-								<input type="hidden" id="docmodDes"
-									value=<jsp:getProperty name="attribDestino" property="documento"></jsp:getProperty>>
-								<input type="hidden" id="paismodDes"
-									value=<jsp:getProperty name="attribDestino" property="pais"></jsp:getProperty>>
-								<input type="hidden" id="emailmodDes"
-									value=<jsp:getProperty name="attribDestino" property="email"></jsp:getProperty>>
-								<input type="hidden" id="idUbicacionDestino"
-									name="idUbicacionDestino"
-									value="${requestScope.idUbicacionDestino}" />
+									<input type="hidden" id="idmodDes"
+										value=<jsp:getProperty name="attribDestino" property="idCliente"></jsp:getProperty>>
+									<input type="hidden" id="nombremodDes"
+										value=<jsp:getProperty name="attribDestino" property="nombre"></jsp:getProperty>>
+									<input type="hidden" id="apellidomodDes"
+										value=<jsp:getProperty name="attribDestino" property="apellido"></jsp:getProperty>>
+									<input type="hidden" id="callemodDes"
+										value=<jsp:getProperty name="attribDestino" property="calle"></jsp:getProperty>>
+									<input type="hidden" id="numeromodDes"
+										value=<jsp:getProperty name="attribDestino" property="numero"></jsp:getProperty>>
+									<input type="hidden" id="pisomodDes"
+										value=<jsp:getProperty name="attribDestino" property="piso"></jsp:getProperty>>
+									<input type="hidden" id="dtomodDes"
+										value=<jsp:getProperty name="attribDestino" property="dto"></jsp:getProperty>>
+									<input type="hidden" id="locmodDes"
+										value=<jsp:getProperty name="attribDestino" property="localidad"></jsp:getProperty>>
+									<input type="hidden" id="barrioDes"
+										value=<jsp:getProperty name="attribDestino" property="barrio"></jsp:getProperty>>
+									<input type="hidden" id="provmodDes"
+										value=<jsp:getProperty name="attribDestino" property="provincia"></jsp:getProperty>>
+									<input type="hidden" id="telefmodDes"
+										value=<jsp:getProperty name="attribDestino" property="telefono"></jsp:getProperty>>
+									<input type="hidden" id="docmodDes"
+										value=<jsp:getProperty name="attribDestino" property="documento"></jsp:getProperty>>
+									<input type="hidden" id="paismodDes"
+										value=<jsp:getProperty name="attribDestino" property="pais"></jsp:getProperty>>
+									<input type="hidden" id="emailmodDes"
+										value=<jsp:getProperty name="attribDestino" property="email"></jsp:getProperty>>
+									<input type="hidden" id="idUbicacionDestino"
+										name="idUbicacionDestino"
+										value="${requestScope.idUbicacionDestino}" />
 
 
-								<jsp:getProperty name="attribDestino" property="nombre"></jsp:getProperty>
-								<jsp:getProperty name="attribDestino" property="apellido"></jsp:getProperty>
-								<jsp:getProperty name="attribDestino" property="calle"></jsp:getProperty>
-								<jsp:getProperty name="attribDestino" property="numero"></jsp:getProperty>
-								<jsp:getProperty name="attribDestino" property="piso"></jsp:getProperty>
-								<jsp:getProperty name="attribDestino" property="dto"></jsp:getProperty>
-								-
-								<jsp:getProperty name="attribDestino" property="localidad"></jsp:getProperty>
-								-
-								<jsp:getProperty name="attribDestino" property="provincia"></jsp:getProperty>
+									<jsp:getProperty name="attribDestino" property="nombre"></jsp:getProperty>
+									<jsp:getProperty name="attribDestino" property="apellido"></jsp:getProperty>
+									<jsp:getProperty name="attribDestino" property="calle"></jsp:getProperty>
+									<jsp:getProperty name="attribDestino" property="numero"></jsp:getProperty>
+									<jsp:getProperty name="attribDestino" property="piso"></jsp:getProperty>
+									<jsp:getProperty name="attribDestino" property="dto"></jsp:getProperty>
+									-
+									<jsp:getProperty name="attribDestino" property="localidad"></jsp:getProperty>
+									-
+									<jsp:getProperty name="attribDestino" property="provincia"></jsp:getProperty>
 
 
-								Telefono:
-								<jsp:getProperty name="attribDestino" property="telefono"></jsp:getProperty>
-								DNI
-								<jsp:getProperty name="attribDestino" property="documento"></jsp:getProperty>
+									Telefono:
+									<jsp:getProperty name="attribDestino" property="telefono"></jsp:getProperty>
+									DNI
+									<jsp:getProperty name="attribDestino" property="documento"></jsp:getProperty>
+
 								<%
-								}
+									}
 								%>
 							</p>
+
+
 						</div>
 						<div>
 
