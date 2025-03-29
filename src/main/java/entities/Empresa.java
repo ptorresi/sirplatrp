@@ -12,9 +12,16 @@ public class Empresa implements Serializable {
 	private String idEmpresa;
 	private String nombre;
 	private String identificador;
-	
-	
-	
+	private String domicilio;
+	private String codpos;
+	private String localidad;
+	private String provincia;
+	private String pais;
+	private String razonsocial;
+	private String telefono;
+	private String email;
+	private String website;
+
 	public Empresa(String idEmpresa, String nombre, String identificador) {
 		this.idEmpresa = idEmpresa;
 		this.nombre = nombre;
@@ -76,35 +83,118 @@ public class Empresa implements Serializable {
 		this.identificador = identificador;
 	}
 
+	public String getDomicilio() {
+		return domicilio;
+	}
 
+	public void setDomicilio(String domicilio) {
+		this.domicilio = domicilio;
+	}
+
+	public String getCodpos() {
+		return codpos;
+	}
+
+	public void setCodpos(String codpos) {
+		this.codpos = codpos;
+	}
+
+	public String getLocalidad() {
+		return localidad;
+	}
+
+	public void setLocalidad(String localidad) {
+		this.localidad = localidad;
+	}
+
+	public String getProvincia() {
+		return provincia;
+	}
+
+	public void setProvincia(String provincia) {
+		this.provincia = provincia;
+	}
+
+	public String getPais() {
+		return pais;
+	}
+
+	public void setPais(String pais) {
+		this.pais = pais;
+	}
+
+	public String getRazonsocial() {
+		return razonsocial;
+	}
+
+	public void setRazonsocial(String razonsocial) {
+		this.razonsocial = razonsocial;
+	}
+
+	public String getTelefono() {
+		return telefono;
+	}
+
+	public void setTelefono(String telefono) {
+		this.telefono = telefono;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public String getWebsite() {
+		return website;
+	}
+
+	public void setWebsite(String website) {
+		this.website = website;
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (o == null || getClass() != o.getClass()) return false;
+
+		Empresa empresa = (Empresa) o;
+		return idEmpresa.equals(empresa.idEmpresa) && nombre.equals(empresa.nombre) && Objects.equals(identificador, empresa.identificador) && Objects.equals(domicilio, empresa.domicilio) && Objects.equals(codpos, empresa.codpos) && Objects.equals(localidad, empresa.localidad) && Objects.equals(provincia, empresa.provincia) && Objects.equals(pais, empresa.pais) && Objects.equals(razonsocial, empresa.razonsocial) && Objects.equals(telefono, empresa.telefono) && Objects.equals(email, empresa.email) && Objects.equals(website, empresa.website);
+	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(idEmpresa, identificador, nombre);
+		int result = idEmpresa.hashCode();
+		result = 31 * result + nombre.hashCode();
+		result = 31 * result + Objects.hashCode(identificador);
+		result = 31 * result + Objects.hashCode(domicilio);
+		result = 31 * result + Objects.hashCode(codpos);
+		result = 31 * result + Objects.hashCode(localidad);
+		result = 31 * result + Objects.hashCode(provincia);
+		result = 31 * result + Objects.hashCode(pais);
+		result = 31 * result + Objects.hashCode(razonsocial);
+		result = 31 * result + Objects.hashCode(telefono);
+		result = 31 * result + Objects.hashCode(email);
+		result = 31 * result + Objects.hashCode(website);
+		return result;
 	}
-
-
-
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj)
-			return true;
-		if (obj == null)
-			return false;
-		if (getClass() != obj.getClass())
-			return false;
-		Empresa other = (Empresa) obj;
-		return Objects.equals(idEmpresa, other.idEmpresa) && Objects.equals(identificador, other.identificador)
-				&& Objects.equals(nombre, other.nombre);
-	}
-
-
 
 	@Override
 	public String toString() {
-		return "Empresa [idEmpresa=" + idEmpresa + ", nombre=" + nombre + ", identificador=" + identificador + "]";
+		return "Empresa{" +
+				"idEmpresa='" + idEmpresa + '\'' +
+				", nombre='" + nombre + '\'' +
+				", identificador='" + identificador + '\'' +
+				", domicilio='" + domicilio + '\'' +
+				", codpos='" + codpos + '\'' +
+				", localidad='" + localidad + '\'' +
+				", provincia='" + provincia + '\'' +
+				", pais='" + pais + '\'' +
+				", razonsocial='" + razonsocial + '\'' +
+				", telefono='" + telefono + '\'' +
+				", email='" + email + '\'' +
+				", website='" + website + '\'' +
+				'}';
 	}
-	
-	
-
 }

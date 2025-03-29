@@ -88,6 +88,16 @@ public class EmpresaDAO {
 		retorno.setIdEmpresa(rs.getString(Colecciones.Empresas.ID));
 		retorno.setNombre(rs.getString(Colecciones.Empresas.NOMBRE));
 		retorno.setIdentificador(rs.getString(Colecciones.Empresas.CODIGO));
+		retorno.setDomicilio(rs.getString(Colecciones.Empresas.DOMICILIO));
+		retorno.setTelefono(rs.getString(Colecciones.Empresas.TELEFONO));
+		retorno.setLocalidad(rs.getString(Colecciones.Empresas.LOCALIDAD));
+		retorno.setCodpos(rs.getString(Colecciones.Empresas.CODIGO_POSTAL));
+		retorno.setProvincia(rs.getString(Colecciones.Empresas.PROVINCIA));
+		retorno.setPais(rs.getString(Colecciones.Empresas.PAIS));
+		retorno.setRazonsocial(rs.getString(Colecciones.Empresas.RAZON_SOCIAL));
+		retorno.setTelefono(rs.getString(Colecciones.Empresas.TELEFONO));
+		retorno.setEmail(rs.getString(Colecciones.Empresas.EMAIL));
+		retorno.setWebsite(rs.getString(Colecciones.Empresas.SITIO_WEB));
 		
 		
 	}

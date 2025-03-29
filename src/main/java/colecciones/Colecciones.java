@@ -156,6 +156,15 @@ public class Colecciones implements Serializable {
 		public static final String ID="id_empresa";
 		public static final String NOMBRE="nombre";
 		public static final String CODIGO="identificador";
+		public static final String DOMICILIO = "domicilio";
+		public static final String LOCALIDAD = "localidad";
+		public static final String PROVINCIA = "provincia";
+		public static final String PAIS = "pais";
+		public static final String TELEFONO = "telefono";
+		public static final String EMAIL = "email";
+		public static final String CODIGO_POSTAL = "codpos";
+		public static final String RAZON_SOCIAL = "razonsocial";
+		public static final String SITIO_WEB =  "website";
 	}
 	
 	public static class Clientes{
