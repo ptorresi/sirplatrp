@@ -18,7 +18,11 @@ import javax.servlet.http.HttpServletResponse;
 import colecciones.Colecciones;
 import database.Conex;
 import database.EmpresaDAO;
+import database.ServicioDAO;
+import database.UsuarioDAO;
 import entities.Empresa;
+import entities.Servicio;
+import entities.Usuario;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -88,6 +92,23 @@ public class sirplaTransporteServletReports extends HttpServlet {
                 }
             }
 
+			if(tipoReporte.equals("0003")) {
+				String idServicio = request.getParameter("iser");
+				String idUsuario = request.getParameter("iue");
+
+				try{
+					imprimirEtiquetas(idEmpresa,idServicio,idUsuario,response);
+
+				} catch (SQLException e) {
+					log.error("Error al generar los datos en el reporte de etiquetas" + e.getMessage() + " " + e.getCause());
+				} catch (IOException e) {
+					log.error("Error en la salida del reporte de etiquetas" + e.getMessage() + " " + e.getCause());
+				} catch(JRException e) {
+					log.error("Error en el reporte de etiquetas" + e.getMessage() + " " + e.getCause());
+				}
+				
+			}
+
 		}
 
 	}
@@ -125,6 +146,8 @@ public class sirplaTransporteServletReports extends HttpServlet {
 		
 	}
 
+	//================================= IMPRESION GUIA DE CARGA============================================
+
 	private static final class ReportGuiaCargaConstants {
 		static final String PDF_CONTENT_TYPE = "application/pdf";
 		static final String IMAGE_URL_BASE = "https://sirpla.com/wp/wp-content/uploads/2019/06/";
@@ -135,6 +158,7 @@ public class sirplaTransporteServletReports extends HttpServlet {
 
 
 	private final EmpresaDAO empresaDAO = new EmpresaDAO();
+	private final UsuarioDAO usuarioDAO = new UsuarioDAO();
 
 	private void imprimirGuiaCarga(String idEmpresa, String idServicio, String idUsuario,
 								   HttpServletResponse response) throws SQLException, JRException, IOException {
@@ -145,8 +169,9 @@ public class sirplaTransporteServletReports extends HttpServlet {
 			Connection conexion = obtenerYValidarConexion()) {
 
 			Empresa empresa = obtenerYValidarEmpresa(idEmpresa);
+			Usuario usuario = obtenerYValidarUsuario(idUsuario);
 			Map<String, Object> parametros = crearParametrosReporte(idEmpresa, idServicio,
-					idUsuario, empresa, reportPath);
+					usuario.getUserName(), empresa, reportPath);
 
 			byte[] pdfBytes = generarPDF(reportStream, parametros, conexion);
 			enviarRespuesta(response, pdfBytes, "GuiaCarga.pdf");
@@ -187,7 +212,7 @@ public class sirplaTransporteServletReports extends HttpServlet {
 		return conexion;
 
 	}
-		private Empresa obtenerYValidarEmpresa(String idEmpresa) throws SQLException {
+	private Empresa obtenerYValidarEmpresa(String idEmpresa) throws SQLException {
 		Empresa empresa = empresaDAO.cargarClase(idEmpresa, Colecciones.Empresas.ID);
 		if(empresa==null){
 			String message = "No se encontro la empresa con ID: " + idEmpresa;
@@ -195,6 +220,18 @@ public class sirplaTransporteServletReports extends HttpServlet {
 			throw new SQLException(message);
 		}
 		return empresa;
+	}
+
+	private Usuario obtenerYValidarUsuario(String idUsuario) throws SQLException {
+		Usuario usuario = new Usuario();
+		usuario.setIdUsuario(idUsuario);
+		usuario = usuarioDAO.CargarClase(usuario);
+		if(usuario.getUserName()==null){
+			String message = "No se encontro el usuario con ID: " + idUsuario;
+			log.error(message);
+			throw new SQLException(message);
+		}
+		return usuario;
 	}
 
 	private Map<String, Object> crearParametrosReporte(String idEmpresa, String idServicio,
@@ -239,4 +276,116 @@ public class sirplaTransporteServletReports extends HttpServlet {
 		response.getOutputStream().write(pdfBytes);
 	}
 
+
+	//=======================IMPRESION DE ETIQUETAS================================
+
+	private static final class ReportEtiquetasConstants {
+		static final String PDF_CONTENT_TYPE = "application/pdf";
+		static final String IMAGE_URL_BASE = "https://sirpla.com/wp/wp-content/uploads/2019/06/";
+		static final String REPORT_BASE_PATH = "/WEB-INF/reports/";
+		static final String MAIN_REPORT_NAME = "etiquetasBultos.jasper";
+		static final String DETAIL_REPORT_NAME =  "etiquetasRecepcion.jasper";
+	}
+
+
+	private void imprimirEtiquetas(String idEmpresa, String idServicio, String idUsuario,
+								   HttpServletResponse response) throws SQLException, JRException, IOException {
+		String reportEtiquetasPath = validaryObtenerRutaReporteEtiquetas();
+
+		try(InputStream reportEtiquetasStream = obtenerYValidarStreamReporteEtiquetas();
+			Connection conexion = obtenerYValidarConexion()) {
+
+			Servicio servicio = obtenerYValidarServicio(idServicio, idUsuario);
+			Empresa empresa = obtenerYValidarEmpresa(idEmpresa);
+			Usuario usuario = obtenerYValidarUsuario(idUsuario);
+			Map<String, Object> parametros = crearParametrosReporteEtiquetas(empresa.getNombre(), idServicio,
+					reportEtiquetasPath);
+
+			byte[] pdfBytes = generarPDF(reportEtiquetasStream, parametros, conexion);
+			enviarRespuestaEtiquetas(response, pdfBytes, "Etiquetas" + servicio.getNroservicio() + ".pdf");
+
+		}
+
+	}
+
+
+
+
+	private Servicio obtenerYValidarServicio(String idServicio, String idUsuario) throws SQLException {
+		Servicio servicio = new Servicio();
+		ServicioDAO servicioDAO = new ServicioDAO();
+		Usuario usuario = new Usuario();
+		UsuarioDAO usuarioDAO = new UsuarioDAO();
+		usuario.setIdUsuario(idUsuario);
+		usuario = usuarioDAO.CargarClase(usuario);
+
+		if(usuario.getUserName()==null){
+			String message = "No se encontro el usuario con ID: " + idUsuario;
+			log.error(message);
+			throw new SQLException(message);
+		}
+
+		servicio.setIdServicio(idServicio);
+
+		servicio = (Servicio) servicioDAO.CargarClase(servicio, usuario);
+
+		if(servicio.getNroservicio()==null){
+			String message = "No se encontro el servicio con ID: " + idServicio;
+			log.error(message);
+			throw new SQLException(message);
+		}
+		return servicio;
+	}
+
+
+	private String validaryObtenerRutaReporteEtiquetas() throws IOException {
+		String reportPath = getServletContext().getRealPath(ReportEtiquetasConstants.REPORT_BASE_PATH);
+
+		if(reportPath==null) {
+			String message = "No se pudo resolver la ruta del directorio de reportes";
+			log.error(message);
+			throw new IOException(message);
+		}
+		return reportPath.endsWith(File.separator) ? reportPath : reportPath + File.separator;
+	}
+
+	private InputStream obtenerYValidarStreamReporteEtiquetas() throws IOException {
+
+		InputStream reportStream = getServletContext().getResourceAsStream(ReportEtiquetasConstants.REPORT_BASE_PATH
+				+ ReportEtiquetasConstants.MAIN_REPORT_NAME);
+
+		if (reportStream==null) {
+			String message = "No se encontro el reporte de Etiquetas " + ReportEtiquetasConstants.MAIN_REPORT_NAME;
+			log.error(message);
+			throw new IOException(message);
+		}
+		return reportStream;
+	}
+
+	private Map<String, Object> crearParametrosReporteEtiquetas(String nombreEmpresa, String idServicio,
+																String reportEtiquetasPath) {
+
+		Map<String, Object> parametros = new HashMap<>();
+
+		parametros.put("nombreempresa", nombreEmpresa);
+		parametros.put("idservicio", idServicio);
+
+		String subreportPath = reportEtiquetasPath + ReportGuiaCargaConstants.DETAIL_REPORT_NAME;
+		parametros.put(ReportGuiaCargaConstants.DETAIL_REPORT_NAME, reportEtiquetasPath);
+		parametros.put("subreportPath", subreportPath);
+
+		log.debug("Parametros del reporte: " + parametros);
+		log.debug("Ruta del reporte: " + reportEtiquetasPath + ReportGuiaCargaConstants.MAIN_REPORT_NAME);
+		log.debug("Ruta del subreporte: " + subreportPath);
+
+		return parametros;
+
+	}
+
+	private void enviarRespuestaEtiquetas(HttpServletResponse response, byte[] pdfBytes, String nombreArchivo) throws IOException {
+		response.setHeader("Content-Disposition", "inline; filename=" + nombreArchivo);
+		response.setContentType(ReportEtiquetasConstants.PDF_CONTENT_TYPE);
+		response.setContentLength(pdfBytes.length);
+		response.getOutputStream().write(pdfBytes);
+	}
 }

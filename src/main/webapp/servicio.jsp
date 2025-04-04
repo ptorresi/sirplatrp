@@ -129,9 +129,11 @@
 	                    var editarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=EDITARSERVICIO&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
 	                    var borrarHref = "${pageContext.request.contextPath}/sirplaTransporteServletServicio?accion=VERIFICARBULTOSANTESBORRAR&usuario=<%= usuariologin.getIdUsuario()%>&id=" + idServicio;
 	                    var emitirGuia = "${pageContext.request.contextPath}/sirplaTransporteServletReports?R=0002&ie=<%=usuariologin.getEmpresa().getIdEmpresa()%>&iser=" + idServicio + "&iue=" + <%=usuariologin.getIdUsuario()%>;
+						var emitirEtiquetas = "${pageContext.request.contextPath}/sirplaTransporteServletReports?R=0003&ie=<%=usuariologin.getEmpresa().getIdEmpresa()%>&iser=" + idServicio + "&iue=" + <%=usuariologin.getIdUsuario()%>;
 						return "<button type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Editar' id='btnEditarServicio' name='btnEditarServicio' onclick=\"location.href='" + editarHref + "'\"><i class='fa-solid fa-pen-to-square'></i></button>" +
 	                           "<button type='button' class='btn btn-light' data-bs-placement='top' title='Borrar' id='btnBorrarServ' name='btnBorrarServ' onclick=\"confirmarBorrarr('" + borrarHref + "', '" + idServicio + "')\"><i class='fa-solid fa-trash-can'></i></button>" +
-								"<button type='button' class='btn btn-light' data-bs-placement='top' title='Emitir Guia' id='btnEmitirGuia' name='btnEmitirGuia' onclick=\"location.href='" + emitirGuia + "'\"><i class='fa-solid fa-file-invoice-dollar'></i></button>"
+								"<button type='button' class='btn btn-light' data-bs-placement='top' title='Emitir Guia' id='btnEmitirGuia' name='btnEmitirGuia' onclick=\"location.href='" + emitirGuia + "'\"><i class='fa-solid fa-file-invoice-dollar'></i></button>" +
+								"<button type='button' class='btn btn-light' data-bs-placement='top' title='Emitir Etiquetas' id='btnEmitirEtiquetas' name='btnEmitirEtiquetas' onclick=\"location.href='" + emitirEtiquetas + "'\"><i class='fa-solid fa-tags'></i></button>"
 	                }
 	            }
 	        ]
