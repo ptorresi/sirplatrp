@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>sirpla-transporte</groupId>
   <artifactId>sirpla-transporte</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
+  <version>1.2.2</version>
   <packaging>war</packaging>
   <name>sirpla-transporte</name>
   <description>Aplicacion de Transporte online</description>
@@ -140,6 +140,7 @@
   
   
   <build>
+      <finalName>sirpla-transporte</finalName>
     <plugins>
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>

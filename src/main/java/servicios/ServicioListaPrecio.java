@@ -1040,6 +1040,7 @@ public static Double CalcularPrecioPorFormula(HttpServletRequest req, HttpServle
 	String volumen = datoPrecio.get("volumen").getAsString();
 	String valor = datoPrecio.get("valor").getAsString();
 	String codigoRecorrido = datoPrecio.get("codigoRecorrido").getAsString();
+
 	
 	
 	/**
@@ -1106,6 +1107,20 @@ public static Double CalcularPrecioPorFormula(HttpServletRequest req, HttpServle
 
 
 
+/**
+ * Procesa una fórmula dada analizando sus componentes y calculando valores derivados
+ * Basado en los parámetros proporcionados. Evalúa palabras clave específicas como "peso", "volumen",
+ * "Valor", junto con operaciones o valores numéricos, y agrega resultados apropiados o derivados
+ * Precios a la lista devuelta.
+ *
+// * @param fórmula La fórmula en formato de cadena, que contiene palabras clave u operaciones para ser procesadas.
+// * @param usuariologin El objeto de usuario registrado, utilizado para el contexto en la recuperación de datos relacionados con los precios.
+// * @param esfragil Un booleano que indica si el elemento que se procesa es frágil.
+// * @param Cantidades Matriz de cuerdas de longitud variable que representan valores o identificadores numéricos
+ * Utilizado en la fórmula (por ejemplo, peso, volumen, valor, código).
+ * @return una lista de matrices que contiene componentes individuales de la fórmula procesada, incluida
+ * Resultados calculados o palabras clave resueltas, en orden secuencial.
+ */
 private static ArrayList<String> procesarFormula(String formula, Usuario usuarioLogin, boolean esFragil, String... cantidades) {
 	ArrayList<String> retorno = new ArrayList<String>() ;
 	String[] formulaBase = formula.split("@"); //Obtengo la formula en vertical
@@ -1209,6 +1224,14 @@ private static ArrayList<String> procesarFormula(String formula, Usuario usuario
 }
 
 
+/**
+ * Resuelve una fórmula matemática representada como una lista de cuerdas.
+ * Concatena los elementos de la fórmula, evalúa la expresión resultante y calcula un resultado numérico.
+ *
+ //* @param FormulaAntring Una lista de cadenas que representan los componentes de la fórmula a resolver.
+ * Cada componente podría ser un número, operador o variable para formar una expresión matemática válida.
+ * @return El resultado de la fórmula evaluada como un doble. Devuelve 1.0 si se produce un error durante la evaluación.
+ */
 private static Double resolverFormula(ArrayList<String> formulaEnString) {
 	Double retorno=0d;
 	
