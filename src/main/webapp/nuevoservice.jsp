@@ -32,6 +32,8 @@
 <link rel="stylesheet"
 	href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css">
 
+    <link rel="stylesheet" href="validacionesSirpla.css">
+
 <jsp:useBean
 		id="usuariologin"
 		class="entities.Usuario"
@@ -245,8 +247,8 @@ table td, table th {
 							</div>
 							<div class="col-md-4">
 								<br>
-								<label class="form-check-label" for="chkMismoRemOrig">= Destino </label>
-							 	<input class="form-check-input" type="checkbox" id="chkMismoRemOrig" name="chkMismoRemOrig">
+								<label class="form-check-label " for="chkMismoRemOrig" disabled >= Destino </label>
+							 	<input class="form-check-input " type="checkbox" id="chkMismoRemOrig" name="chkMismoRemOrig" disabled >
 							</div>
 						</div>
 										
@@ -324,23 +326,29 @@ table td, table th {
 										   value="${requestScope.idUbicacionOrigen}" />
 
 
-									<jsp:getProperty name="attribOrigen" property="nombre"></jsp:getProperty>
-									<jsp:getProperty name="attribOrigen" property="apellido"></jsp:getProperty>
-									<jsp:getProperty name="attribOrigen" property="calle"></jsp:getProperty>
-									<jsp:getProperty name="attribOrigen" property="numero"></jsp:getProperty>
-									<jsp:getProperty name="attribOrigen" property="piso"></jsp:getProperty>
-									<jsp:getProperty name="attribOrigen" property="dto"></jsp:getProperty>
-									-
-									<jsp:getProperty name="attribOrigen" property="localidad"></jsp:getProperty>
-									-
-									<jsp:getProperty name="attribOrigen" property="provincia"></jsp:getProperty>
+<%--									<jsp:getProperty name="attribOrigen" property="nombre"></jsp:getProperty>--%>
+<%--									<jsp:getProperty name="attribOrigen" property="apellido"></jsp:getProperty>--%>
+                                    ${attribOrigen.nombre} ${attribOrigen.apellido}
 
+                                    <% if(request.getAttribute("attribOrigen.idCliente") != null &&
+                                        !request.getAttribute("attribOrigen.idCliente").toString().isEmpty()) { %>
+                                        <jsp:getProperty name="attribOrigen" property="calle"></jsp:getProperty>
+                                        <jsp:getProperty name="attribOrigen" property="numero"></jsp:getProperty>
+                                        <jsp:getProperty name="attribOrigen" property="piso"></jsp:getProperty>
+                                        <jsp:getProperty name="attribOrigen" property="dto"></jsp:getProperty>
+                                        -
+                                        <jsp:getProperty name="attribOrigen" property="localidad"></jsp:getProperty>
+                                        -
+                                        <jsp:getProperty name="attribOrigen" property="provincia"></jsp:getProperty>
+
+                                        DNI
+                                        <jsp:getProperty name="attribOrigen" property="documento"></jsp:getProperty>
+
+                                    <% } %>
 
 									Telefono:
-									<jsp:getProperty name="attribOrigen" property="telefono"></jsp:getProperty>
-									DNI
-									<jsp:getProperty name="attribOrigen" property="documento"></jsp:getProperty>
-
+<%--									<jsp:getProperty name="attribOrigen" property="telefono"></jsp:getProperty>--%>
+                                    ${attribOrigen.telefono}
 								<%
 									}
 								%>
@@ -777,31 +785,66 @@ table td, table th {
 	                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 	            </div>
 	            <div class="modal-body">
-	                <input type="hidden" name="tipoBusqueda" id="tipoBusqueda">
-	                <table id="clientesDatatable" class="display" style="width: 100%">
+				    <input type="hidden" name="tipoBusqueda" id="tipoBusqueda">
+
+
+					<!-- Botones para alternar entre búsqueda y formulario -->
+					<div class="btn-group mb-3" role="group">
+						<button type="button" class="btn btn-outline-primary active" id="btnBuscar">Buscar Origen</button>
+						<button type="button" class="btn btn-outline-primary" id="btnNuevo">Origen Manual</button>
+					</div>
+
+					<!-- Formulario de nuevo cliente -->
+					<div id="formNuevoCliente" style="display: none;">
+						<form id="clienteForm" class="row g-3">
+							<div class="col-md-4">
+								<label for="nombre" class="form-label">Nombre</label>
+								<input type="text" class="form-control" id="nombre" required>
+							</div>
+							<div class="col-md-4">
+								<label for="apellido" class="form-label">Apellido</label>
+								<input type="text" class="form-control" id="apellido">
+							</div>
+							<div class="col-md-4">
+								<label for="telefono" class="form-label">Teléfono</label>
+								<input type="tel" class="form-control" id="telefono">
+							</div>
+
+							<div class="col-12">
+								<button type="submit" class="btn btn-primary">Asignar Origen</button>
+							</div>
+						</form>
+					</div>
+
+
+
+
+
+
+					<table id="clientesDatatable" class="display" style="width: 100%">
 	                    <thead>
 	                        <tr>
 	                            <th data-priority="1">#</th>
-	                            <th hidden=true data-priority="6">idCliente</th>
+	                            <th hidden data-priority="6">idCliente</th>
 	                            <th data-priority="1">Nombre</th>
 	                            <th data-priority="4" class="respon">Telefono</th>
 	                            <th data-priority="4" class="respon">Email</th>
 	                            <th data-priority="1">Domicilio</th>
 	                            <th data-priority="4" class="respon">Tipo Doc.</th>
 	                            <th data-priority="4" class="respon">Nro. Doc.</th>
-	                            <th hidden=true>TipoCliente</th>
-	                            <th hidden=true>Apellido</th>
-	                            <th hidden=true>Calle</th>
-	                            <th hidden=true>Numero</th>
-	                            <th hidden=true>Piso</th>
-	                            <th hidden=true>Dto</th>
-	                            <th hidden=true>CodPost</th>
-	                            <th hidden=true>Localidad</th>
-	                            <th hidden=true>Provincia</th>
-	                            <th hidden=true>Pais</th>
-	                            <th hidden=true>Ubicacion</th>
-	                            <th hidden=true>Usuario</th>
-	                            <th hidden=true>Barrio</th>
+	                            <th hidden>TipoCliente</th>
+	                            <th hidden>Apellido</th>
+	                            <th hidden>Calle</th>
+	                            <th hidden>Numero</th>
+	                            <th hidden>Piso</th>
+	                            <th hidden>Dto</th>
+	                            <th hidden>CodPost</th>
+	                            <th hidden>Localidad</th>
+	                            <th hidden>Provincia</th>
+	                            <th hidden>Pais</th>
+	                            <th hidden>Ubicacion</th>
+	                            <th hidden>Usuario</th>
+	                            <th hidden>Barrio</th>
 	                        </tr>
 	                    </thead>
 	                    <tbody>

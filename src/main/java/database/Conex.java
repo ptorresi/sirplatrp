@@ -188,10 +188,10 @@ public class Conex {
 			Conex.setUserName(prop.getProperty("db.username"));
 			Conex.setPws(prop.getProperty("db.password") );
 			//
-			log.debug("host " + Conex.getHost());
-			log.debug("puerto " + Conex.getPuerto());
-			log.debug("dataBase " + Conex.getDataBase());
-			log.debug("userName " + Conex.getUserName());
+			log.trace("host " + Conex.getHost());
+			log.trace("puerto " + Conex.getPuerto());
+			log.trace("dataBase " + Conex.getDataBase());
+			log.trace("userName " + Conex.getUserName());
 
 
 			customerConnection.set(pasarDatosConexion().getConnection());
@@ -217,6 +217,7 @@ public class Conex {
 		try (InputStream inputStream = Conex.class.getClassLoader()
 				.getResourceAsStream("database.properties")) {
 			if (inputStream == null) {
+				log.error("No se encuentra database.properties");
 				throw new IOException("No se encuentra database.properties");
 			}
 			prop.load(inputStream);
