@@ -109,11 +109,29 @@ public class ServicioServicio implements Serializable {
 	        //servicio.setNroservicio(numeroServicio);
 	        cnn =  Conex.getConnection(true);
 
-	      		origen.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString());
-	  
-				origen=(Cliente) cliD.CargarClase(origen, usuarioLogin);
-			
-				servicio.setOrigen(origen);
+	      		if(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString().equals("n/a") ||
+					cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).isJsonNull() ){
+
+					  origen.setNombre(String.valueOf(cabeceraServicio.get(Colecciones.servicio.NOMBRECLIENTEREMITE)));
+					  origen.setApellido(String.valueOf(cabeceraServicio.get(Colecciones.servicio.APELLIDOCLIENTEREMITE)));
+					  origen.setTelefono(String.valueOf(cabeceraServicio.get(Colecciones.servicio.TELEFONOCLIENTEREMITE)));
+					  origen.setTipoDoc(String.valueOf(cabeceraServicio.get(Colecciones.Clientes.TIPO_DOCUMENTO)));
+					  origen.setDocumento(String.valueOf(cabeceraServicio.get(Colecciones.Clientes.DOCUMENTO)));
+					  origen.setEmail(String.valueOf(cabeceraServicio.get(Colecciones.Clientes.EMAIL)));
+
+					  origen.setUsuario(usuarioLogin);
+
+
+					  servicio.setOrigen(origen);
+
+				}else{
+					origen.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString());
+
+					origen=(Cliente) cliD.CargarClase(origen, usuarioLogin);
+
+					servicio.setOrigen(origen);
+				}
+
 	        
 	        
 				destino.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEDESTINO).getAsString());
@@ -797,12 +815,22 @@ public static void editarServicio(HttpServletRequest req, HttpServletResponse re
 		ser.setIdServicio(idServicio);
 	
 		ser = (BeanServicio) lD.cargarClase(idServicio, usuarioLogin);
-		
-		origen.setIdCliente(ser.getIdclienteremite());
+
+		if(ser.getIdclienteremite() == null) {
+			origen.setNombre(ser.getNombreclienteremite());
+			origen.setApellido(ser.getApellidoclienteremite());
+			origen.setEmail(ser.getEmailclienteremite());
+			origen.setTelefono(ser.getTelefonoclienteremite());
+
+		} else {
+			origen.setIdCliente(ser.getIdclienteremite());
+			origen=(Cliente) cD.CargarClase(origen, usuarioLogin);
+		}
+
 		
 		destino.setIdCliente(ser.getIdclientedestino());
 		
-		origen=(Cliente) cD.CargarClase(origen, usuarioLogin);
+
 		
 		
 		destino=(Cliente) cD.CargarClase(destino, usuarioLogin);

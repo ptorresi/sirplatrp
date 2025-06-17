@@ -5,3 +5,8 @@ p.helper {
   font-size: 09px;
   font-weight: bold;
 }
+
+ .oculto {
+   display: none;
+ }
+
