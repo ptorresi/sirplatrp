@@ -245,7 +245,7 @@
 						</div>
 						<div class="col-md-2">
 							<div class="d-flex">
-								<label for="txtPrecioCadete" class="form-label">Cadeteria</label>
+								<label for="txtPrecioCadete" class="form-label">Varios</label>
 
 							</div>
 							<div class="input-group mb-3">
@@ -277,12 +277,13 @@
 						</div>
 
 						<div class="col-md-4">
-							<label for="tipoCadete" class="form-label">Tipo Cadete</label> <select
+							<label for="tipoCadete" class="form-label">Detalle Varios</label> <select
 								class="form-select" id="tipoCadete" name="tipoCadete">
 								<option value="moto">Moto</option>
 								<option value="camioneta">Camioneta</option>
 								<option value="remis">Remis</option>
-								<option value="otro">Otro</option>
+								<option value="gastos">Gastos Aduaneros</option>
+								<option value="otros">Otros</option>
 							</select>
 						</div>
 

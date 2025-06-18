@@ -35,9 +35,9 @@
 						
 						
 						<div class="col-md-2">
-						<label for="" class="form-label">CodLista</label>
+						<label for="txtCodLista" class="form-label">CodLista</label>
 							<input id="txtCodLista" name="txtCodLista" type="text"
-								class="form-control"  />
+								class="form-control" maxlength="8" required />
 							
 						</div>
 						
