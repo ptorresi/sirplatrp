@@ -87,7 +87,7 @@
 
 							<label for="txtTelefono" class="form-label">Telefono</label> <input
 								id="txtTelefono" name="txtTelefono" type="number"
-							maxlength="45"	class="form-control" required />
+							maxlength="45"	class="form-control"  />
 						</div>
 						
 						<div class="col-md-3">
