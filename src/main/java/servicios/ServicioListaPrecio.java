@@ -167,7 +167,7 @@ public static void CargarListaPrecioConError(HttpServletRequest req, HttpServlet
 		
 		req.getRequestDispatcher("listaPrecio.jsp").forward(req, resp);
 	} catch (ServletException | IOException | SQLException e) {
-		log.error("Error al intentar mostrar error en la lista de camiones " + e.getMessage() + " " + e.getCause());
+		log.error("Error al intentar mostrar error en la lista de precio " + e.getMessage() + " " + e.getCause());
 		
 		
 	}
@@ -1050,6 +1050,8 @@ public static Double CalcularPrecioPorFormula(HttpServletRequest req, HttpServle
 	 *procesar la formula
 	 *
 	 *
+	 *
+	 *
 	 * @peso @* @Buscar(peso ,tablax) @+ @volumen @* @BUSCAR(volumen,tablay) @+ @seguro @+ @cadete @+ @comisionista
 	 * 
 	 * split(formula, "@")
@@ -1105,7 +1107,17 @@ public static Double CalcularPrecioPorFormula(HttpServletRequest req, HttpServle
 	return retorno;
 }
 
+private static boolean esPeso(String valor) {
+	return "PESO".equals(valor.trim());
+}
 
+private static boolean esVolumen(String valor) {
+	return "VOLUMEN".equals(valor.trim());
+}
+
+private static boolean esValor(String valor) {
+	return "VALOR".equals(valor.trim());
+}
 
 /**
  * Procesa una fórmula dada analizando sus componentes y calculando valores derivados
@@ -1137,13 +1149,13 @@ private static ArrayList<String> procesarFormula(String formula, Usuario usuario
 			
 			String auxItem = item.toString().trim();
 			
-			if(auxItem.equals("PESO") || auxItem.equals("peso") || auxItem.equals("Peso")) {
+			if(esPeso(auxItem)) {
 				retorno.add(peso.toString());
 				yaEncontre = true;
-			} else if (auxItem.equals("VOLUMEN") || auxItem.equals("volumen") || auxItem.equals("Volumen")) {
+			} else if (esVolumen(auxItem)) {
 				retorno.add(volumen.toString());
 				yaEncontre = true;
-			} else if (auxItem.equals("VALOR") || auxItem.equals("valor") || auxItem.equals("Valor")) {
+			} else if (esValor(auxItem)) {
 				retorno.add(valor.toString());
 				yaEncontre = true;
 			}
@@ -1194,8 +1206,7 @@ private static ArrayList<String> procesarFormula(String formula, Usuario usuario
 							case "VALOR":
 								beamPrecio = lpD.precioEnListaDeCalculo(usuarioLogin.getEmpresa().getIdEmpresa(),
 										 valor, Colecciones.VALOR.toString(), esFragil, busquedaLimpia[1].trim());
-			
-								
+
 								break;
 								
 							case "CODIGORECORRIDO":
@@ -1203,11 +1214,12 @@ private static ArrayList<String> procesarFormula(String formula, Usuario usuario
 										codigoRecorrido, busquedaLimpia[1].trim());
 						
 								break;
+							default:
+								beamPrecio = lpD.precioEnListaDeCalculoPorDescripcion(usuarioLogin.getEmpresa().getIdEmpresa(),
+										busquedaLimpia[0].toUpperCase().trim(), busquedaLimpia[1].trim());
 						}	
 						
-						
-						
-						
+
 						
 						retorno.add(Double.toString(beamPrecio.getPrecioTotal()));
 						yaEncontre=true;

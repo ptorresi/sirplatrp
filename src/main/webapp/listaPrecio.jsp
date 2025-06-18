@@ -57,7 +57,7 @@
 		<span>Listas de Precio</span>
 		<button type="button" id="btnListaPrecioNueva" class="btn btn-primary btn-sm"
 		data-bs-toggle="modal" data-bs-target="#modalListaPrecio"
-		onclick="mostrarAltaListaPrecioCabecera()"">Lista Precio Nueva</button>
+		onclick="mostrarAltaListaPrecioCabecera()">Lista Precio Nueva</button>
 		
 		
 		 
@@ -248,7 +248,7 @@
                 <input type="hidden" name="indice" id="indice">
                 <div class="row">
                 <div class="col-md-4">
-                      <label for="txtMagnitud" class="form-label"> Magnitud</label> 
+                      <label for="magnitud" class="form-label"> Magnitud</label>
                       <select id="magnitud" name="magnitud"class="form-select" aria-label="Tipo Maginitud">
 						  <option selected>Seleccione la Magnitud</option>
 						  <option value="1">Volumen</option>
@@ -297,24 +297,24 @@
                <c:if test="${sessionScope.ocultarIvaLP == 'SI'}">
                
                
-               <div class="col-md-4">
-                      <label for="txtImpuesto1" class="form-label d-none">IVA %</label> 
-                      <input id="txtImpuesto1" name="txtImpuesto1" type="number" step=".01" oninput="deshabilitarBotonEnviar()" class="form-control d-none"  />
-                      
-               </div>
-               
-								</c:if>
+                       <div class="col-md-4">
+                              <label for="txtImpuesto1" class="form-label d-none">IVA %</label>
+                              <input id="txtImpuesto1" name="txtImpuesto1" type="number" step=".01" oninput="deshabilitarBotonEnviar()" class="form-control d-none"  />
+
+                       </div>
+
+                </c:if>
 								
-								<c:if test="${sessionScope.ocultarIvaLP == 'NO'}">
+                <c:if test="${sessionScope.ocultarIvaLP == 'NO'}">
                
                
-               <div class="col-md-4">
-                      <label for="txtImpuesto1" class="form-label">IVA %</label> 
-                      <input id="txtImpuesto1" name="txtImpuesto1" type="number" step=".01" oninput="deshabilitarBotonEnviar()" class="form-control"  />
-                      
-               </div>
+                   <div class="col-md-4">
+                          <label for="txtImpuesto1" class="form-label">IVA %</label>
+                          <input id="txtImpuesto1" name="txtImpuesto1" type="number" step=".01" oninput="deshabilitarBotonEnviar()" class="form-control"  />
+
+                   </div>
                
-								</c:if>
+                </c:if>
                
                
                 
@@ -442,8 +442,8 @@
 		        	{ data: 'usuario.ubicacion.idUbicacion', visible: false},
 		        	{ data: null,
 		        		"defaultContent":"<button type='button' class='btn btn-light' "
-											+ "data-bs-placement='top' title='Editar' data-bs-target='#modalListaPrecio'" 
-											+ "name='btnEditarListaPrecio' data-bs-toggle='modal' " 
+											+ "data-bs-placement='top' title='Editar' data-bs-target='#modalListaPrecio'"
+											+ "name='btnEditarListaPrecio' data-bs-toggle='modal' "
 											+ " ><i class='fa-solid fa-pen-to-square'></i></button>"
 											+ "<button type='button' class='btn btn-light' "
 											+ "data-bs-placement='top' title='Borrar' "
@@ -456,14 +456,19 @@
 											+ "<button type='button' class='btn btn-light' "
 											+ "data-bs-placement='top' title='Clonar' "
 											+ "data-bs-toggle='modal' data-bs-target='#modalSelectListaPrecio' "
-											+ "name='btnClonarLista' id='btnClonarLista'" 
+											+ "name='btnClonarLista' id='btnClonarLista'"
 											+ "><i class='fa-sharp fa-solid fa-clone'></i></button> "
 											+ "<button type='button' class='btn btn-light' "
 											+ "data-bs-placement='top' title='Actualizar Precios' "
-											+ "data-bs-toggle='modal'  data-bs-target='#modalActualizar' " 
-											+ "name='btnActualizarPrecio' id='btnActualizarPrecio'" 
+											+ "data-bs-toggle='modal'  data-bs-target='#modalActualizar' "
+											+ "name='btnActualizarPrecio' id='btnActualizarPrecio'"
 											+ "><i class='fa-solid fa-dollar-sign'></i></button> "
 		        	}
+
+
+
+
+
 		        ]
 		    });
  		  
