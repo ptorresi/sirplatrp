@@ -140,6 +140,7 @@
   
   
   <build>
+      <finalName>sirpla-transporte</finalName>
     <plugins>
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>

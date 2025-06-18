@@ -1107,15 +1107,15 @@ public static Double CalcularPrecioPorFormula(HttpServletRequest req, HttpServle
 }
 
 private static boolean esPeso(String valor) {
-	return "PESO".equals(valor.trim());
+	return "PESO".equalsIgnoreCase(valor.trim());
 }
 
 private static boolean esVolumen(String valor) {
-	return "VOLUMEN".equals(valor.trim());
+	return "VOLUMEN".equalsIgnoreCase(valor.trim());
 }
 
 private static boolean esValor(String valor) {
-	return "VALOR".equals(valor.trim());
+	return "VALOR".equalsIgnoreCase(valor.trim());
 }
 
 private static ArrayList<String> procesarFormula(String formula, Usuario usuarioLogin, boolean esFragil, String... cantidades) {
