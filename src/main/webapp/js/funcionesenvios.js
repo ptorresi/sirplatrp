@@ -580,7 +580,7 @@ async function borrarEnvio(idBulto){
     	    	
 			}
 		            	
-        	
+        	console.log(arrayListaServ);
         	
 		}
 		actualizarTablas();
@@ -1224,6 +1224,7 @@ async function armarListaServicios(){
 				]
 				
 				arrayListaServ.push(arrayServ);
+				console.log(arrayServ);
 			}
 			
 		});

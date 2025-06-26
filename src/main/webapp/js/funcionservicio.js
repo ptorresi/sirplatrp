@@ -165,27 +165,30 @@ btnNuevo.addEventListener('click', function() {
 // Manejador del formulario
 clienteForm.addEventListener('submit', function(e) {
 	e.preventDefault();
+
+
+
 	const clienteData = {
-		idCliente: "n/a",
-		nombre: document.getElementById('nombre').value,
+		idCliente: "",
+		nombre:  document.getElementById('nombre').value,
 		telefono: document.getElementById('telefono').value,
-		email: "n/a",
-		tipoDoc: "n/a",
-		nroDoc: "n/a",
-		tipoCliente: "n/a",
+		email: "",
+		tipoDoc: "",
+		nroDoc: "",
+		tipoCliente: "",
 		apellido: document.getElementById('apellido').value,
-		calle : "n/a",
-		numero : "n/a",
-		piso : "n/a",
-		dto : "n/a",
-		codPost : "n/a",
-		localidad : "n/a",
-		provincia : "n/a",
-		pais : "n/a",
-		ubicacion : "n/a",
-		usuario : "n/a",
-		barrio : "n/a",
-		codUbicacion : "n/a"
+		calle : "",
+		numero : "",
+		piso : "",
+		dto : "",
+		codPost : "",
+		localidad : "",
+		provincia : "",
+		pais : "",
+		ubicacion : "",
+		usuario : "",
+		barrio : "",
+		codUbicacion : ""
 
 
 
@@ -212,7 +215,7 @@ function cargarDataClientes(obj,data){
 	obj.telefono = data['telefono'];
 	obj.email = data['email'];
 	obj.tipoDoc = data['tipoDoc'];
-	obj.nroDoc = data['documento'];
+	obj.nroDoc = data['nroDoc'];
 	obj.tipoCliente = data['tipoCliente'];
 	obj.apellido = data['apellido'];
 	obj.calle = data['calle'];
@@ -251,7 +254,7 @@ function seleccionCliente(data) {
 			let origen = document.getElementById('nsOrigen');
 			cargarDataClientes(objOrigen, data);
 
-			if(objOrigen.idCliente !== "n/a" ){
+			if(objOrigen.idCliente !== "" ){
 				origen.innerText = objOrigen.nombre + ' ' + data['domicilio'] + ' - ' + objOrigen.localidad + ' - '
 					+ objOrigen.provincia + ' ' + "Telefono: " + objOrigen.telefono + ' ' + objOrigen.tipoDoc + ' ' + objOrigen.nroDoc;
 
@@ -3190,7 +3193,36 @@ async function altaNuevoServicio(){
 			let det = new Object();
 			let codUbicDest = document.getElementById("codUbicacionDest").textContent 
 			let codUbicOr =  document.getElementById("codUbicacionOr").textContent
-			
+
+			let domicilioArmado = "";
+			if(objOrigen.calle != null && objOrigen.calle != "") {
+				domicilioArmado = objOrigen.calle;
+			}
+			if(objOrigen.numero != null && objOrigen.numero != ""){
+				domicilioArmado = domicilioArmado +  " " + objOrigen.numero;
+			}
+			if(objOrigen.piso != null && objOrigen.piso != ""){
+				domicilioArmado = domicilioArmado +  " " + objOrigen.piso;
+			}
+			if(objOrigen.dto != null && objOrigen.dto != ""){
+				domicilioArmado = domicilioArmado +  " " + objOrigen.dto;
+			}
+			if(objOrigen.codPost != null && objOrigen.codPost != ""){
+				domicilioArmado = domicilioArmado +  " - " + objOrigen.codPost;
+			}
+			if(objOrigen.localidad != null && objOrigen.localidad != ""){
+				domicilioArmado = domicilioArmado +  " - " + objOrigen.localidad;
+			}
+			if(objOrigen.barrio != null && objOrigen.barrio != ""){
+				domicilioArmado = domicilioArmado +  " - " + objOrigen.barrio;
+			}
+			if(objOrigen.provincia != null && objOrigen.provincia != ""){
+				domicilioArmado = domicilioArmado +  " - " + objOrigen.provincia;
+			}
+			if(objOrigen.pais != null && objOrigen.pais != ""){
+				domicilioArmado = domicilioArmado +  " - " + objOrigen.pais;
+			}
+
 			//	if(tipoABM=="A"){
 			NuevoServ.idservicio = '',
 				NuevoServ.nroservicio = '',
@@ -3198,7 +3230,7 @@ async function altaNuevoServicio(){
 				NuevoServ.nombreclienteremite = objOrigen.nombre,
 				NuevoServ.apellidoclienteremite = objOrigen.apellido,
 				//Posicion 2 al hacer split por "-" es el barrio
-				NuevoServ.domicilioclienteremite = objOrigen.calle + ' ' + objOrigen.numero + ' ' + objOrigen.piso +  objOrigen.dto + ' - ' + objOrigen.localidad + ' - ' + objOrigen.barrio + ' - ' + objOrigen.provincia + ' - ' + objOrigen.pais,
+				NuevoServ.domicilioclienteremite = domicilioArmado,
 				NuevoServ.emailclienteremite = objOrigen.email,
 				NuevoServ.telefonoclienteremite = objOrigen.telefono,
 				NuevoServ.idubicacionclienteremite = objOrigen.idubicacion,
