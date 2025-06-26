@@ -341,8 +341,6 @@ async function cargarBultosDelServicio(idServicio){
 	
 	let respuesta = await fetch(strCadena);
 	let dataBultos = await respuesta.json();
-
-	console.log(dataBultos);
 	
 	inicializarTotales();
 	
@@ -353,8 +351,8 @@ async function cargarBultosDelServicio(idServicio){
 			item.idBulto,
 			item.cantidad,
 			item.descripcion,
-			item.pesoEnBulto,
-			item.volumenEnBulto,
+			item.peso,
+			item.volumen,
 			item.idServicio,
 			item.sedespacho,
 			item.nroServicio,
@@ -363,9 +361,9 @@ async function cargarBultosDelServicio(idServicio){
 			item.apellidoClienteDestino,
 			item.domicilioClienteDestino,
 			item.seFracciona,
-			Number(item.valorDeclaradoEnBulto).toFixed(2),
-			Number(item.precioEnvioEnBulto).toFixed(2),
-			Number(item.montoSeguroEnBulto).toFixed(2),
+			item.valorDeclarado,
+			item.montoTotal,
+			item.montoSeguro,
 			item.idServicioDet,
 			item.idCliente
 			];
@@ -390,14 +388,14 @@ async function cargarBultosDelServicio(idServicio){
 			arrayListaPrincipal.push(arrayBulto);
 			dataTablePrincipal.clear().rows.add(arrayListaPrincipal).draw();
 			
-			cargaTotal += item.pesoEnBulto;
+			cargaTotal += item.peso;
 			lblcargaTot.textContent = cargaTotal;
 			
-			totalDeclarado += (item.valorDeclarado!=null? Number(item.valorDeclaradoEnBulto):0);
-			lblTotDeclarado.textContent = totalDeclarado.toLocaleString('fullwide', {useGrouping: false});
+			totalDeclarado += (item.valorDeclarado!=null? Number(item.valorDeclarado):0);
+			lblTotDeclarado.textContent = totalDeclarado;
 			
-			totalSeguro += (item.montoSeguro!=null? Number(item.montoSeguroEnBulto):0);
-			lblTotSeguro.textContent = totalSeguro.toLocaleString('fullwide', {useGrouping: false});
+			totalSeguro += (item.montoSeguro!=null? Number(item.montoSeguro):0);
+			lblTotSeguro.textContent = totalSeguro;
 	})
 	
 	
@@ -467,302 +465,127 @@ function inicializarTotales(){
 
 /**
  * FUNCION QUE ELIMINA EL DETALLE DEL ENVIO
- *
- * ## Refactorización propuesta:
- * Aplicaré los siguientes refactorings:
- * - **Extracción de funciones** para operaciones comunes
- * - **Renombrado de variables** para mayor claridad
- * - **Introducción de constantes** para los índices del array
- * - **Mejora en la estructura condicional**
  */
-
-// Constantes para los índices del array para mejorar legibilidad
-const INDICES = {
-	ID: 0,
-	ES_BULTO_INDIVIDUAL: 12,
-	PESO: 3,
-	VALOR_DECLARADO: 13,
-	VALOR_SEGURO: 15,
-	NRO_SERVICIO: 7,
-	ID_SERVICIO: 5
-};
-// Tipos de operación válidos para guardar en arrayBorrados
-const TIPOS_OPERACION_BORRADO = ['E', 'M'];
-
-/**
- * Elimina un envío del listado principal y actualiza los totales correspondientes
- * @param {string} idBulto - Identificador del bulto a eliminar
- */
-async function borrarEnvio(idBulto) {
+async function borrarEnvio(idBulto){
+	
 	inicializarTotales();
-
-	const bultoSeleccionado = arrayListaPrincipal.find(bulto => bulto[INDICES.ID] === idBulto);
-	if (!bultoSeleccionado) return;
-
-	const esBultoIndividual = bultoSeleccionado[INDICES.ES_BULTO_INDIVIDUAL] === 1;
-	const debeRegistrarBorrado = TIPOS_OPERACION_BORRADO.includes(tipoMER.value);
-
-	if (esBultoIndividual) {
-		procesarBultoIndividual(bultoSeleccionado, debeRegistrarBorrado);
-	} else {
-		await procesarGrupoBultos(bultoSeleccionado, debeRegistrarBorrado);
-	}
-
-	actualizarTablas();
-}
-
-/**
- * Procesa la eliminación de un bulto individual
- * @param {Array} bulto - Bulto a eliminar
- * @param {boolean} registrarBorrado - Indica si debe registrarse en arrayBorrados
- */
-function procesarBultoIndividual(bulto, registrarBorrado) {
-	if (registrarBorrado) {
-		arrayBorrados.push(bulto);
-	}
-
-	// Quitar del listado principal y agregar a listado de bultos
-	const index = arrayListaPrincipal.indexOf(bulto);
-	arrayListaPrincipal.splice(index, 1);
-	arrayListaBultos.push(bulto);
-
-	// Actualizar totales
-	actualizarTotalesEnPantalla({
-		peso: bulto[INDICES.PESO],
-		valorDeclarado: bulto[INDICES.VALOR_DECLARADO],
-		valorSeguro: bulto[INDICES.VALOR_SEGURO] != null ? Number(bulto[INDICES.VALOR_SEGURO]) : 0
-	});
-}
-
-/**
- * Procesa la eliminación de un grupo de bultos asociados al mismo servicio
- * @param {Array} bultoReferencia - Bulto de referencia para identificar el servicio
- * @param {boolean} registrarBorrado - Indica si debe registrarse en arrayBorrados
- */
-async function procesarGrupoBultos(bultoReferencia, registrarBorrado) {
-	const nroServicio = bultoReferencia[INDICES.NRO_SERVICIO];
-
-	// Restar totales de todos los bultos del servicio
-	let restasTotales = {peso: 0, valorDeclarado: 0, valorSeguro: 0};
-
-	arrayListaPrincipal.forEach(bulto => {
-		if (bulto[INDICES.NRO_SERVICIO] === nroServicio) {
-			restasTotales.peso += bulto[INDICES.PESO];
-			restasTotales.valorDeclarado += (bulto[INDICES.VALOR_DECLARADO] != null ? Number(bulto[INDICES.VALOR_DECLARADO]) : 0);
-			restasTotales.valorSeguro += (bulto[INDICES.VALOR_SEGURO] != null ? Number(bulto[INDICES.VALOR_SEGURO]) : 0);
-
-			if (registrarBorrado) {
-				arrayBorrados.push(bulto);
+	
+	 const bultoSeleccionado = arrayListaPrincipal.find(bulto => bulto[0] === idBulto);
+		if(bultoSeleccionado[12]===1){
+			if (bultoSeleccionado) {
+				
+				if(tipoMER.value == 'E' || tipoMER.value=='M'){
+					arrayBorrados.push(bultoSeleccionado);	
+				}
+				
+				
+	        	const index = arrayListaPrincipal.indexOf(bultoSeleccionado);
+	        	arrayListaPrincipal.splice(index, 1);
+	        	arrayListaBultos.push(bultoSeleccionado);
+	        	
+	        	cargaTotal -= bultoSeleccionado[3]
+	        	lblcargaTot.textContent = cargaTotal;
+	        	
+	        	totalDeclarado -= bultoSeleccionado[13];
+	        	lblTotDeclarado.textContent = totalDeclarado;
+	        	
+	        	totalSeguro -= (bultoSeleccionado[15]!=null ? Number(bultoSeleccionado[15]):0);
+	        	lblTotSeguro.textContent = totalSeguro;
+	        }
+		} else {
+			console.log(bultoSeleccionado);
+			let nroServicio = bultoSeleccionado[7];
+			
+			
+			
+			arrayListaPrincipal.forEach(e =>{
+				if(e[7]=== nroServicio){
+					cargaTotal -= e[3];
+					lblcargaTot.textContent = cargaTotal;	
+					
+					totalDeclarado -= e[13];
+					lblTotDeclarado.textContent=totalDeclarado;
+					
+					totalSeguro -= (e[15]!=null? Number(e[15]):0);
+					lblTotSeguro.textContent=totalSeguro;
+					
+					if(tipoMER.value == 'E' || tipoMER.value =='M'){
+						
+						arrayBorrados.push(e);	
+					}
+					
+					
+				}
+				
+			})
+			
+			console.log(arrayBorrados);
+			arrayListaPrincipal = arrayListaPrincipal.filter(array=>array[7]!== nroServicio);
+			
+			// descuento el peso de cada bulto del servicio
+			
+		
+			const idServSeleccionado = arrayListaServAux.find(serv => serv[1]=== nroServicio);
+			const index = arrayListaServAux.indexOf(idServSeleccionado);
+		    
+		    if(tipoMER.value=='E' || tipoMER.value=='M'){
+				
+				let resp = await fetch('/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=SERVICIOVINCULADO&usuario=' + mnuIdUser + '&idServ=' + bultoSeleccionado[5]);
+				dato = await resp.json();
+				
+				console.log(dato);
+				
+				if(arrayListaServ){
+					let arrayServ = [
+						dato.idServicio,
+						dato.nroservicio,
+						dato.idclienteremite,
+						dato.nombreclienteremite,
+						dato.apellidoclienteremite,
+						dato.domicilioclienteremite,
+						dato.emailclienteremite,
+						dato.telefonoclienteremite,
+						dato.idubicacionclienteremite,
+						dato.idclientedestino,
+						dato.nombreclientedestino,
+						dato.apellidoclientedestino,
+						dato.domicilioclientedestino,
+						dato.emailclientedestino,
+						dato.telefonoclientedestino,
+						dato.idubicaciondestino,
+						dato.estadoDespacho,
+						dato.estadoCobro,
+						dato.nota,
+						dato.seFracciona,
+						dato.alicDescuento,
+						dato.montoDescuento,
+						dato.alicIva,
+						dato.montoIva,
+						dato.alicSeguro,
+						dato.montoSeguro,
+						dato.montoServicio,
+						dato.cantidadBultos,
+						dato.montoTotal,
+						dato.fecha
+					]
+					
+					arrayListaServ.push(arrayServ);
+				}
+//				arrayListaServ.push(arrayListaServAux[index]);
+//    	    	arrayListaServAux.splice(index, 1);
+			
+			} else {
+				arrayListaServ.push(arrayListaServAux[index]);
+    	    	arrayListaServAux.splice(index, 1);
+    	    	
 			}
+		            	
+        	console.log(arrayListaServ);
+        	
 		}
-	});
-
-	// Actualizar totales en pantalla
-	actualizarTotalesEnPantalla(restasTotales);
-
-	// Filtrar los bultos del servicio
-	arrayListaPrincipal = arrayListaPrincipal.filter(bulto => bulto[INDICES.NRO_SERVICIO] !== nroServicio);
-
-	// Procesamiento de la lista de servicios
-	const servicioSeleccionado = arrayListaServAux.find(serv => serv[1] === nroServicio);
-	const indexServicio = arrayListaServAux.indexOf(servicioSeleccionado);
-
-	if (registrarBorrado) {
-		// Obtener datos del servicio desde el servidor
-		const respuesta = await fetch('/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=SERVICIOVINCULADO&usuario='
-			+ mnuIdUser + '&idServ=' + bultoReferencia[INDICES.ID_SERVICIO]);
-		const datosServicio = await respuesta.json();
-
-		if (arrayListaServ) {
-			const nuevoServicio = crearArregloServicio(datosServicio);
-			arrayListaServ.push(nuevoServicio);
-		}
-	} else {
-		arrayListaServ.push(arrayListaServAux[indexServicio]);
-		arrayListaServAux.splice(indexServicio, 1);
-	}
+		actualizarTablas();
+    
 }
-
-/**
- * Actualiza los totales en pantalla restando los valores especificados
- * @param {Object} valores - Objeto con los valores a restar
- */
-function actualizarTotalesEnPantalla({peso, valorDeclarado, valorSeguro}) {
-	cargaTotal -= peso;
-	totalDeclarado -= Math.round(valorDeclarado);
-	totalSeguro -= Math.round(valorSeguro);
-
-	let lblcargaTotal= document.getElementById('cargaTot') ;
-	lblcargaTotal.textContent = cargaTotal;
-	let lblTotalDeclarado = document.getElementById('lblTotDeclarado');
-	lblTotalDeclarado.textContent = totalDeclarado;
-	let lblTotalSeguro = document.getElementById("lblTotSeguro");
-	lblTotalSeguro.textContent = totalSeguro;
-}
-
-/**
- * Crea un arreglo con los datos del servicio para agregar a arrayListaServ
- * @param {Object} datos - Datos del servicio recibidos del servidor
- * @returns {Array} - Arreglo formateado para agregar a arrayListaServ
- */
-function crearArregloServicio(datos) {
-	return [
-		datos.idServicio,
-		datos.nroservicio,
-		datos.idclienteremite,
-		datos.nombreclienteremite,
-		datos.apellidoclienteremite,
-		datos.domicilioclienteremite,
-		datos.emailclienteremite,
-		datos.telefonoclienteremite,
-		datos.idubicacionclienteremite,
-		datos.idclientedestino,
-		datos.nombreclientedestino,
-		datos.apellidoclientedestino,
-		datos.domicilioclientedestino,
-		datos.emailclientedestino,
-		datos.telefonoclientedestino,
-		datos.idubicaciondestino,
-		datos.estadoDespacho,
-		datos.estadoCobro,
-		datos.nota,
-		datos.seFracciona,
-		datos.alicDescuento,
-		datos.montoDescuento,
-		datos.alicIva,
-		datos.montoIva,
-		datos.alicSeguro,
-		datos.montoSeguro,
-		datos.montoServicio,
-		datos.cantidadBultos,
-		datos.montoTotal,
-		datos.fecha
-	];
-}
-
-
-
-
-
-
-// async function borrarEnvio(idBulto){
-//
-// 	inicializarTotales();
-//
-// 	 const bultoSeleccionado = arrayListaPrincipal.find(bulto => bulto[0] === idBulto);
-// 		if(bultoSeleccionado[12]===1){
-// 			if (bultoSeleccionado) {
-//
-// 				if(tipoMER.value == 'E' || tipoMER.value=='M'){
-// 					arrayBorrados.push(bultoSeleccionado);
-// 				}
-//
-//
-// 	        	const index = arrayListaPrincipal.indexOf(bultoSeleccionado);
-// 	        	arrayListaPrincipal.splice(index, 1);
-// 	        	arrayListaBultos.push(bultoSeleccionado);
-//
-// 	        	cargaTotal -= bultoSeleccionado[3]
-// 	        	lblcargaTot.textContent = cargaTotal;
-//
-// 	        	totalDeclarado -= bultoSeleccionado[13];
-// 	        	lblTotDeclarado.textContent = totalDeclarado;
-//
-// 	        	totalSeguro -= (bultoSeleccionado[15]!=null ? Number(bultoSeleccionado[15]):0);
-// 	        	lblTotSeguro.textContent = totalSeguro;
-// 	        }
-// 		} else {
-// 			console.log(bultoSeleccionado);
-// 			let nroServicio = bultoSeleccionado[7];
-//
-//
-//
-// 			arrayListaPrincipal.forEach(e =>{
-// 				if(e[7]=== nroServicio){
-// 					cargaTotal -= e[3];
-//
-// 					totalDeclarado -= e[13];
-//
-// 					totalSeguro -= (e[15]!=null? Number(e[15]):0);
-//
-// 					if(tipoMER.value == 'E' || tipoMER.value =='M'){
-// 						arrayBorrados.push(e);
-// 					}
-// 				}
-//
-// 			})
-// 			//Aqui refresco los totales restados en pantalla.
-// 			lblcargaTot.textContent = cargaTotal;
-// 			lblTotDeclarado.textContent=totalDeclarado;
-// 			lblTotSeguro.textContent=totalSeguro;
-//
-// 			console.log(arrayBorrados);
-// 			arrayListaPrincipal = arrayListaPrincipal.filter(array=>array[7]!== nroServicio);
-//
-//
-//
-//
-// 			const idServSeleccionado = arrayListaServAux.find(serv => serv[1]=== nroServicio);
-// 			const index = arrayListaServAux.indexOf(idServSeleccionado);
-//
-// 		    if(tipoMER.value=='E' || tipoMER.value=='M'){
-//
-// 				let resp = await fetch('/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=SERVICIOVINCULADO&usuario=' + mnuIdUser + '&idServ=' + bultoSeleccionado[5]);
-// 				dato = await resp.json();
-//
-// 				console.log(dato);
-//
-// 				if(arrayListaServ){
-// 					let arrayServ = [
-// 						dato.idServicio,
-// 						dato.nroservicio,
-// 						dato.idclienteremite,
-// 						dato.nombreclienteremite,
-// 						dato.apellidoclienteremite,
-// 						dato.domicilioclienteremite,
-// 						dato.emailclienteremite,
-// 						dato.telefonoclienteremite,
-// 						dato.idubicacionclienteremite,
-// 						dato.idclientedestino,
-// 						dato.nombreclientedestino,
-// 						dato.apellidoclientedestino,
-// 						dato.domicilioclientedestino,
-// 						dato.emailclientedestino,
-// 						dato.telefonoclientedestino,
-// 						dato.idubicaciondestino,
-// 						dato.estadoDespacho,
-// 						dato.estadoCobro,
-// 						dato.nota,
-// 						dato.seFracciona,
-// 						dato.alicDescuento,
-// 						dato.montoDescuento,
-// 						dato.alicIva,
-// 						dato.montoIva,
-// 						dato.alicSeguro,
-// 						dato.montoSeguro,
-// 						dato.montoServicio,
-// 						dato.cantidadBultos,
-// 						dato.montoTotal,
-// 						dato.fecha
-// 					]
-//
-// 					arrayListaServ.push(arrayServ);
-// 				}
-// //				arrayListaServ.push(arrayListaServAux[index]);
-// //    	    	arrayListaServAux.splice(index, 1);
-//
-// 			} else {
-// 				arrayListaServ.push(arrayListaServAux[index]);
-//     	    	arrayListaServAux.splice(index, 1);
-//
-// 			}
-//
-//         	console.log(arrayListaServ);
-//
-// 		}
-// 		actualizarTablas();
-//
-// }
 	
 /**
  * FUNCION QUE SE LLAMA AL HACER CLICK EN ACEPTAR
@@ -1506,17 +1329,14 @@ async function armarListaBultos(){
 		let respuesta = await fetch(strCadena);
 		let data = await respuesta.json();
 		let arrayBulto = [];
-
-		console.log("Array de bultos individuales.")
-		console.log(data);
-
+		
 		data.forEach(item=>{
 			arrayBulto = [			
 					item.idBulto,
 					item.cantidad,
 					item.descripcion,
-					item.pesoEnBulto,
-					item.volumenEnBulto,
+					item.peso,
+					item.volumen,
 					item.idServicio,
 					item.sedespacho,
 					item.nroServicio,
@@ -1525,9 +1345,9 @@ async function armarListaBultos(){
 					item.apellidoClienteDestino,
 					item.domicilioClienteDestino,
 					item.seFracciona,
-					item.valorDeclaradoEnBulto,
-					item.precioEnvioEnBulto,
-					item.montoSeguroEnBulto,
+					item.valorDeclarado,
+					item.montoTotal,
+					item.montoSeguro,
 					item.idServicioDet,
 					item.idCliente,
 					
