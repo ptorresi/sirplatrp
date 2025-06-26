@@ -762,12 +762,12 @@ public class ServicioDAO extends FuncionesConex implements Serializable {
 			
 			serv.setIdServicio(rs.getString(Colecciones.servicio.ID));
 			serv.setNroservicio(rs.getString(Colecciones.servicio.NROSERVICIO));
-			serv.setIdclienteremite(rs.getString(Colecciones.servicio.IDCLIENTEREMITE));
+			serv.setIdclienteremite(rs.getString(Colecciones.servicio.IDCLIENTEREMITE)==null?"":rs.getString(Colecciones.servicio.IDCLIENTEREMITE));
 			serv.setNombreclienteremite(rs.getString(Colecciones.servicio.NOMBRECLIENTEREMITE));
 			serv.setApellidoclienteremite(rs.getString(Colecciones.servicio.APELLIDOCLIENTEREMITE));
-			serv.setDomicilioclienteremite(rs.getString(Colecciones.servicio.DOMICILIOCLIENTEREMITE));
-			serv.setEmailclienteremite(rs.getString(Colecciones.servicio.EMAILCLIENTEREMITE));
-			serv.setTelefonoclienteremite(rs.getString(Colecciones.servicio.TELEFONOCLIENTEREMITE));
+			serv.setDomicilioclienteremite(rs.getString(Colecciones.servicio.DOMICILIOCLIENTEREMITE)==null?"":rs.getString(Colecciones.servicio.DOMICILIOCLIENTEREMITE));
+			serv.setEmailclienteremite(rs.getString(Colecciones.servicio.EMAILCLIENTEREMITE)==null?"":rs.getString(Colecciones.servicio.EMAILCLIENTEREMITE));
+			serv.setTelefonoclienteremite(rs.getString(Colecciones.servicio.TELEFONOCLIENTEREMITE)==null?"":rs.getString(Colecciones.servicio.TELEFONOCLIENTEREMITE));
 			serv.setIdubicacionclienteremite(rs.getString(Colecciones.servicio.IDUBICACIONCLIENTEREMITE));
 			serv.setIdclientedestino(rs.getString(Colecciones.servicio.IDCLIENTEDESTINO));
 			serv.setNombreclientedestino(rs.getString(Colecciones.servicio.NOMBRECLIENTEDESTINO));
