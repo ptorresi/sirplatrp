@@ -1,5 +1,18 @@
 package servicios;
 
+/**
+ *  Carne cortada Cuchillo: 2
+ *  Salteña: 3
+ *  Hamburgusa y Chedar: 2
+ *  Carne Picante: 3
+ *  Salchicha y Chedar: 2
+ *  Pollo y Chedar: 1
+ *  Carne Dulce: 1
+ *  Carbonara: 1
+ *  Roquefort y Jamon: 1
+ */
+
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -75,6 +88,15 @@ public class ServicioServicio implements Serializable {
 		}
 	}
 	
+	/**
+	 * Este método procesa la creación de un nuevo servicio extrayendo y mapeo
+	 * datos de la solicitud de carga útil JSON, construyendo el servicio y su asociación
+	 * Detalles, y persistirlo en la base de datos.
+	 *
+	 * @param req El objeto de solicitud HTTP que contiene los datos del servicio en su carga útil
+	 * @param resp el objeto de respuesta HTTP utilizado para enviar respuestas al cliente
+	 * @param usuariologin El objeto de usuario que representa al usuario iniciado que realiza la operación
+	 */
 	@SuppressWarnings("null")
 	public static void altaNuevoServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 	    BeanServicio bServicio = new BeanServicio();
@@ -97,31 +119,50 @@ public class ServicioServicio implements Serializable {
 	        
 	        
 	        log.info("=====JSON DE ALTA DE SERVICIO=====");
-	        log.info(cabeceraServicio.toString());
+	        log.debug(cabeceraServicio.toString());
 	       
-	        
-	       
-	        //String fecha =
-	        //Aqui hay que armar los datos de servicio cabecera
-	        
-	        
-	        
-	        //servicio.setNroservicio(numeroServicio);
+
 	        cnn =  Conex.getConnection(true);
 
-	      		origen.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString());
-	  
-				origen=(Cliente) cliD.CargarClase(origen, usuarioLogin);
-			
+	      		if(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString().equals("n/a") ||
+					cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).isJsonNull() || cabeceraServicio.get(
+							Colecciones.servicio.IDCLIENTEREMITE).getAsString().equals("")
+				 ){
+
+					  log.info("Cargando datos del origen cuando el origen es manual");
+
+					  origen.setNombre(cabeceraServicio.get(Colecciones.servicio.NOMBRECLIENTEREMITE).getAsString());
+					  origen.setApellido(cabeceraServicio.get(Colecciones.servicio.APELLIDOCLIENTEREMITE).getAsString());
+					  origen.setTelefono(cabeceraServicio.get(Colecciones.servicio.TELEFONOCLIENTEREMITE).getAsString());
+					  origen.setCalle(""); origen.setNumero(""); origen.setPiso(""); origen.setDto("");
+					  origen.setCodPost(""); origen.setLocalidad(""); origen.setProvincia(""); origen.setPais("");
+					  origen.setTipoDoc(""); origen.setDocumento(""); origen.setEmail(""); origen.setBarrio("");
+
+					  origen.setUsuario(usuarioLogin);
+
+					  log.debug(origen.toString());
+				}else{
+
+					 log.info("Cargando datos del origen cuando el origen es de Base de Datos");
+					origen.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString());
+
+					origen=(Cliente) cliD.CargarClase(origen, usuarioLogin);
+
+					log.debug(origen.toString());
+
+				}
+
 				servicio.setOrigen(origen);
-	        
-	        
+				log.info("Cargando datos del destino");
 				destino.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEDESTINO).getAsString());
 	       
 	        	destino=(Cliente) cliD.CargarClase(destino, usuarioLogin);
-			
+
+				log.debug(destino.toString());
+
 				servicio.setDestino(destino);
 		        //..
+				log.info("Cargando datos restantes de la cabecera del servicio");
 				servicio.setSeFracciona(cabeceraServicio.get(Colecciones.servicio.SEFRACCIONA).getAsBoolean());
 				servicio.setEsMudanza(cabeceraServicio.get(Colecciones.servicio.ES_MUDANZA).getAsBoolean());
 		        servicio.setEstadoDespacho(cabeceraServicio.get(Colecciones.servicio.ESTADODESPACHO).getAsString());
@@ -150,7 +191,8 @@ public class ServicioServicio implements Serializable {
 		        
 		        String nuevoNroServicio = ServicioConfiguracion.nuevoNumeroServicio(usuarioLogin.getEmpresa(), auxCod[0] );
 		        servicio.setNroservicio(nuevoNroServicio);
-		        log.info("nuevo numero de Servicio: " + nuevoNroServicio );
+				log.info("Pidiendo nuevo nro de servicio");
+		        log.debug("numero de Servicio: " + nuevoNroServicio );
 		        
 		        //abrir transaccion
 	       
@@ -170,7 +212,7 @@ public class ServicioServicio implements Serializable {
 	        	        JsonObject detalleObj = detalleElement.getAsJsonObject();
 
 
-	        	        log.debug(detalleObj.toString());
+	        	        log.debug("Linea de detalle a procesar: " + detalleObj.toString());
 
 						AuxLinea++;
 	        	        ServicioDet detalle = new ServicioDet();
@@ -251,6 +293,7 @@ public class ServicioServicio implements Serializable {
 		        	        	bD.AgregarDatos(bulto, usuarioLogin);
 		        	        	
 		        	        	log.info(i + " bulto ");
+								log.trace("bulto: " + bulto.toString());
 		        	            
 		        	        }
 		        	        
@@ -355,8 +398,27 @@ public class ServicioServicio implements Serializable {
 	        servicio.setIdServicio(cabeceraServicio.get(Colecciones.servicio.ID).getAsString());
 	        servicioAnterior.setIdServicio(servicio.getIdServicio());
 	        //Carga el objeto servicio que esta grabado en el database
-	        servicioAnterior=(Servicio) sDAO.CargarClase(servicioAnterior, usuarioLogin); 
-		    
+
+	        servicioAnterior=(Servicio) sDAO.CargarClase(servicioAnterior, usuarioLogin);
+			log.debug("Servicio guardado: " + servicioAnterior.toString());
+
+
+			if(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString()!=null
+					&& !cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString().equals("")) {
+				origen.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString());
+				origen=(Cliente) cliD.CargarClase(origen, usuarioLogin);
+
+			}else{
+				origen.setIdCliente("");
+				origen.setNombre(cabeceraServicio.get(Colecciones.servicio.NOMBRECLIENTEREMITE).getAsString());
+				origen.setApellido(cabeceraServicio.get(Colecciones.servicio.APELLIDOCLIENTEREMITE).getAsString());
+				origen.setTelefono(cabeceraServicio.get(Colecciones.servicio.TELEFONOCLIENTEREMITE).getAsString());
+				origen.setCalle(""); origen.setNumero(""); origen.setPiso(""); origen.setDto("");
+				origen.setCodPost(""); origen.setLocalidad(""); origen.setProvincia(""); origen.setPais("");
+				origen.setTipoDoc(""); origen.setDocumento(""); origen.setEmail(""); origen.setBarrio("");
+			}
+			servicio.setOrigen(origen);
+
 			destino.setIdCliente(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEDESTINO).getAsString());
 	        destino=(Cliente) cliD.CargarClase(destino, usuarioLogin);
 			servicio.setDestino(destino);
@@ -431,8 +493,8 @@ public class ServicioServicio implements Serializable {
 				}
 	        	
 		   
-		    // Cargamos clase con detalle de pantalla (hacerlo)
-	        	
+
+	        	//Carga de clase con datos de pantalla
 	        	 
 		        detalle = new ServicioDet();
 		        
@@ -445,7 +507,7 @@ public class ServicioServicio implements Serializable {
     	        
     	        
 	        	
-		    // Comparamos objetos y si son distintos modificamos con clase de pantalla. (hacerlo)
+		    // Comparamos objetos y si son distintos modificamos con clase de pantalla.
     	        log.debug("detalleAnterior: " + detalleAnterior.toString());
     	        log.debug("----detalle----: " + detalle.toString());
     	        
@@ -457,6 +519,7 @@ public class ServicioServicio implements Serializable {
     	        		detalle=(ServicioDet) sDetDAO.AgregarDatos(detalle, usuarioLogin);
     	        		//Si el detalle no es una cabecera de grupo se agregan los bultos correspondientes.
     	        		if (!detalleObj.get("principalengrupo").getAsBoolean()) {
+							log.debug("Agregando los bultos del detalle del servicio: " + detalle.toString());
     	        	        AgregarBulto(cnn, usuarioLogin, bultos,detalle.getIdServDet(), idServDeJson);
     	        	    } else {
     	        	        log.debug("El detalle es principal en grupo, no se agregan bultos para idServDet: " + detalle.getIdServDet());
@@ -471,7 +534,11 @@ public class ServicioServicio implements Serializable {
     	        		//Pero si los bultos estan en estado Despachandose, ya no se puede tocar la cantidad de bultos, solamente se puede
     	        		//Tocar los precios, por tal motivo deberia actualizar solamente el servdet.
     	        		//Ahora si yo tengo bultos de ese detalle en estado En Camino o Realizado ya no puedo modificar nada.
-    	    	        
+    	    	        log.info("Validando cantidad de bultos por estado para realizar la modificacion del detalle del servicio");
+						log.debug("Bultos Pendientes: " + detalleObj.get("campoP").getAsInt());
+						log.debug("Bultos Despachandose: " + detalleObj.get("campoD").getAsInt());
+						log.debug("Bultos En Camino: " + detalleObj.get("campoC").getAsInt());
+						log.debug("Bultos Realizado: " + detalleObj.get("campoR").getAsInt());
     	    	        if(detalleObj.get("campoD").getAsInt()==0 && detalleObj.get("campoC").getAsInt()==0 && detalleObj.get("campoR").getAsInt()==0 ) {
     	    	        	sDetDAO.ModificarDatos(detalle, usuarioLogin);
     	    	        	if(detalleAnterior.getCantbultos() != detalle.getCantbultos()) {
@@ -497,11 +564,12 @@ public class ServicioServicio implements Serializable {
 		    // cuando finalizo de recorrer todo el array de servdet
 	        }
 		    // elimino los servdet del array auxiliar que no estan marcados, ya que serian los servdet borrados. (hacerlo)
-		    
+		    log.info("Eliminando los servdet del array auxiliar que no estan marcados.");
 	        for (auxIdServDet aux : detAux) {
 	        	ServicioDet aBorrar = new ServicioDet();
 	        	if(!aux.isExisteEnBase()) {
 	        		aBorrar.setIdServDet(aux.getIdServDet());
+					log.debug("IdServDet a borrar: " + aBorrar.getIdServDet());
 	        		if(sDetDAO.BorrarDatos(aBorrar, usuarioLogin)) {
 	        			bD.BorrarBultosPorIdServDet(aux.getIdServDet(), usuarioLogin);
 	        		}
@@ -510,7 +578,7 @@ public class ServicioServicio implements Serializable {
 	        
 		    // doy de alta el array de bultos. 
 	       
-	        
+	        log.info("Modificacion realizada con exito");
 	        cnn.commit();
 	    
 	 } catch(Exception e) { 
@@ -592,9 +660,7 @@ public class ServicioServicio implements Serializable {
 			}
 		}
 		
-		
-		
-		
+
 		for (JsonElement detalleElementBultos : Bultos) {
 			 JsonObject detalleBultos = detalleElementBultos.getAsJsonObject();
 			 	log.debug(idServDet);
@@ -797,12 +863,22 @@ public static void editarServicio(HttpServletRequest req, HttpServletResponse re
 		ser.setIdServicio(idServicio);
 	
 		ser = (BeanServicio) lD.cargarClase(idServicio, usuarioLogin);
-		
-		origen.setIdCliente(ser.getIdclienteremite());
+
+		if(ser.getIdclienteremite() == null || ser.getIdclienteremite().equals("")) {
+			origen.setNombre(ser.getNombreclienteremite());
+			origen.setApellido(ser.getApellidoclienteremite());
+			origen.setEmail(ser.getEmailclienteremite());
+			origen.setTelefono(ser.getTelefonoclienteremite());
+
+		} else {
+			origen.setIdCliente(ser.getIdclienteremite());
+			origen=(Cliente) cD.CargarClase(origen, usuarioLogin);
+		}
+
 		
 		destino.setIdCliente(ser.getIdclientedestino());
 		
-		origen=(Cliente) cD.CargarClase(origen, usuarioLogin);
+
 		
 		
 		destino=(Cliente) cD.CargarClase(destino, usuarioLogin);

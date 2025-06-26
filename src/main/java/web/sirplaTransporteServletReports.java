@@ -3,6 +3,7 @@ package web;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.reflect.Field;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.HashMap;
@@ -10,6 +11,7 @@ import java.util.Map;
 
 import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
+import javax.servlet.ServletOutputStream;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -23,10 +25,8 @@ import database.UsuarioDAO;
 import entities.Empresa;
 import entities.Servicio;
 import entities.Usuario;
-import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JasperExportManager;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.*;
+import net.sf.jasperreports.engine.util.JRLoader;
 import org.apache.log4j.Logger;
 
 /**
@@ -36,6 +36,52 @@ import org.apache.log4j.Logger;
 public class sirplaTransporteServletReports extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private static final Logger log = Logger.getLogger(sirplaTransporteServletReports.class);
+
+
+	/**
+	 * METODO PARA DIAGNOSTICO DE REPORTES
+	 */
+	private void diagnosticarRecursos( Class<?> clase){
+		try{
+
+			Field ReportBasePath = clase.getDeclaredField("REPORT_BASE_PATH");
+			Field PdfContentType = clase.getDeclaredField("PDF_CONTENT_TYPE");
+			Field ImageUrlBase = clase.getDeclaredField("IMAGE_URL_BASE");
+			Field MainReportName = clase.getDeclaredField("MAIN_REPORT_NAME");
+			Field DetailReportName = clase.getDeclaredField("DETAIL_REPORT_NAME");
+
+
+			//Verificar acceso a reportes
+			String reportPath = getServletContext().getRealPath((String)ReportBasePath.get(null));
+			log.info("Ruta de Reporte: " + reportPath);
+
+
+			InputStream mainReport = getServletContext().getResourceAsStream(
+					(String) ReportBasePath.get(null) + (String) MainReportName.get(null));
+			log.info("Reporte principal disponible: " + (mainReport != null));
+			if(mainReport != null) mainReport.close();
+
+			InputStream detailReport = getServletContext().getResourceAsStream(
+					(String) ReportBasePath.get(null) + (String) DetailReportName.get(null) );
+			log.info("Reporte detalle disponible: " + (detailReport != null));
+			if(detailReport != null) detailReport.close();
+
+			//Verificar conexion a DB
+			Connection conn = Conex.getConnection(false);
+			log.info("Conexion DB disponible: " + (conn != null));
+			if (conn != null) conn.close();
+
+			//Informacion del sistema
+			log.info("java.io.tmpdir: " + System.getProperty("java.io.tmpdir"));
+			log.info("user.dir: " + System.getProperty("user.dir"));
+
+
+
+		} catch (Exception e) {
+			log.error("Error en diagnostico: " + e.getMessage(), e);
+		}
+	}
+
 
 
 
@@ -163,6 +209,10 @@ public class sirplaTransporteServletReports extends HttpServlet {
 	private void imprimirGuiaCarga(String idEmpresa, String idServicio, String idUsuario,
 								   HttpServletResponse response) throws SQLException, JRException, IOException {
 
+		// metodo para diagnosticar recursos
+		diagnosticarRecursos(ReportGuiaCargaConstants.class);
+
+
 		String reportPath = validaryObtenerRutaReporte();
 
 		try(InputStream reportStream = obtenerYValidarStreamReporte();
@@ -235,7 +285,9 @@ public class sirplaTransporteServletReports extends HttpServlet {
 	}
 
 	private Map<String, Object> crearParametrosReporte(String idEmpresa, String idServicio,
-													   String idUsuario, Empresa empresa, String reportPath) {
+													   String idUsuario, Empresa empresa, String reportPath)
+			throws IOException, JRException {
+
 		Map<String, Object> parametros = new HashMap<>();
 
 		parametros.put("idEmpresa", idEmpresa);
@@ -246,14 +298,31 @@ public class sirplaTransporteServletReports extends HttpServlet {
 		parametros.put("DomicilioEmpresa", empresa.getDomicilio());
 		parametros.put("CiudadEmpresa", empresa.getLocalidad());
 
-		String subreportPath = reportPath + ReportGuiaCargaConstants.DETAIL_REPORT_NAME;
-		parametros.put(ReportGuiaCargaConstants.DETAIL_REPORT_NAME, reportPath);
-		parametros.put("subreportPath", subreportPath);
+		//SOLUCION ROBUSTA: Cargar el subreporte como InputStream
 
+		InputStream subreportStream = getServletContext().getResourceAsStream(
+				ReportGuiaCargaConstants.REPORT_BASE_PATH + ReportGuiaCargaConstants.DETAIL_REPORT_NAME);
+
+		if(subreportStream==null) {
+			throw new IOException("No se encontro el reporte: " + ReportGuiaCargaConstants.DETAIL_REPORT_NAME);
+		}
+
+		try{
+			JasperReport subreport = (JasperReport) JRLoader.loadObject(subreportStream);
+			parametros.put("SUBREPORT", subreport);
+			log.debug("Subreporte cargado exitosamente");
+		} finally {
+			subreportStream.close();
+		}
+
+//		String subreportPath = reportPath + ReportGuiaCargaConstants.DETAIL_REPORT_NAME;
+//		parametros.put("SUBREPORT_DIR", reportPath);
+//		parametros.put("subreportPath", subreportPath);
+//
+//		log.debug("Parametros del reporte: " + parametros);
+//		log.debug("Ruta del reporte: " + reportPath + ReportGuiaCargaConstants.MAIN_REPORT_NAME);
+//		log.debug("Ruta del subreporte: " + subreportPath);
 		log.debug("Parametros del reporte: " + parametros);
-		log.debug("Ruta del reporte: " + reportPath + ReportGuiaCargaConstants.MAIN_REPORT_NAME);
-		log.debug("Ruta del subreporte: " + subreportPath);
-
 		return parametros;
 
 
@@ -262,19 +331,67 @@ public class sirplaTransporteServletReports extends HttpServlet {
 	private byte[] generarPDF(InputStream reportStream, Map<String, Object> parametros,
 							  Connection conexion) throws JRException {
 		log.debug("Iniciando generación del reporte con subreportes");
-		JasperPrint jasperPrint = JasperFillManager.fillReport(reportStream, parametros, conexion);
-		if (jasperPrint == null) {
-			throw new JRException("Error al generar el reporte: resultado nulo");
-		}
-		return JasperExportManager.exportReportToPdf(jasperPrint);
+
+		Connection conex=conexion;
+
+
+		//Verificar que los recursos esten disponibles
+		log.debug("InputStream del reporte: " + (reportStream != null ? "OK" : "null"));
+		log.debug("Conexion DB: " + (conex != null? "OK": "NULL"));
+
+		try {
+			JasperPrint jasperPrint = JasperFillManager.fillReport(reportStream, parametros, conexion);
+
+			if (jasperPrint == null) {
+				throw new JRException("Error al generar el reporte: resultado nulo");
+			}
+
+			log.debug("JasperPrint generado exitosamente. Paginas: " + jasperPrint.getPages().size());
+
+			//Verificar que el reporte tenga contenido
+			if(jasperPrint.getPages().isEmpty()){
+				log.warn("El reporte no tiene paginas - posiblemente sin datos");
+			}
+
+			byte[] pdfBytes = JasperExportManager.exportReportToPdf(jasperPrint);
+			log.debug("PDF generado exitosamente - Tamaño: " + pdfBytes.length + " bytes");
+
+			return pdfBytes;
+
+		} catch (JRException e) {
+			log.error("Error al generar el PDF: " + e.getMessage(), e);
+			throw e;
+        }
+
 	}
 
 	private void enviarRespuesta(HttpServletResponse response, byte[] pdfBytes, String nombreArchivo) throws IOException {
-		response.setHeader("Content-Disposition", "inline; filename=" + nombreArchivo);
+
+		//Limpiar cualquier contenido previo
+		response.reset();
+
+		//Configurar headers especificos para pdf
 		response.setContentType(ReportGuiaCargaConstants.PDF_CONTENT_TYPE);
 		response.setContentLength(pdfBytes.length);
-		response.getOutputStream().write(pdfBytes);
+
+		//Para mostrar en linea (en el navegador)
+		response.setHeader("Content-Disposition", "inline; filename=\"" + nombreArchivo + "\"");
+
+		//Headers adicionales para evitar problemas de cache
+		response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+		response.setHeader("Pragma", "no-cache");
+		response.setDateHeader("Expires", 0);
+
+		//Escribir el pdf al response
+		try(ServletOutputStream out = response.getOutputStream()) {
+			out.write(pdfBytes);
+			out.flush();
+		}
+
+		log.debug("Pdf - enviado exitosamente. Tamaño: " + pdfBytes.length + " bytes");
 	}
+
+
 
 
 	//=======================IMPRESION DE ETIQUETAS================================
@@ -290,6 +407,10 @@ public class sirplaTransporteServletReports extends HttpServlet {
 
 	private void imprimirEtiquetas(String idEmpresa, String idServicio, String idUsuario,
 								   HttpServletResponse response) throws SQLException, JRException, IOException {
+
+		//Metodo para diagnosticar recursos
+		diagnosticarRecursos(ReportEtiquetasConstants.class);
+
 		String reportEtiquetasPath = validaryObtenerRutaReporteEtiquetas();
 
 		try(InputStream reportEtiquetasStream = obtenerYValidarStreamReporteEtiquetas();

@@ -107,6 +107,177 @@ function generateShortId(length = 8) {
     return Math.random().toString(36).substr(2, length);
 }
 
+/**
+ *
+ *  Nueva busqueda de Origen
+ *
+ */
+const btnBuscar = document.getElementById('btnBuscar');
+const btnNuevo = document.getElementById('btnNuevo');
+const formNuevoCliente = document.getElementById('formNuevoCliente');
+const tablaBusqueda = document.getElementById('tablaBusqueda');
+const clienteForm = document.getElementById('clienteForm');
+let tipobusqueda = document.getElementById('tipoBusqueda');
+
+function BuscarClienteServicio(btn) {
+	switch (btn.id) {
+		case "clientedestino":
+			tipobusqueda.value = 'D';
+			break;
+		case "clienteorigen":
+			tipobusqueda.value = 'O';
+			break;
+
+	}
+
+	if (tipobusqueda.value == 'D') {
+		btnBuscar.style.display = 'none';
+		btnNuevo.style.display = 'none';
+		formNuevoCliente.style.display = 'none';
+
+	} else {
+		btnBuscar.style.display = 'block';
+		btnNuevo.style.display = 'block';
+		formNuevoCliente.style.display = 'block';
+
+	}
+
+
+}
+
+
+
+// Manejador para cambiar entre formulario y búsqueda
+btnBuscar.addEventListener('click', function() {
+	formNuevoCliente.style.display = 'none';
+	tablaBusqueda.style.display = 'block';
+	btnBuscar.classList.add('active');
+	btnNuevo.classList.remove('active');
+});
+
+btnNuevo.addEventListener('click', function() {
+	formNuevoCliente.style.display = 'block';
+	tablaBusqueda.style.display = 'none';
+	btnNuevo.classList.add('active');
+	btnBuscar.classList.remove('active');
+});
+
+// Manejador del formulario
+clienteForm.addEventListener('submit', function(e) {
+	e.preventDefault();
+
+
+
+	const clienteData = {
+		idCliente: "",
+		nombre:  document.getElementById('nombre').value,
+		telefono: document.getElementById('telefono').value,
+		email: "",
+		tipoDoc: "",
+		nroDoc: "",
+		tipoCliente: "",
+		apellido: document.getElementById('apellido').value,
+		calle : "",
+		numero : "",
+		piso : "",
+		dto : "",
+		codPost : "",
+		localidad : "",
+		provincia : "",
+		pais : "",
+		ubicacion : "",
+		usuario : "",
+		barrio : "",
+		codUbicacion : ""
+
+
+
+	};
+
+	// Aquí puedes agregar la lógica para enviar los datos a la pantalla principal
+	cargarClienteEnPantallaPrincipal(clienteData);
+
+	// Cerrar el modal
+	const modal = bootstrap.Modal.getInstance(document.getElementById('modalSelectCliente'));
+	modal.hide();
+});
+
+function cargarClienteEnPantallaPrincipal(clienteData) {
+	seleccionCliente(clienteData);
+}
+
+
+//FUNCION QUE ASIGNA LOS DATOS DE CLIENTE AL CAMBIAR EL ORIGIEN
+//Y EL DESTINO.
+function cargarDataClientes(obj,data){
+	obj.idCliente = data['idCliente'];
+	obj.nombre = data['nombre'];
+	obj.telefono = data['telefono'];
+	obj.email = data['email'];
+	obj.tipoDoc = data['tipoDoc'];
+	obj.nroDoc = data['nroDoc'];
+	obj.tipoCliente = data['tipoCliente'];
+	obj.apellido = data['apellido'];
+	obj.calle = data['calle'];
+	obj.numero = data['numero'];
+	obj.piso = data['piso'];
+	obj.dto = data['dto'];
+	obj.codPost = data['codPost'];
+	obj.localidad = data['localidad'];
+	obj.provincia = data['provincia'];
+	obj.pais = data['pais'];
+	obj.ubicacion = data['ubicacion'];
+	obj.usuario = data['usuario'];
+	obj.barrio = data['barrio'];
+	obj.codUbicacion = data["codUbicacion"]
+
+
+}
+//Funcion que recibe la llamada del datatable. El paramaetro data es todo
+//el registro del datatable
+function seleccionCliente(data) {
+
+	let tipoBusqueda = document.getElementById('tipoBusqueda').value;
+
+
+	switch (tipoBusqueda) {
+		case "D":
+			let destino = document.getElementById('nsDestino');
+			cargarDataClientes(objDestino,data);
+
+			destino.innerText = objDestino.nombre + ' ' + data['domicilio'] + ' - ' + objDestino.localidad + ' - '
+				+ objDestino.provincia + ' ' + "Telefono: " + objDestino.telefono + ' ' + objDestino.tipoDoc + ' ' + objDestino.nroDoc;
+
+			updateSelectDestino(objDestino.codUbicacion);
+			break;
+		case "O":
+			let origen = document.getElementById('nsOrigen');
+			cargarDataClientes(objOrigen, data);
+
+			if(objOrigen.idCliente !== "" ){
+				origen.innerText = objOrigen.nombre + ' ' + data['domicilio'] + ' - ' + objOrigen.localidad + ' - '
+					+ objOrigen.provincia + ' ' + "Telefono: " + objOrigen.telefono + ' ' + objOrigen.tipoDoc + ' ' + objOrigen.nroDoc;
+
+			} else {
+				origen.innerText = objOrigen.nombre + ' ' + objOrigen.apellido + ' - Telofono: ' + objOrigen.telefono ;
+			}
+
+
+			break;
+
+	}
+
+
+}
+
+
+
+/**
+ *
+ * NO PONER NADA POR ENCIMA
+ *
+ */
+
 
 async function fetchUbicaciones() {
             let strCadena = '/sirpla-transporte/sirplaTransporteServletUbicacion?accion=GENERARLISTA&usuario=' + mnuIdUser;
@@ -264,79 +435,10 @@ txtFormulasTraidasFetchCheck.addEventListener('change', (e) => {
 });
 
 
-function BuscarClienteServicio(btn) {
-
-	let tipobusqueda = document.getElementById('tipoBusqueda');
-
-	switch (btn.id) {
-		case "clientedestino":
-			tipobusqueda.value = 'D';
-			break;
-		case "clienteorigen":
-			tipobusqueda.value = 'O';
-			break;
-
-	}
-
-}
-
-//FUNCION QUE ASIGNA LOS DATOS DE CLIENTE AL CAMBIAR EL ORIGIEN
-//Y EL DESTINO.
-function cargarDataClientes(obj,data){
-		obj.idCliente = data['idCliente'];
-		obj.nombre = data['nombre'];
-		obj.telefono = data['telefono'];
-		obj.email = data['email'];
-		obj.tipoDoc = data['tipoDoc'];
-		obj.nroDoc = data['documento'];
-		obj.tipoCliente = data['tipoCliente'];
-		obj.apellido = data['apellido'];
-		obj.calle = data['calle'];
-		obj.numero = data['numero'];
-		obj.piso = data['piso'];
-		obj.dto = data['dto'];
-		obj.codPost = data['codPost'];
-		obj.localidad = data['localidad'];
-		obj.provincia = data['provincia'];
-		obj.pais = data['pais'];
-		obj.ubicacion = data['ubicacion'];
-		obj.usuario = data['usuario'];
-		obj.barrio = data['barrio'];
-		obj.codUbicacion = data["codUbicacion"]
 
 
-}
-//Funcion que recibe la llamada del datatable. El paramaetro data es todo 
-//el registro del datatable
-function seleccionCliente(data) {
-	
-	let tipoBusqueda = document.getElementById('tipoBusqueda').value;
 
 
-	switch (tipoBusqueda) {
-		case "D":
-			let destino = document.getElementById('nsDestino');
-			cargarDataClientes(objDestino,data);		
-
-			destino.innerText = objDestino.nombre + ' ' + data['domicilio'] + ' - ' + objDestino.localidad + ' - '  
-			+ objDestino.provincia + ' ' + "Telefono: " + objDestino.telefono + ' ' + objDestino.tipoDoc + ' ' + objDestino.nroDoc;
-			
-                    updateSelectDestino(objDestino.codUbicacion);
-			break;
-		case "O":
-			let origen = document.getElementById('nsOrigen');
-			cargarDataClientes(objOrigen, data);
-
-			origen.innerText = objOrigen.nombre + ' ' + data['domicilio'] + ' - ' + objOrigen.localidad + ' - '
-			 + objOrigen.provincia + ' ' + "Telefono: " + objOrigen.telefono + ' ' + objOrigen.tipoDoc + ' ' + objOrigen.nroDoc;
-
-
-			break;
-
-	}
-
-
-}
 
 
 //function seleccionarPrecioDeListaDesplegable(comboListaPrecio, nombreIdLista){
@@ -2972,31 +3074,31 @@ esMudanza.addEventListener('click', function(){
 	}
 })
 
-/**
- * Listener que escucha el tilde de igua destino que remietente, que al tildar
- * copia los datos de remitente a destino y al destildar los borra.
- */
-chkOrigenIgualDestino.addEventListener('click', function(){
-	let destino = document.getElementById('nsDestino');
-
-	if(chkOrigenIgualDestino.checked){
-		valorOrigenIgualDestino=true;
-
-		if (objOrigen !== null){
-
-			objDestino = objOrigen;
-
-			destino.innerText = objDestino.nombre + ' ' + objDestino.calle + ' ' + objDestino.numero + ' ' + objDestino.piso +
-				objDestino.dto + ' ' + objDestino.codPost + ' - ' + objDestino.localidad + ' - '
-				+ objDestino.provincia + ' ' + "Telefono: " + objDestino.telefono + ' ' + objDestino.tipoDoc + ' ' + objDestino.nroDoc;
-
-			updateSelectDestino(objDestino.codUbicacion);
-		}
-	}else{
-		valorOrigenIgualDestino=false;
-		destino.innerText = '';
-	}
-})
+// /**
+//  * Listener que escucha el tilde de igua destino que remietente, que al tildar
+//  * copia los datos de remitente a destino y al destildar los borra.
+//  */
+// chkOrigenIgualDestino.addEventListener('click', function(){
+// 	let destino = document.getElementById('nsDestino');
+//
+// 	if(chkOrigenIgualDestino.checked){
+// 		valorOrigenIgualDestino=true;
+//
+// 		if (objOrigen !== null){
+//
+// 			objDestino = objOrigen;
+//
+// 			destino.innerText = objDestino.nombre + ' ' + objDestino.calle + ' ' + objDestino.numero + ' ' + objDestino.piso +
+// 				objDestino.dto + ' ' + objDestino.codPost + ' - ' + objDestino.localidad + ' - '
+// 				+ objDestino.provincia + ' ' + "Telefono: " + objDestino.telefono + ' ' + objDestino.tipoDoc + ' ' + objDestino.nroDoc;
+//
+// 			updateSelectDestino(objDestino.codUbicacion);
+// 		}
+// 	}else{
+// 		valorOrigenIgualDestino=false;
+// 		destino.innerText = '';
+// 	}
+// })
 
 chkValidarVolumen.addEventListener('click', manejarCambioCheckBoxVolumen);
 
@@ -3091,7 +3193,36 @@ async function altaNuevoServicio(){
 			let det = new Object();
 			let codUbicDest = document.getElementById("codUbicacionDest").textContent 
 			let codUbicOr =  document.getElementById("codUbicacionOr").textContent
-			
+
+			let domicilioArmado = "";
+			if(objOrigen.calle != null && objOrigen.calle != "") {
+				domicilioArmado = objOrigen.calle;
+			}
+			if(objOrigen.numero != null && objOrigen.numero != ""){
+				domicilioArmado = domicilioArmado +  " " + objOrigen.numero;
+			}
+			if(objOrigen.piso != null && objOrigen.piso != ""){
+				domicilioArmado = domicilioArmado +  " " + objOrigen.piso;
+			}
+			if(objOrigen.dto != null && objOrigen.dto != ""){
+				domicilioArmado = domicilioArmado +  " " + objOrigen.dto;
+			}
+			if(objOrigen.codPost != null && objOrigen.codPost != ""){
+				domicilioArmado = domicilioArmado +  " - " + objOrigen.codPost;
+			}
+			if(objOrigen.localidad != null && objOrigen.localidad != ""){
+				domicilioArmado = domicilioArmado +  " - " + objOrigen.localidad;
+			}
+			if(objOrigen.barrio != null && objOrigen.barrio != ""){
+				domicilioArmado = domicilioArmado +  " - " + objOrigen.barrio;
+			}
+			if(objOrigen.provincia != null && objOrigen.provincia != ""){
+				domicilioArmado = domicilioArmado +  " - " + objOrigen.provincia;
+			}
+			if(objOrigen.pais != null && objOrigen.pais != ""){
+				domicilioArmado = domicilioArmado +  " - " + objOrigen.pais;
+			}
+
 			//	if(tipoABM=="A"){
 			NuevoServ.idservicio = '',
 				NuevoServ.nroservicio = '',
@@ -3099,7 +3230,7 @@ async function altaNuevoServicio(){
 				NuevoServ.nombreclienteremite = objOrigen.nombre,
 				NuevoServ.apellidoclienteremite = objOrigen.apellido,
 				//Posicion 2 al hacer split por "-" es el barrio
-				NuevoServ.domicilioclienteremite = objOrigen.calle + ' ' + objOrigen.numero + ' ' + objOrigen.piso +  objOrigen.dto + ' - ' + objOrigen.localidad + ' - ' + objOrigen.barrio + ' - ' + objOrigen.provincia + ' - ' + objOrigen.pais,
+				NuevoServ.domicilioclienteremite = domicilioArmado,
 				NuevoServ.emailclienteremite = objOrigen.email,
 				NuevoServ.telefonoclienteremite = objOrigen.telefono,
 				NuevoServ.idubicacionclienteremite = objOrigen.idubicacion,
