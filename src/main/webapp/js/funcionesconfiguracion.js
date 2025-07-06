@@ -7,7 +7,7 @@ let entroFuncion = 0;
 
 //Definicion de campos combos del modal de configuracion de mascaras de numeracion
 
-var contFilaConf = 1;
+
 let cmbModConfDocumUbicacion = document.getElementById('cmbModConfDocumUbicacion');
 let cmbModConfComprobante = document.getElementById('cmbModConfComprobante');
 
@@ -23,17 +23,6 @@ let helperComponente2 = document.getElementById('helperTxtModalConfiguracionComp
 let helperComponente3 = document.getElementById('helperTxtModalConfiguracionComponente3');
 let helperSemilla=document.getElementById('helpertxtModalConfiguracionSemilla');
 
-//Definicion de los Helper del modal de configuracion de los talonarios.
-let helperModConfDocumUbicacion=document.getElementById('helperModConfDocumUbicacion');
-let helperModConfDocumComprobante=document.getElementById('helperModConfDocumComprobante');
-let helpertxtModalDescripcionDocumento = document.getElementById('helpertxtModalDescripcionDocumento');
-let helpertxtModalLetraDocum = document.getElementById('helpertxtModalLetraDocum');
-let helpertxtNumUbic = document.getElementById('helpertxtNumUbic');
-let helpertxtNumInicio = document.getElementById('helpertxtNumInicio');
-let helpertxtNumFin = document.getElementById('helpertxtNumFin');
-let helpertxtNumActual = document.getElementById('helpertxtNumActual');
-let helpertxtCantCopias = document.getElementById('helpertxtCantCopias');
-let helpertxtFechaVtoDoc = document.getElementById('helpertxtFechaVtoDoc');
 
 //Definicion de campos input del modal de configuracion de numeracion
 let txtComponente1 = document.getElementById('txtModalConfiguracionComponente1');
@@ -44,15 +33,7 @@ let txtPruebaMascara = document.getElementById('txtPruebaMascara');
 let txtPruebaNumero = document.getElementById('txtPruebaMascaraValor');
 let modConfValorConfigurable = document.getElementById('modConfValorConfigurable');
 
-//Definicion de campos input del modal de configuracion de talonarios
-let txtModalDescripcionDocumento = document.getElementById('txtModalDescripcionDocumento');
-let txtModalLetraDocum = document.getElementById('txtModalLetraDocum');
-let txtNumUbic = document.getElementById('txtNumUbic');
-let txtNumInicio = document.getElementById('txtNumInicio');
-let txtNumFin = document.getElementById('txtNumFin');
-let txtNumActual = document.getElementById('txtNumActual');
-let txtCantCopias = document.getElementById('txtCantCopias');
-let txtFechaVtoDoc = document.getElementById('txtFechaVtoDoc');
+
 
 
 
@@ -86,6 +67,7 @@ var tabOpciones = document.getElementById('opciones');
 var mnuConfMostrarIva = document.getElementById('muestroIva');
 var mnuConfMostrarSeguro = document.getElementById('muestroSeguro');
 var mnuConfMostrarDescuento = document.getElementById('muestroDescuento');
+
 function ocultarBtnEnviar (){
 	btnSubmit.style.display = "none";
 	btnModificarUbicacion.style.display = "block";
@@ -634,7 +616,175 @@ tabOpciones.addEventListener('click', (e)=>{
 			break;
 		default:
 	}
-	
 })
+	/**
+	 * CODIFICACION RELACIONADA CON LA CONFIGURACION DE TALONARIOS
+	 * No colocar nada debajo de esta linea que no tenga que ver con esto
+	 *
+	 */
+
+
+		//Definicion de los Helper del modal de configuracion de los talonarios.
+	let helperModConfDocumUbicacion=document.getElementById('helperModConfDocumUbicacion');
+	let helperModConfDocumComprobante=document.getElementById('helperModConfDocumComprobante');
+	let helpertxtModalDescripcionDocumento = document.getElementById('helpertxtModalDescripcionDocumento');
+	let helpertxtModalLetraDocum = document.getElementById('helpertxtModalLetraDocum');
+	let helpertxtNumUbic = document.getElementById('helpertxtNumUbic');
+	let helpertxtNumInicio = document.getElementById('helpertxtNumInicio');
+	let helpertxtNumFin = document.getElementById('helpertxtNumFin');
+	let helpertxtNumActual = document.getElementById('helpertxtNumActual');
+	let helpertxtCantCopias = document.getElementById('helpertxtCantCopias');
+	let helpertxtFechaVtoDoc = document.getElementById('helpertxtFechaVtoDoc');
+
+//Definicion de campos input del modal de configuracion de talonarios
+	let txtModalDescripcionDocumento = document.getElementById('txtModalDescripcionDocumento');
+	let txtModalLetraDocum = document.getElementById('txtModalLetraDocum');
+	let txtNumUbic = document.getElementById('txtNumUbic');
+	let txtNumInicio = document.getElementById('txtNumInicio');
+	let txtNumFin = document.getElementById('txtNumFin');
+	let txtNumActual = document.getElementById('txtNumActual');
+	let txtCantCopias = document.getElementById('txtCantCopias');
+	let txtFechaVtoDoc = document.getElementById('txtFechaVtoDoc');
+	let idConfiguracion = document.getElementById('idConfiguracionModalDet');
+	let modConfIdEmpresa = document.getElementById('modConfIdEmpresa');
+	let modConfValorConfigurableTalonario = document.getElementById('modConfValorConfigurable');
+	let comboUbicacionTalonario = document.getElementById('cmbModConfDocumUbicacion');
+	let comboComprobanteTalonario = document.getElementById('cmbModConfDocumComprobante');
+
+
+	function mostrarBotonGuardar() {
+		document.getElementById('submitFichaConfTalonarios').style.display = 'block';
+		document.getElementById('modificarFichaConfTalonarios').style.display = 'none';
+	}
+
+	function mostrarBotonModificar() {
+		document.getElementById('submitFichaConfTalonarios').style.display = 'none';
+		document.getElementById('modificarFichaConfTalonarios').style.display = 'block';
+	}
+
+	function limpiarCamposFormulario() {
+		// Limpiando campos de texto
+		txtModalDescripcionDocumento.value = '';
+		txtModalLetraDocum.value = '';
+		txtNumUbic.value = '';
+		txtNumInicio.value = '0';
+		txtNumFin.value = '0';
+		txtNumActual.value = '0';
+		txtCantCopias.value = '0';
+		txtFechaVtoDoc.valueAsDate = new Date();
+		idConfiguracion.value = '';
+		modConfIdEmpresa.value = '';
+		modConfValorConfigurable.value = '';
+
+		// Reseteando combos a su primera opción
+		comboUbicacionTalonario.selectedIndex = 0;
+		comboComprobanteTalonario.selectedIndex = 0;
+	}
+
+// Función para ocultar todos los campos
+	function ocultarCamposDocumento() {
+		// Oculta los helpers
+		helperModConfDocumUbicacion.style.display = "none";
+		helperModConfDocumComprobante.style.display = "none";
+		helpertxtModalDescripcionDocumento.style.display = "none";
+		helpertxtModalLetraDocum.style.display = "none";
+		helpertxtNumUbic.style.display = "none";
+		helpertxtNumInicio.style.display = "none";
+		helpertxtNumFin.style.display = "none";
+		helpertxtNumActual.style.display = "none";
+		helpertxtCantCopias.style.display = "none";
+		helpertxtFechaVtoDoc.style.display = "none";
+	}
+
+// Función para mostrar todos los campos
+	function mostrarCamposDocumento() {
+		// Muestra los helpers
+		helperModConfDocumUbicacion.style.display = "block";
+		helperModConfDocumComprobante.style.display = "block";
+		helpertxtModalDescripcionDocumento.style.display = "block";
+		helpertxtModalLetraDocum.style.display = "block";
+		helpertxtNumUbic.style.display = "block";
+		helpertxtNumInicio.style.display = "block";
+		helpertxtNumFin.style.display = "block";
+		helpertxtNumActual.style.display = "block";
+		helpertxtCantCopias.style.display = "block";
+		helpertxtFechaVtoDoc.style.display = "block";
+	}
+
+// Función para mostrar campos específicos (opcional)
+	function mostrarCamposEspecificos(campos) {
+		campos.forEach(campo => {
+			campo.style.display = "block";
+		});
+	}
+
+// Función para ocultar campos específicos (opcional)
+	function ocultarCamposEspecificos(campos) {
+		campos.forEach(campo => {
+			campo.style.display = "none";
+		});
+	}
+
+	async function cargarUbicaciones() {
+		const resultado= await fetch('/sirpla-transporte/sirplaTransporteServletUbicacion?accion=GENERARLISTA&usuario=' + mnuIdUser);
+
+		const ubicaciones = await resultado.json();
+
+		if (ubicaciones!=null){
+			ubicaciones.forEach (element => (armarComboUbicacion(element,cmbModConfDocumUbicacion)));
+
+		}
+		else{
+			console.log("Ya renderizada la lista")
+		}
+	}
+
+	// Define todas las funciones en el scope global
+	window.inicializarFormularioNuevoTalonario = function() {
+		console.log('Intentando inicializar formulario');
+		ocultarCamposDocumento();
+		console.log('Ocultando campos');
+		mostrarBotonGuardar();
+		console.log('Mostrar los botones');
+		limpiarCamposFormulario();
+		console.log('Limpiar campos');
+		cargarUbicaciones();
+		console.log('Cargar Ubicaciones');
+	};
+
+
+	// let botonNuevoTalonario = document.getElementById('btnNuevoTalonario');
+	// botonNuevoTalonario.addEventListener('click', () => {
+	// 	inicializarFormularioNuevoTalonario();
+	// })
+
+	document.addEventListener('DOMContentLoaded', function() {
+		let botonNuevoTalonario = document.getElementById('btnNuevoTalonario');
+
+		if (botonNuevoTalonario) {
+			botonNuevoTalonario.addEventListener('click', function() {
+				console.log('Intentando inicializar formulario');
+				try {
+					inicializarFormularioNuevoTalonario();
+				} catch (error) {
+					console.error('Error al inicializar:', error);
+				}
+			});
+		} else {
+			console.error('Botón no encontrado');
+		}
+	});
+
+
+
+
+	/**
+	 * FIN DE LA CODIFICACION RELACIONADA CON LA CONFIGURACION DE TALONARIOS
+	 * No colocar nada por encima de esta linea que no tenga algo que ver con este bloque.
+	 */
+
+
+
+
 	
 

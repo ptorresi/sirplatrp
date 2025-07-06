@@ -10,7 +10,7 @@
 			<div class="modal-body">
 				<form id="frmmodalFichaConfigDocumentos"
 					action="${pageContext.request.contextPath}/sirplaTransporteServletConfiguracion?accion=ALTACONFIGCOMPROBANTES" method="post">
-						<input type="hidden" name="tipoABM" id="tipoABM">
+
                 		<input type="hidden" name="idConfiguracion" id="idConfiguracionModalDet">
                 		<input type="hidden" name="modConfIdEmpresa" id="modConfidEmpresa">
                 		<input type="hidden" name="modConfValorConfigurable" id="modConfValorConfigurable">
@@ -109,7 +109,7 @@
 		                	
 		                </div>
 		                <div class="modal-footer">
-		                	<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+		                	<button type="button" class="btn btn-secondary" id="cerrarFichaConfTalonarios" data-bs-dismiss="modal">Cerrar</button>
 		                	<button type="submit" class="btn btn-primary" id="submitFichaConfTalonarios">Guardar</button>
 		                	<button type="submit" class="btn btn-primary" id="modificarFichaConfTalonarios">Modificar</button>
 		                	

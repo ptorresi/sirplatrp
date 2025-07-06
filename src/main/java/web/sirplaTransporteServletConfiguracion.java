@@ -53,8 +53,8 @@ public class sirplaTransporteServletConfiguracion extends HttpServlet implements
 				ServicioConfiguracion.armarListaConfiguracion(req, resp, usuarioLogin);
 				break;
 			case "ARMARLISTATALONARIOS":
-				// TODO "ARMAR LA LISTA DE TALONARIOS"
-				//ServicioConfiguracion.
+				ServicioConfiguracion.armarListaConfiguracionTalonario(req,resp, usuarioLogin);
+				break;
 			case "ALTACONFIGIVA":
 				ServicioConfiguracion.configurarMuestraIva(req,resp, usuarioLogin );
 				break;
