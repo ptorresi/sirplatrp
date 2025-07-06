@@ -411,6 +411,7 @@ public class ServicioConfiguracion implements Serializable {
 			
 			if(configuraciones!=null) {
 				Tools.JsonGenerator(res, configuraciones);
+				log.debug("Lista de Configuraciones: " + configuraciones.toString());
 				
 			}
 			
@@ -675,12 +676,34 @@ public class ServicioConfiguracion implements Serializable {
 		return retorno;
 	}
 
-	
+
+	public static void armarListaConfiguracionTalonario(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+		List<Configuracion> Talonarios = new ArrayList<Configuracion>();
+		ConfiguracionDAO cD = new ConfiguracionDAO();
+
+		try {
+
+			Talonarios=(List<Configuracion>) cD.ListarFiltrandoDocumentos(usuarioLogin, "TALONARIOS");
+
+			if(Talonarios!=null) {
+				Tools.JsonGenerator(resp, Talonarios);
+				log.debug("Lista de talonarios: " + Talonarios.toString());
+
+			}
 
 
-	
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			log.error("Error al generar el json para la lista de configuraciones " + e.getMessage() + " " + e.getCause());
+			e.printStackTrace();
+		} catch (IOException e) {
+			log.error("Error al generar el json para la lista de configuraciones " + e.getMessage() + " " + e.getCause());
+			e.printStackTrace();
+		}
+
+		log.info("Se genero el Json con la lista de talonarios");
+
+	}
 
 
-	
-	
 }

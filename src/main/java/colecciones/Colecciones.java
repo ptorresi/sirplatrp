@@ -257,9 +257,8 @@ public class Colecciones implements Serializable {
 	    public static final String FECHA_VTO_TALONARIO = "fechavtotalonario";
 	    public static final String ESTA_HABILITADO = "habilitado";
 	    
-	    public static final String TIPO_CONFIGURACION = "tipoconfiguracion"; //Agregar a la base de datos
-	    public static final String LETRA_TALONARIO = "letratalonario"; //Agregar a la base de datos
-	    
+	    public static final String SUCURSAL = "numerosucursaltalonario";
+	    public static final String LETRA_TALONARIO = "letratalonario";
 	}
 	
 	

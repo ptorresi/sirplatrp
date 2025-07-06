@@ -57,7 +57,7 @@
 				<li class="nav-item"><a href="#opciones" class="nav-link"
 				data-bs-toggle="tab">Opciones</a></li>
 				<li class="nav-item"><a href="#documentos" class="nav-link"
-				data-bs-toggle="tab">Documentos</a></li>
+				data-bs-toggle="tab">Talonarios</a></li>
 			
 			</ul>
 		
@@ -94,29 +94,9 @@
 			
 			</div>
 			<div class="tab-pane fade" id="documentos">
-				<button id="btnNuevoDocumento" data-bs-toggle="modal" data-bs-target="#modalConfigDocumentos">Nuevo Documento</button>
-				<table id="lstTalonarios" class="display" style="width:100%">
-					<thead>
-						<tr>
-							<th data-priority="1">#</th>
-							<th hidden=true>idConfiguracion</th>
-							<th data-priority="1">Ubicacion</th>
-							<th data-priority="1">Documento</th>
-							<th data-priority="1">Valor</th>
-							<th data-priority="2">Descripcion</th>
-							<th data-priority="2">Codigo</th>
-							<th hidden=true>idEmpresa</th>
-							<th hidden=true>idUbicacion</th>
-							<th data-priority="1">Opciones</th>
-							
-						</tr>
-					</thead>
-					<tbody>
-						
-					
-					</tbody>
-				
-				</table>
+				<button id="btnNuevoTalonario" data-bs-toggle="modal" data-bs-target="#modalConfigDocumentos">Nuevo Talonario</button>
+				<jsp:include page="/WEB-INF/listas/configTalonarios.jsp"></jsp:include>
+
 			</div>
 		</div>
 		
@@ -131,21 +111,25 @@
 	<jsp:include page="/WEB-INF/modales/modalConfirmacionBorrar.jsp"></jsp:include>
 	
 	<jsp:include page="/WEB-INF/modales/modalConfigDocumentos.jsp"></jsp:include>
+
+	<!-- Vinculo al jQuery -->
+	<script src="https://code.jquery.com/jquery-3.5.1.js"> </script>
+
 	<!-- BootsTrap -->
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
 
-<!-- Vinculo al jQuery -->
-		<script src="https://code.jquery.com/jquery-3.5.1.js"> </script>
+	<!-- Vinculo de jquery DAtatables -->
+	<script src="https://cdn.datatables.net/1.11.4/js/jquery.dataTables.min.js"></script>
 		
-		<!-- Vinculo de jquery DAtatables -->
-		<script src="https://cdn.datatables.net/1.11.4/js/jquery.dataTables.min.js"></script>
-		
-		<!-- Vinculo de responsive Datatables -->
-		<script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
-		
+	<!-- Vinculo de responsive Datatables -->
+	<script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
+
+
 		<!-- Inicializacion DataTable -->
 		
 		<script >
+
+
 		$(document).ready(function() {
 		    var table = $('#lstConfiguraciones').DataTable( {
 		        responsive: true,
@@ -158,7 +142,9 @@
 		        columns: [
 		        	{
 		        		data:null,
-		        		"render": function(){return contFilaConf ++}
+						render: function(data, type, row, meta) {
+							return meta.row + 1; // Usa el índice de la fila en lugar de una variable
+						}
 		        	}, 
 		        	{ data: 'idConfiguracion', visible:false},
 		        	{ data: 'codUbicacion'},
@@ -197,12 +183,94 @@
 		        
 		    });
 		});
-		
-		
-		
+
 		</script>
-		<script src="./js/funcionesconfiguracion.js"></script>
-	
+
+	<script>
+		$(document).ready(function() {
+			var table = $('#listOfTalonarios').DataTable({
+				responsive: true,
+				language: {
+					url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
+				},
+				ajax: {
+					url: '/sirpla-transporte/sirplaTransporteServletConfiguracion?accion=ARMARLISTATALONARIOS',
+					dataSrc: ''
+				},
+				columns: [
+					{
+						data: null,
+						render: function(data, type, row, meta) {
+							return meta.row + 1; // Usa el índice de la fila en lugar de una variable
+						}
+					},
+					{ data: 'idConfiguracion', visible: false },
+					{ data: 'nombreConfiguracion', visible: false },
+					{ data: 'codigoConfiguracion', visible: false },
+					{ data: 'codUbicacion' },
+					{ data: 'valorConfigurable' },
+					{ data: 'descripcion' },
+					{ data: 'idEmpresa', visible: false },
+					{ data: 'idUbicacion', visible: false },
+					{ data: 'inicioTalonario' },
+					{ data: 'finTalonario' },
+					{ data: 'cantCopiasImpre' },
+					{ data: 'fechaVtoTalonario' },
+					{ data: 'habilitado' },
+					{ data: 'numeroSucursalTalonario' },
+					{ data: 'letraTalonario' },
+					{
+						data: null,
+						defaultContent: "<button type='button' class='btn btn-light' data-bs-toggle='modal' " +
+								"data-bs-placement='top' data-bs-target='#modalConfigDocumentos' " +
+								"title='Editar' id='btnEditarTalonario' name='btnEditarTalonario'>" +
+								"<i class='fa-solid fa-pen-to-square'></i></button>" +
+								"<button type='button' class='btn btn-light' data-bs-toggle='modal' " +
+								"data-bs-placement='top' data-bs-target='#modalBorrar' title='Borrar Configuracion' " +
+								"id='btnBorrarTalonario' name='btnBorrarTalonario'>" +
+								"<i class='fa-solid fa-trash'></i></button>"
+					}
+				]
+			});
+		});
+	</script>
+
+
+
+
+
+	<%--	<script>--%>
+<%--		document.addEventListener('DOMContentLoaded', function() {--%>
+<%--			console.log('DOM cargado completamente');--%>
+
+<%--			let boton = document.getElementById('btnNuevoTalonario');--%>
+<%--			console.log('Elemento botón:', boton);--%>
+
+<%--			if(boton) {--%>
+<%--				boton.onclick = function(e) {--%>
+<%--					console.log('Click detectado');--%>
+<%--					e.preventDefault();--%>
+<%--					inicializarFormularioNuevoTalonario();--%>
+<%--				};--%>
+
+<%--				// Prueba adicional con addEventListener--%>
+<%--				boton.addEventListener('click', function(e) {--%>
+<%--					console.log('Click detectado mediante addEventListener');--%>
+<%--					e.preventDefault();--%>
+<%--				});--%>
+<%--			} else {--%>
+<%--				console.error('No se pudo encontrar el botón');--%>
+<%--			}--%>
+<%--		});--%>
+
+<%--		// Verificación adicional cuando la ventana esté completamente cargada--%>
+<%--		window.onload = function() {--%>
+<%--			console.log('Ventana completamente cargada');--%>
+<%--		};--%>
+<%--	</script>--%>
+
+	<!-- Vinculo de funciones javascript personalizadas -->
+	<script src="./js/funcionesconfiguracion.js"></script>
 </body>
 
 </html>

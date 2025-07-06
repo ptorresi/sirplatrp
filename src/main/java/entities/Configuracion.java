@@ -22,6 +22,8 @@ public class Configuracion implements Serializable {
     private Integer cantCopiasImpre;
     private Date fechaVtoTalonario;
     private Integer habilitado;
+	private String letraTalonario;
+	private String numeroSucursalTalonario;
     
     
     
@@ -32,7 +34,8 @@ public class Configuracion implements Serializable {
 
 	public Configuracion(String idConfiguracion, String nombreConfiguracion, String valorConfigurable,
 			String descripcion, Integer codigoConfiguracion, String idEmpresa, String idUbicacion, String codUbicacion,
-			Double inicioTalonario, Double finTalonario, Integer cantCopiasImpre, Date fechaVtoTalonario, Integer habilitado) {
+			Double inicioTalonario, Double finTalonario, Integer cantCopiasImpre, Date fechaVtoTalonario, Integer habilitado,
+						 String letraTalonario, String numeroSucursalTalonario) {
 		this.idConfiguracion = idConfiguracion;
 		this.nombreConfiguracion = nombreConfiguracion;
 		this.valorConfigurable = valorConfigurable;
@@ -46,12 +49,15 @@ public class Configuracion implements Serializable {
 		this.cantCopiasImpre = cantCopiasImpre;
 		this.fechaVtoTalonario = fechaVtoTalonario;
 		this.habilitado = habilitado;
+		this.letraTalonario = letraTalonario;
+		this.numeroSucursalTalonario = numeroSucursalTalonario;
 	}
 
 
 	public Configuracion(String nombreConfiguracion, String valorConfigurable, String descripcion,
 			Integer codigoConfiguracion, String idEmpresa, String idUbicacion, String codUbicacion,
-			Double inicioTalonario, Double finTalonario, Integer cantCopiasImpre, Date fechaVtoTalonario, Integer habilitado) {
+			Double inicioTalonario, Double finTalonario, Integer cantCopiasImpre, Date fechaVtoTalonario, Integer habilitado,
+						 String letraTalonario, String numeroSucursalTalonario) {
 		this.nombreConfiguracion = nombreConfiguracion;
 		this.valorConfigurable = valorConfigurable;
 		this.descripcion = descripcion;
@@ -64,6 +70,9 @@ public class Configuracion implements Serializable {
 		this.cantCopiasImpre = cantCopiasImpre;
 		this.fechaVtoTalonario = fechaVtoTalonario;
 		this.habilitado = habilitado;
+		this.letraTalonario = letraTalonario;
+		this.numeroSucursalTalonario = numeroSucursalTalonario;
+
 	}
 
 
@@ -201,52 +210,69 @@ public class Configuracion implements Serializable {
 		this.habilitado = habilitado;
 	}
 
+	public String getLetraTalonario() {
+		return letraTalonario;
+	}
+
+	public void setLetraTalonario(String letraTalonario) {
+		this.letraTalonario = letraTalonario;
+	}
+
+	public String getNumeroSucursalTalonario() {
+		return numeroSucursalTalonario;
+	}
+
+	public void setNumeroSucursalTalonario(String numeroSucursalTalonario) {
+		this.numeroSucursalTalonario = numeroSucursalTalonario;
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (o == null || getClass() != o.getClass()) return false;
+
+		Configuracion that = (Configuracion) o;
+		return idConfiguracion.equals(that.idConfiguracion) && nombreConfiguracion.equals(that.nombreConfiguracion) && Objects.equals(valorConfigurable, that.valorConfigurable) && Objects.equals(descripcion, that.descripcion) && Objects.equals(codigoConfiguracion, that.codigoConfiguracion) && idEmpresa.equals(that.idEmpresa) && idUbicacion.equals(that.idUbicacion) && Objects.equals(codUbicacion, that.codUbicacion) && Objects.equals(inicioTalonario, that.inicioTalonario) && Objects.equals(finTalonario, that.finTalonario) && Objects.equals(cantCopiasImpre, that.cantCopiasImpre) && Objects.equals(fechaVtoTalonario, that.fechaVtoTalonario) && Objects.equals(habilitado, that.habilitado) && letraTalonario.equals(that.letraTalonario) && numeroSucursalTalonario.equals(that.numeroSucursalTalonario);
+	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(cantCopiasImpre, codUbicacion, codigoConfiguracion, descripcion, fechaVtoTalonario,
-				finTalonario, habilitado, idConfiguracion, idEmpresa, idUbicacion, inicioTalonario, nombreConfiguracion,
-				valorConfigurable);
+		int result = idConfiguracion.hashCode();
+		result = 31 * result + nombreConfiguracion.hashCode();
+		result = 31 * result + Objects.hashCode(valorConfigurable);
+		result = 31 * result + Objects.hashCode(descripcion);
+		result = 31 * result + Objects.hashCode(codigoConfiguracion);
+		result = 31 * result + idEmpresa.hashCode();
+		result = 31 * result + idUbicacion.hashCode();
+		result = 31 * result + Objects.hashCode(codUbicacion);
+		result = 31 * result + Objects.hashCode(inicioTalonario);
+		result = 31 * result + Objects.hashCode(finTalonario);
+		result = 31 * result + Objects.hashCode(cantCopiasImpre);
+		result = 31 * result + Objects.hashCode(fechaVtoTalonario);
+		result = 31 * result + Objects.hashCode(habilitado);
+		result = 31 * result + letraTalonario.hashCode();
+		result = 31 * result + numeroSucursalTalonario.hashCode();
+		return result;
 	}
-
-
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj)
-			return true;
-		if (obj == null)
-			return false;
-		if (getClass() != obj.getClass())
-			return false;
-		Configuracion other = (Configuracion) obj;
-		return Objects.equals(cantCopiasImpre, other.cantCopiasImpre)
-				&& Objects.equals(codUbicacion, other.codUbicacion)
-				&& Objects.equals(codigoConfiguracion, other.codigoConfiguracion)
-				&& Objects.equals(descripcion, other.descripcion)
-				&& Objects.equals(fechaVtoTalonario, other.fechaVtoTalonario)
-				&& Objects.equals(finTalonario, other.finTalonario) && Objects.equals(habilitado, other.habilitado)
-				&& Objects.equals(idConfiguracion, other.idConfiguracion) && Objects.equals(idEmpresa, other.idEmpresa)
-				&& Objects.equals(idUbicacion, other.idUbicacion)
-				&& Objects.equals(inicioTalonario, other.inicioTalonario)
-				&& Objects.equals(nombreConfiguracion, other.nombreConfiguracion)
-				&& Objects.equals(valorConfigurable, other.valorConfigurable);
-	}
-
 
 	@Override
 	public String toString() {
-		return "Configuracion [idConfiguracion=" + idConfiguracion + ", nombreConfiguracion=" + nombreConfiguracion
-				+ ", valorConfigurable=" + valorConfigurable + ", descripcion=" + descripcion + ", codigoConfiguracion="
-				+ codigoConfiguracion + ", idEmpresa=" + idEmpresa + ", idUbicacion=" + idUbicacion + ", codUbicacion="
-				+ codUbicacion + ", inicioTalonario=" + inicioTalonario + ", finTalonario=" + finTalonario
-				+ ", cantCopiasImpre=" + cantCopiasImpre + ", fechaVtoTalonario=" + fechaVtoTalonario + ", habilitado="
-				+ habilitado + "]";
+		return "Configuracion{" +
+				"idConfiguracion='" + idConfiguracion + '\'' +
+				", nombreConfiguracion='" + nombreConfiguracion + '\'' +
+				", valorConfigurable='" + valorConfigurable + '\'' +
+				", descripcion='" + descripcion + '\'' +
+				", codigoConfiguracion=" + codigoConfiguracion +
+				", idEmpresa='" + idEmpresa + '\'' +
+				", idUbicacion='" + idUbicacion + '\'' +
+				", codUbicacion='" + codUbicacion + '\'' +
+				", inicioTalonario=" + inicioTalonario +
+				", finTalonario=" + finTalonario +
+				", cantCopiasImpre=" + cantCopiasImpre +
+				", fechaVtoTalonario=" + fechaVtoTalonario +
+				", habilitado=" + habilitado +
+				", letraTalonario='" + letraTalonario + '\'' +
+				", numeroSucursalTalonario='" + numeroSucursalTalonario + '\'' +
+				'}';
 	}
-
-
-	
-	
-
-   
 }
 
