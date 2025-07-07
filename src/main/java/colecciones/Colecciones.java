@@ -274,6 +274,11 @@ public class Colecciones implements Serializable {
 		public static final String ID_UBICACION="idubicacion";
 		public static final String NRO_COMPROBANTE = "nrocomprobante";
 		public static final String ESTADO = "estadodespacho";
+		public static final String VALOR_DECLARADO = "valordeclarado";
+		public static final String PESO = "peso";
+		public static final String VOLUMEN = "volumen";
+		public static final String PRECIO_ENVIO = "precioenvio";
+		public static final String MONTO_SEGURO = "montoseguro";
 	}
 	
 	public static class OrdenCarga {
