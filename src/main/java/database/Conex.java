@@ -196,11 +196,11 @@ public class Conex {
 
 			customerConnection.set(pasarDatosConexion().getConnection());
 			cnn = customerConnection.get();
-			log.debug("Abro conexion " + cnn);
+			log.trace("Abro conexion " + cnn);
 			if (esTransaccional) {
 				if (cnn.getAutoCommit()) {
 					cnn.setAutoCommit(false);
-					log.debug("Abro Transaccion");
+					log.trace("Abro Transaccion");
 				}
 			}
 		} catch (Exception  e)	{
@@ -282,13 +282,13 @@ public class Conex {
 	    			cnn.setAutoCommit(true);
 			}
 
-			log.debug("cierro Conexion " + cnn);
+			log.trace("cierro Conexion " + cnn);
 	            cnn.close();
 	            
 	        } catch (SQLException ex) {
 	        	log.error("Error al cerrar la conexion a la base de datos " + ex.getCause());
 	        } finally {
-	        	log.debug("libero Conexion");
+	        	log.trace("libero Conexion");
 	        	customerConnection.remove();
 	        }
         }
