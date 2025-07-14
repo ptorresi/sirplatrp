@@ -56,13 +56,18 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 	private static final String BY_ESPRINCIPAL = Colecciones.servicioDet.ES_PRINCIPAL + " = 1 ";
 	private static final String BY_IDORIGEN = Colecciones.servicioDet.ID_ORIGEN + " = ? ";
 	private static final String BY_NROCOMPROBANTE = Colecciones.servicioDet.NRO_COMPROBANTE + " = ? ";
+
+	private static final String ORDER_BY_IDSERVICIO = "ORDER BY " + Colecciones.servicioDet.NOMBRE_TABLA + "."
+			+ Colecciones.servicioDet.IDSERVICIO + " ASC ";
+	private static final String ORDER_BY_LINEA_DETALLE = "ORDER BY " + Colecciones.servicioDet.NOMBRE_TABLA + "."
+			+ Colecciones.servicioDet.LINEADETALLE + " ASC ";
+
 	
 	private static final String SQL_SE_ENTREGO = "UPDATE " + Colecciones.servicioDet.NOMBRE_TABLA 
 			+ " SET " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.SEDESPACHO + " = ? "
 			+ " WHERE " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID + " = ?";
-	
-	
-	
+
+
 	private static final String SQL_INSERT = 
 			"INSERT INTO " + Colecciones.servicioDet.NOMBRE_TABLA + " ( "
 					+ Colecciones.servicioDet.ID + " , "					 
@@ -199,6 +204,89 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		    " bultos_realizados." + Colecciones.bultos.ID_SERVDET;
 
 		
+
+	/**
+	 * Agrega un nuevo registro a la base de datos sin generar una ID para el objeto.
+	 * Pobles el registro de la base de datos con los detalles proporcionados del dado
+	 * Contexto de objeto y usuario.
+	 *
+	 * @param o El objeto que contiene los datos que se insertarán en la base de datos.
+	 * Debe ser una instancia de servicio e incluir todos los campos requeridos.
+	 * @param usuario El usuario realiza la operación, utilizada para el contexto.
+	 * @return El objeto actualizado con los datos que se insertaron en la base de datos.
+	 * @throws sqlexception si se produce un error al realizar la operación de la base de datos.+
+	 */
+	public Object AgregarDatosSinId (Object o, Usuario usuario) throws SQLException {
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		Integer registrosAfectados = 0;
+
+		cnn=this.connTrans!=null?connTrans:Conex.getConnection(false);
+
+		ps=cnn.prepareStatement(SQL_INSERT);
+
+		ServicioDet servicioDet = (ServicioDet) o;
+
+		ps.setString(1, servicioDet.getIdServDet());
+		ps.setString(2, servicioDet.getIdServicio());
+		ps.setString(3,servicioDet.getLineaDetalle());
+		ps.setDouble(4,servicioDet.getCantidad());
+		ps.setString(5, servicioDet.getReferencia());
+		ps.setString(6, servicioDet.getDescripcionenvio());
+		ps.setDouble(7, servicioDet.getValorDeclarado());
+		ps.setDouble(8, servicioDet.getPeso());
+		ps.setDouble(9, servicioDet.getLargo());
+		ps.setDouble(10, servicioDet.getAncho());
+		ps.setDouble(11, servicioDet.getAlto());
+		ps.setDouble(12, servicioDet.getVolumen());
+		ps.setString(13, servicioDet.getIdListaPrecio());
+		ps.setDouble(14, servicioDet.getPrecioEnvio());
+		ps.setDouble(15, servicioDet.getPorcentajeSeguro());
+		ps.setDouble(16, servicioDet.getMontoSeguro());
+		ps.setDouble(17, servicioDet.getPorcentajeDto());
+		ps.setDouble(18, servicioDet.getMontoDescuento());
+		ps.setDouble(19, servicioDet.getMontoTotal());
+		ps.setBoolean(20, servicioDet.getSeDespacho());
+		ps.setBoolean(21, servicioDet.getSeCobro());
+		ps.setString(22,servicioDet.getEmpresa().getIdEmpresa());
+		ps.setString(23, servicioDet.getIdListaPeso());
+		ps.setString(24, servicioDet.getIdListaVol());
+		ps.setString(25, servicioDet.getIdListaValor());
+		ps.setDouble(26,servicioDet.getPrecioPeso());
+		ps.setInt(27, servicioDet.getCantbultos());
+		ps.setDouble(28, servicioDet.getPrecioVol());
+		ps.setDouble(29, servicioDet.getPrecioValor());
+		ps.setDouble(30, servicioDet.getMontoiva());
+		ps.setDouble(31, servicioDet.getPorcentajeiva());
+		ps.setDouble(32, servicioDet.getPreciomanual());
+		ps.setInt(33, servicioDet.getEsFragil());
+		ps.setDouble(34, servicioDet.getMontoCadete());
+		ps.setString(35, servicioDet.getTipocadete());
+		ps.setDouble(36, servicioDet.getPrecioFormula());
+		ps.setString(37, servicioDet.getIdListaFormula());
+		ps.setString(38, servicioDet.getIdClienteRemite());
+		ps.setString(39, servicioDet.getNombreClienteRemite());
+		ps.setString(40, servicioDet.getIdGrupo());
+		ps.setInt(41, servicioDet.getPrincipalengrupo() ?1:0);
+		ps.setDouble(42, servicioDet.getMontoembalaje());
+		ps.setString(43, servicioDet.getNroComprobante());
+		ps.setInt(44,servicioDet.getMontoPorBulto());
+
+		registrosAfectados = ps.executeUpdate();
+
+
+
+		Conex.close(ps);
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+
+		log.debug("Retorno todo el objeto a darse de alta con los datos agregados " + servicioDet.toString());
+		return servicioDet;
+	}
+
+
+
 
 	@Override
 	public Object AgregarDatos(Object o, Usuario usuario) throws SQLException {
@@ -644,7 +732,50 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		return detalles;
 	}
 	
-	
+	/**
+	 * Recupera una lista de objetos de servicio de servicio asociados con una ID de servicio específica.
+	 * Este método obtiene los detalles de los servicios vinculados a la ID de servicio proporcionado
+	 * y carga los datos relacionados para un usuario determinado.
+	 *
+	 * @param idservicio la identificación del servicio para el cual se deben recuperar los detalles
+	 * @param usuario El usuario solicita los detalles del servicio, utilizados para el contexto y los permisos
+	 * @return una lista de objetos de servicio de servicio que contienen detalles del servicio o nulo si se produce un error
+	 */
+	public List<ServicioDet>ListarPorIdServicio(String idServicio, Usuario usuario){
+		List<ServicioDet> listaServicioDet = new ArrayList<>();
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		ServicioDet servicioDet = null;
+
+		try{
+			cnn=this.connTrans!= null? connTrans: Conex.getConnection(false);
+			ps=cnn.prepareStatement(SQL_BASE + " WHERE " + BY_IDSERVICIO + ORDER_BY_LINEA_DETALLE );
+			ps.setString(1, idServicio);
+			rs=ps.executeQuery();
+			log.info("Se ejecuta la carga del detalle del servicio por id servicio");
+
+			while(rs.next()) {
+				servicioDet=new ServicioDet();
+	            CargarDatos(servicioDet, rs, usuario, cnn);
+	            listaServicioDet.add(servicioDet);
+			}
+		} catch (SQLException e) {
+			log.error("Error al generar la lista de servicios Detalle por id servicio - " + e.getMessage() + e.getCause());
+			listaServicioDet = null;
+
+
+		}finally{
+			Conex.close(rs);
+			Conex.close(ps);
+			if (connTrans == null) {
+				Conex.close(cnn);
+			}
+		}
+
+		return listaServicioDet;
+
+	}
 	public List<ServicioDet> ListarPorServicio(BeanServicio servicio, Usuario usuario) {
 	    List<ServicioDet> listaServicioDet = new ArrayList<>();
 	    Connection cnn = null;
@@ -833,7 +964,90 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		
 		return listaServicioDet;
 	}
-	
+
+
+	/**
+	 * Cuenta la cantidad de registros de ServicioDetalle asociados a un idServicio específico.
+	 *
+	 * @param idServicio El identificador del servicio para el cual se desean contar los detalles.
+	 * @return La cantidad de registros de ServicioDetalle asociados al idServicio.
+	 * @throws SQLException Si ocurre un error en la consulta SQL.
+	 */
+	public static int contar(String idServicio) throws SQLException {
+		int cantidad = 0;
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+
+		try {
+			cnn = Conex.getConnection(false);
+
+			String sql = "SELECT COUNT("+ Colecciones.servicioDet.IDSERVICIO + ") as cantidad FROM " + Colecciones.servicioDet.NOMBRE_TABLA +
+					" WHERE " + BY_IDSERVICIO;
+
+			ps = cnn.prepareStatement(sql);
+			ps.setString(1, idServicio);
+
+			rs = ps.executeQuery();
+
+			if (rs.next()) {
+				cantidad = rs.getInt("cantidad");
+			}
+
+			return cantidad;
+		} catch (SQLException e) {
+			log.error("Error al contar los detalles de servicio para idServicio: " + idServicio, e);
+			return -1;
+
+		} finally {
+			Conex.close(rs);
+			Conex.close(ps);
+			Conex.close(cnn);
+
+		}
+	}
+
+	/**
+	 * Obtiene el último número de lineaDetalle para un idServicio específico.
+	 * Esto es útil para agregar un nuevo detalle a un servicio existente.
+	 *
+	 * @param idServicio El identificador del servicio para el cual se desea obtener el último lineaDetalle.
+	 * @return El valor del último lineaDetalle o "0" si no hay registros para ese idServicio.
+	 * @throws SQLException Si ocurre un error en la consulta SQL.
+	 */
+	public static String obtenerUltimoLineaDetallePorIdServicio(String idServicio) throws SQLException {
+		String ultimoLineaDetalle = "0";
+		Connection cnn = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+
+		try {
+			cnn=  Conex.getConnection(false);
+
+			String sql = "SELECT MAX(" + Colecciones.servicioDet.LINEADETALLE + ") as ultimaLinea " +
+					"FROM " + Colecciones.servicioDet.NOMBRE_TABLA +
+					" WHERE " + BY_IDSERVICIO;
+
+			ps = cnn.prepareStatement(sql);
+			ps.setString(1, idServicio);
+
+			rs = ps.executeQuery();
+
+			if (rs.next() && rs.getString("ultimaLinea") != null) {
+				ultimoLineaDetalle = rs.getString("ultimaLinea");
+			}
+
+			return ultimoLineaDetalle;
+		} catch (SQLException e) {
+			log.error("Error al obtener el último lineaDetalle para idServicio: " + idServicio, e);
+			throw e;
+		} finally {
+			Conex.close(rs);
+			Conex.close(ps);
+			Conex.close(cnn);
+		}
+	}
+
 
 	private void CargarDatos(ServicioDet sd, ResultSet rs, Usuario usuario, Connection cnn) throws SQLException {
 		Empresa emp = new Empresa();

@@ -427,48 +427,55 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 		PreparedStatement ps = null;
 		Integer registrosAfectados = 0;
 		Bulto bulto = new Bulto();
-		
+
 		bulto = (Bulto) o;
 		Boolean retorno = false;
-		
-		
-		cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
-		
-		ps=cnn.prepareStatement(SQL_INSERT);
-		
-		
-		ps.setString(1, bulto.getIdbultos());
-		ps.setString(2, bulto.getIdempresa());
-		ps.setString(3, bulto.getIdordencarga());
-		ps.setString(4, bulto.getIdordencargadet());
-		ps.setString(5, bulto.getIdservdet());
-		ps.setString(6, bulto.getIdservicio());
-		ps.setString(7, bulto.getIdubicacion());
-		ps.setString(8, bulto.getNrocomprobante());
-		ps.setString(9, bulto.getEstadodespacho());
-		ps.setDouble(10,bulto.getValordeclarado());
-		ps.setDouble(11,bulto.getPeso());
-		ps.setDouble(12,bulto.getVolumen());
-		ps.setDouble(13,bulto.getPrecioenvio());
-		ps.setDouble(14,bulto.getMontoseguro());
 
-		
-		registrosAfectados = ps.executeUpdate();
-		
-		if(registrosAfectados>0) {
-			retorno = true;
+		try {
+			cnn = this.connTrans != null ? connTrans : Conex.getConnection(false);
+
+			ps = cnn.prepareStatement(SQL_INSERT);
+
+
+			ps.setString(1, bulto.getIdbultos());
+			ps.setString(2, bulto.getIdempresa());
+			ps.setString(3, bulto.getIdordencarga());
+			ps.setString(4, bulto.getIdordencargadet());
+			ps.setString(5, bulto.getIdservdet());
+			ps.setString(6, bulto.getIdservicio());
+			ps.setString(7, bulto.getIdubicacion());
+			ps.setString(8, bulto.getNrocomprobante());
+			ps.setString(9, bulto.getEstadodespacho());
+			ps.setDouble(10, bulto.getValordeclarado());
+			ps.setDouble(11, bulto.getPeso());
+			ps.setDouble(12, bulto.getVolumen());
+			ps.setDouble(13, bulto.getPrecioenvio());
+			ps.setDouble(14, bulto.getMontoseguro());
+
+
+			registrosAfectados = ps.executeUpdate();
+
+			if (registrosAfectados > 0) {
+				retorno = true;
+			}
+
+			return retorno;
+
+		} catch (SQLException e) {
+			log.error("Error al agregar bultos: " + e.getMessage());
+
+			throw new SQLException(e);
+
+		}finally{
+			Conex.close(ps);
+			if (connTrans == null) {
+				Conex.close(cnn);
+			}
 		}
-		
-		Conex.close(ps);
-		if(connTrans==null) {
-			Conex.close(cnn);
-		}
-		
-		return retorno;
-		
+
 	}
 
-	/**
+        /**
 	 * FUNCION QUE SE UTILIZA PARA ENTREGAR BULTOS
 	 * @param IdBulto Es el bulto que se va a entregar
 	 * @param idDespacho Es el id de la cabecera del despacho relacionado al bulto

@@ -10,27 +10,27 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.TextStyle;
-import java.util.Date;
-import java.util.List;
-import java.util.Locale;
-import java.util.UUID;
+import java.util.*;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
+import com.google.gson.*;
 import com.mysql.cj.log.Log;
 
+import org.apache.log4j.Logger;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import servicios.ServicioConfiguracion;
+
 import java.io.FileOutputStream;
 import java.io.IOException;
 
 
 public class Tools {
+
+	private static final Logger log = Logger.getLogger(Tools.class);
+	
 	/**
 	 * Funcion que retorna un nuevo Id Universal
 	 * 
@@ -199,8 +199,42 @@ public class Tools {
 		String fuenteJson = gson.toJson(fuente);
 		return fuenteJson.toString();
 	}
-	
-	
-	
+
+	/**
+	 * Cuenta la cantidad de registros que tienen un mismo valor
+	 * 
+	 * @param nombreCampo: Es el nombre de campo por el que queremos contar los items existentes
+	 * @param jsonString: Es el string con el contenido del json a analizar
+	 *
+	 * @return Un map donde la clave son los distintos valores que hay en el nombreCampo y el valor es la cantidad
+	 * de ocurrencias de ese contenido
+	 */
+	public static Map<String, Integer> contarRegistrosPorValor(String nombreCampo, String jsonString){
+		//Mapa para almacenar los contadores
+		Map<String, Integer> contadores = new HashMap<>();
+		
+		try{
+			//Crear el parser y obtener el JsonArray
+			JsonArray jsonArray = new JsonParser().parse(jsonString).getAsJsonArray();
+			
+			//iterar sobre cada elemento del array
+			for( JsonElement elemento : jsonArray ){
+				if(elemento.isJsonObject()){
+					JsonObject objeto = elemento.getAsJsonObject();
+					
+					if(objeto.has(nombreCampo)&& !objeto.get(nombreCampo).isJsonNull()){
+						String valorCampo = objeto.get(nombreCampo).getAsString();
+						
+						//Actualizar el contador para el campo
+						contadores.put(valorCampo, contadores.getOrDefault(valorCampo, 0) + 1);	
+					}
+				}
+			}
+		} catch (Exception e){
+			log.error("Error al contar registros por valor " + e.getMessage() + " - " + e.getCause());
+		}
+		
+		return contadores;
+	}
 	
 }
