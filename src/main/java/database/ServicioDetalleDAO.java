@@ -12,8 +12,6 @@ import java.util.Objects;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.apache.commons.lang.builder.ToStringBuilder;
-import org.apache.commons.lang.builder.ToStringStyle;
 import org.apache.log4j.Logger;
 
 import colecciones.Colecciones;
@@ -304,78 +302,69 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 		
 		ps=cnn.prepareStatement(SQL_INSERT);
 		auxId = Tools.newId();
+		
+		ps.setString(1, auxId);
+		ps.setString(2, servicioDet.getIdServicio());
+		ps.setString(3,servicioDet.getLineaDetalle());
+		ps.setDouble(4,servicioDet.getCantidad());
+		ps.setString(5, servicioDet.getReferencia());
+		ps.setString(6, servicioDet.getDescripcionenvio());
+		ps.setDouble(7, servicioDet.getValorDeclarado());
+		ps.setDouble(8, servicioDet.getPeso());
+		ps.setDouble(9, servicioDet.getLargo());
+		ps.setDouble(10, servicioDet.getAncho());
+		ps.setDouble(11, servicioDet.getAlto());
+		ps.setDouble(12, servicioDet.getVolumen());
+		ps.setString(13, servicioDet.getIdListaPrecio());
+		ps.setDouble(14, servicioDet.getPrecioEnvio());		
+		ps.setDouble(15, servicioDet.getPorcentajeSeguro());
+		ps.setDouble(16, servicioDet.getMontoSeguro());
+		ps.setDouble(17, servicioDet.getPorcentajeDto());
+		ps.setDouble(18, servicioDet.getMontoDescuento());
+		ps.setDouble(19, servicioDet.getMontoTotal());
+		ps.setBoolean(20, servicioDet.getSeDespacho());
+		ps.setBoolean(21, servicioDet.getSeCobro());
+		ps.setString(22,servicioDet.getEmpresa().getIdEmpresa());
+		ps.setString(23, servicioDet.getIdListaPeso());
+		ps.setString(24, servicioDet.getIdListaVol());
+		ps.setString(25, servicioDet.getIdListaValor());
+		ps.setDouble(26,servicioDet.getPrecioPeso());
+		ps.setInt(27, servicioDet.getCantbultos());
+		ps.setDouble(28, servicioDet.getPrecioVol());
+		ps.setDouble(29, servicioDet.getPrecioValor());
+		ps.setDouble(30, servicioDet.getMontoiva());
+		ps.setDouble(31, servicioDet.getPorcentajeiva());
+		ps.setDouble(32, servicioDet.getPreciomanual());
+		ps.setInt(33, servicioDet.getEsFragil());
+		ps.setDouble(34, servicioDet.getMontoCadete());
+		ps.setString(35, servicioDet.getTipocadete());
+		ps.setDouble(36, servicioDet.getPrecioFormula());
+		ps.setString(37, servicioDet.getIdListaFormula());
+		ps.setString(38, servicioDet.getIdClienteRemite());
+		ps.setString(39, servicioDet.getNombreClienteRemite());
+		ps.setString(40, servicioDet.getIdGrupo());
+		ps.setInt(41, servicioDet.getPrincipalengrupo() ?1:0);
+		ps.setDouble(42, servicioDet.getMontoembalaje());
+		ps.setString(43, servicioDet.getNroComprobante());
+		ps.setInt(44,servicioDet.getMontoPorBulto());
+		
+		registrosAfectados = ps.executeUpdate();
+		
+		if(registrosAfectados>0) {
+			//servicioDet.setIdServicio(auxId);
+			
+			servicioDet.setIdServDet(auxId);
+			retorno = servicioDet;
 
-		log.debug( "====== SERVICIODET ======== " );
-		log.debug(ToStringBuilder.reflectionToString(servicioDet, ToStringStyle.MULTI_LINE_STYLE));
-
-		try {
-			ps.setString(1, auxId);
-			ps.setString(2, servicioDet.getIdServicio());
-			ps.setString(3, servicioDet.getLineaDetalle());
-			ps.setDouble(4, servicioDet.getCantidad());
-			ps.setString(5, servicioDet.getReferencia());
-			ps.setString(6, servicioDet.getDescripcionenvio());
-			ps.setDouble(7, servicioDet.getValorDeclarado());
-			ps.setDouble(8, servicioDet.getPeso());
-			ps.setDouble(9, servicioDet.getLargo());
-			ps.setDouble(10, servicioDet.getAncho());
-			ps.setDouble(11, servicioDet.getAlto());
-			ps.setDouble(12, servicioDet.getVolumen());
-			ps.setString(13, servicioDet.getIdListaPrecio());
-			ps.setDouble(14, servicioDet.getPrecioEnvio());
-			ps.setDouble(15, servicioDet.getPorcentajeSeguro());
-			ps.setDouble(16, servicioDet.getMontoSeguro());
-			ps.setDouble(17, servicioDet.getPorcentajeDto());
-			ps.setDouble(18, servicioDet.getMontoDescuento());
-			ps.setDouble(19, servicioDet.getMontoTotal());
-			ps.setBoolean(20, servicioDet.getSeDespacho());
-			ps.setBoolean(21, servicioDet.getSeCobro());
-			ps.setString(22, servicioDet.getEmpresa().getIdEmpresa());
-			ps.setString(23, servicioDet.getIdListaPeso());
-			ps.setString(24, servicioDet.getIdListaVol());
-			ps.setString(25, servicioDet.getIdListaValor());
-			ps.setDouble(26, servicioDet.getPrecioPeso());
-			ps.setInt(27, servicioDet.getCantbultos());
-			ps.setDouble(28, servicioDet.getPrecioVol());
-			ps.setDouble(29, servicioDet.getPrecioValor());
-			ps.setDouble(30, servicioDet.getMontoiva());
-			ps.setDouble(31, servicioDet.getPorcentajeiva());
-			ps.setDouble(32, servicioDet.getPreciomanual());
-			ps.setInt(33, servicioDet.getEsFragil());
-			ps.setDouble(34, servicioDet.getMontoCadete());
-			ps.setString(35, servicioDet.getTipocadete());
-			ps.setDouble(36, servicioDet.getPrecioFormula());
-			ps.setString(37, servicioDet.getIdListaFormula());
-			ps.setString(38, servicioDet.getIdClienteRemite());
-			ps.setString(39, servicioDet.getNombreClienteRemite());
-			ps.setString(40, servicioDet.getIdGrupo());
-			ps.setInt(41, servicioDet.getPrincipalengrupo() ? 1 : 0);
-			ps.setDouble(42, servicioDet.getMontoembalaje());
-			ps.setString(43, servicioDet.getNroComprobante());
-			ps.setInt(44, servicioDet.getMontoPorBulto());
-
-			registrosAfectados = ps.executeUpdate();
-
-			if (registrosAfectados > 0) {
-				//servicioDet.setIdServicio(auxId);
-
-				servicioDet.setIdServDet(auxId);
-				retorno = servicioDet;
-
-			}
-			log.info("Retorno todo el objeto a darse de alta con los datos agregados " + retorno.toString());
-			return retorno;
-
-		} catch (Exception e) {
-			log.error("***ERROR*** Error al intentar grabar un detalle de servicio. " + Tools.stackTraceToString(e));
-			throw new SQLException(e);
-		} finally {
-			Conex.close(ps);
-			if (connTrans == null) {
-				Conex.close(cnn);
-			}
 		}
-
+		
+		Conex.close(ps);
+		if(connTrans==null) {
+			Conex.close(cnn);
+		}
+		
+		log.info("Retorno todo el objeto a darse de alta con los datos agregados " + retorno.toString());
+		return retorno;
 	}
 
 	public boolean SeDespacho(String idServDet) throws SQLException {
@@ -1058,31 +1047,6 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 			Conex.close(cnn);
 		}
 	}
-
-
-	/**
-	 * Busca un ServicioDet dentro de un ArrayList según su idGrupo
-	 *
-	 * @param listaServiciosDet ArrayList que contiene los objetos ServicioDet
-	 * @param idGrupo El identificador de grupo a buscar
-	 * @return El objeto ServicioDet encontrado o null si no existe
-	 */
-	public static ServicioDet buscarServicioDetPorIdGrupo(ArrayList<ServicioDet> listaServiciosDet, String idGrupo) {
-		if (listaServiciosDet == null || idGrupo == null || idGrupo.isEmpty()) {
-			return null;
-		}
-
-		// Iteramos sobre la lista actual (que podría haber crecido desde la última búsqueda)
-		for (ServicioDet servicioDet : listaServiciosDet) {
-			if (idGrupo.equals(servicioDet.getIdGrupo())) {
-				return servicioDet;
-			}
-		}
-
-		// No se encontró ningún ServicioDet con el idGrupo especificado
-		return null;
-	}
-
 
 
 	private void CargarDatos(ServicioDet sd, ResultSet rs, Usuario usuario, Connection cnn) throws SQLException {
