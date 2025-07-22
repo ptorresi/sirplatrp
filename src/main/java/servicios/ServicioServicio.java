@@ -13,8 +13,8 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+import com.beust.jcommander.internal.Nullable;
 import database.*;
-import net.sf.jasperreports.components.iconlabel.IconLabelElement;
 import org.apache.log4j.Logger;
 
 
@@ -43,9 +43,7 @@ public class ServicioServicio implements Serializable {
 
 	public static void mostrarListaServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 		
-		ServicioDAO sD = new ServicioDAO();
-		
-		
+
 		HttpSession session = req.getSession();
 		session.setAttribute("usuario", usuarioLogin);
 		
@@ -71,16 +69,16 @@ public class ServicioServicio implements Serializable {
 	 */
 	@SuppressWarnings("null")
 	public static void altaNuevoServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
-	    BeanServicio bServicio = new BeanServicio();
-	    JsonObject jServicio = new JsonObject();
+//	    BeanServicio bServicio = new BeanServicio();
+	    JsonObject jServicio;
 	    Servicio servicio = new Servicio();
-	    Configuracion config = new Configuracion();
+	   // Configuracion config = new Configuracion();
 	    Cliente origen = new Cliente();
 	    Cliente destino = new Cliente();
 	    ClienteDAO cliD = new ClienteDAO();
-	    Bulto bulto = null;
-	    BultoDAO bD = null;
-	    ServicioDetalleDAO sDetDAO = null;
+	    Bulto bulto ;
+	    BultoDAO bD ;
+	    ServicioDetalleDAO sDetDAO;
 	    Connection cnn = null;
 	    
 	    try {
@@ -98,7 +96,7 @@ public class ServicioServicio implements Serializable {
 
 	      		if(cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).getAsString().equals("n/a") ||
 					cabeceraServicio.get(Colecciones.servicio.IDCLIENTEREMITE).isJsonNull() || cabeceraServicio.get(
-							Colecciones.servicio.IDCLIENTEREMITE).getAsString().equals("")
+							Colecciones.servicio.IDCLIENTEREMITE).getAsString().isEmpty()
 				 ){
 
 					  log.info("Cargando datos del origen cuando el origen es manual");
@@ -156,7 +154,7 @@ public class ServicioServicio implements Serializable {
 	        
 		        
 		        String codUbi = servicio.getCodigoRecorrido();
-		        String auxCod[] = codUbi.split("-");
+		        String[] auxCod = codUbi.split("-");
 		        
 		        
 		        //Pedir numero de servicio
@@ -249,17 +247,40 @@ public class ServicioServicio implements Serializable {
 	        	        // o sea no son cabecera de grupo.
 	        	        if(!detalle.getPrincipalengrupo()) {
 
-							double valorDeclaradoUnitario = 0;
-							valorDeclaradoUnitario = detalle.getValorDeclarado()/detalle.getCantbultos();
-							double pesoUnitario = 0;
-							pesoUnitario = detalle.getPeso()/detalle.getCantbultos();
-							double volumenUnitario = 0;
-							volumenUnitario = detalle.getVolumen()/detalle.getCantbultos();
-							double valorUnitario = 0;
-							valorUnitario=detalle.getMontoTotal()/detalle.getCantbultos();
-							double valorSeguroUnitario;
-							valorSeguroUnitario=detalle.getMontoSeguro()/detalle.getCantbultos();
+							double valorDeclaradoUnitario ;
+							if(detalle.getMontoPorBulto()==1){
+								valorDeclaradoUnitario = detalle.getValorDeclarado();
+							}else{
+								valorDeclaradoUnitario = detalle.getValorDeclarado()/detalle.getCantbultos();
+							}
 
+							double pesoUnitario ;
+							if(detalle.getMontoPorBulto()==1){
+								pesoUnitario = detalle.getPeso();
+							}else{
+								pesoUnitario = detalle.getPeso()/detalle.getCantbultos();
+							}
+
+							double volumenUnitario ;
+							if(detalle.getMontoPorBulto()==1){
+								volumenUnitario = detalle.getVolumen();
+							}else{
+								volumenUnitario = detalle.getVolumen()/detalle.getCantbultos();
+							}
+
+							double valorUnitario ;
+							if(detalle.getMontoPorBulto()==1){
+								valorUnitario=detalle.getMontoTotal();
+							}else{
+								valorUnitario=detalle.getMontoTotal()/detalle.getCantbultos();
+							}
+
+							double valorSeguroUnitario;
+							if(detalle.getMontoPorBulto()==1){
+								valorSeguroUnitario=detalle.getMontoSeguro();
+							}else {
+								valorSeguroUnitario = detalle.getMontoSeguro() / detalle.getCantbultos();
+							}
 
 
 	        	        
@@ -365,19 +386,37 @@ public class ServicioServicio implements Serializable {
 		//Abro la conexion transaccional
 		log.info("-Abriendo la conexion transaccional a la base de datos para la modificacion del servicio-");
 		cnn = Conex.getConnection(true);
+		try {
+			log.debug("Cabecera del Servicio: " + cabeceraServicio.toString());
+			modifcarCabeceraDeServicio(cnn, cabeceraServicio, origen, destino, servicioDB, servicioJS, usuarioLogin);
 
-		log.debug("Cabecera del Servicio: " + cabeceraServicio.toString());
-		modifcarCabeceraDeServicio(cnn, cabeceraServicio, origen,destino, servicioDB, servicioJS, usuarioLogin);
+			log.debug("Detalle del Servicio: " + gson.toJson(detalleServicio));
+			detalles = modificarDetalleDeServicio(cnn, detalleServicio, cabeceraServicio.get(Colecciones.servicio.ID).getAsString(), usuarioLogin);
 
-		log.debug("Detalle del Servicio: " + gson.toJson(detalleServicio));
-		detalles=modificarDetalleDeServicio(cnn, detalleServicio, cabeceraServicio.get(Colecciones.servicio.ID).getAsString(), usuarioLogin );
+			log.debug("Bultos involucrados: " + gson.toJson(bultos));
+			modificarBultos(cnn, cabeceraServicio.get(Colecciones.bultos.ID_SERVICIO).getAsString(), detalles, bultos, usuarioLogin);
 
-		log.debug("Bultos involucrados: " + gson.toJson(bultos));
-		modificarBultos(cnn, cabeceraServicio.get(Colecciones.bultos.ID_SERVICIO).getAsString(), bultos, usuarioLogin);
+			log.info("============SE TERMINA LA MODIFICACION DEL SERVICIO=============");
+			cnn.commit();
 
+		} catch (SQLException e) {
+			log.error("Error al modificar el servicio: " + e.getMessage() + " " + e.getCause());
+			cnn.rollback();
+			throw e;
+		} catch (IOException e) {
+			log.error("Error al tratar de obtener el detalle del servicio: " + e.getMessage() + " " + e.getCause());
+			cnn.rollback();
+			throw e;
+		} catch (Exception e) {
+			log.error("Error desconocido al modificar el servicio: " + e.getMessage() + " " + e.getCause());
+			cnn.rollback();
+			throw e;
+		}finally {
+			Conex.close(cnn);
+		}
 	}
 
-	private static void modificarBultos(Connection cnn,String idServicio, JsonArray bultos, Usuario usuarioLogin) throws SQLException {
+	private static void modificarBultos(Connection cnn, String idServicio, List<ServicioDet> detalles, JsonArray bultos, Usuario usuarioLogin) throws SQLException {
 		log.info("-Comienzo a procesar los bultos-");
 		BultoDAO bD = new BultoDAO(cnn);
 		List<Bulto>bultosJS = null;
@@ -396,76 +435,298 @@ public class ServicioServicio implements Serializable {
 		bultosActuales =new ArrayList<Bulto>();
 
 		log.info("-Comienzo el apareo entre los dos vectores-");
-		actualizoBultosEnListas(bultosJS, bultosDB, bultosActuales, idServicio);
+		actualizoBultosEnListas(bultosJS, bultosDB, bultosActuales, idServicio, detalles);
 
+		log.info("-Se procede a eliminar todos los bultos-");
+		limpiarBultosPorIdServ(cnn, idServicio, usuarioLogin);
 
+		log.info("-Se regeneran los bultos-");
+		regenerarBultos(cnn, bultosActuales, usuarioLogin);
 
 
 	}
 
-	private static void actualizoBultosEnListas(List<Bulto> bultosJS, List<Bulto> bultosDB, List<Bulto> bultosActuales, String idServicio) {
-		log.info("-Comienzo de la comparacion de los bultos del servicio-");
-		log.info("-Recorro la lista de bultos del JSON para comparar con los de la base de datos-");
+	private static void regenerarBultos(Connection cnn, List<Bulto> bultosActuales, Usuario usuarioLogin) throws SQLException {
+		BultoDAO bD = new BultoDAO(cnn);
+		try {
+			for (Bulto bultoAux : bultosActuales) {
+				bD.AgregarDatos(bultoAux, usuarioLogin);
+			}
+		} catch (SQLException e) {
+			log.error("Error al regenerar los bultos: " + e.getMessage() + " " + e.getCause());
+			throw e;
+		}
+	}
 
-		Iterator<Bulto> iteradorJS = bultosJS.iterator();
-		while (iteradorJS.hasNext()) {
-			Bulto bultoJS = iteradorJS.next();
-			boolean encontrado = false;
+	/**
+     *
+     */
+    private static void limpiarBultosPorIdServ(Connection cnn, String idServicio, Usuario usuarioLogin) throws SQLException {
+		BultoDAO bD = new BultoDAO(cnn);
+		try {
+			bD.BorrarBultosPorIdServicio(idServicio, usuarioLogin);
+		} catch (SQLException e) {
+			log.error("Error al borrar los bultos del servicio: " + e.getMessage() + " " + e.getCause());
+			throw e;
+		}
+	}
 
-			Iterator<Bulto> iteradorDB = bultosDB.iterator();
-			while(iteradorDB.hasNext()){
-				Bulto bultoDB = iteradorDB.next();
-				log.info("-Recorro la lista de bultos de la base de datos-");
-				if(bultoJS.getIdbultos().equals(bultoDB.getIdbultos())){
-					log.debug("Se encontro un bulto con id: " + bultoJS.getIdbultos());
+	/**
+	 * Actualiza los bultos en las listas correspondientes comparando los datos del JSON con los de la base de datos
+	 *
+	 * @param bultosJS Lista de bultos provenientes del JSON, puede ser nula
+	 * @param bultosDB Lista de bultos de la base de datos, puede ser nula
+	 * @param bultosActuales Lista donde se almacenarán los bultos actualizados
+	 * @param idServicio ID del servicio que se está procesando
+	 * @param detalles Lista de detalles del servicio
+	 */
+	private static void actualizoBultosEnListas(List<Bulto> bultosJS, List<Bulto> bultosDB, List<Bulto> bultosActuales,
+												String idServicio, List<ServicioDet> detalles) {
+		log.info("-Comienzo de la comparación de los bultos del servicio-");
 
-					encontrado = true;
+		// Validación de parámetros para evitar NullPointerException
+		if (bultosJS == null) {
+			bultosJS = new ArrayList<>();
+			log.info("-No hay bultos en el JSON-");
+		}
 
-					log.info("-Se compara el detalle del servicio con el detalle de la base de datos-");
-//					log.debug("El detalle del servicio: " + gson.toJson(detalleJS.toString()));
-//					log.debug("El detalle de la base de datos: " + gson.toJson(detalleDB.toString()));
-//					if(!detalleJS.equals(detalleDB)){
-//						log.info("-Se encontraron diferencias en los datos del detalle del servicio-");
-//						log.info("-Se guardan los detalles del Json, porque son los actuales-");
-//						detallesActuales.add(detalleJS);
-//						log.debug("Detalles actuales: " + gson.toJson(detallesActuales));
-//						log.info("-Se guardan los detalles de la base de datos, porque son los actuales-");
-//						log.info("-Se borran los registros de las dos listas-");
-//						iteradorDB.remove();
-//						iteradorJS.remove();
-//
-//						break;
-//
-//					} else {
-//						log.info("-No hay diferencias en los datos del detalle del servicio-");
-//						log.info("-Se guarda el registro de la base de datos, porque no hay diferencias-");
-//
-//						detallesActuales.add(detalleDB);
-//
-//						log.info("-Se borran los registros de las dos listas-");
-//						iteradorDB.remove();
-//						iteradorJS.remove();
-//						break;
-//					}
+		if (bultosDB == null) {
+			bultosDB = new ArrayList<>();
+			log.info("-No hay bultos en la base de datos-");
+		}
+
+		if (detalles == null || detalles.isEmpty()) {
+			log.info("-No hay detalles de servicio para procesar-");
+			return;
+		}
+
+		// Creamos copias para poder modificarlas durante la iteración
+		List<Bulto> bultosJSCopy = new ArrayList<>(bultosJS);
+		List<Bulto> bultosDBCopy = new ArrayList<>(bultosDB);
+
+		// Iteramos sobre los detalles del servicio
+		for (ServicioDet detalleServicio : detalles) {
+			log.info("-Procesando detalle de servicio con ID: " + detalleServicio.getIdServDet() + "-");
+			boolean detalleEncontrado = false;
+
+			// Iteramos sobre los bultos del JSON
+			Iterator<Bulto> iteradorJS = bultosJSCopy.iterator();
+			while (iteradorJS.hasNext()) {
+				Bulto bultoJS = iteradorJS.next();
+
+				if(detalleServicio.getPrincipalengrupo()){
+					log.info("-Se guardan los valores del detalle principal del servicio en el grupo-");
+
 				}
-//			}
-//			if (!encontrado) {
-//				log.info("-No se encontro el detalle del servicio en la base de datos-");
-//				log.info("-Se guarda el detalle del servicio en la base de datos-");
-//				log.info("-Se le asigna un nuevo idServDet y se pasa al array de detalles actuales-");
-//				log.debug("El detalle del servicio: " + gson.toJson(detalleJS.toString()));
-//
-//				detalleJS.setIdServDet(Tools.newId());
-//				detalleJS.setIdServicio(idServicio);
-//				Integer lineaDetalle = Integer.parseInt(
-//						ServicioDetalleDAO.obtenerUltimoLineaDetallePorIdServicio(idServicio)  );
-//				lineaDetalle++;
-//				detalleJS.setLineaDetalle(String.valueOf( lineaDetalle ));
-//
-//				detallesActuales.add(detalleJS);
-//				iteradorJS.remove();
+
+				// Verificamos si el bulto pertenece al detalle actual
+				if (detalleServicio.getIdServDet().equals(bultoJS.getIdservdet())) {
+					log.info("-Encontrado bulto en JSON para detalle ID: " + bultoJS.getIdservdet() + "-");
+					detalleEncontrado = true;
+					boolean bultoEncontrado = false;
+
+					// Buscamos si este bulto ya existe en la base de datos
+					Iterator<Bulto> iteradorDB = bultosDBCopy.iterator();
+					while (iteradorDB.hasNext()) {
+						Bulto bultoDB = iteradorDB.next();
+
+						if (bultoJS.getIdbultos() != null && bultoJS.getIdbultos().equals(bultoDB.getIdbultos())) {
+							log.info("-Coinciden los ID de Bultos: " + bultoJS.getIdbultos() + "-");
+
+							// Actualizar bulto existente
+							Bulto bultoActual = new Bulto();
+							asignarValoresBultos(bultoActual, bultoJS);
+							// Le paso null porque necesito que la actualizacion de valores se haga siempre.
+							cargarCamposValoresDeBultos(bultoJS, null, bultoActual, detalleServicio);
+							bultosActuales.add(bultoActual);
+
+							bultoEncontrado = true;
+							iteradorDB.remove();
+							iteradorJS.remove();
+							break;
+						}
+					}
+
+					// Si el bulto no existe en la BD pero sí en el JSON, es un bulto nuevo
+					if (!bultoEncontrado) {
+						log.info("-Bulto nuevo encontrado en JSON-");
+						Bulto bultoActual = new Bulto();
+						asignarValoresBultos(bultoActual, bultoJS);
+						cargarCamposValoresDeBultos(bultoJS, null, bultoActual, detalleServicio);
+						bultoActual.setIdservdet(detalleServicio.getIdServDet());
+						bultosActuales.add(bultoActual);
+
+						log.debug("-Bulto nuevo agregado: " + bultoActual.toString() + "-");
+						iteradorJS.remove();
+					}
+				}
+			}
+
+			// Si no se encontró ningún bulto para este detalle pero es un detalle válido
+			if (!detalleEncontrado) {
+				log.info("-No se encontraron bultos en el JSON para el detalle ID: " + detalleServicio.getIdServDet() + "-");
+				// Aquí no deberíamos intentar crear un bulto ya que no tenemos información
+				// del JSON y bultoJS podría ser null en este punto
 			}
 		}
+
+		// Procesamos los bultos restantes del JSON que no se asociaron a ningún detalle
+		for (Bulto bultoRestante : bultosJSCopy) {
+			log.info("-Procesando bulto restante del JSON con ID: " +
+					(bultoRestante.getIdbultos() != null ? bultoRestante.getIdbultos() : "nuevo") + "-");
+
+			// Extraer el número de línea del ID del bulto
+			if (bultoRestante.getIdbultos() != null) {
+				try {
+					// Parsear el ID del bulto que tiene formato "MES-NUMSERVICIO-NUMDETALLE-ORDEN"
+					String[] partesId = bultoRestante.getIdbultos().split("-");
+					if (partesId.length >= 3) {
+						// El número de detalle está en la posición 2 (índice basado en 0)
+						String numeroLinea = partesId[partesId.length - 2];
+						//int numLineaInt = Integer.parseInt(numeroLinea)
+
+						// Buscar el detalle con el mismo número de línea
+						boolean detalleEncontrado = false;
+						for (ServicioDet detalle : detalles) {
+							// Comparamos con el campo LineaDetalle del ServicioDet
+							if (detalle.getLineaDetalle().equals(numeroLinea)) {
+								log.info("-Encontrado detalle correspondiente con línea: " + numeroLinea + "-");
+
+								Bulto bultoActual = new Bulto();
+								asignarValoresBultos(bultoActual, bultoRestante);
+								cargarCamposValoresDeBultos(bultoRestante, null, bultoActual, detalle);
+								bultoActual.setIdservdet(detalle.getIdServDet());
+								bultosActuales.add(bultoActual);
+
+								log.debug("-Bulto restante agregado: " + bultoActual.toString() + "-");
+								detalleEncontrado = true;
+								break;
+							}
+						}
+
+						if (!detalleEncontrado) {
+							log.warn("-No se encontró detalle con número de línea: " + numeroLinea + "-");
+						}
+					} else {
+						log.warn("-No se pudo parsear correctamente el ID del bulto: " + bultoRestante.getIdbultos() + "-");
+					}
+				} catch (NumberFormatException e) {
+					log.error("-Error al parsear el número de línea del ID de bulto: " + bultoRestante.getIdbultos() + "-", e);
+				} catch (Exception e) {
+					log.error("-Error al procesar el bulto con ID: " + bultoRestante.getIdbultos() + "-", e);
+				}
+			} else {
+				log.warn("-No se puede procesar un bulto sin ID-");
+			}
+		}
+
+		log.info("-Finalizada actualización de bultos. Total de bultos actualizados: " + bultosActuales.size() + "-");
+	}
+
+
+private static void cargarCamposValoresDeBultos(Bulto bultoJS, @Nullable Bulto bultoDB, Bulto bultoActual, ServicioDet detalleServicio) {
+	log.info("-Se verifica si el valor declarado son distintos");
+	if (bultoDB==null || (!Objects.equals(bultoJS.getValordeclarado(), bultoDB.getValordeclarado())) ) {
+		log.info("-Si el valor declarado es distinto, se actualiza el valor del bulto-");
+		Double valorDecla = 0D;
+		if(detalleServicio.getMontoPorBulto()==1){
+			log.info("-Se verifica que en el detalle los valores son por bulto y no generales a todos.-");
+			valorDecla = detalleServicio.getValorDeclarado();
+			log.debug("-Valor declarado: " + valorDecla + "-");
+		}else {
+			log.info("-Se verifica que en el detalle los montos son generales a todos los bultos.-");
+			valorDecla = detalleServicio.getValorDeclarado() / detalleServicio.getCantbultos();
+			log.debug("-Valor declarado" + valorDecla + " = " + " Valor declarado en Total / Cantidad de Bultos"
+					+ detalleServicio.getValorDeclarado() + "/" + detalleServicio.getCantbultos());
+		}
+		bultoActual.setValordeclarado(valorDecla);
+	}
+
+	log.info("-Se verifica si el Peso es distinto-");
+	if (bultoDB==null || (!Objects.equals(bultoJS.getPeso(), bultoDB.getPeso()))) {
+		log.info("-Si el peso es distinto, se actualiza el peso del bulto-");
+		Double pesoBulto = 0D;
+		if(detalleServicio.getMontoPorBulto()==1) {
+			log.info("-Se verifica que en el detalle los valores son por bulto y no generales a todos.-");
+			pesoBulto = detalleServicio.getPeso();
+			log.debug("-Peso bulto: " + pesoBulto + "-");
+		}else{
+			log.info("-Se verifica que en detalle los valores son generales a todos los bultos.-");
+			pesoBulto = detalleServicio.getPeso() / detalleServicio.getCantbultos();
+			log.debug("-Peso bulto: " + pesoBulto + " =  Peso Total / Cantidad de Bultos"
+					+ detalleServicio.getPeso() + "/" + detalleServicio.getCantbultos());
+		}
+		bultoActual.setPeso(pesoBulto);
+	}
+
+	log.info("-Se verifica si el volumen es distinto-");
+	if (bultoDB==null || (!Objects.equals(bultoJS.getVolumen(), bultoDB.getVolumen()))) {
+		log.info("-Si el volumen es distinto, se actualiza el volumen del bulto-");
+		Double volumenBulto = 0D;
+		if(detalleServicio.getMontoPorBulto()==1) {
+			log.info("-Se verifica que en el detalle los valores son por bulto y no generales a todos.-");
+			volumenBulto = detalleServicio.getVolumen();
+			log.debug("-Volumen bulto: " + volumenBulto + "-");
+		}else{
+			log.info("-Se verifica que en detalle los valores son generales a todos los bultos.-");
+			volumenBulto = detalleServicio.getVolumen() / detalleServicio.getCantbultos();
+			log.debug("-Volumen bulto: " + volumenBulto + " =  Volumen Total / Cantidad de Bultos"
+					+ detalleServicio.getVolumen() + "/" + detalleServicio.getCantbultos());
+		}
+		bultoActual.setVolumen(volumenBulto);
+	}
+
+	log.info("-Se verifica si el Precio del viaje es distinto-");
+	if (bultoDB==null || (!Objects.equals(bultoJS.getPrecioenvio(), bultoDB.getPrecioenvio()))) {
+		log.info("-Si el precio de envio es distinto, se actualiza el precio del bulto-");
+		Double precioEnvioBulto = 0D;
+		if(detalleServicio.getMontoPorBulto()==1) {
+			log.info("-Se verifica que en el detalle los valores son por bulto y no generales a todos.-");
+			precioEnvioBulto=detalleServicio.getPrecioEnvio();
+			log.debug("-Precio envio bulto: " + precioEnvioBulto + "-");
+		}else{
+			log.info("-Se verifica que en detalle los valores son generales a todos los bultos.-");
+			precioEnvioBulto = detalleServicio.getPrecioEnvio() / detalleServicio.getCantbultos();
+			log.debug("-Precio envio bulto: " + precioEnvioBulto + " =  Precio Envio Total / Cantidad de Bultos"
+					+ detalleServicio.getPrecioEnvio() + "/" + detalleServicio.getCantbultos());
+		}
+		bultoActual.setPrecioenvio(precioEnvioBulto);
+	}
+
+	log.info("-Se verifica si el Valor del Seguro es distinto-");
+	if (bultoDB==null || (!Objects.equals(bultoJS.getMontoseguro(), bultoDB.getMontoseguro()))) {
+		log.info("-Si el monto del seguro es distinto, se actualiza el precio del bulto-");
+		Double montoSeguroBulto = 0D;
+		if(detalleServicio.getMontoPorBulto()==1) {
+			log.info("-Se verifica que en el detalle los valores son por bulto y no generales a todos.-");
+			montoSeguroBulto = detalleServicio.getMontoSeguro();
+			log.debug("-Monto seguro bulto: " + montoSeguroBulto + "-");
+		}else{
+			log.info("-Se verifica que en detalle los valores son generales a todos los bultos.-");
+			montoSeguroBulto = detalleServicio.getMontoSeguro() / detalleServicio.getCantbultos();
+			log.debug("-Monto seguro bulto: " + montoSeguroBulto + " =  Monto Seguro Total / Cantidad de Bultos"
+					+ detalleServicio.getMontoSeguro() + "/" + detalleServicio.getCantbultos());
+		}
+		bultoActual.setMontoseguro(montoSeguroBulto);
+	}
+
+}
+
+private static void asignarValoresBultos(Bulto bultoActual, Bulto bultoJS) {
+		bultoActual.setIdbultos(bultoJS.getIdbultos());
+		bultoActual.setIdservicio(bultoJS.getIdservicio());
+		bultoActual.setIdservdet(bultoJS.getIdservdet());
+		bultoActual.setIdordencarga(bultoJS.getIdordencarga());
+		bultoActual.setIdordencargadet(bultoJS.getIdordencargadet());
+		bultoActual.setIdempresa(bultoJS.getIdempresa());
+		bultoActual.setIdubicacion(bultoJS.getIdubicacion());
+		bultoActual.setNrocomprobante(bultoJS.getNrocomprobante());
+		bultoActual.setEstadodespacho(bultoJS.getEstadodespacho());
+		bultoActual.setValordeclarado(bultoJS.getValordeclarado());
+		bultoActual.setPeso(bultoJS.getPeso());
+		bultoActual.setVolumen(bultoJS.getVolumen());
+		bultoActual.setPrecioenvio(bultoJS.getPrecioenvio());
+		bultoActual.setMontoseguro(bultoJS.getMontoseguro());
 
 	}
 
