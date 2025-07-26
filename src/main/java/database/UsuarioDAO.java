@@ -272,6 +272,12 @@ public class UsuarioDAO  {
         try{
         //Si existe una conexion transaccional uso esa conexion sino llama a una conexion comun
             cnn=this.connTrans!=null ? connTrans:Conex.getConnection(false);
+
+            if(cnn==null) {
+                log.error("No se pudo obtener la conexion para el usuario: " + userName + " y la base de datos: " + dataBase);
+                return new Usuario();
+            }
+
             ps=cnn.prepareCall(SQL_BY_UsuarioAccess_Pws_DB);
             ps.setString(1, userName);
             ps.setString(2, dataBase);
@@ -283,9 +289,12 @@ public class UsuarioDAO  {
             
         }catch(SQLException e) {
         	log.error("Error al intentar cargar la clase de usuario" + e.getErrorCode() + " " + e.getMessage() + e.getCause());
+
+            return new Usuario();
         }finally{
-            Conex.close(rs);
-            Conex.close(ps);
+            if (rs != null) try { rs.close(); } catch (SQLException e) { log.error(e); }
+            if (ps != null) try { ps.close(); } catch (SQLException e) { log.error(e); }
+
             if(connTrans == null){
                 Conex.close(cnn);
             }

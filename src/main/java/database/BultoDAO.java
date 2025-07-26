@@ -129,11 +129,11 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_EMPRESA + ", "
 			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_UBICACION + ", "
 			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA + ", "
-			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.VALOR_DECLARADO + "as VALOR_DECLARADO_EN_BULTO" + ", "
-			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.PESO + "as PESO_EN_BULTO" + ", "
-			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.MONTO_SEGURO + "as MONTO_SEGURO_EN_BULTO" + ", "
-			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.PRECIO_ENVIO + "as PRECIO_ENVIO_EN_BULTO" + ", "
-			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.MONTO_SEGURO + "as MONTO_SEGURO_EN_BULTO" + ", "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.VALOR_DECLARADO + " as VALOR_DECLARADO_EN_BULTO" + ", "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.PESO + " as PESO_EN_BULTO" + ", "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.MONTO_SEGURO + " as MONTO_SEGURO_EN_BULTO" + ", "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.PRECIO_ENVIO + " as PRECIO_ENVIO_EN_BULTO" + ", "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.MONTO_SEGURO + " as MONTO_SEGURO_EN_BULTO" + ", "
 			+ Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.CANTIDAD + ", "
 			+ Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.VALOR_DECLARADO + ", "
 			+ Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.MONTO_SERVICIO + ", "
@@ -171,11 +171,11 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_EMPRESA + ", "
 			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_UBICACION + ", "
 			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA + ", "
-			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.VALOR_DECLARADO + "as VALOR_DECLARADO_EN_BULTO" + ", "
-			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.PESO + "as PESO_EN_BULTO" + ", "
-			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.MONTO_SEGURO + "as MONTO_SEGURO_EN_BULTO" + ", "
-			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.PRECIO_ENVIO + "as PRECIO_ENVIO_EN_BULTO" + ", "
-			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.MONTO_SEGURO + "as MONTO_SEGURO_EN_BULTO" + ", "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.VALOR_DECLARADO + " as VALOR_DECLARADO_EN_BULTO" + ", "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.PESO + " as PESO_EN_BULTO" + ", "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.MONTO_SEGURO + " as MONTO_SEGURO_EN_BULTO" + ", "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.PRECIO_ENVIO + " as PRECIO_ENVIO_EN_BULTO" + ", "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.MONTO_SEGURO + " as MONTO_SEGURO_EN_BULTO" + ", "
 			+ Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.CANTIDAD + ", "
 			+ Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.VALOR_DECLARADO + ", "
 			+ Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.MONTO_SERVICIO + " as montototal, "
@@ -292,11 +292,11 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 		    + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_EMPRESA + ", "
 		    + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_UBICACION + ", "
 		    + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_ORDEN_CARGA + ", "
-			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.VALOR_DECLARADO + "as VALOR_DECLARADO_EN_BULTO" + ", "
-			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.PESO + "as PESO_EN_BULTO" + ", "
-			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.MONTO_SEGURO + "as MONTO_SEGURO_EN_BULTO" + ", "
-			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.PRECIO_ENVIO + "as PRECIO_ENVIO_EN_BULTO" + ", "
-			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.MONTO_SEGURO + "as MONTO_SEGURO_EN_BULTO" + ", "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.VALOR_DECLARADO + " as VALOR_DECLARADO_EN_BULTO" + ", "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.PESO + " as PESO_EN_BULTO" + ", "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.MONTO_SEGURO + " as MONTO_SEGURO_EN_BULTO" + ", "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.PRECIO_ENVIO + " as PRECIO_ENVIO_EN_BULTO" + ", "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.MONTO_SEGURO + " as MONTO_SEGURO_EN_BULTO" + ", "
 		    + Colecciones.OrdenCarga.NOMBRE_TABLA + "." + Colecciones.OrdenCarga.CODIGO_ORDENCARGA + ", "
    		    + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.SE_ENTREGO + ", "
 		    + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.CANTIDAD + ", "
@@ -393,7 +393,12 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.VALORDECLARADO + " , " 
 			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicio.MONTO_TOTAL + " , "
 			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.MONTOSEGURO  + " , "
-			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID 
+			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID + " , "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.VALOR_DECLARADO + " as VALOR_DECLARADO_EN_BULTO , "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.PESO + " as PESO_EN_BULTO , "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.MONTO_SEGURO + " as MONTO_SEGURO_EN_BULTO , "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.PRECIO_ENVIO + " as PRECIO_ENVIO_EN_BULTO , "
+			+ Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.VOLUMEN + " as VOLUMEN_EN_BULTO  "
 			+ " FROM " + Colecciones.bultos.NOMBRE_TABLA + " INNER JOIN " + Colecciones.servicioDet.NOMBRE_TABLA 
 			+ " ON " + Colecciones.bultos.NOMBRE_TABLA + "." + Colecciones.bultos.ID_SERVDET + " = " + Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.ID
 			+ " INNER JOIN " + Colecciones.servicio.NOMBRE_TABLA
@@ -975,6 +980,11 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 				bulto.setMontoSeguro(rs.getDouble(Colecciones.servicioDet.MONTOSEGURO));
 				bulto.setIdServicioDet(rs.getString(Colecciones.servicioDet.ID));
 				bulto.setIdCliente(rs.getString(Colecciones.servicio.IDCLIENTEDESTINO));
+				bulto.setValorDeclaradoEnBulto(rs.getDouble("VALOR_DECLARADO_EN_BULTO"));
+				bulto.setPesoEnBulto(rs.getDouble("PESO_EN_BULTO"));
+				bulto.setVolumenEnBulto(rs.getDouble("VOLUMEN_EN_BULTO"));
+				bulto.setPrecioEnvioEnBulto(rs.getDouble("PRECIO_ENVIO_EN_BULTO"));
+				bulto.setMontoSeguroEnBulto(rs.getDouble("MONTO_SEGURO_EN_BULTO"));
 				bultos.add(bulto);
 			}
 			
@@ -1463,7 +1473,12 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 		bulto.setMontoSeguro(rs.getDouble(Colecciones.servicioDet.MONTOSEGURO));
 		bulto.setIdServicioDet(rs.getString(Colecciones.servicioDet.ID));
 		bulto.setIdCliente(rs.getString(Colecciones.servicio.IDCLIENTEDESTINO));
-		
+		//aqui se toman los valores del query en la base de datos.
+		bulto.setValorDeclaradoEnBulto(rs.getDouble("VALOR_DECLARADO_EN_BULTO"));
+		bulto.setPesoEnBulto(rs.getDouble("PESO_EN_BULTO"));
+		bulto.setVolumenEnBulto(rs.getDouble("VOLUMEN_EN_BULTO"));
+		bulto.setMontoSeguroEnBulto(rs.getDouble("MONTO_SEGURO_EN_BULTO"));
+		bulto.setPrecioEnvioEnBulto(rs.getDouble("PRECIO_ENVIO_EN_BULTO"));
 	}
 
 	

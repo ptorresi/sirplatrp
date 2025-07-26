@@ -29,6 +29,11 @@ public class BeanBultosDespacho implements Serializable {
 	private String idServicioDet;
 	private String destino;
 	private String idCliente;
+	private Double valorDeclaradoEnBulto;
+	private Double pesoEnBulto;
+	private Double volumenEnBulto;
+	private Double montoSeguroEnBulto;
+	private Double precioEnvioEnBulto;
 	
 	
 	
@@ -265,32 +270,73 @@ public class BeanBultosDespacho implements Serializable {
 	}
 
 
+	public Double getValorDeclaradoEnBulto() {
+		return valorDeclaradoEnBulto;
+	}
+
+	public void setValorDeclaradoEnBulto(Double valorDeclaradoEnBulto) {
+		this.valorDeclaradoEnBulto = valorDeclaradoEnBulto;
+	}
+
+	public Double getPesoEnBulto() {
+		return pesoEnBulto;
+	}
+
+	public void setPesoEnBulto(Double pesoEnBulto) {
+		this.pesoEnBulto = pesoEnBulto;
+	}
+
+	public Double getVolumenEnBulto() {
+		return volumenEnBulto;
+	}
+
+	public void setVolumenEnBulto(Double volumenEnBulto) {
+		this.volumenEnBulto = volumenEnBulto;
+	}
+
+	public Double getMontoSeguroEnBulto() {
+		return montoSeguroEnBulto;
+	}
+
+	public void setMontoSeguroEnBulto(Double montoSeguroEnBulto) {
+		this.montoSeguroEnBulto = montoSeguroEnBulto;
+	}
+
+	public Double getPrecioEnvioEnBulto() {
+		return precioEnvioEnBulto;
+	}
+
+	public void setPrecioEnvioEnBulto(Double precioEnvioEnBulto) {
+		this.precioEnvioEnBulto = precioEnvioEnBulto;
+	}
 
 	@Override
 	public String toString() {
-		return "BeanBultosDespacho [idBulto=" + idBulto + ", cantidad=" + cantidad + ", descripcion=" + descripcion
-				+ ", peso=" + peso + ", sedespacho=" + sedespacho + ", nroServicio=" + nroServicio + ", fechaSolicitud="
-				+ fechaSolicitud + ", seFracciona=" + seFracciona + ", nombreClienteDestino=" + nombreClienteDestino
-				+ ", apellidoClienteDestino=" + apellidoClienteDestino + ", domicilioClienteDestino="
-				+ domicilioClienteDestino + ", valorDeclarado=" + valorDeclarado + ", montoTotal=" + montoTotal
-				+ ", montoSeguro=" + montoSeguro + ", volumen=" + volumen + ", idServicio=" + idServicio
-				+ ", idServicioDet=" + idServicioDet + ", destino=" + destino + ", idCliente=" + idCliente
-				+ ", getIdBulto()=" + getIdBulto() + ", getCantidad()=" + getCantidad() + ", getDescripcion()="
-				+ getDescripcion() + ", getPeso()=" + getPeso() + ", getSedespacho()=" + getSedespacho()
-				+ ", getNroServicio()=" + getNroServicio() + ", getFechaSolicitud()=" + getFechaSolicitud()
-				+ ", getSeFracciona()=" + getSeFracciona() + ", getNombreClienteDestino()=" + getNombreClienteDestino()
-				+ ", getApellidoClienteDestino()=" + getApellidoClienteDestino() + ", getDomicilioClienteDestino()="
-				+ getDomicilioClienteDestino() + ", getValorDeclarado()=" + getValorDeclarado() + ", getMontoTotal()="
-				+ getMontoTotal() + ", getMontoSeguro()=" + getMontoSeguro() + ", getVolumen()=" + getVolumen()
-				+ ", getIdServicio()=" + getIdServicio() + ", getIdServicioDet()=" + getIdServicioDet()
-				+ ", getDestino()=" + getDestino() + ", getIdCliente()=" + getIdCliente() + ", getClass()=" + getClass()
-				+ ", hashCode()=" + hashCode() + ", toString()=" + super.toString() + "]";
+		return "BeanBultosDespacho{" +
+				"idBulto='" + idBulto + '\'' +
+				", cantidad=" + cantidad +
+				", descripcion='" + descripcion + '\'' +
+				", peso=" + peso +
+				", sedespacho=" + sedespacho +
+				", nroServicio='" + nroServicio + '\'' +
+				", fechaSolicitud=" + fechaSolicitud +
+				", seFracciona=" + seFracciona +
+				", nombreClienteDestino='" + nombreClienteDestino + '\'' +
+				", apellidoClienteDestino='" + apellidoClienteDestino + '\'' +
+				", domicilioClienteDestino='" + domicilioClienteDestino + '\'' +
+				", valorDeclarado=" + valorDeclarado +
+				", montoTotal=" + montoTotal +
+				", montoSeguro=" + montoSeguro +
+				", volumen=" + volumen +
+				", idServicio='" + idServicio + '\'' +
+				", idServicioDet='" + idServicioDet + '\'' +
+				", destino='" + destino + '\'' +
+				", idCliente='" + idCliente + '\'' +
+				", valorDeclaradoEnBulto=" + valorDeclaradoEnBulto +
+				", pesoEnBulto=" + pesoEnBulto +
+				", volumenEnBulto=" + volumenEnBulto +
+				", montoSeguroEnBulto=" + montoSeguroEnBulto +
+				", precioEnvioEnBulto=" + precioEnvioEnBulto +
+				'}';
 	}
-
-
-
-	
-
-	
-	
 }
