@@ -140,8 +140,8 @@ public class ServicioOrdenesDespacho implements Serializable {
 				req.setAttribute("fechaHoy",fechaHoy);
 				req.getRequestDispatcher("nuevodespacho.jsp").forward(req, resp);
 			} catch (ServletException | IOException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
+				log.error("Error al abrir la nueva orden de carga " + e.getMessage() + " " + e.getCause());
+
 			}
 		
 		

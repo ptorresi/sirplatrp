@@ -341,6 +341,8 @@ async function cargarBultosDelServicio(idServicio){
 	
 	let respuesta = await fetch(strCadena);
 	let dataBultos = await respuesta.json();
+
+	console.log(dataBultos);
 	
 	inicializarTotales();
 	
@@ -351,8 +353,8 @@ async function cargarBultosDelServicio(idServicio){
 			item.idBulto,
 			item.cantidad,
 			item.descripcion,
-			item.peso,
-			item.volumen,
+			item.pesoEnBulto,
+			item.volumenEnBulto,
 			item.idServicio,
 			item.sedespacho,
 			item.nroServicio,
@@ -361,9 +363,9 @@ async function cargarBultosDelServicio(idServicio){
 			item.apellidoClienteDestino,
 			item.domicilioClienteDestino,
 			item.seFracciona,
-			item.valorDeclarado,
-			item.montoTotal,
-			item.montoSeguro,
+			item.valorDeclaradoEnBulto,
+			item.precioEnvioEnBulto,
+			item.montoSeguroEnBulto,
 			item.idServicioDet,
 			item.idCliente
 			];
@@ -1329,14 +1331,17 @@ async function armarListaBultos(){
 		let respuesta = await fetch(strCadena);
 		let data = await respuesta.json();
 		let arrayBulto = [];
-		
+
+		console.log("Array de bultos individuales.")
+		console.log(data);
+
 		data.forEach(item=>{
 			arrayBulto = [			
 					item.idBulto,
 					item.cantidad,
 					item.descripcion,
-					item.peso,
-					item.volumen,
+					item.pesoEnBulto,
+					item.volumenEnBulto,
 					item.idServicio,
 					item.sedespacho,
 					item.nroServicio,
@@ -1345,9 +1350,9 @@ async function armarListaBultos(){
 					item.apellidoClienteDestino,
 					item.domicilioClienteDestino,
 					item.seFracciona,
-					item.valorDeclarado,
-					item.montoTotal,
-					item.montoSeguro,
+					item.valorDeclaradoEnBulto,
+					item.precioEnvioEnBulto,
+					item.montoSeguroEnBulto,
 					item.idServicioDet,
 					item.idCliente,
 					
