@@ -9,6 +9,11 @@ import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 
+import javax.print.PrintService;
+import javax.print.PrintServiceLookup;
+import javax.print.attribute.HashPrintRequestAttributeSet;
+import javax.print.attribute.PrintRequestAttributeSet;
+import javax.print.attribute.standard.MediaPrintableArea;
 import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
 import javax.servlet.ServletOutputStream;
@@ -26,6 +31,8 @@ import entities.Empresa;
 import entities.Servicio;
 import entities.Usuario;
 import net.sf.jasperreports.engine.*;
+import net.sf.jasperreports.engine.export.JRPrintServiceExporter;
+import net.sf.jasperreports.engine.export.JRPrintServiceExporterParameter;
 import net.sf.jasperreports.engine.util.JRLoader;
 import org.apache.log4j.Logger;
 
@@ -54,10 +61,12 @@ public class sirplaTransporteServletReports extends HttpServlet {
 			//Verificar acceso a reportes
 			String reportPath = getServletContext().getRealPath((String)ReportBasePath.get(null));
 			log.info("Ruta de Reporte: " + reportPath);
+			String reportDir = reportPath + (String) MainReportName.get(null);
 
+			InputStream mainReport = getServletContext().getResourceAsStream(reportDir);
 
-			InputStream mainReport = getServletContext().getResourceAsStream(
-					(String) ReportBasePath.get(null) + (String) MainReportName.get(null));
+			log.debug("Path base del reporte: " + (String) ReportBasePath.get(null));
+			log.debug("Nombre del reporte: " + (String) MainReportName.get(null));
 			log.info("Reporte principal disponible: " + (mainReport != null));
 			if(mainReport != null) mainReport.close();
 
@@ -154,12 +163,29 @@ public class sirplaTransporteServletReports extends HttpServlet {
 				}
 				
 			}
+			if(tipoReporte.equals("0004")) {
+				String idServicio = request.getParameter("iser");
+				String idUsuario = request.getParameter("iue");
+
+				try{
+					imprimirEtiquetasRecepcion(idEmpresa, idServicio, idUsuario, response);
+
+				} catch (SQLException e){
+					log.error("Error al generar los datos en el reporte de etiquetas recepcion" + e.getMessage() + " " + e.getCause());
+				} catch (IOException e) {
+					log.error("Error en la salida del reporte de etiquetas recepcion" + e.getMessage() + " " + e.getCause());
+				} catch(JRException e){
+					log.error("Error en el reporte de etiquetas recepcion" + e.getMessage() + " " + e.getCause());
+				}
+			}
 
 		}
 
 	}
-	
-	
+
+
+
+
 	private void imprimirCartaPorte(String idEmpresa, String idOrdenTranporte, HttpServletResponse response)
 			throws SQLException, JRException, IOException {
 	//Aqui defino el nombre del reporte
@@ -315,13 +341,7 @@ public class sirplaTransporteServletReports extends HttpServlet {
 			subreportStream.close();
 		}
 
-//		String subreportPath = reportPath + ReportGuiaCargaConstants.DETAIL_REPORT_NAME;
-//		parametros.put("SUBREPORT_DIR", reportPath);
-//		parametros.put("subreportPath", subreportPath);
-//
-//		log.debug("Parametros del reporte: " + parametros);
-//		log.debug("Ruta del reporte: " + reportPath + ReportGuiaCargaConstants.MAIN_REPORT_NAME);
-//		log.debug("Ruta del subreporte: " + subreportPath);
+
 		log.debug("Parametros del reporte: " + parametros);
 		return parametros;
 
@@ -394,119 +414,184 @@ public class sirplaTransporteServletReports extends HttpServlet {
 
 
 
-	//=======================IMPRESION DE ETIQUETAS================================
+	//=======================IMPRESION DE ETIQUETAS DE BULTOS================================
 
-	private static final class ReportEtiquetasConstants {
-		static final String PDF_CONTENT_TYPE = "application/pdf";
-		static final String IMAGE_URL_BASE = "https://sirpla.com/wp/wp-content/uploads/2019/06/";
-		static final String REPORT_BASE_PATH = "/WEB-INF/reports/";
-		static final String MAIN_REPORT_NAME = "etiquetasBultos.jasper";
-		static final String DETAIL_REPORT_NAME =  "etiquetasRecepcion.jasper";
+	private void imprimirEtiquetas(String idEmpresa, String idServicio, String idUsuario, HttpServletResponse response)
+			throws SQLException, JRException, IOException {
+		//Aqui defino el nombre del reporte
+
+			Empresa e = obtenerYValidarEmpresa(idEmpresa);
+
+			String reportPath = "/WEB-INF/reports/etiquetasBultos.jasper";
+			String reportDir = new File(reportPath).getParent();
+			String imagePath = "https://sirpla.com/wp/wp-content/uploads/2019/06/" + idEmpresa + ".png";
+
+			InputStream reportStream = getServletContext().getResourceAsStream(reportPath);
+
+			//Aqui abro la conexion para el reporte
+			Connection cnn = Conex.getConnection(false);
+			try {
+			Map<String, Object> parametros = new HashMap<>();
+			parametros.put("idservicio", idServicio);
+			parametros.put("nombreempresa", e.getNombre());
+			parametros.put("imagePath", imagePath);
+
+			//lleno el reporte con datos
+			JasperPrint jasperPrint = JasperFillManager.fillReport(reportStream, parametros, cnn);
+
+//			// Imprimir directamente a la impresora
+//			PrintService[] services = PrintServiceLookup.lookupPrintServices(null, null);
+//			PrintService printerService = null;
+//
+//			// Buscar la impresora por nombre
+//			String printerName = "Honeywell PC42t plus (203 dpi)"; // Nombre exacto de tu impresora
+//			for (PrintService service : services) {
+//				if (service.getName().equalsIgnoreCase(printerName)) {
+//					printerService = service;
+//					break;
+//				}
+//			}
+//
+//			if (printerService != null) {
+//				// Configurar atributos de impresión específicos para etiquetas
+//				PrintRequestAttributeSet printAttributes = new HashPrintRequestAttributeSet();
+//				// Tamaño de etiqueta (ajustar a tus medidas exactas)
+//				float etiquetaAncho = 80;
+//				float etiquetaAlto = 50;
+//				printAttributes.add(new MediaPrintableArea(0, 0,
+//						etiquetaAncho, etiquetaAlto, MediaPrintableArea.MM));
+//
+//				// Enviar a imprimir
+//				JRPrintServiceExporter exporter = new JRPrintServiceExporter();
+//				exporter.setParameter(JRExporterParameter.JASPER_PRINT, jasperPrint);
+//				exporter.setParameter(JRPrintServiceExporterParameter.PRINT_SERVICE, printerService);
+//				exporter.setParameter(JRPrintServiceExporterParameter.PRINT_SERVICE_ATTRIBUTE_SET,
+//						printerService.getAttributes());
+//				exporter.setParameter(JRPrintServiceExporterParameter.PRINT_REQUEST_ATTRIBUTE_SET,
+//						printAttributes);
+//				exporter.setParameter(JRPrintServiceExporterParameter.DISPLAY_PAGE_DIALOG, Boolean.FALSE);
+//				exporter.setParameter(JRPrintServiceExporterParameter.DISPLAY_PRINT_DIALOG, Boolean.FALSE);
+//
+//				exporter.exportReport();
+//
+//				// Responder al cliente que la impresión se realizó correctamente
+//				response.setContentType("text/plain");
+//				response.getWriter().write("Impresión enviada correctamente");
+//			} else {
+//				response.setContentType("text/plain");
+//				response.getWriter().write("No se encontró la impresora: " + printerName);
+//			}
+
+
+			//Exportar el reporte a pdf
+			byte[] pdf = JasperExportManager.exportReportToPdf(jasperPrint);
+
+			//Configurar la respuesta HTTP
+			response.setHeader("Content-Disposition", "inline; filename=CartaPorte.pdf");
+			response.setContentType("application/pdf");
+			response.setContentLength(pdf.length);
+			response.getOutputStream().write(pdf);
+
+
+		} finally {
+			if (cnn != null) {
+				try { cnn.close(); } catch (SQLException e1) { /* ignorar */ }
+			}
+
+		}
+
 	}
+//--------------------IMPRIMIR ETIQUETAS DE RECEPCION-------------------------------------
 
 
-	private void imprimirEtiquetas(String idEmpresa, String idServicio, String idUsuario,
-								   HttpServletResponse response) throws SQLException, JRException, IOException {
 
-		//Metodo para diagnosticar recursos
-		diagnosticarRecursos(ReportEtiquetasConstants.class);
+	private void imprimirEtiquetasRecepcion(String idEmpresa, String idServicio, String idUsuario,
+										   HttpServletResponse response) throws SQLException, JRException, IOException {
+//Aqui defino el nombre del reporte
 
-		String reportEtiquetasPath = validaryObtenerRutaReporteEtiquetas();
+		Empresa e = obtenerYValidarEmpresa(idEmpresa);
 
-		try(InputStream reportEtiquetasStream = obtenerYValidarStreamReporteEtiquetas();
-			Connection conexion = obtenerYValidarConexion()) {
+		String reportPath = "/WEB-INF/reports/etiquetasrecepcion3.jasper";
+		String reportDir = new File(reportPath).getParent();
+		String imagePath = "https://sirpla.com/wp/wp-content/uploads/2019/06/" + idEmpresa + ".png";
 
-			Servicio servicio = obtenerYValidarServicio(idServicio, idUsuario);
-			Empresa empresa = obtenerYValidarEmpresa(idEmpresa);
-			Usuario usuario = obtenerYValidarUsuario(idUsuario);
-			Map<String, Object> parametros = crearParametrosReporteEtiquetas(empresa.getNombre(), idServicio,
-					reportEtiquetasPath);
+		InputStream reportStream = getServletContext().getResourceAsStream(reportPath);
 
-			byte[] pdfBytes = generarPDF(reportEtiquetasStream, parametros, conexion);
-			enviarRespuestaEtiquetas(response, pdfBytes, "Etiquetas" + servicio.getNroservicio() + ".pdf");
+		//Aqui abro la conexion para el reporte
+		Connection cnn = Conex.getConnection(false);
+		try {
+			Map<String, Object> parametros = new HashMap<>();
+			parametros.put("idservicio", idServicio);
+			parametros.put("nombreempresa", e.getNombre());
+			parametros.put("imagePath", imagePath);
+
+			//lleno el reporte con datos
+			JasperPrint jasperPrint = JasperFillManager.fillReport(reportStream, parametros, cnn);
+
+//			// Imprimir directamente a la impresora
+//			PrintService[] services = PrintServiceLookup.lookupPrintServices(null, null);
+//			PrintService printerService = null;
+//
+//			// Buscar la impresora por nombre
+//			String printerName = "Honeywell PC42t plus (203 dpi)"; // Nombre exacto de tu impresora
+//			for (PrintService service : services) {
+//				if (service.getName().equalsIgnoreCase(printerName)) {
+//					printerService = service;
+//					break;
+//				}
+//			}
+//
+//			if (printerService != null) {
+//				// Configurar atributos de impresión específicos para etiquetas
+//				PrintRequestAttributeSet printAttributes = new HashPrintRequestAttributeSet();
+//				// Tamaño de etiqueta (ajustar a tus medidas exactas)
+//				float etiquetaAncho = 80;
+//				float etiquetaAlto = 50;
+//				printAttributes.add(new MediaPrintableArea(0, 0,
+//						etiquetaAncho, etiquetaAlto, MediaPrintableArea.MM));
+//
+//				// Enviar a imprimir
+//				JRPrintServiceExporter exporter = new JRPrintServiceExporter();
+//				exporter.setParameter(JRExporterParameter.JASPER_PRINT, jasperPrint);
+//				exporter.setParameter(JRPrintServiceExporterParameter.PRINT_SERVICE, printerService);
+//				exporter.setParameter(JRPrintServiceExporterParameter.PRINT_SERVICE_ATTRIBUTE_SET,
+//						printerService.getAttributes());
+//				exporter.setParameter(JRPrintServiceExporterParameter.PRINT_REQUEST_ATTRIBUTE_SET,
+//						printAttributes);
+//				exporter.setParameter(JRPrintServiceExporterParameter.DISPLAY_PAGE_DIALOG, Boolean.FALSE);
+//				exporter.setParameter(JRPrintServiceExporterParameter.DISPLAY_PRINT_DIALOG, Boolean.FALSE);
+//
+//				exporter.exportReport();
+//
+//				// Responder al cliente que la impresión se realizó correctamente
+//				response.setContentType("text/plain");
+//				response.getWriter().write("Impresión enviada correctamente");
+//			} else {
+//				response.setContentType("text/plain");
+//				response.getWriter().write("No se encontró la impresora: " + printerName);
+//			}
+
+
+			//Exportar el reporte a pdf
+			byte[] pdf = JasperExportManager.exportReportToPdf(jasperPrint);
+
+			//Configurar la respuesta HTTP
+			response.setHeader("Content-Disposition", "inline; filename=CartaPorte.pdf");
+			response.setContentType("application/pdf");
+			response.setContentLength(pdf.length);
+			response.getOutputStream().write(pdf);
+
+
+		} finally {
+			if (cnn != null) {
+				try { cnn.close(); } catch (SQLException e1) { /* ignorar */ }
+			}
 
 		}
 
 	}
 
-
-
-
-	private Servicio obtenerYValidarServicio(String idServicio, String idUsuario) throws SQLException {
-		Servicio servicio = new Servicio();
-		ServicioDAO servicioDAO = new ServicioDAO();
-		Usuario usuario = new Usuario();
-		UsuarioDAO usuarioDAO = new UsuarioDAO();
-		usuario.setIdUsuario(idUsuario);
-		usuario = usuarioDAO.CargarClase(usuario);
-
-		if(usuario.getUserName()==null){
-			String message = "No se encontro el usuario con ID: " + idUsuario;
-			log.error(message);
-			throw new SQLException(message);
-		}
-
-		servicio.setIdServicio(idServicio);
-
-		servicio = (Servicio) servicioDAO.CargarClase(servicio, usuario);
-
-		if(servicio.getNroservicio()==null){
-			String message = "No se encontro el servicio con ID: " + idServicio;
-			log.error(message);
-			throw new SQLException(message);
-		}
-		return servicio;
-	}
-
-
-	private String validaryObtenerRutaReporteEtiquetas() throws IOException {
-		String reportPath = getServletContext().getRealPath(ReportEtiquetasConstants.REPORT_BASE_PATH);
-
-		if(reportPath==null) {
-			String message = "No se pudo resolver la ruta del directorio de reportes";
-			log.error(message);
-			throw new IOException(message);
-		}
-		return reportPath.endsWith(File.separator) ? reportPath : reportPath + File.separator;
-	}
-
-	private InputStream obtenerYValidarStreamReporteEtiquetas() throws IOException {
-
-		InputStream reportStream = getServletContext().getResourceAsStream(ReportEtiquetasConstants.REPORT_BASE_PATH
-				+ ReportEtiquetasConstants.MAIN_REPORT_NAME);
-
-		if (reportStream==null) {
-			String message = "No se encontro el reporte de Etiquetas " + ReportEtiquetasConstants.MAIN_REPORT_NAME;
-			log.error(message);
-			throw new IOException(message);
-		}
-		return reportStream;
-	}
-
-	private Map<String, Object> crearParametrosReporteEtiquetas(String nombreEmpresa, String idServicio,
-																String reportEtiquetasPath) {
-
-		Map<String, Object> parametros = new HashMap<>();
-
-		parametros.put("nombreempresa", nombreEmpresa);
-		parametros.put("idservicio", idServicio);
-
-		String subreportPath = reportEtiquetasPath + ReportGuiaCargaConstants.DETAIL_REPORT_NAME;
-		parametros.put(ReportGuiaCargaConstants.DETAIL_REPORT_NAME, reportEtiquetasPath);
-		parametros.put("subreportPath", subreportPath);
-
-		log.debug("Parametros del reporte: " + parametros);
-		log.debug("Ruta del reporte: " + reportEtiquetasPath + ReportGuiaCargaConstants.MAIN_REPORT_NAME);
-		log.debug("Ruta del subreporte: " + subreportPath);
-
-		return parametros;
-
-	}
-
-	private void enviarRespuestaEtiquetas(HttpServletResponse response, byte[] pdfBytes, String nombreArchivo) throws IOException {
-		response.setHeader("Content-Disposition", "inline; filename=" + nombreArchivo);
-		response.setContentType(ReportEtiquetasConstants.PDF_CONTENT_TYPE);
-		response.setContentLength(pdfBytes.length);
-		response.getOutputStream().write(pdfBytes);
-	}
 }
+
+
+
