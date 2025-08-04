@@ -207,10 +207,10 @@ protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws S
 				try {
 					ServicioServicio.edicionServicio(req,resp,usuarioLogin);
 				} catch (ParseException e) {
-					// TODO Auto-generated catch block
+					log.error("Error al editar servicio. " + e.getMessage() + e.getCause());
 					e.printStackTrace();
 				} catch (Exception e) {
-					// TODO Auto-generated catch block
+					log.error("Error al editar servicio. " + e.getMessage() + e.getCause());
 					e.printStackTrace();
 				}
 			} 

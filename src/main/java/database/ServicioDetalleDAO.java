@@ -1049,6 +1049,31 @@ public class ServicioDetalleDAO extends FuncionesConex implements Serializable {
 	}
 
 
+	/**
+	 * Busca un ServicioDet dentro de un ArrayList según su idGrupo
+	 *
+	 * @param listaServiciosDet ArrayList que contiene los objetos ServicioDet
+	 * @param idGrupo El identificador de grupo a buscar
+	 * @return El objeto ServicioDet encontrado o null si no existe
+	 */
+	public static ServicioDet buscarServicioDetPorIdGrupo(ArrayList<ServicioDet> listaServiciosDet, String idGrupo) {
+		if (listaServiciosDet == null || idGrupo == null || idGrupo.isEmpty()) {
+			return null;
+		}
+
+		// Iteramos sobre la lista actual (que podría haber crecido desde la última búsqueda)
+		for (ServicioDet servicioDet : listaServiciosDet) {
+			if (idGrupo.equals(servicioDet.getIdGrupo())) {
+				return servicioDet;
+			}
+		}
+
+		// No se encontró ningún ServicioDet con el idGrupo especificado
+		return null;
+	}
+
+
+
 	private void CargarDatos(ServicioDet sd, ResultSet rs, Usuario usuario, Connection cnn) throws SQLException {
 		Empresa emp = new Empresa();
 		EmpresaDAO eD = new EmpresaDAO(cnn);
