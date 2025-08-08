@@ -17,10 +17,14 @@
 					<input type="hidden" name="idCliente" id="idCliente">
 					<div class="row">
 						<div class="col-md-6">
+
 							<label for="txtNombre" class="form-label">Nombre</label> <input
 							maxlength="60"	id="txtNombre" name="txtNombre" type="text" class="form-control"
 								required />
-							<div class="invalid-feedback">El nombre es requerido</div>
+							<p id="helperNombre"></p>
+
+
+
 						</div>
 						<div class="col-md-6">
 							<label for="txtApellido" class="form-label">Apellido</label> <input
@@ -33,11 +37,13 @@
 							<label for="txtCalle" class="form-label">Calle</label> <input
 							maxlength="45"	id="txtCalle" name="txtCalle" type="text" class="form-control"
 								required />
+                            <p id="helperCalle"></p>
 						</div>
 						<div class="col-md-2">
 							<label for="txtNum" class="form-label">Num</label> <input
 							maxlength="20"	id="txtNum" name="txtNum" type="text" class="form-control"
 								required />
+                            <p id="helperNum"></p>
 						</div>
 
 						<div class="col-md-2">
@@ -55,6 +61,7 @@
 							<label for="txtLocalidad" class="form-label">Ciudad</label> <input
 								id="txtLocalidad" name="txtLocalidad" type="text"
 							maxlength="45"	class="form-control" required />
+                            <p id="helperLocalidad"></p>
 						</div>
 						
 						<div class="col-md-2">
@@ -68,17 +75,20 @@
 							<label for="txtCodigoPostal" class="form-label">Codigo
 								Postal</label> <input id="txtCodigoPostal" name="txtCodigoPostal"
 							maxlength="10"	type="text" class="form-control" required />
+                            <p id="helperCodigoPostal"></p>
 						</div>
 
 						<div class="col-md-3">
 							<label for="txtProvincia" class="form-label">Provincia</label> <input
 							maxlength="45"	id="txtProvincia" name="txtProvincia" type="text"
 								class="form-control" required />
+                            <p id="helperProvincia"></p>
 						</div>
 						<div class="col-md-3">
 							<label for="txtPais" class="form-label">Pais</label> <input
-						maxlength="45"		id="txtPais" name="txtPais" type="text" class="form-control"
-								required />
+						        maxlength="45"	id="txtPais" name="txtPais" type="text" class="form-control"
+							    required />
+                            <p id="helperPais"></p>
 						</div>
 
 					</div>
@@ -117,6 +127,7 @@
 									<option value="OTR">CI - LE - LC -etc</option>
 							</select>
 							</label>
+                            <p id="helperTipoDocumento"></p>
 						</div>
 						<div class="col-md-3">
 							<label> Condicion AFIP <select id="condicionAfip"
@@ -137,6 +148,7 @@
 							<label for="nroDocumento" class="form-label">Documento</label> <input
 								id="nroDocumento" name="nroDocumento" type="number"
 							maxlength="13"	class="form-control" required />
+                            <p id="helperDocumento"></p>
 						</div>
 						<div class="col-md-3">
 							<label> Tipo Cliente <select id="tipoCliente"
@@ -166,7 +178,7 @@
 				
 				
 			</div>
-			</form>
+
 
 		</div>
 	</div>
