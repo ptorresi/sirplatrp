@@ -31,7 +31,8 @@
 								   class="form-control"
 								   required
 								   aria-required="true"
-								   aria-label="Seleccione el remitente">
+								   aria-label="Seleccione el remitente"
+								   autocomplete="on">
 
 						</div>
 
@@ -74,7 +75,7 @@
 							<label for="txtPeso" class="form-label">Peso (kg)</label> <input
 								id="txtPeso" name="txtPeso" type="number" class="form-control"
 								required />
-							<div class="invalid-feedback">Peso es requreida</div>
+							<div class="invalid-feedback">Peso es requerido</div>
 						</div>
 						<div class="col-md-2">
 							<label for="txtLargo" class="form-label">Largo (M)</label> <input
@@ -273,7 +274,8 @@
 
 						<div class="col-md-4">
 							<label for="nrorecibo" class="form-label"> Nro comprobante </label> <input
-								id="nrorecibo" name="nrorecibo" type="text" class="form-control" maxlength="20" />
+								id="nrorecibo" name="nrorecibo" type="text" class="form-control" maxlength="20"
+								autocomplete="off"/>
 						</div>
 
 						<div class="col-md-4">
