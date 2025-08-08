@@ -253,28 +253,36 @@ function asignarDatosAModal(cliente) {
 			document.getElementById("txtTUbicacionCliente").value=""
 			
 	}
-	
-	
-	btnGrabarCliente = document.getElementById('btnGrabarCliente');
-	if(btnGrabarCliente){
-		btnGrabarCliente.addEventListener('click', (e)=>{
-			let abm = document.getElementById('tipoABM').value;
-			let formulario = document.getElementById('modalCliente');
-			switch(abm){
-				case "A":
-					if(validarDatos()){
-						formulario.submit();
-						
-					}
-				break;
-				case "M":
-					if(validarDatos()){
-						//modificarDatos
-					}
-				break;
-			}
-		})
-	}
+
+
+	btnGrabarCliente = document.getElementById('submitAltaNuevoCliente');
+	btnGrabarCliente.addEventListener('click', (e)=>{
+
+		let abm = document.getElementById('tipoABM').value;
+		let formulario = document.getElementById('frmFichaCliente');
+		switch(abm){
+			case "A":
+
+				if(validarDatos()){
+					formulario.submit();
+				}
+
+		}
+	})
+
+	btnModificarCliente = document.getElementById('modalClienteModificarCliente');
+	btnModificarCliente.addEventListener('click', (e)=>{
+		let abm = document.getElementById('tipoABM').value;
+		let formulario = document.getElementById('frmFichaCliente');
+		switch(abm){
+			case "M":
+				if(validarDatos()){
+					formulario.submit();
+				}
+		}
+	})
+
+
 	
 	/**
 		Funcion que valida los datos obligatorios
@@ -283,16 +291,57 @@ function asignarDatosAModal(cliente) {
 		let seGraba = true;
 		let nombre = document.getElementById('txtNombre').value;
 		let hNombre = document.getElementById('helperNombre');
+		let calle = document.getElementById('txtCalle').value;
+		let hCalle = document.getElementById('helperCalle');
+		let numero = document.getElementById('txtNum').value;
+		let hNumero = document.getElementById('helperNumero');
+		let localidad = document.getElementById('txtLocalidad').value;
+		let hLocalidad = document.getElementById('helperLocalidad');
+		let codigoPostal = document.getElementById('txtCodigoPostal').value;
+		let hCodigoPostal = document.getElementById('helperCodigoPostal');
+		let provincia = document.getElementById('txtProvincia').value;
+		let hProvincia = document.getElementById('helperProvincia');
+		let pais = document.getElementById('txtPais').value;
+		let hPais = document.getElementById('helperPais');
+		let tipoDoc = document.getElementById('tdp').value;
+		let hTipoDoc = document.getElementById('helperTipoDocumento');
 		let documento = document.getElementById('nroDocumento').value;
-		let hDocumento = document.getElementById('helperNroDocumento');
-		let email = document.getElementById('txtMail').value;
-		let hEmail = document.getElementById('helperMail');
+		let hDocumento = document.getElementById('helperDocumento');
+		// let email = document.getElementById('txtMail').value;
+		// let hEmail = document.getElementById('helperMail');
 		
-		if(nombre==""){
+		if(nombre===""){
 			helper(hNombre,"El nombre no puede estar vacio");			
 			seGraba=false;
 		}
-		
+		if(calle===""){
+			helper(hCalle,"La calle no puede estar vacio");
+			seGraba=false;
+		}
+		if(numero===""){
+			helper(hNumero,"El numero no puede estar vacio");
+			seGraba=false;
+		}
+		if(localidad===""){
+			helper(hLocalidad,"La localidad no puede estar vacio");
+			seGraba=false;
+		}
+		if(codigoPostal===""){
+			helper(hCodigoPostal,"El codigo postal no puede estar vacio");
+			seGraba=false;
+		}
+		if(provincia===""){
+			helper(hProvincia,"La provincia no puede estar vacio");
+			seGraba=false;
+		}
+		if(pais===""){
+			helper(hPais,"El pais no puede estar vacio");
+			seGraba=false;
+		}
+		if(tipoDoc===""){
+			helper(hTipoDoc,"El tipo de documento no puede estar vacio");
+			seGraba=false;
+		}
 		if(documento==""){
 			helper(hDocumento,"El documento no puede estar vacio");
 			seGraba=false;
@@ -313,35 +362,88 @@ function asignarDatosAModal(cliente) {
 		Funcion que activa el texto de la ayuda en los campos obligatorios.
 	*/
 	function helper(control, mensaje){
-		control.innerText = mensaje;
+		if (!control) return;
+
+		control.innerText = mensaje || "No puede ser Vacio"; // Usa un valor predeterminado si mensaje es null
 		control.style.color = "red";
 		control.style.fontSize = "10px";
+
 		
 	}
-	
-	let txtNombre = document.getElementById('txtNombre');
-	if(txtNombre){
-		txtNombre.addEventListener('change', e=>{
-			let hNombre = document.getElementById('helperNombre');
-			hNombre.innerText = "";
+
+	document.addEventListener('DOMContentLoaded', function () {
+		document.getElementById('frmFichaCliente').addEventListener('input', e=>{
+			//Determina cual es el elemento que esta cambiando
+			const elementoEnCambio = event.target;
+
+			switch(elementoEnCambio.id){
+				case "txtNombre":
+					let hNombre = document.getElementById('helperNombre');
+					hNombre.innerText="";
+					break;
+				case "txtCalle":
+					let hCalle = document.getElementById('helperCalle');
+					hCalle.innerText="";
+					break;
+				case "txtNum":
+					let hNumero = document.getElementById('helperNumero');
+					hNumero.innerText="";
+					break;
+				case "txtLocalidad":
+					let hLocalidad = document.getElementById('helperLocalidad');
+					hLocalidad.innerText="";
+					break;
+				case "txtCodigoPostal":
+					let hCodigoPostal = document.getElementById('helperCodigoPostal');
+					hCodigoPostal.innerText="";
+					break;
+				case "txtProvincia":
+					let hProvincia = document.getElementById('helperProvincia');
+					hProvincia.innerText="";
+					break;
+				case "txtPais":
+					let hPais = document.getElementById('helperPais');
+					hPais.innerText="";
+					break;
+				case "tdp":
+					let hTipoDoc = document.getElementById('helperTipoDocumento');
+					hTipoDoc.innerText="";
+					break;
+				case "nroDocumento":
+					let hDocumento = document.getElementById('helperDocumento');
+					hDocumento.innerText="";
+					break;
+
+
+			}
+
 		})
-	}
+	})
+
+
+	// let txtNombre = document.getElementById('txtNombre');
+	// if(txtNombre){
+	// 	txtNombre.addEventListener('change', e=>{
+	// 		let hNombre = document.getElementById('helperNombre');
+	// 		hNombre.innerText = "";
+	// 	})
+	// }
 	
-	let txtMail = document.getElementById('txtMail');
-	if(txtMail){
-		txtMail.addEventListener('change', e=>{
-			let hMail = document.getElementById('helperMail');
-			hMail.innerText="";
-		})
-	}
+	// let txtMail = document.getElementById('txtMail');
+	// if(txtMail){
+	// 	txtMail.addEventListener('change', e=>{
+	// 		let hMail = document.getElementById('helperMail');
+	// 		hMail.innerText="";
+	// 	})
+	// }
 	
-	let txtNroDocumento = document.getElementById('nroDocumento');
-	if(txtNroDocumento){
-		txtNroDocumento.addEventListener('change', e=>{
-			let hNroDocumento = document.getElementById('helperNroDocumento');
-			hNroDocumento.innerText="";
-		})
-	}
+	// let txtNroDocumento = document.getElementById('nroDocumento');
+	// if(txtNroDocumento){
+	// 	txtNroDocumento.addEventListener('change', e=>{
+	// 		let hNroDocumento = document.getElementById('helperNroDocumento');
+	// 		hNroDocumento.innerText="";
+	// 	})
+	// }
 	
 	
 	/**

@@ -511,7 +511,7 @@ public class sirplaTransporteServletReports extends HttpServlet {
 
 		Empresa e = obtenerYValidarEmpresa(idEmpresa);
 
-		String reportPath = "/WEB-INF/reports/etiquetasrecepcion3.jasper";
+		String reportPath = "/WEB-INF/reports/etiquetasRecepcion3.jasper";
 		String reportDir = new File(reportPath).getParent();
 		String imagePath = "https://sirpla.com/wp/wp-content/uploads/2019/06/" + idEmpresa + ".png";
 
