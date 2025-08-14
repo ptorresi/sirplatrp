@@ -394,10 +394,10 @@ async function cargarBultosDelServicio(idServicio){
 			lblcargaTot.textContent = cargaTotal;
 			
 			totalDeclarado += (item.valorDeclarado!=null? Number(item.valorDeclarado):0);
-			lblTotDeclarado.textContent = totalDeclarado;
+			lblTotDeclarado.textContent = totalDeclarado.toLocaleString('fullwide', {useGrouping: false});
 			
 			totalSeguro += (item.montoSeguro!=null? Number(item.montoSeguro):0);
-			lblTotSeguro.textContent = totalSeguro;
+			lblTotSeguro.textContent = totalSeguro.toLocaleString('fullwide', {useGrouping: false});
 	})
 	
 	
