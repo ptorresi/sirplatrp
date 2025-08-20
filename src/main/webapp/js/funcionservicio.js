@@ -972,7 +972,10 @@ const calcPrecio = async () => {
 		})
 		.then((response) => response.json())
 		.then((dato) => {
-		    txtCobrarFormula.value = dato;
+			// Redondear el valor a dos decimales
+			const valorRedondeado = parseFloat(dato).toFixed(2);
+			txtCobrarFormula.value = valorRedondeado;
+
 		})
 		.catch(() => {
 		    // Muestra un SweetAlert en caso de error
@@ -1056,7 +1059,10 @@ const calcPrecioCheck = async () => {
 })
 .then((response) => response.json())
 .then((dato) => {
-    txtCobrarFormula.value = dato;
+	// Redondear el valor a dos decimales
+	const valorRedondeado = parseFloat(dato).toFixed(2);
+	txtCobrarFormula.value = valorRedondeado;
+
 })
 .catch(() => {
     // Muestra un SweetAlert en caso de error
@@ -2917,8 +2923,9 @@ function asignarValoresDeMemoria(i){
  	  	escribirHelperListaPreciosById(helperListaVolumen, memorias[i].idlistavol);
    	
    		selectCobrarManual.value=memorias[i].preciomanual;
-   		txtCobrarFormula.value=memorias[i].precioformula
-  	
+	// Redondear el valor a dos decimales
+	txtCobrarFormula.value = parseFloat(memorias[i].precioformula).toFixed(2);
+
   	txtDescripcionEnvio.value = memorias[i].descripcion;
   	nrorecibo.value = memorias[i].nrorecibo
 	if(memorias[i].despachandose >= 1){
