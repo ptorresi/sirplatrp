@@ -467,9 +467,8 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			return retorno;
 
 		} catch (SQLException e) {
-			log.error("Error al agregar bultos: " + e.getMessage());
-
-			throw new SQLException(e);
+			log.error("***ERROR*** Error al agregar bultos: " + e.getMessage());
+			throw new SQLException("Error al agregar nuevos bultos" + e.getMessage() + " - " + e.getCause());
 
 		}finally{
 			Conex.close(ps);
