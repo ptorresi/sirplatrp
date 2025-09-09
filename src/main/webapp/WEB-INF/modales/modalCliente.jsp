@@ -97,7 +97,7 @@
 
 							<label for="txtTelefono" class="form-label">Telefono</label> <input
 								id="txtTelefono" name="txtTelefono" type="number"
-							maxlength="45"	class="form-control"  />
+							maxlength="45"	class="form-control" autocomplete="off"  />
 						</div>
 						
 						<div class="col-md-3">
