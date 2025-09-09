@@ -40,13 +40,13 @@
                   </div>
   
                   <div class="col-md-2">
-                      <label for="txtTara" class="form-label">Tara</label> 
-                      <input id="txtTara" name="txtTara" type="Number" class="form-control" />
+                      <label for="txtTara" class="form-label">Tara</label>
+                      <input id="txtTara" name="txtTara" type="Number" class="form-control" value="0" min="0"  />
                   </div>
   
                   <div class="col-md-2">
                       <label for="txtCargaMax" class="form-label">Carga Max</label> 
-                      <input id="txtCargaMax" type="Number" name="txtCargaMax" class="form-control" />
+                      <input id="txtCargaMax" type="Number" name="txtCargaMax" class="form-control" value="0" min="0" />
                   </div>
               </div>
               <div class="row">
@@ -55,19 +55,15 @@
                   
               </div>
               
-              </div>
-                  
-          <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
           
-          <input type="submit" class="btn btn-primary" value="Guardar" id="submitCamionAlta">
+                    <input type="submit" class="btn btn-primary" value="Guardar" id="submitCamionAlta">
           
-        	<input type="submit" value="Modificar" class="btn btn-primary" id="modalCamionModificar">
-        	
-        	
-        
-        </div>            
-                              
+        	        <input type="submit" value="Modificar" class="btn btn-primary" id="modalCamionModificar">
+
+                </div>
             </form>
           
         </div>

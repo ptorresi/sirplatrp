@@ -1,11 +1,8 @@
 package tools;
 
-import java.io.BufferedReader;
+import java.io.*;
 
 
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.PrintWriter;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
@@ -23,7 +20,6 @@ import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import servicios.ServicioConfiguracion;
 
-import java.io.FileOutputStream;
 import java.io.IOException;
 
 
@@ -236,5 +232,17 @@ public class Tools {
 		
 		return contadores;
 	}
-	
+
+	/**
+	 * Convierte el rastro de la pila de una excepción en una representación de cadena.
+	 *
+	 * @param E La excepción cuya traza de pila se convertirá en una cadena
+	 * @return una cadena que contiene el rastro de pila completa de la excepción proporcionada
+	 */
+	public static String stackTraceToString(Exception e) {
+		StringWriter sw = new StringWriter();
+		e.printStackTrace(new PrintWriter(sw));
+		return sw.toString();
+	}
+
 }

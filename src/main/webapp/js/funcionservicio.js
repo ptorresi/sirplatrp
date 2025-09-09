@@ -2068,7 +2068,13 @@ function sumarMagnitudes() {
 
 function mostrarValoresSumados() {
 	// Verificar si hay algún checkbox seleccionado que no esté deshabilitado
-	const hayItemChequeado = document.querySelector('input[type="checkbox"]:checked:not([disabled])') !== null;
+	let checkBoxesMarcados = 0;
+	let hayItemChequeado = false;
+	checkBoxesMarcados = document.querySelectorAll('table#DetalleService input[type="checkbox"]:checked:not([disabled])');
+	if (checkBoxesMarcados.length > 0) {
+		hayItemChequeado = true;
+	}
+	//const hayItemChequeado = document.querySelector('input[type="checkbox"]:checked:not([disabled])') !== null;
 
 	if (hayItemChequeado) {
 		// Mostrar el modal
@@ -2608,9 +2614,15 @@ const accederAcamposParaGuardarCheck = () => {
 		"idlistavalor": idListaSelectValorCheck,
 		"idlistavol": idListaSelectVolumenCheck,
 		"idlistaformula": idListaSelectFormula ?? "formula",
-		"preciopeso": txtCobrarPesoCheck.options[txtCobrarPesoCheck.selectedIndex].text,
-		"preciovol": txtCobrarVolCheck.options[txtCobrarVolCheck.selectedIndex].text,
-		"preciovalor": txtCobrarValorCheck.options[txtCobrarValorCheck.selectedIndex].text,
+		"preciopeso": (txtCobrarPesoCheck && txtCobrarPesoCheck.selectedIndex >= 0) ?
+			txtCobrarPesoCheck.options[txtCobrarPesoCheck.selectedIndex].text : "0",
+
+		"preciovol": (txtCobrarVolCheck && txtCobrarVolCheck.selectedIndex >= 0) ?
+			txtCobrarVolCheck.options[txtCobrarVolCheck.selectedIndex].text : "0",
+
+		"preciovalor": (txtCobrarValorCheck && txtCobrarValorCheck.selectedIndex >= 0) ?
+			txtCobrarValorCheck.options[txtCobrarValorCheck.selectedIndex].text : "0",
+
 		"preciomanual": txtPrecioManual,
 		"esFragil": chkesFragil,
 		"esFormula": txtDesdeFormula,
@@ -3702,3 +3714,30 @@ async function alCargar() {
     armarListaDetallePedido(memorias);
   }
 //}
+
+// Función para inicializar los campos del modal de cálculo de precios check
+function initModalCalculoPrecioCheck() {
+	// Inicializar los desplegables con valor 0
+	if (document.getElementById("txtCobrarPesoCheck")) {
+		document.getElementById("txtCobrarPesoCheck").value = "0";
+	}
+	if (document.getElementById("txtCobrarVolCheck")) {
+		document.getElementById("txtCobrarVolCheck").value = "0";
+	}
+	if (document.getElementById("txtCobrarValorCheck")) {
+		document.getElementById("txtCobrarValorCheck").value = "0";
+	}
+}
+
+// Detectar cuando se abre el modal y llamar a la función de inicialización
+document.addEventListener("DOMContentLoaded", function() {
+	const modalCalculoPrecioCheck = document.getElementById("modalCalculoPrecioCheck");
+
+	if (modalCalculoPrecioCheck) {
+		// Usando el evento 'show.bs.modal' de Bootstrap para detectar cuando se abre el modal
+		$(modalCalculoPrecioCheck).on('show.bs.modal', function() {
+			initModalCalculoPrecioCheck();
+		});
+	}
+});
+
