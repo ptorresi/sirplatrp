@@ -169,12 +169,12 @@ table td, table th {
 			<div>
 				<% if (!"M".equals(request.getAttribute("tipoABM")) && !"D".equals(request.getAttribute("tipoABM"))) { %>
 
-						<button class=" btn btn-primary" data-bs-toggle="modal"
+						<button type="button" class=" btn btn-primary" data-bs-toggle="modal"
 								id="clienteorigen" data-bs-placement="top"
 								data-bs-target="#modalSelectCliente"
 								>Origen
 						</button>
-						<button class="btn btn-primary" data-bs-toggle="modal"
+						<button type="button" class="btn btn-primary" data-bs-toggle="modal"
 							id="clientedestino" data-bs-placement="top"
 							data-bs-target="#modalSelectCliente"
 							>Destino
@@ -499,214 +499,78 @@ table td, table th {
 
 
 			<div class="modal-footer">
+				<div class="row">
+					<c:set var="descuentoVisible" value="${sessionScope.ocultarDto == 'NO'}" />
+					<c:set var="seguroVisible" value="${sessionScope.ocultarSeguro == 'NO'}" />
+					<c:set var="ivaVisible" value="${sessionScope.ocultarIva == 'NO'}" />
 
-
-				<% if ("M".equals(request.getAttribute("tipoABM")) || "D".equals(request.getAttribute("tipoABM"))) { %>
-	
-					<div class="row">
-						<c:if test="${sessionScope.ocultarDto == 'SI'}">
-						
-	
-							<div class="col-md-2">
-								<input id="txtDescuentoPantalla" name="txtDescuentoPantalla"
-									type="number" onblur='forzarDosDecimales(this)'
-									class="form-control d-none" disabled step="0.01" value="0" />
-							</div>
-	
-							<div class="col-md-2">
-								<input id="txtMontoDescuentoPantalla"
-									name="txtMontoDescuentoPantalla" type="number"
-									class="form-control d-none" disabled step="0.01" value="0" />
-							</div>
-						
+					<div class="col-md-2">
+						<c:if test="${descuentoVisible}">
+							<label for="txtDescuentoPantalla" class="form-label">Descuento</label>
 						</c:if>
-	
-						<c:if test="${sessionScope.ocultarDto == 'NO'}">
-							<div class="col-md-2">
-								<label for="txtDescuentoPantalla" class="form-label">Descuento</label>
-								<input id="txtDescuentoPantalla" name="txtDescuentoPantalla"
-									type="number" onblur='forzarDosDecimales(this)'
-									class="form-control" step="0.01" value="0" />
-							</div>
-	
-							<div class="col-md-2">
-								<label for="txtMontoDescuentoPantalla" class="form-label">M
-									Descuento</label> <input id="txtMontoDescuentoPantalla"
-									name="txtMontoDescuentoPantalla" type="number"
-									class="form-control" disabled step="0.01" value="0" />
-							</div>
-						</c:if>
-
-	
-						<c:if test="${sessionScope.ocultarSeguro == 'SI'}">
-
-							<div class="col-md-2">
-								<input id="txtSeguroPantalla" name="txtSeguroPantalla"
-									type="number" onblur='forzarDosDecimales(this)'
-									class="form-control d-none" step="0.01"
-									value=<jsp:getProperty name="servicioCabecera" property="alicSeguro"></jsp:getProperty>>
-							</div>
-
-
-							<div class="col-md-2">
-								<input id="txtMontoSeguroPantalla" name="txtMontoSeguroPantalla"
-									type="number" class="form-control d-none" step="0.01" disabled
-									value=<jsp:getProperty name="servicioCabecera" property="montoSeguro"></jsp:getProperty>>
-							</div>
-
-						</c:if>
-						<c:if test="${sessionScope.ocultarSeguro == 'NO'}">
-							<div class="col-md-2">
-								<label for="txtSeguroPantalla" class="form-label">Seguro</label>
-								<input id="txtSeguroPantalla" name="txtSeguroPantalla"
-									type="number" onblur='forzarDosDecimales(this)'
-									class="form-control" step="0.01"
-									value=<jsp:getProperty name="servicioCabecera" property="alicSeguro"></jsp:getProperty>>
-							</div>
-
-
-							<div class="col-md-2">
-								<label for="txtMontoSeguroPantalla" class="form-label">M
-									Seguro</label> <input id="txtMontoSeguroPantalla"
-									name="txtMontoSeguroPantalla" type="number" class="form-control"
-									step="0.01" disabled
-									value=<jsp:getProperty name="servicioCabecera" property="montoSeguro"></jsp:getProperty>>
-							</div>
-
-						</c:if>
-	
-						<c:if test="${sessionScope.ocultarIva == 'SI'}">
-							<input id="txtIvaPantalla" name="txtIvaPantalla" type="number"
-								onblur='forzarDosDecimales(this)' class="form-control d-none"
-								step="0.01" value="0" />
-	
-							<input id="txtMontoIvaPantalla" name="txtMontoIvaPantalla"
-								type="number" class="form-control d-none" disabled value="0"
-								step="0.01" />
-						</c:if>
-	
-						<c:if test="${sessionScope.ocultarIva == 'NO'}">
-	
-							<div class="col-md-2">
-								<label for="txtIvaPantalla" class="form-label">Iva</label> <input
-									id="txtIvaPantalla" name="txtIvaPantalla" type="number"
-									onblur='forzarDosDecimales(this)' class="form-control"
-									step="0.01" value="0" />
-							</div>
-	
-	
-							<div class="col-md-2">
-								<label for="txtMontoIvaPantalla" class="form-label">M Iva</label>
-								<input id="txtMontoIvaPantalla" name="txtMontoIvaPantalla"
-									type="number" class="form-control" disabled value="0"
-									step="0.01" />
-							</div>
-						</c:if>
+						<input id="txtDescuentoPantalla" name="txtDescuentoPantalla"
+							   type="number" onblur='forzarDosDecimales(this)'
+							   class="form-control${descuentoVisible ? '' : ' d-none'}"
+						${descuentoVisible ? '' : 'disabled'} step="0.01" value="0" />
 					</div>
-	
-	
-				<%}	 else { %>
-	
-	
-					<div class="row">
-	
-						<c:if test="${sessionScope.ocultarDto == 'SI'}">
-	
-							<div class="col-md-2">
-								<input id="txtDescuentoPantalla" name="txtDescuentoPantalla"
-									type="number" onblur='forzarDosDecimales(this)'
-									class="form-control d-none" disabled step="0.01" value="0" />
-							</div>
-	
-							<div class="col-md-2">
-								<input id="txtMontoDescuentoPantalla"
-									name="txtMontoDescuentoPantalla" type="number"
-									class="form-control d-none" disabled step="0.01" value="0" />
-							</div>
-	
+
+					<div class="col-md-2">
+						<c:if test="${descuentoVisible}">
+							<label for="txtMontoDescuentoPantalla" class="form-label">M Descuento</label>
 						</c:if>
-	
-						<c:if test="${sessionScope.ocultarDto == 'NO'}">
-							<div class="col-md-2">
-								<label for="txtDescuentoPantalla" class="form-label">Descuento</label>
-								<input id="txtDescuentoPantalla" name="txtDescuentoPantalla"
-									type="number" onblur='forzarDosDecimales(this)'
-									class="form-control" step="0.01" value="0" />
-							</div>
-	
-							<div class="col-md-2">
-								<label for="txtMontoDescuentoPantalla" class="form-label">M
-									Descuento</label> <input id="txtMontoDescuentoPantalla"
-									name="txtMontoDescuentoPantalla" type="number"
-									class="form-control" disabled step="0.01" value="0" />
-							</div>
-	
-						</c:if>
-	
-	
-
-						<c:if test="${sessionScope.ocultarSeguro == 'SI'}">
-
-							<div class="col-md-2">
-								<input id="txtSeguroPantalla" name="txtSeguroPantalla"
-									type="number" onblur='forzarDosDecimales(this)'
-									class="form-control d-none" step="0.01" value="0" />
-							</div>
-
-
-							<div class="col-md-2">
-								<input id="txtMontoSeguroPantalla" name="txtMontoSeguroPantalla"
-									type="number" class="form-control d-none" step="0.01" disabled
-									value="0" />
-							</div>
-
-						</c:if>
-						<c:if test="${sessionScope.ocultarSeguro == 'NO'}">
-							<div class="col-md-2">
-								<label for="txtSeguroPantalla" class="form-label">Seguro</label>
-								<input id="txtSeguroPantalla" name="txtSeguroPantalla"
-									type="number" onblur='forzarDosDecimales(this)'
-									class="form-control" step="0.01" value="0" />
-							</div>
-
-
-							<div class="col-md-2">
-								<label for="txtMontoSeguroPantalla" class="form-label">M
-									Seguro</label> <input id="txtMontoSeguroPantalla"
-									name="txtMontoSeguroPantalla" type="number" class="form-control"
-									step="0.01" disabled value="0" />
-							</div>
-
-						</c:if>
-						<c:if test="${sessionScope.ocultarIva == 'SI'}">
-							<input id="txtIvaPantalla" name="txtIvaPantalla" type="number"
-								onblur='forzarDosDecimales(this)' class="form-control d-none"
-								step="0.01" value="0" />
-	
-							<input id="txtMontoIvaPantalla" name="txtMontoIvaPantalla"
-								type="number" class="form-control d-none" disabled value="0"
-								step="0.01" />
-						</c:if>
-	
-						<c:if test="${sessionScope.ocultarIva == 'NO'}">
-	
-							<div class="col-md-2">
-								<label for="txtIvaPantalla" class="form-label">Iva</label> <input
-									id="txtIvaPantalla" name="txtIvaPantalla" type="number"
-									onblur='forzarDosDecimales(this)' class="form-control"
-									step="0.01" value="0" />
-							</div>
-	
-	
-							<div class="col-md-2">
-								<label for="txtMontoIvaPantalla" class="form-label">M Iva</label>
-								<input id="txtMontoIvaPantalla" name="txtMontoIvaPantalla"
-									type="number" class="form-control" disabled value="0"
-									step="0.01" />
-							</div>
-						</c:if>
+						<input id="txtMontoDescuentoPantalla"
+							   name="txtMontoDescuentoPantalla" type="number"
+							   class="form-control${descuentoVisible ? '' : ' d-none'}"
+							   disabled step="0.01" value="0" />
 					</div>
-				<%} %>
+
+					<div class="col-md-2">
+						<c:if test="${seguroVisible}">
+							<label for="txtSeguroPantalla" class="form-label">Seguro</label>
+						</c:if>
+						<input id="txtSeguroPantalla" name="txtSeguroPantalla"
+							   type="number" onblur='forzarDosDecimales(this)'
+							   class="form-control${seguroVisible ? '' : ' d-none'}"
+						${seguroVisible ? '': 'disabled'} step="0.01" value="0" />
+					</div>
+
+					<div class="col-md-2">
+						<c:if test="${seguroVisible}">
+							<label for="txtMontoSeguroPantalla" class="form-label">M Seguro</label>
+						</c:if>
+						<input id="txtMontoSeguroPantalla"
+							   name="txtMontoSeguroPantalla" type="number"
+							   class="form-control${seguroVisible ? '' : ' d-none'}"
+							   disabled step="0.01" value="0" />
+
+					</div>
+
+					<div class="col-md-2">
+						<c:if test="${ivaVisible}">
+							<label for="txtIvaPantalla" class="form-label">Iva</label>
+						</c:if>
+						<input id="txtIvaPantalla" name="txtIvaPantalla"
+							   type="number" onblur='forzarDosDecimales(this)'
+							   class="form-control${ivaVisible ? '' : ' d-none'}"
+							   ${ivaVisible ? '': 'disabled'} step="0.01" value="0" />
+					</div>
+
+					<div class="col-md-2">
+						<c:if test="${ivaVisible}">
+							<label for="txtMontoIvaPantalla" class="form-label">M Iva</label>
+						</c:if>
+						<input id="txtMontoIvaPantalla"
+							   name="txtMontoIvaPantalla" type="number"
+							   class="form-control${ivaVisible ? '' : ' d-none'}"
+							   disabled step="0.01" value="0" />
+
+					</div>
+
+				</div>
+
+
+
+
 
 				<div class="centradoResponsive">
 					<br>
