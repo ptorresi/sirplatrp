@@ -172,12 +172,12 @@ table td, table th {
 						<button class=" btn btn-primary" data-bs-toggle="modal"
 								id="clienteorigen" data-bs-placement="top"
 								data-bs-target="#modalSelectCliente"
-								onclick="BuscarClienteServicio(this)">Origen
+								>Origen
 						</button>
 						<button class="btn btn-primary" data-bs-toggle="modal"
 							id="clientedestino" data-bs-placement="top"
 							data-bs-target="#modalSelectCliente"
-							onclick="BuscarClienteServicio(this)">Destino
+							>Destino
 						</button>
 
 					<div>
@@ -856,7 +856,7 @@ table td, table th {
 	    </div>
 	</div>
           
-		<script type="application/javascript" src="./js/funcionservicio.js"></script>
+
 
 
 
@@ -951,6 +951,8 @@ table td, table th {
 		<script src="https://kit.fontawesome.com/bd12a30214.js"
 			crossorigin="anonymous"></script>
 		<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+		<script type="application/javascript" src="./js/funcionservicio.js"></script>
 </body>
 
 
