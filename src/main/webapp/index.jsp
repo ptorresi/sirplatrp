@@ -106,6 +106,7 @@
                   </div>
                   
                   <button
+                    type="button"
                     id="button"
                     name="button"
                     class="btn btn-outline-primary"
