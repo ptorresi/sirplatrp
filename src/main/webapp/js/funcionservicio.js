@@ -1421,7 +1421,7 @@ const accederAcamposParaGuardar = () => {
 	let txtPrecioFormula = document.getElementById("txtCobrarFormula").value
 	let txtMontoCadete = document.getElementById("txtPrecioCadete").value;
 	let txtClienteOrigenSelected = document.getElementById("txtClienteOrigenSelected").value
-	let idClienteOrigen = document.getElementById("idClienteOrigen").value
+	let idClienteOrigenCampo = document.getElementById("idClienteOrigen").value
 	let txtEmbalaje = document.getElementById("txtEmbalaje").value
 	let tipoCadete = document.getElementById("tipoCadete").options[document.getElementById("tipoCadete").selectedIndex].text
 		const newIdPosicion = generateShortId();
@@ -1468,7 +1468,7 @@ const accederAcamposParaGuardar = () => {
 		"precioformula": txtPrecioFormula,
 		"montoCadete": txtMontoCadete,
 		"txtClienteOrigenSelected": txtClienteOrigenSelected,
-		"idClienteOrigen": idClienteOrigen,
+		"idClienteOrigen": (idClienteOrigenCampo === '' || idClienteOrigenCampo === null) ? '-': idClienteOrigenCampo,
 		"montoEmbalaje": txtEmbalaje,
 		"tipocadete": tipoCadete,
 		"principalGrupo": false,

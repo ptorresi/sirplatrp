@@ -15,6 +15,7 @@ import javax.servlet.http.HttpSession;
 
 import com.beust.jcommander.internal.Nullable;
 import database.*;
+import entities.beans.BeanConfiguracion;
 import org.apache.log4j.Logger;
 
 
@@ -42,11 +43,32 @@ public class ServicioServicio implements Serializable {
 	}
 
 	public static void mostrarListaServicio(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
-		
+
+		Empresa empresa = new Empresa();
+		EmpresaDAO eD = new EmpresaDAO();
+
+		empresa = usuarioLogin.getEmpresa();
+
+//		empresa.setIdEmpresa(usuario.getEmpresa().getIdEmpresa());
+//		empresa=eD.cargarClase(empresa.getIdEmpresa(), Colecciones.Empresas.ID);
+
+		BeanConfiguracion bConfig = new BeanConfiguracion();
+		ConfiguracionDAO cDAO = new ConfiguracionDAO();
+
+		try {
+			bConfig=cDAO.CargarBeanConfiguracion(usuarioLogin);
+		} catch (SQLException e) {
+			bConfig.setMostrarDescuento("TO");
+			bConfig.setMostrarIva("TO");
+			bConfig.setMostrarSeguro("TO");
+		}
 
 		HttpSession session = req.getSession();
-		session.setAttribute("usuario", usuarioLogin);
-		
+		session.setAttribute("usuariologin", usuarioLogin);
+		session.setAttribute("empresaUsuario", empresa );
+		session.setAttribute("ubicacionUsuario", usuarioLogin.getUbicacion());
+		session.setAttribute("beanConfiguracion", bConfig);
+
 		//req.setAttribute("listaServicio", cargarListaServicio(usuarioLogin, "P")) ;
 		
 		
@@ -424,7 +446,7 @@ public class ServicioServicio implements Serializable {
 		){
 
 			log.info("Cargando datos del origen cuando el origen es manual");
-
+			origen.setIdCliente("-");
 			origen.setNombre(cabeceraServicio.get(Colecciones.servicio.NOMBRECLIENTEREMITE).getAsString());
 			origen.setApellido(cabeceraServicio.get(Colecciones.servicio.APELLIDOCLIENTEREMITE).getAsString());
 			origen.setTelefono(cabeceraServicio.get(Colecciones.servicio.TELEFONOCLIENTEREMITE).getAsString());
@@ -1967,7 +1989,8 @@ public static void editarServicio(HttpServletRequest req, HttpServletResponse re
 	
 		ser = (BeanServicio) lD.cargarClase(idServicio, usuarioLogin);
 
-		if(ser.getIdclienteremite() == null || ser.getIdclienteremite().equals("")) {
+		if(ser.getIdclienteremite() == null || ser.getIdclienteremite().equals("")
+				|| ser.getIdclienteremite().equals("-")) {
 			origen.setNombre(ser.getNombreclienteremite());
 			origen.setApellido(ser.getApellidoclienteremite());
 			origen.setEmail(ser.getEmailclienteremite());

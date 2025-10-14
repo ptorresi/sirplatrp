@@ -103,7 +103,7 @@ public class ServicioCliente implements Serializable {
 		try {
 			req.getRequestDispatcher("clientesvista.jsp").forward(req, res);
 		} catch (ServletException | IOException e) {
-			// TODO Auto-generated catch block
+
 			log.error("Error al intentar mostrar la lista de clientes "
 					+ e.getMessage() + " - " + e.getCause());
 		}

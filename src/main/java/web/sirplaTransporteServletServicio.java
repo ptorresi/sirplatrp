@@ -123,7 +123,8 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 					bultos = ServicioServicio.TraerBultos(idServicio,usuarioLogin);
 				} catch (SQLException e) {
 					// TODO Auto-generated catch block
-					e.printStackTrace();
+					log.error("Error al traer los bultos del servicio. " + e.getMessage() + e.getCause());
+
 				}
 	                
 	                // Convertimos la lista de bultos a JSON y la enviamos como respuesta
@@ -138,7 +139,8 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 					ServicioServicio.CargarListaServiciosPendientes( req, resp, userId);
 				} catch (SQLException e) {
 					// TODO llamar a pantalla de error
-					e.printStackTrace();
+					log.error("Error al cargar lista de servicios pendientes. " + e.getMessage() + e.getCause());
+
 				}
 			}
 			if(accion.equals("MOSTRARLISTASERVCAMINO")) {
@@ -147,7 +149,8 @@ public class sirplaTransporteServletServicio extends HttpServlet implements Seri
 					ServicioServicio.CargarListaServiciosCamino(req,resp,userId);
 				} catch (SQLException e) {
 					// TODO llamar a pantalla de error
-					e.printStackTrace();
+					log.error("Error al cargar lista de servicios camino. " + e.getMessage() + e.getCause());
+
 				}
 			}
 			
