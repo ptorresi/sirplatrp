@@ -101,7 +101,7 @@ public class ExcelTools {
 		cell=row6.createCell(5);
 		cell.setCellValue("VALOR $");
 		cell=row6.createCell(6);
-		cell.setCellValue("SEGURO $");
+		cell.setCellValue("COMPROBANTE");
 		cell=row6.createCell(7);
 		cell.setCellValue("MERCADERIA/DETALLE");
 		cell=row6.createCell(8);
@@ -137,8 +137,8 @@ public class ExcelTools {
 			cell.setCellValue(item.getValorDeclaradoTotal());
 			sumValorDeclarado = sumValorDeclarado + item.getValorDeclaradoTotal();
 			cell = rowCuerpo.createCell(colNo++);
-			cell.setCellValue(item.getMontoSeguroTotal());	
-			sumMontoSeguro = sumMontoSeguro + item.getMontoSeguroTotal();
+			cell.setCellValue(item.getNroDocumento());
+			//sumMontoSeguro = sumMontoSeguro + item.getMontoSeguroTotal();
 			cell = rowCuerpo.createCell(colNo++);
 			cell.setCellValue(item.getDescripcion());
 			cell = rowCuerpo.createCell(colNo++);

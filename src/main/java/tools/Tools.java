@@ -59,6 +59,14 @@ public class Tools {
 	
 	
 	
+	/**
+	 * Convierte una cadena de fecha del formato "dd-MM-aaaa" al formato "aaaa-MM-dd"
+	 * y lo devuelve como un objeto java.sql.Date.
+	 *
+	 * @param fecha la cadena de fecha en el formato "dd-MM-aaaa"
+	 * @return un objeto java.sql.Date en el formato "aaaa-MM-dd"
+	 * @throws ParseException si la cadena de entrada no coincide con el formato "dd-MM-aaaa" esperado
+	 */
 	public static java.sql.Date FormatearFecha(String fecha) throws ParseException {
 		
 		SimpleDateFormat formatoEntrada = new SimpleDateFormat("dd-MM-yyyy");
@@ -244,5 +252,8 @@ public class Tools {
 		e.printStackTrace(new PrintWriter(sw));
 		return sw.toString();
 	}
+
+
+
 
 }

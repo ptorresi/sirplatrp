@@ -1,6 +1,7 @@
 package web;
 
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.io.Serializable;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -12,6 +13,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.google.gson.JsonObject;
 import org.apache.log4j.Logger;
 
 import colecciones.Colecciones.OrdenCargaDet;
@@ -190,9 +192,9 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 		
 		Usuario usuarioLogin = new Usuario();
 		UsuarioDAO uD = new UsuarioDAO();
-		
-		usuarioLogin.setIdUsuario(usuarioId);
+
 		try {
+			usuarioLogin.setIdUsuario(usuarioId);
 			usuarioLogin=uD.CargarClase(usuarioLogin);
 			log.info("Se cargo la clase usuario: " + usuarioLogin.toString());
 			
@@ -202,12 +204,11 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 					try {
 						ServicioOrdenesDespacho.altaNuevoDespacho(req,resp,usuarioLogin);
 						
-					} catch (SQLException e) {
-						// TODO Auto-generated catch block
-						e.printStackTrace();
-					} catch (IOException e) {
-						// TODO Auto-generated catch block
-						e.printStackTrace();
+					} catch (Exception e) {
+						log.error("Error en ALTADESPACHO: " + e.getMessage(), e);
+						mostrarErrorSweetAlert(resp, "Error al crear nuevo despacho", e.getMessage());
+						return;
+
 					}
 					break;
 					
@@ -215,44 +216,69 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 					try {
 						ServicioOrdenesDespacho.recibirDespacho(req,resp,usuarioLogin);
 					} catch (Exception e) {
-						// TODO Auto-generated catch block
-						e.printStackTrace();
+						log.error("Error en RECIBIRDESPACHO: " + e.getMessage(), e);
+						mostrarErrorSweetAlert(resp, "Error al recibir despacho", e.getMessage());
+						return;
 					}
 					break;
-				
-				
-				case "EDITARENTRANSITO":
+
+
+
+					case "EDITARENTRANSITO":
 					try {
 						ServicioOrdenesDespacho.editarEnTransito(req, resp, usuarioLogin);
-						
+
 					} catch (Exception e) {
-						// TODO Auto-generated catch block
-						e.printStackTrace();
+						log.error("Error en EDITARENTRANSITO: " + e.getMessage(), e);
+						mostrarErrorSweetAlert(resp, "Error al editar despacho en tránsito", e.getMessage());
+						return;
 					}
-					
 					break;
+
+
+
 					
 				case "GRABARMODIFICACION":
 					
 					try {
 						ServicioOrdenesDespacho.grabarModificacion(req,resp,usuarioLogin);
 					} catch (Exception e) {
-						// TODO Auto-generated catch block
-						log.error(e.getMessage());
-						
+						log.error("Error en GRABARMODIFICACION: " + e.getMessage(), e);
+						mostrarErrorSweetAlert(resp, "Error al grabar modificación", e.getMessage());
+						return;
 					}
-					
 					break;
+
 				}	
 			}
 		} catch (SQLException e) {
-			log.error("Error al cargar la clase de Usuario" + e.getMessage() + " " + e.getCause());
-			e.printStackTrace();
+			log.error("Error al cargar la clase de Usuario: " + e.getMessage(), e);
+			mostrarErrorSweetAlert(resp, "Error de autenticación", "No se pudo cargar la información del usuario");
+			return;
+		} catch (Exception e) {
+			log.error("Error inesperado: " + e.getMessage(), e);
+			mostrarErrorSweetAlert(resp, "Error inesperado", e.getMessage());
+			return;
 		}
 
-		
+
+
 	}
-	
-	
+
+	private void mostrarErrorSweetAlert(HttpServletResponse resp, String titulo, String mensaje) throws IOException {
+		resp.setContentType("application/json");
+		resp.setCharacterEncoding("UTF-8");
+
+		// Crear objeto JSON con la información del error
+		JsonObject jsonResponse = new JsonObject();
+		jsonResponse.addProperty("error", true);
+		jsonResponse.addProperty("titulo", titulo);
+		jsonResponse.addProperty("mensaje", mensaje);
+
+		PrintWriter out = resp.getWriter();
+		out.print(jsonResponse.toString());
+		out.flush();
+	}
+
 
 }

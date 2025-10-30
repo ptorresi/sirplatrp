@@ -552,6 +552,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 			retorno=true;
 			
 		} catch (Exception e) {
+			log.error("No se pudo alta el envio: " + e.getMessage() + " " + e.getCause() );
 			cnn.rollback();
 			retorno=false;
 		} finally {
@@ -657,35 +658,39 @@ public class ServicioOrdenesDespacho implements Serializable {
 
 	private static void CargarValoresCabecera(OrdenCarga ordenCarga, JsonObject cabeceraDespacho) throws ParseException {
 		log.debug(cabeceraDespacho.toString());
-		ordenCarga.setIdmovil(cabeceraDespacho.get(Colecciones.OrdenCarga.ID_MOVIL).getAsString());
-		ordenCarga.setIdchofer(cabeceraDespacho.get(Colecciones.OrdenCarga.ID_CHOFER).getAsString());
-		ordenCarga.setCodigoordencarga(cabeceraDespacho.get(Colecciones.OrdenCarga.CODIGO_ORDENCARGA).getAsString());
-		ordenCarga.setMarca(cabeceraDespacho.get(Colecciones.OrdenCarga.MARCA).getAsString());
-		ordenCarga.setModelo(cabeceraDespacho.get(Colecciones.OrdenCarga.MODELO).getAsString());
-		ordenCarga.setPatente(cabeceraDespacho.get(Colecciones.OrdenCarga.PATENTE).getAsString());
-		ordenCarga.setNrobien(cabeceraDespacho.get(Colecciones.OrdenCarga.NRO_BIEN).getAsString());
-		ordenCarga.setLlevasemi(cabeceraDespacho.get(Colecciones.OrdenCarga.LLEVA_SEMI).getAsInt()==1?true:false);
-		ordenCarga.setIdmovilsemi(cabeceraDespacho.get(Colecciones.OrdenCarga.ID_MOVIL_SEMI).getAsString());
-		ordenCarga.setMarcasemi(cabeceraDespacho.get(Colecciones.OrdenCarga.MARCA_SEMI).getAsString());
-		ordenCarga.setModelosemi(cabeceraDespacho.get(Colecciones.OrdenCarga.MODELO_SEMI).getAsString());
-		ordenCarga.setPatentesemi(cabeceraDespacho.get(Colecciones.OrdenCarga.PATENTE_SEMI).getAsString());
-		ordenCarga.setNrobiensemi(cabeceraDespacho.get(Colecciones.OrdenCarga.NRO_BIEN_SEMI).getAsString());
-		ordenCarga.setNombrechofer(cabeceraDespacho.get(Colecciones.OrdenCarga.NOMBRE_CHOFER).getAsString());
-		ordenCarga.setFechacierre(null);
-		ordenCarga.setUsernameapertura(cabeceraDespacho.get(Colecciones.OrdenCarga.USERNAME_APERTURA).getAsString());
-		ordenCarga.setFechaapertura(Tools.FormatearFecha(cabeceraDespacho.get(Colecciones.OrdenCarga.FECHA_APERTURA).getAsString()));
-		ordenCarga.setIdubicacionorigen(cabeceraDespacho.get(Colecciones.OrdenCarga.ID_UBICACION_ORIGEN).getAsString());
-		ordenCarga.setIdubicaciondestino(cabeceraDespacho.get(Colecciones.OrdenCarga.ID_UBICACION_DESTINO).getAsString());
-		ordenCarga.setCodubicacionorigen(cabeceraDespacho.get(Colecciones.OrdenCarga.COD_UBICACION_ORIGEN).getAsString());
-		ordenCarga.setCodubicaciondestino(cabeceraDespacho.get(Colecciones.OrdenCarga.COD_UBICACION_DESTINO).getAsString());
-		ordenCarga.setUsernamecierre(null);
-		ordenCarga.setEstado(cabeceraDespacho.get(Colecciones.OrdenCarga.ESTADO).getAsString());
-		ordenCarga.setIdempresa(cabeceraDespacho.get(Colecciones.OrdenCarga.ID_EMPRESA).getAsString());
-		ordenCarga.setNota(cabeceraDespacho.get(Colecciones.OrdenCarga.NOTA).getAsString());
-		ordenCarga.setPreciototaldeclarado(cabeceraDespacho.get(Colecciones.OrdenCarga.PRECIO_TOTAL_DECLARADO).getAsDouble());
-		ordenCarga.setPreciototalseguro(cabeceraDespacho.get(Colecciones.OrdenCarga.PRECIO_TOTAL_SEGURO).getAsDouble());
-		log.debug(ordenCarga.toString());
-		
+		try {
+			ordenCarga.setIdmovil(cabeceraDespacho.get(Colecciones.OrdenCarga.ID_MOVIL).getAsString());
+			ordenCarga.setIdchofer(cabeceraDespacho.get(Colecciones.OrdenCarga.ID_CHOFER).getAsString());
+			ordenCarga.setCodigoordencarga(cabeceraDespacho.get(Colecciones.OrdenCarga.CODIGO_ORDENCARGA).getAsString());
+			ordenCarga.setMarca(cabeceraDespacho.get(Colecciones.OrdenCarga.MARCA).getAsString());
+			ordenCarga.setModelo(cabeceraDespacho.get(Colecciones.OrdenCarga.MODELO).getAsString());
+			ordenCarga.setPatente(cabeceraDespacho.get(Colecciones.OrdenCarga.PATENTE).getAsString());
+			ordenCarga.setNrobien(cabeceraDespacho.get(Colecciones.OrdenCarga.NRO_BIEN).getAsString());
+			ordenCarga.setLlevasemi(cabeceraDespacho.get(Colecciones.OrdenCarga.LLEVA_SEMI).getAsInt() == 1 ? true : false);
+			ordenCarga.setIdmovilsemi(cabeceraDespacho.get(Colecciones.OrdenCarga.ID_MOVIL_SEMI).getAsString());
+			ordenCarga.setMarcasemi(cabeceraDespacho.get(Colecciones.OrdenCarga.MARCA_SEMI).getAsString());
+			ordenCarga.setModelosemi(cabeceraDespacho.get(Colecciones.OrdenCarga.MODELO_SEMI).getAsString());
+			ordenCarga.setPatentesemi(cabeceraDespacho.get(Colecciones.OrdenCarga.PATENTE_SEMI).getAsString());
+			ordenCarga.setNrobiensemi(cabeceraDespacho.get(Colecciones.OrdenCarga.NRO_BIEN_SEMI).getAsString());
+			ordenCarga.setNombrechofer(cabeceraDespacho.get(Colecciones.OrdenCarga.NOMBRE_CHOFER).getAsString());
+			ordenCarga.setFechacierre(null);
+			ordenCarga.setUsernameapertura(cabeceraDespacho.get(Colecciones.OrdenCarga.USERNAME_APERTURA).getAsString());
+			ordenCarga.setFechaapertura(Tools.FormatearFecha(cabeceraDespacho.get(Colecciones.OrdenCarga.FECHA_APERTURA).getAsString()));
+			ordenCarga.setIdubicacionorigen(cabeceraDespacho.get(Colecciones.OrdenCarga.ID_UBICACION_ORIGEN).getAsString());
+			ordenCarga.setIdubicaciondestino(cabeceraDespacho.get(Colecciones.OrdenCarga.ID_UBICACION_DESTINO).getAsString());
+			ordenCarga.setCodubicacionorigen(cabeceraDespacho.get(Colecciones.OrdenCarga.COD_UBICACION_ORIGEN).getAsString());
+			ordenCarga.setCodubicaciondestino(cabeceraDespacho.get(Colecciones.OrdenCarga.COD_UBICACION_DESTINO).getAsString());
+			ordenCarga.setUsernamecierre(null);
+			ordenCarga.setEstado(cabeceraDespacho.get(Colecciones.OrdenCarga.ESTADO).getAsString());
+			ordenCarga.setIdempresa(cabeceraDespacho.get(Colecciones.OrdenCarga.ID_EMPRESA).getAsString());
+			ordenCarga.setNota(cabeceraDespacho.get(Colecciones.OrdenCarga.NOTA).getAsString());
+			ordenCarga.setPreciototaldeclarado(cabeceraDespacho.get(Colecciones.OrdenCarga.PRECIO_TOTAL_DECLARADO).getAsDouble());
+			ordenCarga.setPreciototalseguro(cabeceraDespacho.get(Colecciones.OrdenCarga.PRECIO_TOTAL_SEGURO).getAsDouble());
+			log.debug(ordenCarga.toString());
+		} catch (Exception e) {
+			log.error("Error al cargar los valores de la cabecera del despacho " + e.getMessage() + " " + e.getCause());
+			throw (e);
+		}
 	}
 
 
@@ -838,8 +843,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 				req.setAttribute("idChofer", chofer.getIdChofer());
 				req.getRequestDispatcher("nuevodespacho.jsp").forward(req, resp);
 			} catch (ServletException | IOException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
+				log.error("Error al generar la vista de despacho " + e.getMessage() + " " + e.getCause());
 			}
 		
 		

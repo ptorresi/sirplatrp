@@ -84,18 +84,18 @@
  
 
 	<jsp:include page="/WEB-INF/comunes/menu.jsp"></jsp:include>
-	<input hidden="true" id="nuevoDespachoTipoABM" name="nuevoDespachoTipoABM" value="${requestScope.nuevoDespachoTipoABM}"></input>
-	<input hidden="true" id="idDespacho" name="idDespacho" value="${requestScope.idDespacho}"></input>
-	<input hidden="true" id="idOrigen" name="idOrigen" value="${requestScope.idOrigen}"></input>
-	<input hidden="true" id="idDestino" name="idDestino" value="${requestScope.idDestino}"></input>
-	<input hidden="true" id="idCamion" name="idCamion" value="${requestScope.idCamion}"></input>
-	<input hidden="true" id="idSemi" name="idSemi" value="${requestScope.idSemi}"></input>
-	<input hidden="true" id="idChofer" name="idChofer" value="${requestScope.idchofer}"></input>
-	<input hidden="true" id="codigoOrigen" name="codigoOrigen" value="${origen.codUbicacion}"></input>
-	<input hidden="true" id="codigoDestino" name="codigoDestino" value="${destino.codUbicacion}"></input>
-	<input hidden="true" id="nombreOrigen" name="nombreOrigen" value="${origen.nombreUbicacion}"></input>
-	<input hidden="true" id="nombreDestino" name="nombreDestino" value="${destino.nombreUbicacion}"></input>
-	<input hidden="true" id="auxNota" name="auxNota" value="${despacho.nota}"></input>
+	<input type="hidden" id="nuevoDespachoTipoABM" name="nuevoDespachoTipoABM" value="${requestScope.nuevoDespachoTipoABM}"></input>
+	<input type="hidden" id="idDespacho" name="idDespacho" value="${requestScope.idDespacho}"></input>
+	<input type="hidden" id="idOrigen" name="idOrigen" value="${requestScope.idOrigen}"></input>
+	<input type="hidden" id="idDestino" name="idDestino" value="${requestScope.idDestino}"></input>
+	<input type="hidden" id="idCamion" name="idCamion" value="${requestScope.idCamion}"></input>
+	<input type="hidden" id="idSemi" name="idSemi" value="${requestScope.idSemi}"></input>
+	<input type="hidden" id="idChofer" name="idChofer" value="${requestScope.idchofer}"></input>
+	<input type="hidden" id="codigoOrigen" name="codigoOrigen" value="${origen.codUbicacion}"></input>
+	<input type="hidden" id="codigoDestino" name="codigoDestino" value="${destino.codUbicacion}"></input>
+	<input type="hidden" id="nombreOrigen" name="nombreOrigen" value="${origen.nombreUbicacion}"></input>
+	<input type="hidden" id="nombreDestino" name="nombreDestino" value="${destino.nombreUbicacion}"></input>
+	<input type="hidden" id="auxNota" name="auxNota" value="${despacho.nota}"></input>
 	
 	<div class="container">
 		<div class="card" id="">
@@ -237,7 +237,7 @@
 		    		<p class="text-primary" style="display: block ruby;font-size: 13px;" id="datoCamion">
 		    			<%if(request.getAttribute("nuevoDespachoTipoABM")!="A"){ %>
 		    				"Marca: <c:out value="${camion.marca}"/> - Modelo: <c:out value="${camion.modelo}" /> - Patente: <c:out value="${camion.patente}" />   
-		    				- Tara: <c;out value="${camion.tara}"/> - Carga.Max: <c:out value="${camion.cargaMax}"/>"
+		    				- Tara: <c:out value="${camion.tara}"/> - Carga.Max: <c:out value="${camion.cargaMax}"/>"
 		    			<%} %>
 		    		</p>
 		    	</div>
@@ -331,7 +331,7 @@
     							<c:set var="valor2" value="${semi.cargaMax}" />
     							<c:set var="resultado" value="${valor1 + valor2 }" />
     							
-    							<c:out value="${resultado}"/>
+    							<fmt:formatNumber value="${resultado}" type="number" minFractionDigits="2" maxFractionDigits="2"/>
     							
     						<%} %>
     					</p>
@@ -351,7 +351,7 @@
     					<label class="col-xxl-12">Tot. Declarado:</label>
     					<p style="display: block ruby; font-size: 16px; font-weight: bold; color: green;" id="lblTotDeclarado">
     						<%if(request.getAttribute("nuevoDespachoTipoABM")!="A"){ %>
-    							<c:out value="${despacho.preciototaldeclarado}"/> 
+    							<fmt:formatNumber value="${despacho.preciototaldeclarado}" type="number" minFractionDigits="2" maxFractionDigits="2"/>
     						<%} %>
     					</p>
 					</strong>
@@ -363,7 +363,7 @@
     					<label class="col-xxl-12">Tot. Seguro:</label>
     					<p style="display: block ruby; font-size: 16px; font-weight: bold; color: green;" id="lblTotSeguro">
     						<%if(request.getAttribute("nuevoDespachoTipoABM")!="A"){ %>
-    							<c:out value="${despacho.preciototalseguro}"/> 
+    							<fmt:formatNumber value="${despacho.preciototalseguro}" type="number" minFractionDigits="2" maxFractionDigits="2"/>
     						<%} %>
     					</p>
 					</strong>

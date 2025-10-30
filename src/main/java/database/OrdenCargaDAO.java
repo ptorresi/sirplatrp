@@ -137,6 +137,7 @@ public class OrdenCargaDAO extends FuncionesConex implements Serializable {
 			+ "SUM( " + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.VALOR_DECLARADO + ") AS 'ValorDeclarado' , "
 			+ "SUM( " + Colecciones.OrdenCargaDet.NOMBRE_TABLA + "." + Colecciones.OrdenCargaDet.MONTO_SEGURO + ") AS 'ValorSeguro' , "
 			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.DESCRIPCIONENVIO + " , "
+			+ Colecciones.servicioDet.NOMBRE_TABLA + "." + Colecciones.servicioDet.NRO_COMPROBANTE + " , "
 			+ Colecciones.Clientes.NOMBRE_TABLA + "." + Colecciones.Clientes.LOCALIDAD +  " , "
 			+ Colecciones.Clientes.NOMBRE_TABLA + "." + Colecciones.Clientes.PROVINCIA   
 			+ " FROM "

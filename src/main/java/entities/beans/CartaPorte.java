@@ -22,7 +22,8 @@ public class CartaPorte implements Serializable {
 	private String descripcion;
 	private String localidad;
 	private String provincia;
-	
+	private String nroDocumento;
+
 	public CartaPorte() {
 		
 	}
@@ -139,16 +140,34 @@ public class CartaPorte implements Serializable {
 		this.provincia = provincia;
 	}
 
+	public String getNroDocumento() {
+		return nroDocumento;
+	}
+
+	public void setNroDocumento(String nroDocumento) {
+		this.nroDocumento = nroDocumento;
+	}
+
 	@Override
 	public String toString() {
-		return "CartaPorte [codigoOrdenCarga=" + codigoOrdenCarga + ", idEmpresa=" + idEmpresa + ", nroServicio="
-				+ nroServicio + ", idOrdenCarga=" + idOrdenCarga + ", idServicio=" + idServicio
-				+ ", nombreClienteRemite=" + nombreClienteRemite + ", nombreClienteDestino=" + nombreClienteDestino
-				+ ", cantBultos=" + cantBultos + ", pesoTotal=" + pesoTotal + ", valorDeclaradoTotal="
-				+ valorDeclaradoTotal + ", montoSeguroTotal=" + montoSeguroTotal + ", descripcion=" + descripcion
-				+ ", localidad=" + localidad + ", provincia=" + provincia + "]";
+		return "CartaPorte{" +
+				"codigoOrdenCarga='" + codigoOrdenCarga + '\'' +
+				", idEmpresa='" + idEmpresa + '\'' +
+				", nroServicio='" + nroServicio + '\'' +
+				", idOrdenCarga='" + idOrdenCarga + '\'' +
+				", idServicio='" + idServicio + '\'' +
+				", nombreClienteRemite='" + nombreClienteRemite + '\'' +
+				", nombreClienteDestino='" + nombreClienteDestino + '\'' +
+				", cantBultos=" + cantBultos +
+				", pesoTotal=" + pesoTotal +
+				", valorDeclaradoTotal=" + valorDeclaradoTotal +
+				", montoSeguroTotal=" + montoSeguroTotal +
+				", descripcion='" + descripcion + '\'' +
+				", localidad='" + localidad + '\'' +
+				", provincia='" + provincia + '\'' +
+				", nroDocumento='" + nroDocumento + '\'' +
+				'}';
 	}
-	
-	
+
 
 }

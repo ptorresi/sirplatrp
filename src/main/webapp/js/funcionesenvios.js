@@ -123,6 +123,45 @@ inicializarPantallaEnEdicion(tipoMER, idDespacho);
 
 
 /**
+ * Formatea una cadena o un número ingresado en un Número eliminando espacios adicionales,
+ * reemplazar comas con puntos como marcadores decimales si están presentes,
+ * y convertir la cadena finalizada a un formato numérico.
+ *
+ * @param {cadena|número} numero: el número o cadena que se va a formatear.
+ * @return {número} El valor numérico formateado.
+ */
+function formatearNumero(numero){
+	let auxNumero = numero.toString().trim();
+	if(auxNumero.includes(",")){
+		auxPartNum = auxNumero.split(",");
+		if(auxPartNum[0].includes(".")){
+			auxPartNum[0] = auxPartNum[0].replace(/\./g, "");
+		}
+		auxNumero = auxPartNum[0] + "." + auxPartNum[1];
+	}
+	return Number(auxNumero);
+}
+
+/**
+ * Formats a given number to the European number format (using Spanish locale).
+ *
+ * @param {number|string} numero - The number to be formatted. It can be a number or a string that can be parsed into a number.
+ * @return {string} The formatted number in European style with two decimal places.
+ */
+function formatoEuropeo(numero) {
+	// Aseguramos que sea un número
+	const num = typeof numero === 'string' ? parseFloat(numero) : numero;
+
+	// Convertimos a formato europeo (es-ES utiliza el formato europeo)
+	return num.toLocaleString('es-ES', {
+		minimumFractionDigits: 2,
+		maximumFractionDigits: 2
+	});
+}
+
+
+
+/**
  * ==== FUNCIONES QUE BLANQUEAN LOS CAMPOS =====
  */
 btnBlanquearOrigen.addEventListener('click',(e)=>{
@@ -391,13 +430,14 @@ async function cargarBultosDelServicio(idServicio){
 			dataTablePrincipal.clear().rows.add(arrayListaPrincipal).draw();
 			
 			cargaTotal += item.pesoEnBulto;
-			lblcargaTot.textContent = cargaTotal;
+			lblcargaTot.textContent = formatoEuropeo(cargaTotal.toFixed(2).toString());
 			
-			totalDeclarado += (item.valorDeclarado!=null? Number(item.valorDeclaradoEnBulto):0);
-			lblTotDeclarado.textContent = totalDeclarado.toLocaleString('fullwide', {useGrouping: false});
+			totalDeclarado += (item.valorDeclarado!=null? item.valorDeclaradoEnBulto:0);
+			lblTotDeclarado.textContent = formatoEuropeo(totalDeclarado.toFixed(2).toString());
 			
-			totalSeguro += (item.montoSeguro!=null? Number(item.montoSeguroEnBulto):0);
-			lblTotSeguro.textContent = totalSeguro.toLocaleString('fullwide', {useGrouping: false});
+
+			totalSeguro += (item.montoSeguroEnBulto!=null? item.montoSeguroEnBulto:0);
+			lblTotSeguro.textContent = formatoEuropeo(totalSeguro.toFixed(2).toString());
 	})
 	
 	
@@ -424,13 +464,13 @@ function seleccionarBulto(idBulto) {
         
         //Acumulo peso
         cargaTotal += bultoSeleccionado[3];
-        lblcargaTot.textContent = cargaTotal;
+        lblcargaTot.textContent = cargaTotal.toFixed(2);
         //Acumulo el valor declarado
-       	totalDeclarado += (bultoSeleccionado[13]!=null?Number(bultoSeleccionado[13]):0);
+       	totalDeclarado += (bultoSeleccionado[13]!=null?bultoSeleccionado[13]:0);
        	lblTotDeclarado.textContent = totalDeclarado;
        	//Acumulo el monto del seguro
-       	totalSeguro += (bultoSeleccionado[15]!=null?Number(bultoSeleccionado[15]):0);       	
-       	lblTotSeguro.textContent=totalSeguro; 
+       	totalSeguro += (bultoSeleccionado[15]!=null?bultoSeleccionado[15]:0);
+       	lblTotSeguro.textContent=totalSeguro.toString();
         
         actualizarTablas();
     }
@@ -457,11 +497,49 @@ function actualizarTablas() {
 	
 	
 function inicializarTotales(){
-	cargaTotal = (lblcargaTot!=null ? Number(lblcargaTot.textContent):0);
+	if(lblcargaTot.textContent!=null && lblcargaTot.textContent.trim() !== ''){
+		let auxCargaTotal = lblcargaTot.textContent.trim();
+		if(Number(auxCargaTotal)< 0){
+			cargaTotal = 0;
+			lblcargaTot.textContent = "0";
+		}else {
+			cargaTotal = formatearNumero(auxCargaTotal);
+			lblcargaTot.textContent = auxCargaTotal;
+		}
+	}else {
+		cargaTotal = 0;
+		lblcargaTot.textContent = "0";
+	}
 
-	totalDeclarado = (lblTotDeclarado.textContent!=null ? Number(lblTotDeclarado.textContent):0);
-	
-	totalSeguro = (lblTotSeguro.textContent!=null ? Number(lblTotSeguro.textContent):0);
+
+	if(lblTotDeclarado.textContent!=null && lblTotDeclarado.textContent.trim() !== ''){
+		let auxTotalDeclarado = lblTotDeclarado.textContent.trim();
+		if(Number(auxTotalDeclarado)< 0){
+			totalDeclarado = 0;
+			lblTotDeclarado.textContent = "0";
+		} else {
+			totalDeclarado = formatearNumero(auxTotalDeclarado);
+			lblTotDeclarado.textContent = auxTotalDeclarado;
+		}
+	} else {
+		totalDeclarado = 0;
+		lblTotDeclarado.textContent = "0";
+	}
+
+	if(lblTotSeguro.textContent!=null && lblTotSeguro.textContent.trim() !== ''){
+		let auxTotalSeguro = lblTotSeguro.textContent.trim();
+		if(Number(auxTotalSeguro)< 0){
+			totalSeguro = 0;
+			lblTotSeguro.textContent = "0";
+		} else {
+			totalSeguro = formatearNumero(auxTotalSeguro);
+			lblTotSeguro.textContent = auxTotalSeguro;
+		}
+	} else {
+		totalSeguro = 0;
+		lblTotSeguro.textContent = "0";
+	}
+
 }
 	
 
@@ -588,16 +666,16 @@ async function procesarGrupoBultos(bultoReferencia, registrarBorrado) {
  * @param {Object} valores - Objeto con los valores a restar
  */
 function actualizarTotalesEnPantalla({peso, valorDeclarado, valorSeguro}) {
-	cargaTotal -= peso;
-	totalDeclarado -= Math.round(valorDeclarado);
-	totalSeguro -= Math.round(valorSeguro);
+	cargaTotal -= peso.toFixed(2);
+	totalDeclarado -= valorDeclarado.toFixed(2);
+	totalSeguro -= valorSeguro.toFixed(2);
 
 	let lblcargaTotal= document.getElementById('cargaTot') ;
 	lblcargaTotal.textContent = cargaTotal;
 	let lblTotalDeclarado = document.getElementById('lblTotDeclarado');
-	lblTotalDeclarado.textContent = totalDeclarado;
+	lblTotalDeclarado.textContent = totalDeclarado < 1 ? 0:formatoEuropeo(totalDeclarado.toString());
 	let lblTotalSeguro = document.getElementById("lblTotSeguro");
-	lblTotalSeguro.textContent = totalSeguro;
+	lblTotalSeguro.textContent = totalSeguro<1?0:formatoEuropeo(totalSeguro.toString());
 }
 
 /**
@@ -1515,8 +1593,8 @@ async function armarListaBultos(){
 					item.idBulto,
 					item.cantidad,
 					item.descripcion,
-					item.pesoEnBulto,
-					item.volumenEnBulto,
+					parseFloat((item.pesoEnBulto || 0).toFixed(2)),
+					parseFloat((item.volumenEnBulto || 0).toFixed(2)),
 					item.idServicio,
 					item.sedespacho,
 					item.nroServicio,
@@ -1525,9 +1603,9 @@ async function armarListaBultos(){
 					item.apellidoClienteDestino,
 					item.domicilioClienteDestino,
 					item.seFracciona,
-					item.valorDeclaradoEnBulto,
-					item.precioEnvioEnBulto,
-					item.montoSeguroEnBulto,
+					parseFloat((item.valorDeclaradoEnBulto||0).toFixed(2)),
+					parseFloat((item.precioEnvioEnBulto||0).toFixed(2)),
+					parseFloat((item.montoSeguroEnBulto||0).toFixed(2)),
 					item.idServicioDet,
 					item.idCliente,
 					
@@ -1687,7 +1765,7 @@ function cargarArrayDeBultosConEntregas(dato){
 				
 				console.log(item.peso);
 				cargaTotal += item.peso;
-				lblcargaTot.textContent = cargaTotal;
+				lblcargaTot.textContent = cargaTotal.toFixed(2);
 				
 		}
 		
@@ -1818,7 +1896,7 @@ function cargarArrayDeBultos(dato){
 				arrayListaPrincipal.push(arrayBulto);
 				
 				cargaTotal += item.peso;
-				lblcargaTot.textContent = cargaTotal;
+				lblcargaTot.textContent = cargaTotal.toFixed(2);
 			});
 			
 	dataTablePrincipal = null; // Inicializado como null
@@ -1899,8 +1977,8 @@ function cargarArrayDeBultosParaModificar(dato){
 			item.idBulto,
 			item.cantidad,
 			item.descripcion,
-			item.peso,
-			item.volumen,
+			parseFloat((item.peso||0).toFixed(2)),
+			parseFloat((item.volumen||0).toFixed(2)),
 			item.idServicio,
 			item.sedespacho,
 			item.nroServicio,
@@ -1909,9 +1987,9 @@ function cargarArrayDeBultosParaModificar(dato){
 			item.apellidoClienteDestino,
 			item.domicilioClienteDestino,
 			item.seFracciona,
-			item.valorDeclarado,
-			item.montoTotal,
-			item.montoSeguro,
+			parseFloat((item.valorDeclarado||0).toFixed(2)),
+			parseFloat((item.montoTotal||0).toFixed(2)),
+			parseFloat((item.montoSeguro||0).toFixed(2)),
 			item.idServicioDet,
 			item.idCliente,
 			item.destino			
@@ -1920,7 +1998,7 @@ function cargarArrayDeBultosParaModificar(dato){
 			arrayListaPrincipal.push(arrayBulto);
 			
 			cargaTotal += item.peso;
-			lblcargaTot.textContent = cargaTotal;
+			lblcargaTot.textContent = cargaTotal.toFixed(2);
 	});
 	
 	dataTablePrincipal = null; // Inicializado como null
@@ -1988,3 +2066,19 @@ function cargarArrayDeBultosParaModificar(dato){
  */
 
 
+fetch("sirplaTransporteServletOrdenesEnvio", {
+	method: "POST"
+})
+.then(response => response.json())
+.then(data => {
+	if(data.error){
+		Swal.fire({
+			icon: "error",
+			title: data.titulo,
+			text: data.mensaje,
+			confirmButtonText: "Continuar",
+			confirmButtonColor: '#3085d6'
+
+		});
+	}
+});
