@@ -508,7 +508,8 @@ public class BultoDAO extends FuncionesConex implements Serializable {
 			}
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
-			e.printStackTrace();
+			log.error("----ERROR AL MODIFICAR LOS DATOS DEL BULTO---" + e.getMessage() + " - " + e.getCause());
+
 		} finally{
 			Conex.close(ps);
 			if(connTrans==null) {

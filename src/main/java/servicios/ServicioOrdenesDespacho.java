@@ -5,9 +5,12 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Serializable;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.SQLException;
+import java.text.DecimalFormat;
 import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -63,7 +66,8 @@ public class ServicioOrdenesDespacho implements Serializable {
 		List<entities.OrdenCarga> ordenesCarga = new ArrayList<entities.OrdenCarga>();
 		
 		ordenesCarga=ocD.Listar(usuarioLogin, "P");
-		
+
+
 		HttpSession session = req.getSession();
 		session.setAttribute("listaOrdenes", ordenesCarga);
 		
@@ -337,11 +341,11 @@ public class ServicioOrdenesDespacho implements Serializable {
 		ServicioDAO sDAO = new ServicioDAO();
 		
 		servicioAux.setIdServicio(item.get("idServicio").getAsString());
-		
-		servicioAux = ServicioServicio.cargarClase(item.get("idServicio").getAsString(), usuarioLogin);
-		
-		oDetalle.setIdOrdenCarga(idOrdenCarga);
+
 		oDetalle.setIdServicio(item.get("idServicio").getAsString());
+		servicioAux = ServicioServicio.cargarClase(item.get("idServicio").getAsString(), usuarioLogin);
+
+		oDetalle.setIdOrdenCarga(idOrdenCarga);
 		oDetalle.setIdServicioDet(item.get("idServicioDet").getAsString());
 		oDetalle.setIdBulto(item.get("idBulto").getAsString());
 		oDetalle.setCantidad(item.get(Colecciones.OrdenCargaDet.CANTIDAD).getAsString());
@@ -684,8 +688,21 @@ public class ServicioOrdenesDespacho implements Serializable {
 			ordenCarga.setEstado(cabeceraDespacho.get(Colecciones.OrdenCarga.ESTADO).getAsString());
 			ordenCarga.setIdempresa(cabeceraDespacho.get(Colecciones.OrdenCarga.ID_EMPRESA).getAsString());
 			ordenCarga.setNota(cabeceraDespacho.get(Colecciones.OrdenCarga.NOTA).getAsString());
-			ordenCarga.setPreciototaldeclarado(cabeceraDespacho.get(Colecciones.OrdenCarga.PRECIO_TOTAL_DECLARADO).getAsDouble());
-			ordenCarga.setPreciototalseguro(cabeceraDespacho.get(Colecciones.OrdenCarga.PRECIO_TOTAL_SEGURO).getAsDouble());
+
+//			Formateo el numero a 2 decimales unicamente.
+//			- Mantiene precisión decimal
+//			- Evita errores de punto flotante
+//			- No involucra conversiones de String que puedan causar el error "multiple points"
+//			- Usa `HALF_EVEN` (redondeo bancario) que es el más común para valores monetarios
+
+			Double valorAuxiliarTotalDeclarado = cabeceraDespacho.get(Colecciones.OrdenCarga.PRECIO_TOTAL_DECLARADO).getAsDouble();
+			BigDecimal bd = new BigDecimal(valorAuxiliarTotalDeclarado).setScale(2, RoundingMode.HALF_EVEN);
+			ordenCarga.setPreciototaldeclarado(bd.doubleValue());
+
+			Double valorAuxiliarTotalSeguro = cabeceraDespacho.get(Colecciones.OrdenCarga.PRECIO_TOTAL_SEGURO).getAsDouble();
+			BigDecimal bd2 = new BigDecimal(valorAuxiliarTotalSeguro).setScale(2, RoundingMode.HALF_EVEN);
+			ordenCarga.setPreciototalseguro(bd2.doubleValue());
+
 			log.debug(ordenCarga.toString());
 		} catch (Exception e) {
 			log.error("Error al cargar los valores de la cabecera del despacho " + e.getMessage() + " " + e.getCause());
@@ -865,7 +882,19 @@ public class ServicioOrdenesDespacho implements Serializable {
 		
 		return retorno;
 	}
-	
+
+//	private static boolean borrarDetalleDespachoPorCodigo(OrdenCarga ordenCarga, Usuario usuarioLogin, Connection cnn) {
+//		boolean retorno = false;
+//		OrdenCargaDetDAO ocdD = new OrdenCargaDetDAO(cnn);
+//
+//		try{
+//			retorno = ocdD.BorrarDatos(ordenCarga,usuarioLogin);
+//		} catch (SQLException e) {
+//            throw new RuntimeException(e);
+//        }
+//		return retorno;
+//    }
+
 	private static boolean borrarDetalleDespacho(String idDespacho, Usuario usuarioLogin, Connection cnn) {
 		boolean retorno = false;
 		OrdenCargaDetDAO ocdD = new OrdenCargaDetDAO(cnn);
@@ -882,7 +911,19 @@ public class ServicioOrdenesDespacho implements Serializable {
 	}
 	
 
-	public static boolean borrarDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
+	/**
+	 * Deletes a despacho (dispatch) from the database and updates related records in multiple tables as necessary.
+	 * This method processes the details of the despacho, removes associated data in related tables, and ensures
+	 * the database remains consistent through transactional operations.
+	 * It handles exceptions and performs rollback if errors occur during execution.
+	 *
+	 * @param req the HttpServletRequest containing the required parameters, particularly the despacho ID
+	 * @param resp the HttpServletResponse for sending responses back to the client
+	 * @param usuarioLogin the user initiating the operation, used for authorization and context in database operations
+	 * @return true if the despacho and all related records were successfully deleted and updated; false otherwise
+	 * @throws SQLException if an SQL error occurs during the operation, including issues with database connections or transactions
+	 */
+	public static boolean borrarDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) throws SQLException {
 		//Abre conexion transaccional
 		//comienza a recorrer el detalle del despacho
 		//por cada bulto del detalle:
@@ -904,17 +945,33 @@ public class ServicioOrdenesDespacho implements Serializable {
 		Bulto bulto = null;
 		BultoDAO bD = new BultoDAO();
 		int cantProcesados = 0;
-		
+
+		Boolean esId = false;
 		
 		Connection cnnTr = null;
-		try {
+		String idDespacho = req.getParameter("id");
+
+
+
+			if (idDespacho.trim().length() > 30) {
+				ordenCarga.setIdordencarga(idDespacho);
+				ordenCarga = (OrdenCarga) oCD.CargarClase(ordenCarga, usuarioLogin);
+				esId=true;
+			} else if (!idDespacho.trim().isEmpty()) {
+				ordenCarga.setCodigoordencarga(idDespacho);
+				ordenCarga = oCD.CargarClasePorCodigo(ordenCarga, usuarioLogin);
+			} else {
+				log.error("Error al cargar la cabecera del despacho. ");
+				return false;
+			}
+
+
+
+
+
+		try{
 			cnnTr = Conex.getConnection(true);
-			
-			String idDespacho = req.getParameter("id");
-			ordenCarga.setIdordencarga(idDespacho);
-			ordenCarga=oCD.CargarClasePorCodigo(ordenCarga, usuarioLogin);
-			
-			
+
 			detalles=ocDD.ListarPorOrdenCarga(idDespacho, usuarioLogin);
 			
 			//Recorro el vector
@@ -933,11 +990,11 @@ public class ServicioOrdenesDespacho implements Serializable {
 						
 						
 						//Consultar el servicio si quedo con bultos remanentes., 
-						if(bD.contarPorServicioNoEntregado(idServ) > 0) {
+						//if(bD.contarPorServicioNoEntregado(idServ) > 0) {
 							ServicioServicio.CambiarEnEjecucion(idServ, usuarioLogin, cnnTr);
 							log.debug("Se actualizo el estado de ejecucion de la tabla servicios");
 							
-						}
+						//}
 						log.debug("Se actualizo el estado de recepcion del detalle del servicio");
 						
 					}
@@ -946,19 +1003,34 @@ public class ServicioOrdenesDespacho implements Serializable {
 				
 				
 			}
-			
+
+
 			if(detalles.size()==cantProcesados) {
-				if(borrarDetalleDespacho(idDespacho, usuarioLogin, cnnTr)) {
-					if(borrarDespacho(ordenCarga, usuarioLogin, cnnTr)){
-						retorno=true;
+				boolean borrarTodoDespacho = false;
+				if(cantProcesados==0) {
+					borrarTodoDespacho=true;
+				}
+
+				if (borrarDetalleDespacho(idDespacho, usuarioLogin, cnnTr)) {
+					borrarTodoDespacho = true;
+				}
+
+
+				if(borrarTodoDespacho){
+					if (borrarDespacho(ordenCarga, usuarioLogin, cnnTr)) {
+						retorno = true;
 					}
+				}
+
 			}
-			
+
+
+
 			if(retorno) {
 				cnnTr.commit();
 			}
 				
-			}
+
 		} catch (SQLException e) {
 			try {
 				cnnTr.rollback();
@@ -979,7 +1051,7 @@ public class ServicioOrdenesDespacho implements Serializable {
 	}
 
 
-	
+
 
 	public static void recepcionarDespacho(HttpServletRequest req, HttpServletResponse resp, Usuario usuarioLogin) {
 		String tipoABM = "R";

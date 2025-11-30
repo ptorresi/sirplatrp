@@ -47,10 +47,10 @@
 				<a class="btn btn-primary" id="llamadorNuevaOrdenTransporte" name="llamadorNuevaOrdenTransporte"
 				href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=NUEVAORDEN&usuario=<%= usuariologin.getIdUsuario()%>">Nuevo Orden</a>
 			</div>
-			
-				<%if(request.getAttribute("tipoO")=="E") { %>
+
+		<%if(request.getAttribute("tipoO")=="E") { %>
 				
-				<div class "m-4">
+			<div class = m-4">
 				<ul class="nav nav-tabs" id="TabOrdenServicio">
 				
 					<li class="nav-item"><a href="#home" class="nav-link"
@@ -65,8 +65,8 @@
 				</ul>
 			</div>
 
-						<%} else { %>
-							<div class "m-4">
+		<%} else { %>
+				<div class = "m-4">
 				<ul class="nav nav-tabs" id="TabOrdenServicio">
 					<li class="nav-item"><a href="#home" class="nav-link active"
 						data-bs-toggle="tab">Pendientes</a></li>
@@ -78,7 +78,7 @@
 						data-bs-toggle="tab">Realizadas</a></li>
 				</ul>
 			</div>
-						<%} %>
+		<%} %>
 						
 						
 						
@@ -195,7 +195,7 @@
 	        		    var imprimirHref = "${pageContext.request.contextPath}/sirplaTransporteServletReports?R=0001&ie=<%= usuariologin.getEmpresa().getIdEmpresa()%>&iot=" + codOrdenCarga ;
 	        		    return "<a type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Recepcionar' id='btnRecepcionarDespacho' name='btnRecepcionarDespacho' href=" + recibirHref + " ><i class='fa-solid fa-people-carry-box'></i></a>" 
  	        		    + "<a type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Exportar a Excel' id='btnExportarAExcel' name='btnExportarAExcel' href=" + exportarHref + "><i class='fa-solid fa-table'></i></a>"	
-	        		    + "<a type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Agregar Bultos' id='btnEditarDespacho' name='btnEditarDespacho' href=" + editarHref + "><i class='fa-solid fa-boxes-packing'></i></a>"
+	        		    + "<a type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Editar Envio' id='btnEditarDespacho' name='btnEditarDespacho' href=" + editarHref + "><i class='fa-solid pen-to-square'></i></a>"
 	        		    + "<a type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Imprimir Carta de Porte' id='btnImprimirCartaPorte' name='btnImprimirCartaPorte' href=" + imprimirHref + "><i class='fa-solid fa-print'></i></a>"
 		        	
 	        		  }

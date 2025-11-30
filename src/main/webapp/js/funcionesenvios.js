@@ -392,8 +392,8 @@ async function cargarBultosDelServicio(idServicio){
 			item.idBulto,
 			item.cantidad,
 			item.descripcion,
-			item.pesoEnBulto,
-			item.volumenEnBulto,
+			parseFloat((item.pesoEnBulto||0).toFixed(2)),
+			parseFloat((item.volumenEnBulto||0).toFixed(2)),
 			item.idServicio,
 			item.sedespacho,
 			item.nroServicio,
@@ -402,9 +402,9 @@ async function cargarBultosDelServicio(idServicio){
 			item.apellidoClienteDestino,
 			item.domicilioClienteDestino,
 			item.seFracciona,
-			Number(item.valorDeclaradoEnBulto).toFixed(2),
-			Number(item.precioEnvioEnBulto).toFixed(2),
-			Number(item.montoSeguroEnBulto).toFixed(2),
+			parseFloat((item.valorDeclaradoEnBulto||0).toFixed(2)),
+			parseFloat((item.precioEnvioEnBulto).toFixed(2)),
+			parseFloat((item.montoSeguroEnBulto).toFixed(2)),
 			item.idServicioDet,
 			item.idCliente
 			];
@@ -841,7 +841,18 @@ function crearArregloServicio(datos) {
 // 		actualizarTablas();
 //
 // }
-	
+
+async function borrarOrdenDespachoEnBlanco(idOrdenDespacho) {
+	let cadenaFetchEnvio =  '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=DELETE&usuario=' + mnuIdUser + '&id=' + idOrdenDespacho ;
+	console.log(cadenaFetchEnvio);
+	response = await fetch(cadenaFetchEnvio);
+	dato = await response.json();
+
+	if(dato){
+		window.location.href = "/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESPENDIENTES&usuario=" + mnuIdUser;
+	}
+}
+
 /**
  * FUNCION QUE SE LLAMA AL HACER CLICK EN ACEPTAR
  * (Graba el Despacho)
@@ -887,78 +898,311 @@ btnGrabarDespacho.addEventListener('click',async (e)=>{
 			await editarEnvio(tipoMER.value);
 			break;
 	}
-	
-	
-	
-	
-	async function editarEnvio(tipo){
-		 document.getElementById('spinner').style.display = 'grid';
-		          document.getElementById('overlay').style.display = 'flex';
-		          
-		let nroEnvio = document.getElementById('nroEnvio').innerText;
-		let fechaEnvio = document.getElementById('fechaEnvio').innerText;
-		
-		let envioCabecera = new Object();
-		let envioCabeceraEdicionEnTransito = new Object();
-		
-		strCadena = ''
-		if (tipo == 'E'){
-			
-			
-			envioCabeceraEdicionEnTransito.codigoordencarga = nroEnvio;
-			envioCabeceraEdicionEnTransito.fechaenvio = fechaEnvio;
-			envioCabeceraEdicionEnTransito.cargamaxima = totalCargado;
-			envioCabeceraEdicionEnTransito.preciototaldeclarado = totalDeclarado;
-			envioCabeceraEdicionEnTransito.preciototalseguro = totalSeguro;
-			envioCabeceraEdicionEnTransito.nota = Nota;
-			
-			
-			cadena = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=EDITARENTRANSITO&usuario=' + mnuIdUser
-		} else if (tipo == 'M'){
-			
-			
-			
+
+	/**
+	 * Función principal para editar un envío
+	 * @param {string} tipo - Tipo de edición ('E' para en tránsito, 'M' para modificación)
+	 */
+	async function editarEnvio(tipo) {
+		try {
+			// Mostrar indicador de carga
+
+
+			const nroEnvio = document.getElementById('nroEnvio').innerText;
+			const fechaEnvio = document.getElementById('fechaEnvio').innerText;
+
+			// Preparar objeto base de cabecera
+			const envioCabecera = {};
 			cargarCabecera(envioCabecera, nroEnvio, fechaEnvio);
-			
-			cadena = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=GRABARMODIFICACION&usuario=' + mnuIdUser
-		}
-		
-		let jsonEnvioEdicionEnTransito = {
-			envio: (tipo=='E'?envioCabeceraEdicionEnTransito:envioCabecera),
-			nuevoDetalle: ConstruirArrayDeObjetos(arrayListaPrincipal),
-			detalleBaja: ConstruirArrayDeObjetos(arrayBorrados)
-		};
-		
-		let response = await fetch( cadena , {
-				method: 'POST',
-				headers: {
-					'Accept': 'application/json',
-					'Content-type': 'application/json'
-				},
-				body: JSON.stringify(jsonEnvioEdicionEnTransito)
-			});
-			
-			
-		setTimeout(function() {
-			let cadena;
-			
-			document.getElementById('spinner').style.display = 'none';
-                  document.getElementById('overlay').style.display = 'none';
-			
-			if (tipo == 'E'){
-				cadena = "/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESEJEC&usuario="
-			} else if(tipo=='M'){
-				cadena = "/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESPENDIENTES&usuario="
+
+			// Preparar datos según tipo de edición
+			const datosEnvio = prepararDatosEnvio(tipo, envioCabecera, nroEnvio, fechaEnvio);
+			const urlEndpoint = obtenerUrlEndpoint(tipo);
+
+			// Construir objeto JSON para enviar
+			const jsonEnvioEdicion = {
+				envio: datosEnvio.cabecera,
+				nuevoDetalle: ConstruirArrayDeObjetos(arrayListaPrincipal),
+				detalleBaja: ConstruirArrayDeObjetos(arrayBorrados)
+			};
+
+			// Verificar bultos antes de proceder
+			const accion = await verificarBultosDespacho(arrayListaPrincipal);
+
+			switch (accion) {
+				case "grabar":
+					await enviarDatos(urlEndpoint, jsonEnvioEdicion);
+					toggleLoadingIndicator(true);
+					break;
+				case "eliminar":
+					let idOrdenDespacho = idDespacho.value;
+					await borrarOrdenDespachoEnBlanco(idOrdenDespacho);
+					break;
+				case "cancelar":
+
+					break;
 			}
-			
-			
-			window.location.href = cadena + mnuIdUser
-		}, 2000)
-			
-		
+
+
+			// Redireccionar después de una pausa
+			setTimeout(() => {
+				redirigirSegunTipo(tipo);
+			}, 2000);
+		} catch (error) {
+			console.error('Error al editar envío:', error);
+		} finally {
+			toggleLoadingIndicator(false);
+		}
 	}
-	
-	
+
+	/**
+	 * Controla la visibilidad del indicador de carga
+	 * @param {boolean} mostrar - Indica si se debe mostrar el indicador
+	 */
+	function toggleLoadingIndicator(mostrar) {
+		const display = mostrar ? 'flex' : 'none';
+		document.getElementById('spinner').style.display = mostrar ? 'grid' : 'none';
+		document.getElementById('overlay').style.display = display;
+	}
+
+	/**
+	 * Prepara los datos del envío según el tipo de edición
+	 * @param {string} tipo - Tipo de edición
+	 * @param {Object} envioCabeceraBase - Objeto base de cabecera
+	 * @param {string} nroEnvio - Número de envío
+	 * @param {string} fechaEnvio - Fecha de envío
+	 * @returns {Object} Datos preparados para enviar
+	 */
+	function prepararDatosEnvio(tipo, envioCabeceraBase, nroEnvio, fechaEnvio) {
+		if (tipo === 'E') {
+			const cabeceraEnTransito = { ...envioCabeceraBase };
+			// Datos que se modifican en la actualización del envío en tránsito
+			cabeceraEnTransito.codigoordencarga = nroEnvio;
+			cabeceraEnTransito.fechaenvio = fechaEnvio;
+			cabeceraEnTransito.cargamaxima = totalCargado;
+			cabeceraEnTransito.preciototaldeclarado = totalDeclarado;
+			cabeceraEnTransito.preciototalseguro = totalSeguro;
+			cabeceraEnTransito.nota = Nota;
+
+			return { cabecera: cabeceraEnTransito };
+		}
+
+		return { cabecera: envioCabeceraBase };
+	}
+
+	/**
+	 * Obtiene la URL del endpoint según el tipo de edición
+	 * @param {string} tipo - Tipo de edición
+	 * @returns {string} URL del endpoint
+	 */
+	function obtenerUrlEndpoint(tipo) {
+		const baseUrl = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio';
+		const accion = tipo === 'E' ? 'EDITARENTRANSITO' : 'GRABARMODIFICACION';
+		return `${baseUrl}?accion=${accion}&usuario=${mnuIdUser}`;
+	}
+
+	/**
+	 * Envía los datos al servidor
+	 * @param {string} url - URL del endpoint
+	 * @param {Object} datos - Datos a enviar
+	 * @returns {Promise<Response>} Promesa con la respuesta del servidor
+	 */
+	async function enviarDatos(url, datos) {
+		return fetch(url, {
+			method: 'POST',
+			headers: {
+				'Accept': 'application/json',
+				'Content-type': 'application/json'
+			},
+			body: JSON.stringify(datos)
+		});
+	}
+
+	/**
+	 * Redirige al usuario a la página correspondiente según el tipo de edición
+	 * @param {string} tipo - Tipo de edición
+	 */
+	function redirigirSegunTipo(tipo) {
+		let urlBase = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio';
+		const accion = tipo === 'E' ? 'LISTARORDENESEJEC' : 'LISTARORDENESPENDIENTES';
+
+		window.location.href = `${urlBase}?accion=${accion}&usuario=${mnuIdUser}`;
+	}
+	/**
+	 * Redirige al usuario a la página correspondiente según el tipo de edición
+	 * @param {string} tipo - Tipo de edición
+	 */
+	function redirigirSegunTipo(tipo) {
+		let urlBase = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio';
+		const accion = tipo === 'E' ? 'LISTARORDENESEJEC' : 'LISTARORDENESPENDIENTES';
+
+		window.location.href = `${urlBase}?accion=${accion}&usuario=${mnuIdUser}`;
+	}
+
+	/**
+	 * Verifica si hay bultos en el despacho y muestra un SweetAlert si está vacío
+	 * @param {Array} arrayBultos - Array con los bultos
+	 * @returns {Promise<string>} Promesa que resuelve con un valor según la elección del usuario
+	 */
+	function verificarBultosDespacho(arrayBultos) {
+		return new Promise((resolve) => {
+			if (arrayBultos.length === 0) {
+				// Mostrar SweetAlert con las tres opciones
+				Swal.fire({
+					title: '¡Atencion!',
+					text: 'Esta por grabar un despacho sin ningun bulto.',
+					icon: 'warning',
+					showCancelButton: true,
+					showDenyButton: true,
+					confirmButtonColor: '#3085d6',
+					cancelButtonColor: '#d33',
+					denyButtonColor: '#6c757d',
+					confirmButtonText: 'Grabar de todas formas',
+					cancelButtonText: 'Eliminar el envio',
+					denyButtonText: 'Cancelar grabacion'
+				}).then((result) => {
+					if (result.isConfirmed) {
+						resolve("grabar");
+					} else if (result.isDismissed && result.dismiss === Swal.DismissReason.cancel) {
+						resolve("eliminar");
+					} else {
+						resolve("cancelar");
+					}
+				});
+			} else {
+				resolve("grabar");
+			}
+		});
+	}
+
+
+
+
+	// async function editarEnvio(tipo){
+	// 	 document.getElementById('spinner').style.display = 'grid';
+	// 	          document.getElementById('overlay').style.display = 'flex';
+	//
+	// 	let nroEnvio = document.getElementById('nroEnvio').innerText;
+	// 	let fechaEnvio = document.getElementById('fechaEnvio').innerText;
+	//
+	// 	let envioCabecera = new Object();
+	// 	let envioCabeceraEdicionEnTransito = new Object();
+	//
+	// 	let cadena = ''
+	// 	cargarCabecera(envioCabecera, nroEnvio, fechaEnvio);
+	//
+	// 	if (tipo === 'E'){
+	// 		//Asigno el objto envioCabecera a envioCabeceraEdicionEnTransito
+	// 		envioCabeceraEdicionEnTransito = envioCabecera;
+	// 		//Estos datos son los que se modifican con la actualizacion del
+	// 		// envio en transito
+	// 		envioCabeceraEdicionEnTransito.codigoordencarga = nroEnvio;
+	// 		envioCabeceraEdicionEnTransito.fechaenvio = fechaEnvio;
+	// 		envioCabeceraEdicionEnTransito.cargamaxima = totalCargado;
+	// 		envioCabeceraEdicionEnTransito.preciototaldeclarado = totalDeclarado;
+	// 		envioCabeceraEdicionEnTransito.preciototalseguro = totalSeguro;
+	// 		envioCabeceraEdicionEnTransito.nota = Nota;
+	//
+	//
+	// 		cadena = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=EDITARENTRANSITO&usuario=' + mnuIdUser
+	// 	} else if (tipo === 'M'){
+	// 		cadena = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=GRABARMODIFICACION&usuario=' + mnuIdUser
+	// 	}
+	//
+	// 	let jsonEnvioEdicionEnTransito = {
+	// 		envio: (tipo==='E'?envioCabeceraEdicionEnTransito:envioCabecera),
+	// 		nuevoDetalle: ConstruirArrayDeObjetos(arrayListaPrincipal),
+	// 		detalleBaja: ConstruirArrayDeObjetos(arrayBorrados)
+	// 	};
+	//
+	// 	verificarBultosDespacho( arrayListaPrincipal).then((accion)=>{
+	// 		switch (accion) {
+	// 			case "grabar":
+	// 				let response = await fetch( cadena , {
+	// 					method: 'POST',
+	// 					headers: {
+	// 						'Accept': 'application/json',
+	// 						'Content-type': 'application/json'
+	// 					},
+	// 					body: JSON.stringify(jsonEnvioEdicionEnTransito)
+	// 				});
+	// 			break;
+	// 			case "eliminar":
+	// 			break;
+	// 			case "cancelar":
+	// 			break;
+	//
+	// 		}
+	//
+	// 	});
+	//
+	//
+	//
+	//
+	//
+	//
+	// 	setTimeout(function() {
+	// 		let cadena;
+	//
+	// 		document.getElementById('spinner').style.display = 'none';
+    //               document.getElementById('overlay').style.display = 'none';
+	//
+	// 		if (tipo === 'E'){
+	// 			cadena = "/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESEJEC&usuario="
+	// 		} else if(tipo==='M'){
+	// 			cadena = "/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=LISTARORDENESPENDIENTES&usuario="
+	// 		}
+	//
+	//
+	// 		window.location.href = cadena + mnuIdUser
+	// 	}, 2000)
+	//
+	//
+	// }
+
+	/**
+	 * Verifica si hay bultos en el despacho y muestra un SweetAlert si está vacío
+	 * @returns {Promise} Promesa que resuelve con un valor según la elección del usuario:
+	 *   - "grabar": Grabar de todas formas
+	 *   - "eliminar": Eliminar el envío
+	 *   - "cancelar": Cancelar grabación
+	 */
+	// function verificarBultosDespacho( arrayListaPrincipal) {
+	// 	return new Promise((resolve) => {
+	// 		if (arrayListaPrincipal.length === 0) {
+	// 			// Mostrar SweetAlert con las tres opciones
+	// 			Swal.fire({
+	// 				title: '¡Atención!',
+	// 				text: 'Está por grabar un despacho sin ningún bulto.',
+	// 				icon: 'warning',
+	// 				showCancelButton: true,
+	// 				showDenyButton: true,
+	// 				confirmButtonColor: '#3085d6',
+	// 				cancelButtonColor: '#d33',
+	// 				denyButtonColor: '#6c757d',
+	// 				confirmButtonText: 'Grabar de todas formas',
+	// 				cancelButtonText: 'Eliminar el envío',
+	// 				denyButtonText: 'Cancelar grabación'
+	// 			}).then((result) => {
+	// 				if (result.isConfirmed) {
+	// 					// El usuario eligió "Grabar de todas formas"
+	// 					resolve("grabar");
+	// 				} else if (result.isDismissed && result.dismiss === Swal.DismissReason.cancel) {
+	// 					// El usuario eligió "Eliminar el envío"
+	// 					resolve("eliminar");
+	// 				} else {
+	// 					// El usuario eligió "Cancelar grabación" o cerró el diálogo
+	// 					resolve("cancelar");
+	// 				}
+	// 			});
+	// 		} else {
+	// 			// Si hay bultos, no mostrar alerta y proceder con la grabación normal
+	// 			resolve("grabar");
+	// 		}
+	// 	});
+	// }
+
+
 	function cargarCabecera(envioCabecera, nroEnvio, fechaEnvio){
 		envioCabecera.codigoordencarga=nroEnvio;
 		envioCabecera.fechaapertura=fechaEnvio;
@@ -1311,6 +1555,21 @@ async function inicializarPantallaEnEdicion(tipo, id){
 	cargarDatosUbicacionParaEdicionNormal(objUbicacionOrigen,idOrigen.value,nombreDestino.value,codigoOrigen.value,mnuIdEmpresa);
 	cargarDatosUbicacionParaEdicionNormal(objUbicacionDestino,idDestino.value,nombreDestino.value,codigoDestino.value,mnuIdEmpresa);
 
+	// <input type="hidden" id="nuevoDespachoTipoABM" name="nuevoDespachoTipoABM"
+	// 	   value="${requestScope.nuevoDespachoTipoABM}"></input>
+	// <input type="hidden" id="idDespacho" name="idDespacho" value="${requestScope.idDespacho}"></input>
+	// <input type="hidden" id="idOrigen" name="idOrigen" value="${requestScope.idOrigen}"></input>
+	// <input type="hidden" id="idDestino" name="idDestino" value="${requestScope.idDestino}"></input>
+	// <input type="hidden" id="idCamion" name="idCamion" value="${requestScope.idCamion}"></input>
+	// <input type="hidden" id="idSemi" name="idSemi" value="${requestScope.idSemi}"></input>
+	// <input type="hidden" id="idChofer" name="idChofer" value="${requestScope.idchofer}"></input>
+	// <input type="hidden" id="codigoOrigen" name="codigoOrigen" value="${origen.codUbicacion}"></input>
+	// <input type="hidden" id="codigoDestino" name="codigoDestino" value="${destino.codUbicacion}"></input>
+	// <input type="hidden" id="nombreOrigen" name="nombreOrigen" value="${origen.nombreUbicacion}"></input>
+	// <input type="hidden" id="nombreDestino" name="nombreDestino" value="${destino.nombreUbicacion}"></input>
+	// <input type="hidden" id="auxNota" name="auxNota" value="${despacho.nota}"></input>
+
+
 	switch(tipo.value){
 		case 'R':
 			strCadenaDetalle = '/sirpla-transporte/sirplaTransporteServletOrdenesEnvio?accion=CARGARORDENDETALLE&id=' + id.value + '&usuario=' + mnuIdUser;
@@ -1343,7 +1602,9 @@ async function inicializarPantallaEnEdicion(tipo, id){
 	
 	
 	
-	
+	console.log("===VERIFICANDO VARIABLES INVISIBLES===");
+	console.log(idDespacho.value);
+
 	console.log(objCabeceraDespacho)
 	
 	// voy a cambiar la lista principal
@@ -1466,14 +1727,14 @@ async function armarListaServicios(){
 					item.nota,
 					item.seFracciona,
 					item.alicDescuento,
-					item.montoDescuento,
+					parseFloat((item.montoDescuento||0).toFixed(2)),
 					item.alicIva,
-					item.montoIva,
+					parseFloat((item.montoIva||0).toFixed(2)),
 					item.alicSeguro,
-					item.montoSeguro,
-					item.montoServicio,
+					parseFloat((item.montoSeguro||0).toFixed(2)),
+					parseFloat((item.montoServicio||0).toFixed(2)),
 					item.cantidadBultos,
-					item.montoTotal,
+					parseFloat((item.montoTotal||0).toFixed(2)),
 					item.fecha
 					
 				]
@@ -1736,8 +1997,8 @@ function cargarArrayDeBultosConEntregas(dato){
 				item.idBulto,
 				item.cantidad,
 				item.descripcion,
-				item.peso,
-				item.volumen,
+				parseFloat((item.peso||0).toFixed(2)),
+				parseFloat((item.volumen||0).toFixed(2)),
 				item.idServicio,
 				item.sedespacho,
 				item.nroServicio,
@@ -1746,9 +2007,9 @@ function cargarArrayDeBultosConEntregas(dato){
 				item.apellidoClienteDestino,
 				item.domicilioClienteDestino,
 				item.seFracciona,
-				item.valorDeclarado,
-				item.montoTotal,
-				item.montoSeguro,
+				parseFloat((item.valorDeclarado||0).toFixed(2)),
+				parseFloat((item.montoTotal||0).toFixed(2)),
+				parseFloat((item.montoSeguro||0).toFixed(2)),
 				item.idServicioDet,
 				item.codUbicacionDespacho,
 				item.idUbicacionDespacho,
@@ -1875,8 +2136,8 @@ function cargarArrayDeBultos(dato){
 				item.idBulto,
 				item.cantidad,
 				item.descripcion,
-				item.peso,
-				item.volumen,
+				parseFloat((item.peso||0).toFixed(2)),
+				parseFloat((item.volumen||0).toFixed(2)),
 				item.idServicio,
 				item.sedespacho,
 				item.nroServicio,
@@ -1885,9 +2146,9 @@ function cargarArrayDeBultos(dato){
 				item.apellidoClienteDestino,
 				item.domicilioClienteDestino,
 				item.seFracciona,
-				item.valorDeclarado,
-				item.montoTotal,
-				item.montoSeguro,
+				parseFloat((item.valorDeclarado||0).toFixed(2)),
+				parseFloat((item.montoTotal||0).toFixed(2)),
+				parseFloat((item.montoSeguro||0).toFixed(2)),
 				item.idServicioDet,
 				item.destino
 				];

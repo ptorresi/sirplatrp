@@ -544,6 +544,7 @@ public class OrdenCargaDAO extends FuncionesConex implements Serializable {
 		cp.setDescripcion(rs.getString(Colecciones.servicioDet.DESCRIPCIONENVIO));
 		cp.setLocalidad(rs.getString(Colecciones.Clientes.LOCALIDAD));
 		cp.setProvincia(rs.getString(Colecciones.Clientes.PROVINCIA));
+		cp.setNroDocumento(rs.getString(Colecciones.servicioDet.NRO_COMPROBANTE));
 	}
 
 }

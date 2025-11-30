@@ -42,11 +42,13 @@ public class ServicioBulto implements Serializable {
 		BultoDAO bD = new BultoDAO();
 		bD.setConnTrans(cnn);
 		if(bD.ModificarDatos(idBulto, idDespacho, idDespachoDet)) {
-			
+			log.info("se actualizo el id de despacho y despachodet en bultos");
 			if(idDespacho.isBlank() || idDespacho.isEmpty()) {
 				cambiarEstadoBultoEnServicio(idBulto,Colecciones.ESTADO_SERVICIO.Pendiente , cnn);
+				log.info("Se cambio el estado del bulto a pendiente");
 			} else {
 				cambiarEstadoBultoEnServicio(idBulto,Colecciones.ESTADO_SERVICIO.Despachandose , cnn);
+				log.info("Se cambio el estado del bulto a despachando");
 			}
 			
 			retorno=true;

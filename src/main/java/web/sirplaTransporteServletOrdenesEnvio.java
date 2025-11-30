@@ -46,7 +46,8 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		String accion = req.getParameter("accion");
 		String usuarioId = req.getParameter("usuario");
-		
+		String idOrdenEnvio = req.getParameter("id");
+
 		Usuario usuarioLogin = new Usuario();
 		UsuarioDAO uD = new UsuarioDAO();
 		
@@ -107,7 +108,8 @@ public class sirplaTransporteServletOrdenesEnvio extends HttpServlet implements 
 						ServicioOrdenesDespacho.editarDespachoEnEjecucion(req,resp,usuarioLogin);
 						break;					
 					case "DELETE": //Elimina el despacho
-						Tools.JsonGenerator(resp, ServicioOrdenesDespacho.borrarDespacho(req,resp,usuarioLogin));
+						boolean retornoDelete=ServicioOrdenesDespacho.borrarDespacho(req,resp,usuarioLogin);
+						Tools.JsonGenerator(resp, retornoDelete);
 						break;
 					case "CARGARORDENCABECERA": //Access Point que carga la cabecera del envio en la edicion y en la recepcion.
 						OrdenCarga ordenCarga = new OrdenCarga();
