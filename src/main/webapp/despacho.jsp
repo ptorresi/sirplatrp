@@ -48,41 +48,67 @@
 				href="${pageContext.request.contextPath}/sirplaTransporteServletOrdenesEnvio?accion=NUEVAORDEN&usuario=<%= usuariologin.getIdUsuario()%>">Nuevo Orden</a>
 			</div>
 
-		<%if(request.getAttribute("tipoO")=="E") { %>
-				
-			<div class = m-4">
+<%--		<%if(request.getAttribute("tipoO")=="E") { %>--%>
+<%--				--%>
+<%--			<div class = m-4">--%>
+<%--				<ul class="nav nav-tabs" id="TabOrdenServicio">--%>
+<%--				--%>
+<%--					<li class="nav-item"><a href="#home" class="nav-link"--%>
+<%--						data-bs-toggle="tab">Pendientes</a></li>--%>
+<%--				--%>
+<%--					<li><a href="#profile" class="nav-link active"--%>
+<%--						data-bs-toggle="tab">Ejecutandose</a></li>--%>
+<%--					--%>
+<%--					<li class="nav-item"><a href="#message" class="nav-link"--%>
+<%--						data-bs-toggle="tab">Realizadas</a></li>--%>
+<%--				</ul>--%>
+<%--			</div>--%>
+
+<%--		<%} else { %>--%>
+<%--				<div class = "m-4">--%>
+<%--				<ul class="nav nav-tabs" id="TabOrdenServicio">--%>
+<%--					<li class="nav-item"><a href="#home" class="nav-link active"--%>
+<%--						data-bs-toggle="tab">Pendientes</a></li>--%>
+<%--												--%>
+<%--					<li 						--%>
+<%--					><a href="#profile" class="nav-link"--%>
+<%--						data-bs-toggle="tab">Ejecutandose</a></li>--%>
+<%--					<li class="nav-item"><a href="#message" class="nav-link"--%>
+<%--						data-bs-toggle="tab">Realizadas</a></li>--%>
+<%--				</ul>--%>
+<%--			</div>--%>
+<%--		<%} %>--%>
+
+
+			<%
+				String tipoOrden = (String)request.getAttribute("tipoO");
+				String tabActiva = "home"; // Por defecto, "Pendientes" está activa
+
+				if("E".equals(tipoOrden)) {
+					tabActiva = "profile"; // Si tipoO es "E", "Ejecutandose" está activa
+				}
+			%>
+
+			<div class="m-4">
 				<ul class="nav nav-tabs" id="TabOrdenServicio">
-				
-					<li class="nav-item"><a href="#home" class="nav-link"
-						data-bs-toggle="tab">Pendientes</a></li>
-				
-				<li 						
-					><a href="#profile" class="nav-link active"
-						data-bs-toggle="tab">Ejecutandose</a></li>
-					
-					<li class="nav-item"><a href="#message" class="nav-link"
-						data-bs-toggle="tab">Realizadas</a></li>
+					<li class="nav-item">
+						<a href="#home" class="nav-link <%= tabActiva.equals("home") ? "active" : "" %>"
+						   data-bs-toggle="tab">Pendientes</a>
+					</li>
+					<li class="nav-item">
+						<a href="#profile" class="nav-link <%= tabActiva.equals("profile") ? "active" : "" %>"
+						   data-bs-toggle="tab">Ejecutandose</a>
+					</li>
+					<li class="nav-item">
+						<a href="#message" class="nav-link <%= tabActiva.equals("message") ? "active" : "" %>"
+						   data-bs-toggle="tab">Realizadas</a>
+					</li>
 				</ul>
 			</div>
 
-		<%} else { %>
-				<div class = "m-4">
-				<ul class="nav nav-tabs" id="TabOrdenServicio">
-					<li class="nav-item"><a href="#home" class="nav-link active"
-						data-bs-toggle="tab">Pendientes</a></li>
-												
-					<li 						
-					><a href="#profile" class="nav-link"
-						data-bs-toggle="tab">Ejecutandose</a></li>
-					<li class="nav-item"><a href="#message" class="nav-link"
-						data-bs-toggle="tab">Realizadas</a></li>
-				</ul>
-			</div>
-		<%} %>
-						
-						
-						
-			
+
+
+
 		</div>
 		<div class="tab-content"> 
 		
@@ -195,7 +221,7 @@
 	        		    var imprimirHref = "${pageContext.request.contextPath}/sirplaTransporteServletReports?R=0001&ie=<%= usuariologin.getEmpresa().getIdEmpresa()%>&iot=" + codOrdenCarga ;
 	        		    return "<a type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Recepcionar' id='btnRecepcionarDespacho' name='btnRecepcionarDespacho' href=" + recibirHref + " ><i class='fa-solid fa-people-carry-box'></i></a>" 
  	        		    + "<a type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Exportar a Excel' id='btnExportarAExcel' name='btnExportarAExcel' href=" + exportarHref + "><i class='fa-solid fa-table'></i></a>"	
-	        		    + "<a type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Editar Envio' id='btnEditarDespacho' name='btnEditarDespacho' href=" + editarHref + "><i class='fa-solid pen-to-square'></i></a>"
+	        		    + "<a type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Editar Envio' id='btnEditarDespacho' name='btnEditarDespacho' href=" + editarHref + "><i class='fa-solid fa-pen-to-square'></i></a>"
 	        		    + "<a type='button' class='btn btn-light' data-bs-placement='top' data-bs-target='#' title='Imprimir Carta de Porte' id='btnImprimirCartaPorte' name='btnImprimirCartaPorte' href=" + imprimirHref + "><i class='fa-solid fa-print'></i></a>"
 		        	
 	        		  }
