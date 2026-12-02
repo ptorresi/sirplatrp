@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Blank_A4" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="1916861f-c806-469d-819c-9db9f4b53102">
+	<property name="com.jaspersoft.studio.data.sql.tables">
+		<![CDATA[c2lycGxhdHJhbnNwb3J0ZS5jYXJ0YWRlcG9ydGUgLDE1LDE1LGQ2ZDE2OWRlLTQ1YzMtNDU0OC1h
+ODU0LWFjOWY5NzMxMzVhOTs=]]>
+	</property>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SirplaTransporte"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="407"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="587"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="codigoOC" class="java.lang.String"/>
+	<parameter name="paramIdEmpresa" class="java.lang.String"/>
+	<parameter name="imagePath" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT codigoordencarga,
+	`nombreOrigen`,
+	idempresa,
+	nroservicio,
+	idordencarga,
+	idservicio,
+	nombreclientedestino,
+	`CantBultos`,
+	`PesoTotal`,
+	`ValorDeclarado`,
+	`ValorSeguro`,
+	descripcionenvio,
+	`Localidad`,
+	`Provincia`,
+	nrocomprobante,
+	marca,
+	modelo,
+	patente,
+	nrobien,
+	marcasemi,
+	modelosemi,
+	patentesemi,
+	nrobiensemi,
+	nombrechofer,
+	`NroRegistro`
+FROM sirplatransporte.cartadeporte
+WHERE 
+	 sirplatransporte.cartadeporte.codigoordencarga = $P{codigoOC} 
+	 AND sirplatransporte.cartadeporte.idempresa = $P{paramIdEmpresa}]]>
+	</queryString>
+	<field name="codigoordencarga" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codigoordencarga"/>
+		<property name="com.jaspersoft.studio.field.label" value="codigoordencarga"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="nombreOrigen" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombreOrigen"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombreOrigen"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="idempresa" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="idempresa"/>
+		<property name="com.jaspersoft.studio.field.label" value="idempresa"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="nroservicio" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nroservicio"/>
+		<property name="com.jaspersoft.studio.field.label" value="nroservicio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="idordencarga" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="idordencarga"/>
+		<property name="com.jaspersoft.studio.field.label" value="idordencarga"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="idservicio" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="idservicio"/>
+		<property name="com.jaspersoft.studio.field.label" value="idservicio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="nombreclientedestino" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombreclientedestino"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombreclientedestino"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="CantBultos" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="CantBultos"/>
+		<property name="com.jaspersoft.studio.field.label" value="CantBultos"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="PesoTotal" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.name" value="PesoTotal"/>
+		<property name="com.jaspersoft.studio.field.label" value="PesoTotal"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="ValorDeclarado" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.name" value="ValorDeclarado"/>
+		<property name="com.jaspersoft.studio.field.label" value="ValorDeclarado"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="ValorSeguro" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.name" value="ValorSeguro"/>
+		<property name="com.jaspersoft.studio.field.label" value="ValorSeguro"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="descripcionenvio" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="descripcionenvio"/>
+		<property name="com.jaspersoft.studio.field.label" value="descripcionenvio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="Localidad" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Localidad"/>
+		<property name="com.jaspersoft.studio.field.label" value="Localidad"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="Provincia" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Provincia"/>
+		<property name="com.jaspersoft.studio.field.label" value="Provincia"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="nrocomprobante" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nrocomprobante"/>
+		<property name="com.jaspersoft.studio.field.label" value="nrocomprobante"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="marca" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="marca"/>
+		<property name="com.jaspersoft.studio.field.label" value="marca"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="modelo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="modelo"/>
+		<property name="com.jaspersoft.studio.field.label" value="modelo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="patente" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="patente"/>
+		<property name="com.jaspersoft.studio.field.label" value="patente"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="nrobien" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nrobien"/>
+		<property name="com.jaspersoft.studio.field.label" value="nrobien"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="marcasemi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="marcasemi"/>
+		<property name="com.jaspersoft.studio.field.label" value="marcasemi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="modelosemi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="modelosemi"/>
+		<property name="com.jaspersoft.studio.field.label" value="modelosemi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="patentesemi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="patentesemi"/>
+		<property name="com.jaspersoft.studio.field.label" value="patentesemi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="nrobiensemi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nrobiensemi"/>
+		<property name="com.jaspersoft.studio.field.label" value="nrobiensemi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="nombrechofer" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombrechofer"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombrechofer"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<field name="NroRegistro" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="NroRegistro"/>
+		<property name="com.jaspersoft.studio.field.label" value="NroRegistro"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cartadeporte"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="276" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField>
+				<reportElement x="120" y="139" width="141" height="20" uuid="dc5ed3ca-3150-4091-b707-267b525df12e"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{marca}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="-11" y="139" width="131" height="20" uuid="86ef0343-91ee-495f-8457-7406fc8c59de">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Verdana" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TRACTOR MARCA:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="-10" y="161" width="131" height="20" uuid="c24b109c-9998-4ec1-811d-bb762a3680d9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Verdana" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DOMINIO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="120" y="161" width="141" height="20" uuid="08b270a7-6a04-41a2-b363-684d32b6aa18">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{patente}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="-10" y="183" width="131" height="20" uuid="40c44c13-78da-42b0-b890-a40a35500fdf">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Verdana" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ACOPLADO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="-10" y="205" width="131" height="20" uuid="bfeeebf6-70a0-4a38-bfde-d03aee65591b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Verdana" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DOMINIO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="-10" y="227" width="131" height="20" uuid="49a653a6-a976-4191-9442-ebc3d07d6929">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Verdana" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DATOS CHOFER:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="120" y="183" width="141" height="20" uuid="d31d1af9-c1e8-4a4d-96d2-cd7fdfa20fa1">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{marcasemi}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="120" y="205" width="141" height="20" uuid="6882a98b-ca76-4d77-af66-38ba71d63e4a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{patentesemi}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="120" y="227" width="141" height="20" uuid="46995820-92b2-4d31-91dd-f19ce9051260">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombrechofer}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="120" y="250" width="141" height="20" uuid="34fd4a8b-a268-4e3f-a1f6-76a13fe6f1c7">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Verdana"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{NroRegistro}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="-10" y="250" width="131" height="20" uuid="412806f7-5e74-497f-a247-e4d3b3267dfd">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Verdana" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DNI:]]></text>
+			</staticText>
+			<textField pattern="MMMMM dd, yyyy">
+				<reportElement x="425" y="161" width="100" height="20" uuid="e56b8b7f-8e7b-423c-9fb7-ba35ce824a95">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Verdana" size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="294" y="161" width="131" height="20" uuid="f792c1d2-fa3b-4290-89cf-bad10a2fb4cb">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Verdana" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha Emision:]]></text>
+			</staticText>
+			<line>
+				<reportElement x="-18" y="120" width="590" height="1" uuid="13a98e21-efc6-4067-ad52-a3175e1ff2c0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+			</line>
+			<image>
+				<reportElement x="0" y="10" width="181" height="71" uuid="0dd634d5-0c13-4ebb-82fe-a5f21f1a13c9"/>
+				<imageExpression><![CDATA[$P{imagePath}]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="281" y="20" width="271" height="51" uuid="f401244f-073e-4619-a9c8-71ea8c26fd7d"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial Black" size="31"/>
+				</textElement>
+				<text><![CDATA[Carta de Porte]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="38" splitType="Stretch">
+			<staticText>
+				<reportElement x="-1" y="2" width="60" height="30" uuid="0d9fabe1-aad1-4467-8dec-00daef24339a">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0deb44c2-2eee-4ae9-8eb8-50046b704be9"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Verdana" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Remitente]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="60" y="2" width="30" height="30" uuid="cee528d9-130a-4437-a19f-4e7aa840ce17">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ef86d6c6-b7bc-4e7f-b83d-b06a97bdfc20"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Verdana" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Bultos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="90" y="2" width="30" height="30" uuid="f07e53fd-8d5f-4d75-8593-2c76189e2c89">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9f3b918c-b9dd-4031-81f0-0954e3137b78"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Verdana" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Peso]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="121" y="2" width="38" height="30" uuid="b20cf55b-b8a8-4f7e-a040-11d28a5a55e0">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="740dfdbb-6b16-42d0-bccb-530ec4ad2a24"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Verdana" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Valor $]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="159" y="2" width="96" height="30" uuid="0c4fd961-a65f-4bca-a789-07f2ee0bd947">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4ab2f886-27c5-4955-a83a-aefe16cf3570"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Verdana" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Detalle Envio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="255" y="2" width="80" height="30" uuid="9febab2b-fce5-4666-9606-ada68f6eba7b">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="8a3cecb7-6513-4f9d-9805-0c47cf9e479a"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Verdana" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Destinatario]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="334" y="2" width="61" height="30" uuid="63cb7fc6-4017-4e29-a5c3-8a309c4ac325">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f9bb2426-9af7-4f40-89c9-ca8dea68326e"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Verdana" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Localidad]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="394" y="2" width="76" height="30" uuid="156b5637-0cb5-430b-b2ce-68818f700996">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4ac2d9cc-06e5-4df5-88e8-bbb496e01e3b"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Verdana" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Comprobante]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="-11" y="32" width="562" height="1" uuid="f0fa6031-e55b-4a58-b063-b947cc101caf"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="-10" y="0" width="562" height="1" uuid="8ea5b963-7f9b-4b23-837c-99204a0a6f21"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="470" y="2" width="80" height="30" uuid="f6a59011-51e5-4f89-a35a-f3812c33ed4f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ab8f2355-56a8-4d57-b1c0-b40a9a1b60bc"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Verdana" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Servicio]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="16" splitType="Stretch">
+			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.spreadsheet.SpreadsheetLayout"/>
+			<textField>
+				<reportElement x="0" y="0" width="60" height="16" uuid="f30bcbd6-20fc-4545-a139-38b8cc1ac2c3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombreOrigen}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="60" y="0" width="30" height="16" uuid="8e7c6b8e-416c-4561-8650-ae37091b341f"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CantBultos}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="90" y="0" width="30" height="16" uuid="4f10f959-2c22-4d0e-8974-f7385e26c3cf"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{PesoTotal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="120" y="0" width="38" height="16" uuid="a2988346-f2d1-4866-8791-038df5754af7"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ValorDeclarado}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="158" y="0" width="96" height="16" uuid="a1097a4c-b4d8-416d-b498-60c3b747e2dc"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descripcionenvio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="254" y="0" width="80" height="16" uuid="6ecd4fea-f84e-4849-b22b-f6a9ff2e968a"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombreclientedestino}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="334" y="0" width="60" height="16" uuid="90ba284d-81c3-4abd-a0d4-4295c7c0a9f7"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{Localidad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="394" y="0" width="76" height="16" uuid="a34333d3-30f9-44dc-9e17-c78e6ea3e5b5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nrocomprobante}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="470" y="0" width="80" height="16" uuid="eef3f246-c63b-4de6-8b90-83d9c25bf9e8"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nroservicio}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="11" splitType="Stretch">
+			<rectangle>
+				<reportElement x="-11" y="10" width="562" height="1" uuid="80d265f2-b2df-4f77-99da-defe2a79315e"/>
+			</rectangle>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="494" y="-1" width="58" height="20" uuid="339fb81b-0f9f-4b8a-b696-c94ea202ac3f"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Verdana" size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" de " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="320" y="-1" width="172" height="21" uuid="dd1ebc7e-cf49-405e-9e3b-9d3c0a7010fe"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Verdana" size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Pagina " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>
